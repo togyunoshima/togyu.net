@@ -2,35 +2,43 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>徳之島闘牛データベース</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <header class="hero">
-  <div class="overlay">
-    <h1>🐂 徳之島闘牛データベース</h1>
-    <p>TOKUNOSHIMA TOGYU DATABASE</p>
-  </div>
+<button class="menu-btn">☰</button>
+<div class="overlay">
+<h1>🐂 徳之島闘牛データベース</h1>
+<p>TOKUNOSHIMA TOGYU DATABASE</p>
+</div>
 </header>
 
-<main class="menu">
-  <a class="card" href="#">📅 大会一覧</a>
-  <a class="card" href="#">🏆 大会結果</a>
-  <a class="card" href="#">🐂 牛一覧</a>
-  <a class="card" href="#">🔍 戦歴検索</a>
-  <a class="card" href="#">📊 ELOランキング</a>
-  <a class="card" href="#">🤖 AI予想</a>
+<aside class="drawer">
+<a href="index.html">ホーム</a>
+<a href="tournaments.html">大会一覧</a>
+<a href="results.html">大会結果</a>
+<a href="bulls.html">牛一覧</a>
+<a href="search.html">戦歴検索</a>
+<a href="ranking.html">ELOランキング</a>
+<a href="prediction.html">AI予想</a>
+<a href="about.html">このサイトについて</a>
+</aside>
+
+<main class="content">
+<h2>徳之島闘牛データベース</h2>
+<p>このページは準備中です。</p>
 </main>
 
-<section class="news">
-  <h2>最新情報</h2>
-  <ul>
-    <li>伊仙町大会結果公開</li>
-    <li>新牛3頭追加</li>
-    <li>ELOランキング更新</li>
-  </ul>
-</section>
+
+<nav class="bottom-nav">
+<a href="index.html">🏠<span>ホーム</span></a>
+<a href="tournaments.html">📅<span>大会</span></a>
+<a href="bulls.html">🐂<span>牛</span></a>
+<a href="search.html">🔍<span>検索</span></a>
+<a href="ranking.html">📊<span>順位</span></a>
+</nav>
 
 <script src="js/app.js"></script>
 </body>
