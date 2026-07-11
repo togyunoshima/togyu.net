@@ -1,4 +1,1 @@
-
-document.querySelector('.menu-btn')?.addEventListener('click',()=>{
-  document.querySelector('.drawer')?.classList.toggle('open');
-});
+console.log('Tokunoshima Togyu Database');
