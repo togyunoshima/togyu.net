@@ -149,22 +149,31 @@ def load_tournaments():
 
 
 # ---------------------------------------------------------------- HTML部品
+# ナビは現行サイトと同じ5項目。ログインはヘッダー右上に小さく置く
 NAV = [
-    ("index", "index.html", "トップ"),
-    ("tournaments", "tournaments.html", "対戦表・結果"),
+    ("index", "index.html", "ホーム"),
+    ("tournaments", "tournaments.html", "対戦表"),
     ("search", "search.html", "戦歴検索"),
-    ("vote", "vote.html", "予想・投票"),
-    ("login", "login.html", "ログイン"),
+    ("vote", "vote.html", "予想ページ"),
+    ("rekidai", "rekidai.html", "徳之島闘牛歴代王者"),
 ]
 
+# ヘッダー画像・ロゴは現行サイト（ゆぴ自身のサイト）のもの
+HEADER_BG = "https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg"
+HEADER_LOGO = ("https://togyu.net/wp-content/uploads/2024/06/"
+               "%E5%90%8D%E7%A7%B0%E6%9C%AA%E8%A8%AD%E5%AE%9A%E3%81%AE%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3.png")
 
-def page(title, body, depth=0, active=""):
+
+def page(title, body, depth=0, active="", breadcrumb=None):
     prefix = "../" * depth
     nav = "\n    ".join(
         f'<a href="{prefix}{href}"'
-        f'{" class=\"active\"" if key == active else ""}'
-        f'{" id=\"nav-login\"" if key == "login" else ""}>{label}</a>'
+        f'{" class=\"active\"" if key == active else ""}>{label}</a>'
         for key, href, label in NAV)
+    crumb_html = ""
+    if breadcrumb:
+        items = [f'<a href="{prefix}index.html">ホーム</a>'] + [esc(c) for c in breadcrumb]
+        crumb_html = '<nav class="breadcrumb">' + " &gt; ".join(items) + "</nav>"
     return f"""<!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -178,14 +187,16 @@ def page(title, body, depth=0, active=""):
 </head>
 <body>
 <header>
-  <div class="header-inner">
-    <div class="site-title"><a href="{prefix}index.html">徳之島闘牛サイト</a></div>
-    <nav>
-    {nav}
-    </nav>
+  <div class="header-banner">
+    <a class="header-logo" href="{prefix}index.html"><img src="{HEADER_LOGO}" alt="徳之島闘牛サイト"></a>
+    <a id="nav-login" class="header-login" href="{prefix}login.html">ログイン</a>
   </div>
+  <nav class="global-nav">
+    {nav}
+  </nav>
 </header>
 <main>
+{crumb_html}
 {body}
 </main>
 <footer><p>徳之島闘牛サイト</p></footer>
@@ -341,7 +352,7 @@ def build_bull_pages(bulls, matches):
 <p class="back-link"><a href="../search.html">← 戦歴検索に戻る</a></p>
 """
         (out / f"{b['id']}.html").write_text(
-            page(b["name"] + " の戦歴", body, depth=1, active="search"), encoding="utf-8")
+            page(b["name"] + " の戦歴", body, depth=1, active="search", breadcrumb=["戦歴検索", b["name"]]), encoding="utf-8")
 
 
 def build_result_pages(matches, tournaments, programs_by_date):
@@ -364,7 +375,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
         title = (info["title"] if info else
                  (prog["title"] + "(結果)" if prog else f"{jp_date(date_key)} の試合結果"))
         published = info["published"] if info else ""
-        pub_html = (f'<p class="published">{esc(published.replace("-", "."))}</p>'
+        pub_html = (f'<p class="published">◷ {esc(published.replace("-", "."))}</p>'
                     if published else "")
 
         if prog and prog.get("matches"):
@@ -407,22 +418,18 @@ def build_result_pages(matches, tournaments, programs_by_date):
                     f'<tr><td class="district">{esc(east["district"])}</td>'
                     f'<td class="side-cell">{render_program_cell(east)}</td>'
                     f'<td class="win-mark">{"○" if east_win else ""}</td>'
-                    f'<td class="banzuke">{esc(pm["banzuke"])}{time_html}</td>'
+                    f'<td class="banzuke">{banzuke_html(pm["banzuke"])}{time_html}</td>'
                     f'<td class="win-mark">{"○" if west_win else ""}</td>'
                     f'<td class="side-cell">{render_program_cell(west)}</td>'
                     f'<td class="district">{esc(west["district"])}</td></tr>')
-            notes_html = ""
-            if prog["notes"]:
-                items = "\n".join(f"<li>{esc(n)}</li>" for n in prog["notes"])
-                notes_html = f'<ul class="program-notes">\n{items}\n</ul>'
             table_html = f"""
 <div class="table-wrap"><table class="program-table result-program-table">
-<thead><tr><th>地区</th><th>東方</th><th></th><th>番付</th><th></th><th>西方</th><th>地区</th></tr></thead>
+<thead><tr><th class="th-district">地区</th><th class="th-east">東方</th><th class="th-mark"></th><th class="th-banzuke">番付</th><th class="th-mark"></th><th class="th-west">西方</th><th class="th-district">地区</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
 </tbody>
-</table></div>
-{notes_html}"""
+{notes_row(prog["notes"], 7)}
+</table></div>"""
         else:
             places = sorted({m["place"] for m in rows if m["place"]})
             meta_lines = [f"日 時：{era_date(date_key)}"]
@@ -450,7 +457,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
                 sections.append(f"""
 {heading}
 <div class="table-wrap"><table class="program-table result-fallback-table">
-<thead><tr><th>東方</th><th>対戦タイム</th><th>西方</th></tr></thead>
+<thead><tr><th class="th-east">東方</th><th class="th-banzuke">対戦タイム</th><th class="th-west">西方</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
 </tbody>
@@ -477,7 +484,8 @@ def build_result_pages(matches, tournaments, programs_by_date):
         out = DIST / f"{slug(date_key)}result"
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(
-            page(title, body, depth=1, active="tournaments"), encoding="utf-8")
+            page(title, body, depth=1, active="tournaments",
+                 breadcrumb=tournament_breadcrumb(date_key, title)), encoding="utf-8")
     return by_date
 
 
@@ -487,7 +495,7 @@ def read_template(name):
 
 def build_search():
     body = read_template("search_body.html")
-    (DIST / "search.html").write_text(page("戦歴検索", body, active="search"), encoding="utf-8")
+    (DIST / "search.html").write_text(page("戦歴検索", body, active="search", breadcrumb=["戦歴検索"]), encoding="utf-8")
 
 
 def build_tournaments(tournaments, by_date, program_dates):
@@ -555,7 +563,7 @@ document.querySelectorAll('.filters button').forEach(btn => {{
 </script>
 """
     (DIST / "tournaments.html").write_text(
-        page("対戦表・結果", body, active="tournaments"), encoding="utf-8")
+        page("対戦表・結果", body, active="tournaments", breadcrumb=["対戦表"]), encoding="utf-8")
 
 
 def build_vote_matches():
@@ -604,9 +612,9 @@ def build_vote_matches():
 def build_vote_login():
     vote_body = read_template("vote_body.html").replace(
         "<!-- VOTE_MATCHES -->", build_vote_matches())
-    (DIST / "vote.html").write_text(page("予想・投票", vote_body, active="vote"), encoding="utf-8")
+    (DIST / "vote.html").write_text(page("予想ページ", vote_body, active="vote", breadcrumb=["予想ページ"]), encoding="utf-8")
     login_body = read_template("login_body.html")
-    (DIST / "login.html").write_text(page("ログイン", login_body, active="login"), encoding="utf-8")
+    (DIST / "login.html").write_text(page("ログイン", login_body, active="login", breadcrumb=["ログイン"]), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- プログラム（対戦表）
@@ -831,35 +839,63 @@ def _color_prefix(prefix):
 
 
 def render_program_cell(cell):
-    parts = []
-    if cell["prefix"]:
-        parts.append(f'<span class="prefix">{_color_prefix(cell["prefix"])}</span>')
-    elif "チャンピオン" in cell["name"] or "チャレンジャー" in cell["name"]:
-        parts.append(f'<span class="bull-name">{_color_prefix(cell["name"])}</span>')
-        cell = dict(cell, name="")
-    if cell["name"]:
+    """現行サイトと同じ並び：前付け表記（小）／牛名（大・太字）／戦績・牛主（小）の3行、中央揃え。"""
+    lines = []
+    name = cell["name"]
+    prefix = cell["prefix"]
+    # チャンピオン／チャレンジャーが牛名側に残っている場合は前付け行へ回す
+    for word in ("チャンピオン", "チャレンジャー"):
+        if name.startswith(word):
+            prefix = (prefix + " " + word).strip()
+            name = name[len(word):].strip()
+    if prefix:
+        lines.append(f'<span class="prefix">{_color_prefix(prefix)}</span>')
+    if name:
         if cell["bull_id"]:
-            parts.append(
+            lines.append(
                 f'<a class="bull-name" href="../bulls/{esc(cell["bull_id"])}.html">'
-                f'{esc(cell["name"])}</a>')
+                f'{esc(name)}</a>')
         else:
-            parts.append(f'<span class="bull-name">{esc(cell["name"])}</span>')
+            lines.append(f'<span class="bull-name">{esc(name)}</span>')
+    sub = []
     if cell["record"]:
         if cell["bull_id"]:
-            parts.append(
+            sub.append(
                 f'<a class="record-link" href="../bulls/{esc(cell["bull_id"])}.html">'
                 f'{esc(cell["record"])}</a>')
         else:
-            parts.append(f'<span class="record-link">{esc(cell["record"])}</span>')
+            sub.append(f'<span class="record-link">{esc(cell["record"])}</span>')
     if cell["debut"]:
-        parts.append('<span class="badge badge-debut">デビュー戦</span>')
+        sub.append('<span class="debut">デビュー戦</span>')
     if cell["former"]:
-        parts.append(f'<span class="former-name">{esc(cell["former"])}</span>')
+        sub.append(f'<span class="former-name">{esc(cell["former"])}</span>')
     if cell["note"]:
-        parts.append(f'<span class="cell-note">{esc(cell["note"])}</span>')
+        sub.append(f'<span class="cell-note">{esc(cell["note"])}</span>')
     if cell["owner"]:
-        parts.append(f'<span class="owner">{esc(cell["owner"])}</span>')
-    return " ".join(parts)
+        sub.append(f'<span class="owner">{esc(cell["owner"])}</span>')
+    if sub:
+        lines.append('<span class="cell-sub">' + "".join(sub) + "</span>")
+    return "".join(lines)
+
+
+def banzuke_html(banzuke):
+    """番付は現行サイトと同じく空白の位置で改行する（全島一／王者決定戦 等）。"""
+    return "<br>".join(esc(p) for p in (banzuke or "").split(" ") if p)
+
+
+def notes_row(notes, colspan):
+    """「優勝旗返納／…」等の行は表の最後に全列またがりで入れる（現行サイトと同じ）。"""
+    if not notes:
+        return ""
+    rows = "".join(
+        f'<tr class="notes-row"><td colspan="{colspan}">{esc(n)}</td></tr>'
+        for n in notes)
+    return f"<tfoot>{rows}</tfoot>"
+
+
+def tournament_breadcrumb(date_key, title):
+    y, mo, _d = date_key
+    return [f"{y}年闘牛大会", f"{y}年{mo}月場所", title]
 
 
 def build_program_pages(programs, by_date, tournaments):
@@ -879,31 +915,28 @@ def build_program_pages(programs, by_date, tournaments):
             trs.append(
                 f'<tr><td class="district">{esc(m["east"]["district"])}</td>'
                 f'<td class="side-cell">{render_program_cell(m["east"])}</td>'
-                f'<td class="banzuke">{esc(m["banzuke"])}</td>'
+                f'<td class="banzuke">{banzuke_html(m["banzuke"])}</td>'
                 f'<td class="side-cell">{render_program_cell(m["west"])}</td>'
                 f'<td class="district">{esc(m["west"]["district"])}</td></tr>')
-        notes_html = ""
-        if p["notes"]:
-            items = "\n".join(f"<li>{esc(n)}</li>" for n in p["notes"])
-            notes_html = f'<ul class="program-notes">\n{items}\n</ul>'
+        notes_html = notes_row(p["notes"], 5)
         result_link = ""
         if date_key in by_date:
             result_link = (f'<p><a href="{result_href(date_key, depth=1)}">'
                            f'この大会の結果ページを見る</a></p>')
         published = published_by_date.get(date_key, "")
-        pub_html = (f'<p class="published">{esc(published.replace("-", "."))}</p>'
+        pub_html = (f'<p class="published">◷ {esc(published.replace("-", "."))}</p>'
                     if published else "")
         body = f"""
 <h1>{esc(p['title'])}</h1>
 {pub_html}
 {meta_html}
 <div class="table-wrap"><table class="program-table">
-<thead><tr><th>地区</th><th>東方</th><th>番付</th><th>西方</th><th>地区</th></tr></thead>
+<thead><tr><th class="th-district">地区</th><th class="th-east">東方</th><th class="th-banzuke">番付</th><th class="th-west">西方</th><th class="th-district">地区</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
 </tbody>
-</table></div>
 {notes_html}
+</table></div>
 {result_link}
 <p class="note">現行サイトのプログラムページは<a href="{esc(p['url'])}">こちら</a>。</p>
 <p class="back-link"><a href="../tournaments.html">← 対戦表・結果の一覧に戻る</a></p>
@@ -911,8 +944,26 @@ def build_program_pages(programs, by_date, tournaments):
         out = DIST / f"{p['date']}program"
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(
-            page(p["title"], body, depth=1, active="tournaments"), encoding="utf-8")
+            page(p["title"], body, depth=1, active="tournaments",
+                 breadcrumb=tournament_breadcrumb(date_key, p["title"])), encoding="utf-8")
     return generated
+
+
+def build_rekidai():
+    """徳之島闘牛歴代王者（ナビ項目）。階級別ページは現行サイトのものへリンクする。"""
+    body = """
+<h1>徳之島闘牛歴代王者</h1>
+<p>歴代王者を階級別にまとめたページです。</p>
+<ul class="list">
+<li><a href="https://togyu.net/zentoitirekidai/">徳之島全島一歴代王者</a></li>
+<li><a href="https://togyu.net/tyuryokyurekidai/">徳之島中量級歴代王者</a></li>
+<li><a href="https://togyu.net/keiryokyurekidai/">徳之島軽量級歴代王者</a></li>
+<li><a href="https://togyu.net/minirekidai/">徳之島ミニ軽量級歴代王者</a></li>
+</ul>
+"""
+    (DIST / "rekidai.html").write_text(
+        page("徳之島闘牛歴代王者", body, active="rekidai",
+             breadcrumb=["徳之島闘牛歴代王者"]), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- メイン
@@ -952,6 +1003,7 @@ def main():
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
     build_vote_login()
+    build_rekidai()
 
     print(f"bulls: {len(bulls)} / matches: {len(matches)} / tournaments: {len(tournaments)}"
           f" / result pages: {len(by_date)} / program pages: {len(program_dates)}")
