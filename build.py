@@ -9,8 +9,8 @@
 #   bulls/<投稿ID>.html   牛ごとの戦歴
 #   search.html           戦歴検索（現在名＋元名）
 #   tournaments.html      対戦表・結果の一覧（年別・種別フィルタ付き）
-#   results/<YYYYMMDD>.html  試合日ごとの結果（戦歴データから再構成）
-#   programs/<YYYYMMDD>.html プログラム（対戦表）個別ページ
+#   <YYYYMMDD>result/index.html   結果個別ページ（現行サイトと同じURL形式）
+#   <YYYYMMDD>program/index.html  プログラム個別ページ（同上）
 #   vote.html             予想・投票（data/upcoming.json の対戦に Supabase で投票）
 #   login.html            ログイン／会員登録（Supabase Auth）
 # 全ページ共通で supabase-js（CDN）＋ assets/supabase-config.js ＋ assets/auth-nav.js を読み込む
@@ -52,6 +52,28 @@ def esc(s):
 
 def slug(date_key):
     return "%04d%02d%02d" % date_key
+
+
+def program_href(date_key, depth=0):
+    return "../" * depth + slug(date_key) + "program/"
+
+
+def result_href(date_key, depth=0):
+    return "../" * depth + slug(date_key) + "result/"
+
+
+def era_date(date_key):
+    if not date_key:
+        return ""
+    y, mo, d = date_key
+    if y >= 2019:
+        era, ey = "令和", y - 2018
+    elif y >= 1989:
+        era, ey = "平成", y - 1988
+    else:
+        era, ey = "昭和", y - 1925
+    ey_s = "元" if ey == 1 else str(ey)
+    return f"{era}{ey_s}年{mo}月{d}日" if d else f"{era}{ey_s}年{mo}月"
 
 
 def jp_date(date_key):
@@ -158,7 +180,6 @@ def page(title, body, depth=0, active=""):
 <header>
   <div class="header-inner">
     <div class="site-title"><a href="{prefix}index.html">徳之島闘牛サイト</a></div>
-    <div class="site-sub">TOKUNOSHIMA TOGYU</div>
     <nav>
     {nav}
     </nav>
@@ -167,7 +188,7 @@ def page(title, body, depth=0, active=""):
 <main>
 {body}
 </main>
-<footer><p>徳之島闘牛サイト（新サイト構築中・プレビュー）</p></footer>
+<footer><p>徳之島闘牛サイト</p></footer>
 <script src="{prefix}assets/auth-nav.js"></script>
 </body>
 </html>
@@ -188,75 +209,67 @@ def result_badge(result):
 
 
 # ---------------------------------------------------------------- ページ生成
-def build_index(bulls, matches, tournaments, by_date, program_dates):
+def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by_date):
     today = datetime.date.today()
     today_key = (today.year, today.month, today.day)
+
+    def internal_href(t):
+        dk = t["date_key"]
+        if t["kind"] == "プログラム" and dk in program_dates:
+            return program_href(dk)
+        if t["kind"] == "結果" and dk in by_date:
+            return result_href(dk)
+        return t["url"]
+
+    # 最新記事：公開日の新しい順（現行サイトのトップと同じ並び）
+    def pub_key(t):
+        return (t["published"] or "", t["date_key"] or (0, 0, 0))
+    latest = sorted(tournaments, key=pub_key, reverse=True)[:5]
+    latest_items = []
+    for t in latest:
+        excerpt = ""
+        prog = programs_by_date.get(t["date_key"])
+        if prog and prog.get("meta"):
+            excerpt = "<br>".join(esc(line) for line in prog["meta"])
+        elif t["date_key"]:
+            excerpt = esc(era_date(t["date_key"]))
+        latest_items.append(f"""
+<article class="latest-item">
+<h3><a href="{esc(internal_href(t))}">{esc(t['title'])}</a></h3>
+<p>{excerpt}</p>
+</article>""")
+
+    # 闘牛大会日程：今後の大会（現行サイトと同じ 日付｜大会名 の表）
     upcoming = [t for t in tournaments
                 if t["kind"] == "プログラム" and t["date_key"] and t["date_key"] >= today_key]
     upcoming.sort(key=lambda t: t["date_key"])
     if upcoming:
-        up_rows = "\n".join(
-            f'<li><span class="date">{esc(jp_date(t["date_key"]))}</span>'
-            f'<span class="badge badge-soon">開催予定</span>'
-            + (f'<a href="programs/{slug(t["date_key"])}.html">{esc(t["title"])}</a>'
-               if t["date_key"] in program_dates else
-               f'<a href="{esc(t["url"])}">{esc(t["title"])}</a>'
-               f'<span class="badge badge-ext">対戦表は現行サイト</span>')
-            + '</li>'
+        rows = "\n".join(
+            f'<tr><td class="schedule-date">{esc(era_date(t["date_key"]))}</td>'
+            f'<td><a href="{esc(internal_href(t))}">{esc(t["title"])}</a></td></tr>'
             for t in upcoming)
-        upcoming_html = f"""
-<section>
-<h2>今後の大会</h2>
-<ul class="list">
-{up_rows}
-</ul>
-</section>"""
+        schedule_html = f"""
+<h2 class="section-title">闘牛大会日程</h2>
+<table class="schedule-table">
+<thead><tr><th>日付</th><th>大会名(プログラム)</th></tr></thead>
+<tbody>
+{rows}
+</tbody>
+</table>"""
     else:
-        upcoming_html = ""
-
-    results = [t for t in tournaments if t["kind"] == "結果"][:5]
-    res_rows = "\n".join(
-        f'<li><span class="date">{esc(jp_date(t["date_key"]))}</span>'
-        f'<a href="results/{slug(t["date_key"])}.html">{esc(t["title"])}</a></li>'
-        if t["date_key"] in by_date else
-        f'<li><span class="date">{esc(jp_date(t["date_key"]))}</span>'
-        f'<a href="{esc(t["url"])}">{esc(t["title"])}</a></li>'
-        for t in results)
-
-    recent_dates = sorted((d for d in by_date if d[2]), reverse=True)[:5]
-    recent_rows = "\n".join(
-        f'<li><span class="date">{esc(jp_date(d))}</span>'
-        f'<a href="results/{slug(d)}.html">{len(by_date[d])}試合の結果</a></li>'
-        for d in recent_dates)
+        schedule_html = ""
 
     body = f"""
-<div class="hero">
-<h1>徳之島闘牛サイト</h1>
-<p>徳之島の闘牛大会の対戦表・結果と、各牛の戦歴を掲載しています。閲覧は自由です（ログイン不要）。</p>
-<div class="stats">
-  <div class="stat"><span class="num">{len(bulls)}</span><span class="label">戦歴ページ（頭）</span></div>
-  <div class="stat"><span class="num">{len(matches)}</span><span class="label">記録試合数</span></div>
-  <div class="stat"><span class="num">{len(tournaments)}</span><span class="label">大会プログラム・結果</span></div>
+<h2 class="section-title">最新記事</h2>
+{''.join(latest_items)}
+{schedule_html}
+<h2 class="section-title">闘牛場</h2>
+<div class="venues">
+<p><strong>徳之島なくさみ館</strong><br>住所：鹿児島県大島郡伊仙町大字目手久626</p>
+<p><strong>わいど〜む あまぎ</strong><br>住所：鹿児島県大島郡天城町大字浅間331-6</p>
+<p><strong>松原闘牛場</strong><br>住所：鹿児島県大島郡天城町松原57</p>
+<p><strong>花徳闘牛場</strong><br>住所：鹿児島県大島郡徳之島町花徳3357-1</p>
 </div>
-</div>
-<div class="cards">
-  <a class="card" href="tournaments.html"><span class="card-title">対戦表・結果</span><div class="card-desc">大会ごとの対戦表と結果の一覧</div></a>
-  <a class="card" href="search.html"><span class="card-title">戦歴検索</span><div class="card-desc">改名した牛も、元の名前で検索できます</div></a>
-  <a class="card" href="vote.html"><span class="card-title">予想・投票</span><div class="card-desc">勝敗予想の投票（ログインが必要です）</div></a>
-</div>
-{upcoming_html}
-<section>
-<h2>最新の結果</h2>
-<ul class="list">
-{res_rows}
-</ul>
-</section>
-<section>
-<h2>最近の試合日</h2>
-<ul class="list">
-{recent_rows}
-</ul>
-</section>
 """
     (DIST / "index.html").write_text(page("トップ", body, active="index"), encoding="utf-8")
 
@@ -288,7 +301,7 @@ def build_bull_pages(bulls, matches):
                    else bull_link(m["a_id"], m["a_name"]))
             date_html = esc(m["date"])
             if m["date_key"]:
-                date_html = f'<a href="../results/{slug(m["date_key"])}.html">{esc(m["date"])}</a>'
+                date_html = f'<a href="{result_href(m["date_key"], depth=1)}">{esc(m["date"])}</a>'
             trs.append(
                 f'<tr><td class="date">{date_html}</td><td>{esc(m["place"])}</td>'
                 f'<td>{opp}</td><td>{result_badge(result)}</td>'
@@ -304,7 +317,7 @@ def build_bull_pages(bulls, matches):
                   if total else "")
         if total:
             table_html = f"""
-<div class="table-wrap"><table>
+<div class="table-wrap"><table class="senreki-table">
 <thead><tr><th>日時</th><th>場所</th><th>相手</th><th>勝敗</th><th>対戦タイム</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
@@ -331,65 +344,139 @@ def build_bull_pages(bulls, matches):
             page(b["name"] + " の戦歴", body, depth=1, active="search"), encoding="utf-8")
 
 
-def build_result_pages(matches, tournaments):
-    """試合日ごとの結果ページを戦歴データから再構成して生成する。
-    同日に他会場の試合が混ざる場合があるため、その旨を注記し現行ページへもリンクする。"""
+def build_result_pages(matches, tournaments, programs_by_date):
+    """結果個別ページを <YYYYMMDD>result/index.html に生成する（現行サイトと同じURL・構成）。
+    プログラムデータがある大会は現行サイトと同じ対戦表形式（地区｜東方｜○｜番付｜○｜西方｜地区、
+    番付の下に対戦タイム）で、勝ち牛に○を付ける。
+    無い大会は戦歴データから再構成した対戦表を出す。"""
     by_date = defaultdict(list)
     for m in matches:
         if m["date_key"]:
             by_date[m["date_key"]].append(m)
-    title_by_date = {}
-    url_by_date = {}
+    info_by_date = {}
     for t in tournaments:
         if t["kind"] == "結果" and t["date_key"]:
-            title_by_date[t["date_key"]] = t["title"]
-            url_by_date[t["date_key"]] = t["url"]
+            info_by_date[t["date_key"]] = t
 
-    out = DIST / "results"
-    out.mkdir(parents=True, exist_ok=True)
     for date_key, rows in by_date.items():
-        # 会場ごとにまとめる（試合数の多い会場を先に）
-        by_place = defaultdict(list)
-        for m in rows:
-            by_place[m["place"]].append(m)
-        sections = []
-        for place, ms in sorted(by_place.items(), key=lambda kv: -len(kv[1])):
+        prog = programs_by_date.get(date_key)
+        info = info_by_date.get(date_key)
+        title = (info["title"] if info else
+                 (prog["title"] + "(結果)" if prog else f"{jp_date(date_key)} の試合結果"))
+        published = info["published"] if info else ""
+        pub_html = (f'<p class="published">{esc(published.replace("-", "."))}</p>'
+                    if published else "")
+
+        if prog and prog.get("matches"):
+            meta_html = "\n".join(f'<p class="program-meta">{esc(line)}</p>'
+                                  for line in prog["meta"])
+            # 結果の照合：投稿IDの組、次に名前の組
+            by_ids, by_names = {}, {}
+            for m in rows:
+                if m["a_id"] and m["b_id"]:
+                    by_ids[frozenset((m["a_id"], m["b_id"]))] = m
+                by_names[frozenset((_norm_name(m["a_name"]), _norm_name(m["b_name"])))] = m
             trs = []
-            for m in ms:
-                a_win = m["winner"] == "A"
-                b_win = m["winner"] == "B"
-                draw = f' {result_badge("引き分け")}' if m["winner"] == "引き分け" else ""
+            for pm in prog["matches"]:
+                east, west = pm["east"], pm["west"]
+                m = None
+                if east["bull_id"] and west["bull_id"]:
+                    m = by_ids.get(frozenset((east["bull_id"], west["bull_id"])))
+                if m is None:
+                    m = by_names.get(frozenset((_norm_name(east["name"]),
+                                                _norm_name(west["name"]))))
+                if m is None:
+                    # 片側だけ照合できている場合（前付け等で名前が崩れたセル対策）：
+                    # その牛のその日の試合が1件だけならそれを使う
+                    known = east["bull_id"] or west["bull_id"]
+                    if known and not (east["bull_id"] and west["bull_id"]):
+                        cands = [r for r in rows if known in (r["a_id"], r["b_id"])]
+                        if len(cands) == 1:
+                            m = cands[0]
+                east_win = west_win = False
+                time_html = ""
+                if m:
+                    east_is_a = (east["bull_id"] and east["bull_id"] == m["a_id"]) or \
+                        _norm_name(east["name"]) == _norm_name(m["a_name"])
+                    if m["winner"] in ("A", "B"):
+                        east_win = (m["winner"] == "A") == bool(east_is_a)
+                        west_win = not east_win
+                    if m["time"]:
+                        time_html = f'<span class="match-time">{esc(m["time"])}</span>'
                 trs.append(
-                    f'<tr><td>{bull_link(m["a_id"], m["a_name"], bold=a_win)}'
-                    f'<span class="vs"> vs </span>'
-                    f'{bull_link(m["b_id"], m["b_name"], bold=b_win)}{draw}</td>'
-                    f'<td class="time">{esc(m["time"])}</td></tr>'
-                )
-            sections.append(f"""
-<h2>{esc(place or '会場不明')}（{len(ms)}試合）</h2>
-<div class="table-wrap"><table>
-<thead><tr><th>対戦（太字が勝ち牛）</th><th>対戦タイム</th></tr></thead>
+                    f'<tr><td class="district">{esc(east["district"])}</td>'
+                    f'<td class="side-cell">{render_program_cell(east)}</td>'
+                    f'<td class="win-mark">{"○" if east_win else ""}</td>'
+                    f'<td class="banzuke">{esc(pm["banzuke"])}{time_html}</td>'
+                    f'<td class="win-mark">{"○" if west_win else ""}</td>'
+                    f'<td class="side-cell">{render_program_cell(west)}</td>'
+                    f'<td class="district">{esc(west["district"])}</td></tr>')
+            notes_html = ""
+            if prog["notes"]:
+                items = "\n".join(f"<li>{esc(n)}</li>" for n in prog["notes"])
+                notes_html = f'<ul class="program-notes">\n{items}\n</ul>'
+            table_html = f"""
+<div class="table-wrap"><table class="program-table result-program-table">
+<thead><tr><th>地区</th><th>東方</th><th></th><th>番付</th><th></th><th>西方</th><th>地区</th></tr></thead>
+<tbody>
+{chr(10).join(trs)}
+</tbody>
+</table></div>
+{notes_html}"""
+        else:
+            places = sorted({m["place"] for m in rows if m["place"]})
+            meta_lines = [f"日 時：{era_date(date_key)}"]
+            if places:
+                meta_lines.append("場 所：" + "／".join(places))
+            meta_html = "\n".join(f'<p class="program-meta">{esc(line)}</p>'
+                                  for line in meta_lines)
+            by_place = defaultdict(list)
+            for m in rows:
+                by_place[m["place"]].append(m)
+            sections = []
+            for place, ms in sorted(by_place.items(), key=lambda kv: -len(kv[1])):
+                trs = []
+                for m in ms:
+                    a_mark = "○ " if m["winner"] == "A" else ""
+                    b_mark = "○ " if m["winner"] == "B" else ""
+                    draw = "（引き分け）" if m["winner"] == "引き分け" else ""
+                    trs.append(
+                        f'<tr><td class="side-cell">{a_mark}'
+                        f'{bull_link(m["a_id"], m["a_name"], bold=m["winner"] == "A")}</td>'
+                        f'<td class="banzuke">{esc(m["time"])}{draw}</td>'
+                        f'<td class="side-cell">{b_mark}'
+                        f'{bull_link(m["b_id"], m["b_name"], bold=m["winner"] == "B")}</td></tr>')
+                heading = f"<h2>{esc(place)}</h2>" if len(by_place) > 1 and place else ""
+                sections.append(f"""
+{heading}
+<div class="table-wrap"><table class="program-table result-fallback-table">
+<thead><tr><th>東方</th><th>対戦タイム</th><th>西方</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
 </tbody>
 </table></div>""")
-        title = title_by_date.get(date_key) or f"{jp_date(date_key)} の試合結果"
+            table_html = "".join(sections)
+
+        program_link = ""
+        if prog and prog.get("matches"):
+            program_link = (f'<p><a href="{program_href(date_key, depth=1)}">'
+                            f'この大会のプログラム（対戦表）を見る</a></p>')
         ext = ""
-        if date_key in url_by_date:
-            ext = (f'<p class="note">このページは戦歴データから再構成したものです。'
-                   f'同日に他会場で行われた試合が含まれる場合があります。'
-                   f'現行サイトの結果ページは<a href="{esc(url_by_date[date_key])}">こちら</a>。</p>')
-        else:
-            ext = ('<p class="note">このページは戦歴データから再構成したものです。'
-                   '同日に他会場で行われた試合が含まれる場合があります。</p>')
+        if info:
+            ext = (f'<p class="note">現行サイトの結果ページは'
+                   f'<a href="{esc(info["url"])}">こちら</a>。</p>')
         body = f"""
 <h1>{esc(title)}</h1>
-<p class="lead">{esc(jp_date(date_key))}・全{len(rows)}試合</p>
-{''.join(sections)}
+{pub_html}
+{meta_html}
+{table_html}
+{program_link}
 {ext}
 <p class="back-link"><a href="../tournaments.html">← 対戦表・結果の一覧に戻る</a></p>
 """
-        (out / f"{slug(date_key)}.html").write_text(
+        out = DIST / f"{slug(date_key)}result"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(
             page(title, body, depth=1, active="tournaments"), encoding="utf-8")
     return by_date
 
@@ -421,10 +508,10 @@ def build_tournaments(tournaments, by_date, program_dates):
             soon = (' <span class="badge badge-soon">開催予定</span>'
                     if dk and dk >= today_key and t["kind"] == "プログラム" else "")
             if t["kind"] == "結果" and dk in by_date:
-                title_html = f'<a href="results/{slug(dk)}.html">{esc(t["title"])}</a>'
+                title_html = f'<a href="{result_href(dk)}">{esc(t["title"])}</a>'
                 ext = f' <a class="badge badge-ext" href="{esc(t["url"])}">現行サイト</a>'
             elif t["kind"] == "プログラム" and dk in program_dates:
-                title_html = f'<a href="programs/{slug(dk)}.html">{esc(t["title"])}</a>'
+                title_html = f'<a href="{program_href(dk)}">{esc(t["title"])}</a>'
                 ext = f' <a class="badge badge-ext" href="{esc(t["url"])}">現行サイト</a>'
             else:
                 title_html = f'<a href="{esc(t["url"])}">{esc(t["title"])}</a>'
@@ -775,10 +862,10 @@ def render_program_cell(cell):
     return " ".join(parts)
 
 
-def build_program_pages(programs, by_date):
-    """プログラム個別ページを生成し、生成できた大会日の集合を返す。"""
-    out = DIST / "programs"
-    out.mkdir(parents=True, exist_ok=True)
+def build_program_pages(programs, by_date, tournaments):
+    """プログラム個別ページを <YYYYMMDD>program/index.html に生成する（現行サイトと同じURL・構成）。"""
+    published_by_date = {t["date_key"]: t["published"] for t in tournaments
+                         if t["kind"] == "プログラム" and t["date_key"]}
     generated = set()
     for p in programs:
         if p.get("error") or not p["matches"]:
@@ -801,11 +888,14 @@ def build_program_pages(programs, by_date):
             notes_html = f'<ul class="program-notes">\n{items}\n</ul>'
         result_link = ""
         if date_key in by_date:
-            result_link = (f'<p><a href="../results/{slug(date_key)}.html">'
+            result_link = (f'<p><a href="{result_href(date_key, depth=1)}">'
                            f'この大会の結果ページを見る</a></p>')
+        published = published_by_date.get(date_key, "")
+        pub_html = (f'<p class="published">{esc(published.replace("-", "."))}</p>'
+                    if published else "")
         body = f"""
 <h1>{esc(p['title'])}</h1>
-<p class="lead">{esc(jp_date(date_key))}・全{len(p['matches'])}試合</p>
+{pub_html}
 {meta_html}
 <div class="table-wrap"><table class="program-table">
 <thead><tr><th>地区</th><th>東方</th><th>番付</th><th>西方</th><th>地区</th></tr></thead>
@@ -818,7 +908,9 @@ def build_program_pages(programs, by_date):
 <p class="note">現行サイトのプログラムページは<a href="{esc(p['url'])}">こちら</a>。</p>
 <p class="back-link"><a href="../tournaments.html">← 対戦表・結果の一覧に戻る</a></p>
 """
-        (out / f"{p['date']}.html").write_text(
+        out = DIST / f"{p['date']}program"
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(
             page(p["title"], body, depth=1, active="tournaments"), encoding="utf-8")
     return generated
 
@@ -848,9 +940,14 @@ def main():
     (DATA_DIR / "programs.json").write_text(
         json.dumps(programs, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    by_date = build_result_pages(matches, tournaments)
-    program_dates = build_program_pages(programs, by_date)
-    build_index(bulls, matches, tournaments, by_date, program_dates)
+    programs_by_date = {}
+    for prog in programs:
+        if prog.get("date") and len(prog["date"]) == 8:
+            dk = (int(prog["date"][:4]), int(prog["date"][4:6]), int(prog["date"][6:8]))
+            programs_by_date[dk] = prog
+    by_date = build_result_pages(matches, tournaments, programs_by_date)
+    program_dates = build_program_pages(programs, by_date, tournaments)
+    build_index(bulls, matches, tournaments, by_date, program_dates, programs_by_date)
     build_bull_pages(bulls, matches)
     build_search()
     build_tournaments(tournaments, by_date, program_dates)

@@ -20,6 +20,20 @@ GitHubアカウント（togyunoshima）でログインできるので、新規�
    - **Project URL**（`https://〜.supabase.co`）と **publishable key**（`sb_publishable_〜`。旧名 anon public）をコピーして、yamに送る
    - ⚠️ **secret key（`sb_secret_〜`。旧名 service_role）は送らないこと**（管理者用の秘密の鍵なので）
 
+## 認証メールの戻り先設定（プレビュー公開後・要1回）
+
+新規登録の確認メールは、Supabase側の設定がないと初期値の
+`http://localhost:3000` に戻ってしまう。プレビューで登録テストをする前に：
+
+1. Supabaseでプロジェクト `togyu-net` を開く
+2. **Authentication → URL Configuration** を開く
+3. **Site URL** を `https://togyunoshima.github.io/togyu.net/` に変更して保存
+4. **Redirect URLs** に `https://togyunoshima.github.io/togyu.net/login.html` を追加して保存
+
+コード側（login.html）は確認メールの戻り先に現在の `login.html` を指定済み。
+本番ドメイン（togyu.net）へ切り替える時は、Site URLとRedirect URLsを
+`https://togyu.net/` と `https://togyu.net/login.html` に差し替えること。
+
 ## 料金
 
 無料プランでOK（投票96〜109票/回くらいの規模なら十分）。

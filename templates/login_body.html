@@ -98,7 +98,13 @@
     if (!cred) return;
     setBusy(true);
     showMessage("登録中…", false);
-    sb.auth.signUp(cred).then(function (res) {
+    sb.auth.signUp({
+      email: cred.email,
+      password: cred.password,
+      options: {
+        emailRedirectTo: new URL("login.html", window.location.href).href
+      }
+    }).then(function (res) {
       setBusy(false);
       if (res.error) {
         showMessage("登録できませんでした：" + res.error.message, true);

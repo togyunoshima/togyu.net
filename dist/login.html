@@ -13,7 +13,6 @@
 <header>
   <div class="header-inner">
     <div class="site-title"><a href="index.html">徳之島闘牛サイト</a></div>
-    <div class="site-sub">TOKUNOSHIMA TOGYU</div>
     <nav>
     <a href="index.html">トップ</a>
     <a href="tournaments.html">対戦表・結果</a>
@@ -124,7 +123,13 @@
     if (!cred) return;
     setBusy(true);
     showMessage("登録中…", false);
-    sb.auth.signUp(cred).then(function (res) {
+    sb.auth.signUp({
+      email: cred.email,
+      password: cred.password,
+      options: {
+        emailRedirectTo: new URL("login.html", window.location.href).href
+      }
+    }).then(function (res) {
       setBusy(false);
       if (res.error) {
         showMessage("登録できませんでした：" + res.error.message, true);
@@ -156,7 +161,7 @@
 </script>
 
 </main>
-<footer><p>徳之島闘牛サイト（新サイト構築中・プレビュー）</p></footer>
+<footer><p>徳之島闘牛サイト</p></footer>
 <script src="assets/auth-nav.js"></script>
 </body>
 </html>
