@@ -3,40 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>ダルちゃん の戦歴 | 徳之島闘牛サイト</title>
 <link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../assets/supabase-config.js"></script>
 </head>
 <body>
 <header>
-  <div class="site-title"><a href="../index.html">徳之島闘牛サイト</a></div>
-  <nav>
+  <div class="header-inner">
+    <div class="site-title"><a href="../index.html">徳之島闘牛サイト</a></div>
+    <div class="site-sub">TOKUNOSHIMA TOGYU</div>
+    <nav>
     <a href="../index.html">トップ</a>
     <a href="../tournaments.html">対戦表・結果</a>
-    <a href="../search.html">戦歴検索</a>
+    <a href="../search.html" class="active">戦歴検索</a>
     <a href="../vote.html">予想・投票</a>
-    <a href="../login.html">ログイン</a>
-  </nav>
+    <a href="../login.html" id="nav-login">ログイン</a>
+    </nav>
+  </div>
 </header>
 <main>
 
+<div class="profile">
 <h1>ダルちゃん</h1>
-<p>元名：元 ダルメシアン / 二代目 絆</p>
-<p>戦績：4勝 3敗 0分（全7試合）</p>
-<table>
+<div class="chips"><span class="chip">元：元 ダルメシアン</span><span class="chip">元：二代目 絆</span></div>
+<div class="record">
+  <div class="stat"><span class="num">4勝 3敗 0分</span><span class="label">通算戦績</span></div>
+  <div class="stat"><span class="num">7</span><span class="label">試合数</span></div>
+  <div class="stat"><span class="num">57%</span><span class="label">勝率</span></div>
+</div>
+<div class="winbar"><div style="width:57.1%"></div></div>
+</div>
+<h2>戦歴</h2>
+
+<div class="table-wrap"><table>
 <thead><tr><th>日時</th><th>場所</th><th>相手</th><th>勝敗</th><th>対戦タイム</th></tr></thead>
 <tbody>
-<tr><td>令和7年1月1日</td><td>なくさみ館</td><td><a href="../bulls/938.html">亜蛇魔小僧</a></td><td>負け</td><td>12分48秒</td></tr>
-<tr><td>令和6年6月22日</td><td>松原闘牛場</td><td><a href="../bulls/1133.html">ラーテル</a></td><td>勝ち</td><td>3分44秒</td></tr>
-<tr><td>令和6年5月2日</td><td>なくさみ館</td><td><a href="../bulls/950.html">絆結心 島虎</a></td><td>負け</td><td>30分44秒</td></tr>
-<tr><td>令和5年3月4日</td><td>なくさみ館</td><td>闘天琉ムサシ</td><td>勝ち</td><td>15分15秒</td></tr>
-<tr><td>令和4年10月16日</td><td>なくさみ館</td><td><a href="../bulls/1111.html">二代目 おゆき號</a></td><td>負け</td><td>24分45秒</td></tr>
-<tr><td>平成31年1月1日</td><td>なくさみ館</td><td>拓美光龍樹桜</td><td>勝ち</td><td>9分03秒</td></tr>
-<tr><td>令和元年5月4日</td><td>松原闘牛場</td><td><a href="../bulls/843.html">超星香香</a></td><td>勝ち</td><td>14分41秒</td></tr>
+<tr><td class="date"><a href="../results/20250101.html">令和7年1月1日</a></td><td>なくさみ館</td><td><a href="../bulls/938.html">亜蛇魔小僧</a></td><td><span class="result-lose">負け</span></td><td class="time">12分48秒</td></tr>
+<tr><td class="date"><a href="../results/20240622.html">令和6年6月22日</a></td><td>松原闘牛場</td><td><a href="../bulls/1133.html">ラーテル</a></td><td><span class="result-win">勝ち</span></td><td class="time">3分44秒</td></tr>
+<tr><td class="date"><a href="../results/20240502.html">令和6年5月2日</a></td><td>なくさみ館</td><td><a href="../bulls/950.html">絆結心 島虎</a></td><td><span class="result-lose">負け</span></td><td class="time">30分44秒</td></tr>
+<tr><td class="date"><a href="../results/20230304.html">令和5年3月4日</a></td><td>なくさみ館</td><td>闘天琉ムサシ</td><td><span class="result-win">勝ち</span></td><td class="time">15分15秒</td></tr>
+<tr><td class="date"><a href="../results/20221016.html">令和4年10月16日</a></td><td>なくさみ館</td><td><a href="../bulls/1111.html">二代目 おゆき號</a></td><td><span class="result-lose">負け</span></td><td class="time">24分45秒</td></tr>
+<tr><td class="date"><a href="../results/20190504.html">令和元年5月4日</a></td><td>松原闘牛場</td><td><a href="../bulls/843.html">超星香香</a></td><td><span class="result-win">勝ち</span></td><td class="time">14分41秒</td></tr>
+<tr><td class="date"><a href="../results/20190101.html">平成31年1月1日</a></td><td>なくさみ館</td><td>拓美光龍樹桜</td><td><span class="result-win">勝ち</span></td><td class="time">9分03秒</td></tr>
 </tbody>
-</table>
-<p><a href="../search.html">戦歴検索に戻る</a></p>
+</table></div>
+<p class="back-link"><a href="../search.html">← 戦歴検索に戻る</a></p>
 
 </main>
-<footer><p>徳之島闘牛サイト（新サイト構築中）</p></footer>
+<footer><p>徳之島闘牛サイト（新サイト構築中・プレビュー）</p></footer>
+<script src="../assets/auth-nav.js"></script>
 </body>
 </html>

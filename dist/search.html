@@ -3,41 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>戦歴検索 | 徳之島闘牛サイト</title>
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js"></script>
 </head>
 <body>
 <header>
-  <div class="site-title"><a href="index.html">徳之島闘牛サイト</a></div>
-  <nav>
+  <div class="header-inner">
+    <div class="site-title"><a href="index.html">徳之島闘牛サイト</a></div>
+    <div class="site-sub">TOKUNOSHIMA TOGYU</div>
+    <nav>
     <a href="index.html">トップ</a>
     <a href="tournaments.html">対戦表・結果</a>
-    <a href="search.html">戦歴検索</a>
+    <a href="search.html" class="active">戦歴検索</a>
     <a href="vote.html">予想・投票</a>
-    <a href="login.html">ログイン</a>
-  </nav>
+    <a href="login.html" id="nav-login">ログイン</a>
+    </nav>
+  </div>
 </header>
 <main>
 <h1>戦歴検索</h1>
-<p>牛の名前を入力してください。現在の名前でも、改名する前の名前（元名）でも検索できます。</p>
-<p><input type="search" id="q" placeholder="例：天昇龍" autocomplete="off"></p>
+<p class="lead">牛の名前を入力してください。現在の名前でも、改名する前の名前（元名）でも検索できます。</p>
+<p><input type="search" id="q" placeholder="例：天昇龍" autocomplete="off" aria-label="牛の名前"></p>
+<p class="note" id="count">名前を入力すると候補が表示されます。</p>
 <ul id="results"></ul>
 <script>
 let bulls = [];
-fetch('data/bulls.json').then(r => r.json()).then(d => { bulls = d; });
+fetch('data/bulls.json')
+  .then(r => r.json())
+  .then(d => { bulls = d; })
+  .catch(() => {
+    document.getElementById('count').textContent =
+      '検索データの読み込みに失敗しました。ページを再読み込みしてください。';
+  });
 document.getElementById('q').addEventListener('input', e => {
   const q = e.target.value.trim();
   const ul = document.getElementById('results');
+  const count = document.getElementById('count');
   ul.innerHTML = '';
-  if (!q) return;
-  bulls.filter(b =>
+  if (!q) {
+    count.textContent = '名前を入力すると候補が表示されます。';
+    return;
+  }
+  const hits = bulls.filter(b =>
     b.name.includes(q) || b.title.includes(q) ||
     b.former.some(f => f.includes(q))
-  ).slice(0, 50).forEach(b => {
+  );
+  count.textContent = hits.length
+    ? hits.length + '頭見つかりました' + (hits.length > 50 ? '（先頭50頭を表示）' : '')
+    : '「' + q + '」に一致する牛は見つかりませんでした。';
+  hits.slice(0, 50).forEach(b => {
     const li = document.createElement('li');
     const a = document.createElement('a');
     a.href = 'bulls/' + b.id + '.html';
-    a.textContent = b.name + (b.former.length ? '（元：' + b.former.join(' / ') + '）' : '');
+    const name = document.createElement('strong');
+    name.textContent = b.name;
+    a.appendChild(name);
+    if (b.former.length) {
+      const former = document.createElement('span');
+      former.className = 'former';
+      former.textContent = '（元：' + b.former.join(' / ') + '）';
+      a.appendChild(former);
+    }
     li.appendChild(a);
     ul.appendChild(li);
   });
@@ -45,6 +74,7 @@ document.getElementById('q').addEventListener('input', e => {
 </script>
 
 </main>
-<footer><p>徳之島闘牛サイト（新サイト構築中）</p></footer>
+<footer><p>徳之島闘牛サイト（新サイト構築中・プレビュー）</p></footer>
+<script src="assets/auth-nav.js"></script>
 </body>
 </html>

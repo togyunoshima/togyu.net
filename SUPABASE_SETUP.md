@@ -16,9 +16,9 @@ GitHubアカウント（togyunoshima）でログインできるので、新規�
 4. このリポジトリの `supabase/schema.sql` の中身を全部コピーして貼り付け、**Run** を押す
    - エラーが出なければOK
 5. 左メニューの **Table Editor** で `profiles` と `votes` の2つができているか確認
-6. 左メニューの **Settings → API** を開く
-   - **Project URL** と **anon public** のキーをコピーして、yamに送る
-   - ⚠️ **service_role の鍵は送らないこと**（管理者用の秘密の鍵なので）
+6. 左メニューの **Settings → API Keys** を開く
+   - **Project URL**（`https://〜.supabase.co`）と **publishable key**（`sb_publishable_〜`。旧名 anon public）をコピーして、yamに送る
+   - ⚠️ **secret key（`sb_secret_〜`。旧名 service_role）は送らないこと**（管理者用の秘密の鍵なので）
 
 ## 料金
 
@@ -26,5 +26,5 @@ GitHubアカウント（togyunoshima）でログインできるので、新規�
 
 ## このあと
 
-URLとanon keyをもらえたら、yamが login.html / vote.html に接続して、
+URLとpublishable keyをもらえたら、yamが login.html / vote.html に接続して、
 ログイン・投票が実際に動くところまで仕上げる。

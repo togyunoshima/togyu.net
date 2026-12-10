@@ -61,3 +61,9 @@ $$;
 create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
+
+-- Data API 用の権限（プロジェクト作成時に自動付与をオフにしたため明示する）
+grant select on public.votes to anon, authenticated;
+grant insert, update, delete on public.votes to authenticated;
+grant usage, select on sequence public.votes_id_seq to authenticated;
+grant select, update on public.profiles to authenticated;

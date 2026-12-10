@@ -3,34 +3,160 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>ログイン | 徳之島闘牛サイト</title>
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js"></script>
 </head>
 <body>
 <header>
-  <div class="site-title"><a href="index.html">徳之島闘牛サイト</a></div>
-  <nav>
+  <div class="header-inner">
+    <div class="site-title"><a href="index.html">徳之島闘牛サイト</a></div>
+    <div class="site-sub">TOKUNOSHIMA TOGYU</div>
+    <nav>
     <a href="index.html">トップ</a>
     <a href="tournaments.html">対戦表・結果</a>
     <a href="search.html">戦歴検索</a>
     <a href="vote.html">予想・投票</a>
-    <a href="login.html">ログイン</a>
-  </nav>
+    <a href="login.html" class="active" id="nav-login">ログイン</a>
+    </nav>
+  </div>
 </header>
 <main>
 <h1>ログイン／会員登録</h1>
-<p>会員登録は無料です。投票と、将来のAI予想などの会員向け機能を利用できます。</p>
-<div class="placeholder-box">
-<p>（準備中）Supabase Auth によるログイン画面をここに設置します。</p>
-<form onsubmit="return false;">
-<p><label>メールアドレス<br><input type="email" disabled placeholder="example@example.com"></label></p>
-<p><label>パスワード<br><input type="password" disabled></label></p>
-<p><button type="submit" disabled>ログイン（準備中）</button>
-<button type="button" disabled>新規登録（準備中）</button></p>
-</form>
+<p class="lead">会員登録は無料です。予想投票と、将来のAI予想などの会員向け機能を利用できます。
+閲覧（戦歴・結果・プログラム）はログインなしで自由にできます。</p>
+
+<div id="auth-logged-in" class="auth-box" hidden>
+  <p><span class="badge badge-soon">ログイン中</span></p>
+  <p id="auth-user-email"></p>
+  <p>
+    <a class="button-link" href="vote.html">予想・投票へ</a>
+    <button type="button" id="auth-logout">ログアウト</button>
+  </p>
 </div>
 
+<form id="auth-form" class="auth-box" novalidate>
+  <p>
+    <label for="auth-email">メールアドレス</label><br>
+    <input type="email" id="auth-email" autocomplete="email" required
+           placeholder="example@example.com">
+  </p>
+  <p>
+    <label for="auth-password">パスワード（6文字以上）</label><br>
+    <input type="password" id="auth-password" autocomplete="current-password"
+           required minlength="6">
+  </p>
+  <p>
+    <button type="submit" class="primary" id="auth-login-btn">ログイン</button>
+    <button type="button" id="auth-signup-btn">新規登録</button>
+  </p>
+  <p id="auth-message" class="auth-message" role="status"></p>
+</form>
+
+<script>
+(function () {
+  var sb = window.togyuSupabase;
+  var form = document.getElementById("auth-form");
+  var loggedInBox = document.getElementById("auth-logged-in");
+  var emailEl = document.getElementById("auth-email");
+  var passwordEl = document.getElementById("auth-password");
+  var messageEl = document.getElementById("auth-message");
+  var loginBtn = document.getElementById("auth-login-btn");
+  var signupBtn = document.getElementById("auth-signup-btn");
+
+  function showMessage(text, isError) {
+    messageEl.textContent = text;
+    messageEl.className = "auth-message" + (isError ? " auth-error" : " auth-ok");
+  }
+
+  function render(user) {
+    if (user) {
+      form.hidden = true;
+      loggedInBox.hidden = false;
+      document.getElementById("auth-user-email").textContent =
+        user.email + " でログインしています。";
+    } else {
+      form.hidden = false;
+      loggedInBox.hidden = true;
+    }
+  }
+
+  function setBusy(busy) {
+    loginBtn.disabled = busy;
+    signupBtn.disabled = busy;
+  }
+
+  function credentials() {
+    var email = emailEl.value.trim();
+    var password = passwordEl.value;
+    if (!email || !password) {
+      showMessage("メールアドレスとパスワードを入力してください。", true);
+      return null;
+    }
+    if (password.length < 6) {
+      showMessage("パスワードは6文字以上にしてください。", true);
+      return null;
+    }
+    return { email: email, password: password };
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var cred = credentials();
+    if (!cred) return;
+    setBusy(true);
+    showMessage("ログイン中…", false);
+    sb.auth.signInWithPassword(cred).then(function (res) {
+      setBusy(false);
+      if (res.error) {
+        showMessage("ログインできませんでした：" + res.error.message, true);
+      } else {
+        showMessage("ログインしました。", false);
+        render(res.data.user);
+      }
+    });
+  });
+
+  signupBtn.addEventListener("click", function () {
+    var cred = credentials();
+    if (!cred) return;
+    setBusy(true);
+    showMessage("登録中…", false);
+    sb.auth.signUp(cred).then(function (res) {
+      setBusy(false);
+      if (res.error) {
+        showMessage("登録できませんでした：" + res.error.message, true);
+      } else if (res.data.session) {
+        showMessage("登録が完了し、ログインしました。", false);
+        render(res.data.user);
+      } else {
+        showMessage(
+          "確認メールを送りました。メール内のリンクを開いて登録を完了してから、ログインしてください。",
+          false);
+      }
+    });
+  });
+
+  document.getElementById("auth-logout").addEventListener("click", function () {
+    sb.auth.signOut().then(function () {
+      render(null);
+      showMessage("ログアウトしました。", false);
+    });
+  });
+
+  sb.auth.getSession().then(function (res) {
+    render(res.data.session ? res.data.session.user : null);
+  });
+  sb.auth.onAuthStateChange(function (_event, session) {
+    render(session ? session.user : null);
+  });
+})();
+</script>
+
 </main>
-<footer><p>徳之島闘牛サイト（新サイト構築中）</p></footer>
+<footer><p>徳之島闘牛サイト（新サイト構築中・プレビュー）</p></footer>
+<script src="assets/auth-nav.js"></script>
 </body>
 </html>

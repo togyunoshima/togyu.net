@@ -9,20 +9,25 @@ togyu-site/
 ├── build.py            ビルドスクリプト（データ変換＋HTML生成）
 ├── templates/          検索・投票・ログイン各ページの本文テンプレート
 ├── style.css           全ページ共通スタイル（スマホ対応）
+├── assets/             共通JS（supabase-config.js＝接続設定、auth-nav.js＝ナビのログイン状態）
 ├── data/               ビルドで生成されるJSON（検索・将来のJS用）
 │   ├── bulls.json        牛マスタ（396頭、テスト投稿を除く395頭）
-│   └── matches.json      統合済み試合データ（750件）
+│   ├── matches.json      統合済み試合データ（750件）
+│   └── upcoming.json     投票対象の大会・対戦（手動更新。現在は年末年始4大会34試合）
 ├── dist/               生成された静的サイト（GitHub Pagesに置く中身）
 │   ├── index.html        トップ
 │   ├── bulls/<投稿ID>.html  牛ごとの戦歴ページ
 │   ├── search.html       牛名検索（現在名＋元名で検索可）
-│   ├── tournaments.html  対戦表・結果の一覧（現行サイトへリンク）
-│   ├── vote.html         予想・投票（骨組みのみ）
-│   ├── login.html        ログイン／会員登録（骨組みのみ）
+│   ├── tournaments.html  対戦表・結果の一覧（年別・種別フィルタ付き）
+│   ├── results/<YYYYMMDD>.html  試合日ごとの結果（戦歴データから再構成、191ページ）
+│   ├── programs/<YYYYMMDD>.html プログラム（対戦表）個別ページ（59ページ）
+│   ├── vote.html         予想・投票（Supabase接続済み。一人一票・締切まで変更可、公開ルール付き）
+│   ├── login.html        ログイン／会員登録（Supabase Auth）
 │   ├── style.css
 │   └── data/             bulls.json / matches.json のコピー
 └── supabase/
-    └── schema.sql        会員・投票用スキーマ（profiles / votes、RLS付き）
+    ├── schema.sql        会員・投票用スキーマ（profiles / votes、RLS付き）
+    └── vote_rules.sql    投票結果の公開ルール（締切テーブル＋集計RPC。SQL Editorで実行）
 ```
 
 ## データソース
@@ -32,6 +37,7 @@ togyu-site/
 - `togyu-bull-master.csv`（牛マスタ）
 - `senreki-data/matches_unified.csv`（統合済み試合データ）
 - `export/posts_inventory.csv`（プログラム・結果等の投稿一覧）
+- `export/programs/programs.json`（現行サイトのプログラム59件・453試合の書き出し。セル全文＋年末年始4大会の戦績表記。照合結果は同フォルダの `match-report.json`）
 
 ## ビルド方法
 
@@ -51,14 +57,15 @@ cd dist && python3 -m http.server 8000
 
 - 閲覧（戦歴・結果・プログラム・検索）はログイン不要
 - 投票とAI予想はログイン必須。投票は `votes` テーブルの `unique (user_id, match_key)` で一人一票を保証
+- 投票結果の公開ルール：締切（各大会の対戦開始時間 JST、`data/upcoming.json` の `deadline` と DB の `vote_deadlines` で管理）前の支持率は投票済みの人だけ、投票数は締切後に全員へ公開。集計は `vote_stats()` RPC 経由で、DB側でも強制する（`supabase/vote_rules.sql` の実行が必要。未実行の間は統計非表示でフォールバック）
 - 会員区分は `profiles.plan`（`free` / `paid`）で管理し、将来の有料会員・ELO予想に拡張する
 - 検索は現在名＋元名の両方にヒットさせる（現行WP検索の「改名した牛が表示されない」弱点の改善）
 
 ## 残作業
 
-1. **Supabase開設**（ユーザー作業）：GitHubアカウントでログインしてプロジェクト作成 → `supabase/schema.sql` を実行 → URLとanon keyを取得
-2. **ログイン／投票の実装**：login.html・vote.html に Supabase JS クライアントを接続
-3. **GitHubへpush**：リポジトリ `togyunoshima/togyu.net` をリセットし、本構成をpush、GitHub Pages を有効化
-4. **ドメイン切替**：togyu.net を GitHub Pages に向け替え（現行URLの引き継ぎ確認を含む）
-5. 大会プログラム／結果ページ自体の静的化（現状 tournaments.html は現行サイトへのリンク集）
+1. ~~Supabase開設~~ 済（2026-12-10、プロジェクト「togyu-net」、スキーマ実行済み）
+2. ~~ログイン／投票の実装~~ 済（2026-12-10、supabase-js＋publishable key。投票対象は `data/upcoming.json` で差し替え）
+3. **GitHubへpush**：骨組みはpush済み（2026-12-10、コミット 049fc34）。その後のローカル変更は承認を取ってからpushする。`.github/workflows/deploy-pages.yml` はアプリ権限の都合でpush対象から外す運用（手動追加が必要）
+4. **ドメイン切替**：togyu.net を GitHub Pages に向け替え（現行URLの引き継ぎ確認を含む）。現行サイトとはまだ入れ替えず、新サイトが整ってから公開する
+5. ~~大会プログラム（対戦表）個別ページの静的化~~ 済（2026-12-11、59大会453試合。チャンピオン赤・チャレンジャー青、戦績表記から戦歴ページへリンク。牛照合は906セル中855セル、未照合51セルはデビュー・沖縄等の牛が中心でリンクなし）。残り：2026年1月〜10月の17大会分の戦績表記【○勝○敗】が書き出し時に欠けている（取得時のレート制限のため。時間を置いて1件ずつ再取得して `programs.json` に補う）
 6. AI予想（ELO）は有料会員フェーズで別途

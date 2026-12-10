@@ -3,31 +3,842 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>予想・投票 | 徳之島闘牛サイト</title>
 <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js"></script>
 </head>
 <body>
 <header>
-  <div class="site-title"><a href="index.html">徳之島闘牛サイト</a></div>
-  <nav>
+  <div class="header-inner">
+    <div class="site-title"><a href="index.html">徳之島闘牛サイト</a></div>
+    <div class="site-sub">TOKUNOSHIMA TOGYU</div>
+    <nav>
     <a href="index.html">トップ</a>
     <a href="tournaments.html">対戦表・結果</a>
     <a href="search.html">戦歴検索</a>
-    <a href="vote.html">予想・投票</a>
-    <a href="login.html">ログイン</a>
-  </nav>
+    <a href="vote.html" class="active">予想・投票</a>
+    <a href="login.html" id="nav-login">ログイン</a>
+    </nav>
+  </div>
 </header>
 <main>
 <h1>予想・投票</h1>
-<p>どの牛が勝つかの予想投票は、<strong>ログインした会員のみ</strong>参加できます（一人一票のため）。</p>
-<p>閲覧（戦歴・結果・プログラム）はログインなしで自由にできます。</p>
-<div class="placeholder-box">
-<p>（準備中）投票UIはここに表示されます。</p>
-<p>対戦カードごとに「東の牛」「西の牛」のどちらかを選んで投票する形式を予定しています。</p>
-<p><a href="login.html">ログイン／会員登録はこちら</a></p>
+<p class="lead">年末年始4大会の勝敗予想投票です。投票は<strong>ログインした会員のみ</strong>参加できます（一人一票、締切までは変更もできます）。</p>
+<p class="lead">支持率は<strong>投票した人だけ</strong>締切前に見られます。投票数は締切後に公開されます。締切は各大会の対戦開始時間です（各大会の見出しの下に表示しています）。</p>
+<p id="vote-status" class="auth-message" role="status">読み込み中…</p>
+
+
+<section>
+<h2>2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会</h2>
+<p class="vote-deadline">投票締切：12月30日 13:00</p>
+
+<div class="vote-match" data-match-key="20261230-01" data-deadline="2026-12-30T13:00:00+09:00">
+  <div class="vote-banzuke">第1試合・結びの大一番</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">龍弦福力</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">BIG(勝)大神</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
 </div>
+<div class="vote-match" data-match-key="20261230-02" data-deadline="2026-12-30T13:00:00+09:00">
+  <div class="vote-banzuke">第2試合・大関</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">健宝</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">森組竜芯☆煌輝</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20261230-03" data-deadline="2026-12-30T13:00:00+09:00">
+  <div class="vote-banzuke">第3試合・大型特別</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">与那国大力</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">二代目 友心花形</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20261230-04" data-deadline="2026-12-30T13:00:00+09:00">
+  <div class="vote-banzuke">第4試合・スペシャルマッチ</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">海(絆)心天叢雲剣</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">神三郎</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20261230-05" data-deadline="2026-12-30T13:00:00+09:00">
+  <div class="vote-banzuke">第5試合・特別</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">闘神煌希</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">彊寅花姫</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20261230-06" data-deadline="2026-12-30T13:00:00+09:00">
+  <div class="vote-banzuke">第6試合・若手特別</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">強慎皇</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">HOPE KIZAMI</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20261230-07" data-deadline="2026-12-30T13:00:00+09:00">
+  <div class="vote-banzuke">第7試合・特別</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">進撃 赤荒嵐</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">陽莉號</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20261230-08" data-deadline="2026-12-30T13:00:00+09:00">
+  <div class="vote-banzuke">第8試合・封切特別</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">珀銀</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">靁 Raihou 宝</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+</section>
+
+<section>
+<h2>2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</h2>
+<p class="vote-deadline">投票締切：1月1日 13:00</p>
+
+<div class="vote-match" data-match-key="20270101-01" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">第1試合・軽量級 優勝旗争奪戦</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">突撃☆ヤッチャ</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">鷹 OZAN 山</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270101-02" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">第2試合・県対抗</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">大翔王</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">大来真ジョリー</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270101-03" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">第3試合・関脇</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">18･19年生 勝鬨</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">成人記念ライト</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270101-04" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">第4試合・小結</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">凜道</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">寿覇</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270101-05" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">第5試合・指名特番</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">突撃白嵐</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">友心トガイ</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270101-06" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">第6試合・成人杯 優勝旗争奪戦</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">竜捷</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">しぃじゃ白タビ茉也號</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270101-07" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">第7試合・花形</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">天海地</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">輝赤</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270101-08" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">第8試合・特番</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">だだ吉☆二世</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">荒天真優葉</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270101-09" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">第9試合・2027年開幕 大型ドリームマッチ</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">牛若琉輝丸</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">(遊)焰バンビ</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+</section>
+
+<section>
+<h2>2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</h2>
+<p class="vote-deadline">投票締切：1月2日 9:30</p>
+
+<div class="vote-match" data-match-key="20270102-01" data-deadline="2027-01-02T09:30:00+09:00">
+  <div class="vote-banzuke">第1試合・中量級 優勝旗争奪戦</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">秀吉大宝</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">56赤棟蛇</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270102-02" data-deadline="2027-01-02T09:30:00+09:00">
+  <div class="vote-banzuke">第2試合・VS</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">林山いとこ会 はる次郎</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">彩剣トガイ</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270102-03" data-deadline="2027-01-02T09:30:00+09:00">
+  <div class="vote-banzuke">第3試合・VS</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">楓佳トガイ彪雅</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">レオ☆キング</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270102-04" data-deadline="2027-01-02T09:30:00+09:00">
+  <div class="vote-banzuke">第4試合・VS</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">猛者</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">力拳心鉄</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270102-05" data-deadline="2027-01-02T09:30:00+09:00">
+  <div class="vote-banzuke">第5試合</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">平成3.4年 心凰</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">かずゆき ホワイトドラゴン</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270102-06" data-deadline="2027-01-02T09:30:00+09:00">
+  <div class="vote-banzuke">第6試合・VS</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">心四兄弟</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">北天バンビ</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270102-07" data-deadline="2027-01-02T09:30:00+09:00">
+  <div class="vote-banzuke">第7試合・VS</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">戦闘白虎</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">昇力号</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270102-08" data-deadline="2027-01-02T09:30:00+09:00">
+  <div class="vote-banzuke">第8試合・封切り特別</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">ぎのわんニーズ</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">晃竜トガイ</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+</section>
+
+<section>
+<h2>2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</h2>
+<p class="vote-deadline">投票締切：1月3日 13:00</p>
+
+<div class="vote-match" data-match-key="20270103-01" data-deadline="2027-01-03T13:00:00+09:00">
+  <div class="vote-banzuke">第1試合・全島一 優勝旗争奪戦</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">琴龍王</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">まさみ号</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270103-02" data-deadline="2027-01-03T13:00:00+09:00">
+  <div class="vote-banzuke">第2試合・大関</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">大勝同志会 RYOMA</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">大心ニーズ</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270103-03" data-deadline="2027-01-03T13:00:00+09:00">
+  <div class="vote-banzuke">第3試合・関脇</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">瑛宝</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">重田建設號</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270103-04" data-deadline="2027-01-03T13:00:00+09:00">
+  <div class="vote-banzuke">第4試合・小結</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">GOLD☆萌愛</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">旭天砲</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270103-05" data-deadline="2027-01-03T13:00:00+09:00">
+  <div class="vote-banzuke">第5試合・ミニ軽量級 優勝旗争奪戦</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">TYSON</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">平成16・17年生 千寿</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270103-06" data-deadline="2027-01-03T13:00:00+09:00">
+  <div class="vote-banzuke">第6試合・特別</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">ゆかり雷電</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">闘天山</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270103-07" data-deadline="2027-01-03T13:00:00+09:00">
+  <div class="vote-banzuke">第7試合・若手特別</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">二代目 流星美龍</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">黒砲</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270103-08" data-deadline="2027-01-03T13:00:00+09:00">
+  <div class="vote-banzuke">第8試合・花形</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">それいけ!!真平</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">小 くゎりき 力</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+<div class="vote-match" data-match-key="20270103-09" data-deadline="2027-01-03T13:00:00+09:00">
+  <div class="vote-banzuke">第9試合・封切 スペシャルマッチ</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-name">シンバル會 赤鷲</span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-name">大麒麟</span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-note" data-note></p>
+</div>
+</section>
+
+<script>
+(function () {
+  var sb = window.togyuSupabase;
+  var statusEl = document.getElementById("vote-status");
+  var matchEls = Array.prototype.slice.call(document.querySelectorAll(".vote-match"));
+  var keys = matchEls.map(function (el) { return el.dataset.matchKey; });
+  var currentUser = null;
+  var myVotes = {};
+  var stats = {}; // match_key -> {east_count, west_count, total, east_pct}（見せてよい分だけRPCが返す）
+
+  function isClosed(el) {
+    return Date.now() >= Date.parse(el.dataset.deadline);
+  }
+
+  function fmtPct(p) {
+    return (Math.round(p * 10) / 10).toString().replace(/\.0$/, "") + "%";
+  }
+
+  // 公開ルール：
+  //   締切前・未投票 → 支持率も投票数も出さない
+  //   締切前・投票済み → 支持率（％とバー）のみ、投票数は出さない
+  //   締切後 → 支持率と投票数を全員に表示、投票ボタンは無効
+  function render() {
+    matchEls.forEach(function (el) {
+      var key = el.dataset.matchKey;
+      var closed = isClosed(el);
+      var mine = myVotes[key];
+      var st = stats[key];
+      var pctVisible = !!st && st.east_pct !== null && st.east_pct !== undefined &&
+        (closed || !!mine);
+      var countsVisible = closed && !!st &&
+        st.total !== null && st.total !== undefined;
+
+      el.classList.toggle("closed", closed);
+      el.querySelectorAll(".vote-btn").forEach(function (btn) {
+        btn.disabled = closed;
+        btn.classList.toggle("selected", btn.dataset.choice === mine);
+      });
+
+      var eastEl = el.querySelector('[data-count="east"]');
+      var westEl = el.querySelector('[data-count="west"]');
+      if (countsVisible) {
+        eastEl.textContent = st.east_count + "票" +
+          (st.total > 0 ? "（" + fmtPct(st.east_pct) + "）" : "");
+        westEl.textContent = st.west_count + "票" +
+          (st.total > 0 ? "（" + fmtPct(100 - st.east_pct) + "）" : "");
+      } else if (pctVisible) {
+        eastEl.textContent = fmtPct(st.east_pct);
+        westEl.textContent = fmtPct(100 - st.east_pct);
+      } else {
+        eastEl.textContent = "";
+        westEl.textContent = "";
+      }
+
+      var bar = el.querySelector(".vote-bar");
+      bar.hidden = !pctVisible;
+      if (pctVisible) {
+        el.querySelector(".vote-bar-east").style.width = st.east_pct + "%";
+      }
+
+      var note = el.querySelector("[data-note]");
+      if (closed) {
+        note.textContent = countsVisible && st.total === 0
+          ? "投票は締め切りました（投票はありませんでした）"
+          : "投票は締め切りました";
+      } else if (!mine) {
+        note.textContent = currentUser
+          ? "投票すると支持率が見られます"
+          : "ログインして投票すると支持率が見られます";
+      } else if (!pctVisible) {
+        note.textContent = "支持率は集計準備中です";
+      } else {
+        note.textContent = "投票数は締切後に公開されます";
+      }
+    });
+  }
+
+  function renderStatus() {
+    if (currentUser) {
+      statusEl.innerHTML = "";
+      statusEl.textContent = currentUser.email +
+        " でログイン中。牛名を押すと投票できます（締切までは変更もできます）。";
+      statusEl.className = "auth-message auth-ok";
+    } else {
+      statusEl.innerHTML =
+        '投票するには<a href="login.html">ログイン／会員登録</a>が必要です。';
+      statusEl.className = "auth-message";
+    }
+  }
+
+  // 集計は vote_stats() RPC 経由（公開ルールはDB側でも強制される）。
+  // 追加SQL（supabase/vote_rules.sql）未実行の間はエラーになるが、
+  // その場合は統計非表示のまま画面を壊さない。
+  function loadStats() {
+    return sb.rpc("vote_stats").then(function (res) {
+      stats = {};
+      if (!res.error && res.data) {
+        res.data.forEach(function (row) { stats[row.match_key] = row; });
+      }
+      render();
+    }).catch(function () {
+      stats = {};
+      render();
+    });
+  }
+
+  function loadMine() {
+    if (!currentUser) {
+      myVotes = {};
+      render();
+      return Promise.resolve();
+    }
+    return sb.from("votes").select("match_key, choice")
+      .eq("user_id", currentUser.id).in("match_key", keys)
+      .then(function (res) {
+        myVotes = {};
+        if (!res.error) {
+          res.data.forEach(function (row) { myVotes[row.match_key] = row.choice; });
+        }
+        render();
+      });
+  }
+
+  function refresh() {
+    renderStatus();
+    loadMine();
+    loadStats();
+  }
+
+  matchEls.forEach(function (el) {
+    el.querySelectorAll(".vote-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (isClosed(el)) return;
+        if (!currentUser) {
+          window.location.href = "login.html";
+          return;
+        }
+        var key = el.dataset.matchKey;
+        var choice = btn.dataset.choice;
+        if (myVotes[key] === choice) return;
+        el.querySelectorAll(".vote-btn").forEach(function (b) { b.disabled = true; });
+        sb.from("votes").upsert(
+          { user_id: currentUser.id, match_key: key, choice: choice },
+          { onConflict: "user_id,match_key" }
+        ).then(function (res) {
+          if (res.error) {
+            statusEl.textContent = "投票できませんでした：" + res.error.message;
+            statusEl.className = "auth-message auth-error";
+            render();
+            return;
+          }
+          myVotes[key] = choice;
+          renderStatus();
+          render();
+          loadStats();
+        });
+      });
+    });
+  });
+
+  sb.auth.getSession().then(function (res) {
+    currentUser = res.data.session ? res.data.session.user : null;
+    refresh();
+  });
+  sb.auth.onAuthStateChange(function (_event, session) {
+    currentUser = session ? session.user : null;
+    refresh();
+  });
+})();
+</script>
 
 </main>
-<footer><p>徳之島闘牛サイト（新サイト構築中）</p></footer>
+<footer><p>徳之島闘牛サイト（新サイト構築中・プレビュー）</p></footer>
+<script src="assets/auth-nav.js"></script>
 </body>
 </html>

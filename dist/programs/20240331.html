@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
+<title>丸正グループ45周年記念若手オールスター闘牛大会 | 徳之島闘牛サイト</title>
+<link rel="stylesheet" href="../style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="../assets/supabase-config.js"></script>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <div class="site-title"><a href="../index.html">徳之島闘牛サイト</a></div>
+    <div class="site-sub">TOKUNOSHIMA TOGYU</div>
+    <nav>
+    <a href="../index.html">トップ</a>
+    <a href="../tournaments.html" class="active">対戦表・結果</a>
+    <a href="../search.html">戦歴検索</a>
+    <a href="../vote.html">予想・投票</a>
+    <a href="../login.html" id="nav-login">ログイン</a>
+    </nav>
+  </div>
+</header>
+<main>
+
+<h1>丸正グループ45周年記念若手オールスター闘牛大会</h1>
+<p class="lead">2024年3月31日・全11試合</p>
+<p class="program-meta">日 時：令和6年3月31日 午後13時対戦開始</p>
+<p class="program-meta">場 所：なくさみ館</p>
+<p class="program-meta">主 催：丸正グループ</p>
+<p class="program-meta">入場料：大人(高校生以上)2500円 小人(中学生)1000円 小学生以下無料</p>
+<div class="table-wrap"><table class="program-table">
+<thead><tr><th>地区</th><th>東方</th><th>番付</th><th>西方</th><th>地区</th></tr></thead>
+<tbody>
+<tr><td class="district">亀津</td><td class="side-cell"><span class="bull-name">亀山兄弟坊ぐわぁ</span> <span class="owner">(牛主：亀山修一)</span></td><td class="banzuke">☆横綱☆</td><td class="side-cell"><span class="bull-name">がんばれ凜樹・大翔 大砲 岩手県産</span> <span class="badge badge-debut">デビュー戦</span></td><td class="district">目手久</td></tr>
+<tr><td class="district">南原</td><td class="side-cell"><a class="bull-name" href="../bulls/920.html">龍弦一花</a> <span class="owner">(牛主：福田弦太)</span></td><td class="banzuke">若手 大型特別</td><td class="side-cell"><a class="bull-name" href="../bulls/922.html">琴櫻</a> <span class="owner">(牛主：池田健久)</span></td><td class="district">下久志</td></tr>
+<tr><td class="district">瀬滝</td><td class="side-cell"><a class="bull-name" href="../bulls/916.html">宗駿五郎丸</a> <span class="owner">(牛主：政宗・駿樹)</span></td><td class="banzuke">大型特別</td><td class="side-cell"><a class="bull-name" href="../bulls/918.html">二代目 七錻会カイドウ</a> <span class="owner">(牛主：ふうま)</span></td><td class="district">亀津</td></tr>
+<tr><td class="district">東京</td><td class="side-cell"><span class="prefix">祥斗卒業記念</span> <a class="bull-name" href="../bulls/912.html">IBIS丸</a> <span class="owner">(牛主：(株)IBIS)</span></td><td class="banzuke">花形</td><td class="side-cell"><span class="bull-name">絆 きずな</span> <span class="owner">(牛主：池田海)</span></td><td class="district">岡前</td></tr>
+<tr><td class="district">上面縄</td><td class="side-cell"><span class="prefix">勇希卒業記念蓮心☆力輝</span> <a class="bull-name" href="../bulls/908.html">リンダマン</a> <span class="owner">(牛主：昴希)</span></td><td class="banzuke">花形</td><td class="side-cell"><a class="bull-name" href="../bulls/910.html">JIN</a> <span class="owner">(牛主：重原仁)</span></td><td class="district">西阿木名</td></tr>
+<tr><td class="district">亀津</td><td class="side-cell"><a class="bull-name" href="../bulls/903.html">ファイティング日葵</a> <span class="owner">(牛主：玉江晃)</span></td><td class="banzuke">ミニ特番</td><td class="side-cell"><a class="bull-name" href="../bulls/905.html">極神龍</a> <span class="owner">(牛主：平瀬龍神)</span></td><td class="district">天城</td></tr>
+<tr><td class="district">亀津</td><td class="side-cell"><a class="bull-name" href="../bulls/899.html">珀金龍</a> <span class="owner">(牛主：優心)</span></td><td class="banzuke">県対抗戦</td><td class="side-cell"><a class="bull-name" href="../bulls/901.html">富士龍</a> <span class="owner">(調教師：福永力斗)</span></td><td class="district">山梨</td></tr>
+<tr><td class="district">目手久</td><td class="side-cell"><a class="bull-name" href="../bulls/895.html">神風暴威大慎号</a> <span class="owner">(牛主：宮永徠慎・大慎・煌慎・愛慎・時々杏珠)</span></td><td class="banzuke">花形</td><td class="side-cell"><a class="bull-name" href="../bulls/897.html">常勝ハヤテ</a></td><td class="district">亀津</td></tr>
+<tr><td class="district">天城</td><td class="side-cell"><a class="bull-name" href="../bulls/891.html">天心★トガイ</a></td><td class="banzuke">若手 ドリーム マッチ</td><td class="side-cell"><span class="prefix">祝入学結芽・芽叶</span> <a class="bull-name" href="../bulls/893.html">東和技研龍舞</a> <span class="owner">(牛主：高木正人)</span></td><td class="district">大阪</td></tr>
+<tr><td class="district">亀津</td><td class="side-cell"><span class="prefix">祝 天音卒業おめでとう</span> <a class="bull-name" href="../bulls/887.html">光姫龍</a> <span class="badge badge-debut">デビュー戦</span> <span class="owner">(牛主：きあら)</span></td><td class="banzuke">花形</td><td class="side-cell"><a class="bull-name" href="../bulls/889.html">天水</a></td><td class="district">沖縄</td></tr>
+<tr><td class="district">目手久</td><td class="side-cell"><a class="bull-name" href="../bulls/884.html">前心牛</a> <span class="owner">(牛主：前田心愛・結愛)</span></td><td class="banzuke">封切 スペシャル マッチ</td><td class="side-cell"><a class="bull-name" href="../bulls/808.html">勇健天一</a> <span class="owner">(牛主：米澤勇三・健重)</span></td><td class="district">母間</td></tr>
+</tbody>
+</table></div>
+
+<p><a href="../results/20240331.html">この大会の結果ページを見る</a></p>
+<p class="note">現行サイトのプログラムページは<a href="https://togyu.net/20240331program/">こちら</a>。</p>
+<p class="back-link"><a href="../tournaments.html">← 対戦表・結果の一覧に戻る</a></p>
+
+</main>
+<footer><p>徳之島闘牛サイト（新サイト構築中・プレビュー）</p></footer>
+<script src="../assets/auth-nav.js"></script>
+</body>
+</html>

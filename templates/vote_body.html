@@ -1,8 +1,177 @@
 <h1>予想・投票</h1>
-<p>どの牛が勝つかの予想投票は、<strong>ログインした会員のみ</strong>参加できます（一人一票のため）。</p>
-<p>閲覧（戦歴・結果・プログラム）はログインなしで自由にできます。</p>
-<div class="placeholder-box">
-<p>（準備中）投票UIはここに表示されます。</p>
-<p>対戦カードごとに「東の牛」「西の牛」のどちらかを選んで投票する形式を予定しています。</p>
-<p><a href="login.html">ログイン／会員登録はこちら</a></p>
-</div>
+<p class="lead">年末年始4大会の勝敗予想投票です。投票は<strong>ログインした会員のみ</strong>参加できます（一人一票、締切までは変更もできます）。</p>
+<p class="lead">支持率は<strong>投票した人だけ</strong>締切前に見られます。投票数は締切後に公開されます。締切は各大会の対戦開始時間です（各大会の見出しの下に表示しています）。</p>
+<p id="vote-status" class="auth-message" role="status">読み込み中…</p>
+
+<!-- VOTE_MATCHES -->
+
+<script>
+(function () {
+  var sb = window.togyuSupabase;
+  var statusEl = document.getElementById("vote-status");
+  var matchEls = Array.prototype.slice.call(document.querySelectorAll(".vote-match"));
+  var keys = matchEls.map(function (el) { return el.dataset.matchKey; });
+  var currentUser = null;
+  var myVotes = {};
+  var stats = {}; // match_key -> {east_count, west_count, total, east_pct}（見せてよい分だけRPCが返す）
+
+  function isClosed(el) {
+    return Date.now() >= Date.parse(el.dataset.deadline);
+  }
+
+  function fmtPct(p) {
+    return (Math.round(p * 10) / 10).toString().replace(/\.0$/, "") + "%";
+  }
+
+  // 公開ルール：
+  //   締切前・未投票 → 支持率も投票数も出さない
+  //   締切前・投票済み → 支持率（％とバー）のみ、投票数は出さない
+  //   締切後 → 支持率と投票数を全員に表示、投票ボタンは無効
+  function render() {
+    matchEls.forEach(function (el) {
+      var key = el.dataset.matchKey;
+      var closed = isClosed(el);
+      var mine = myVotes[key];
+      var st = stats[key];
+      var pctVisible = !!st && st.east_pct !== null && st.east_pct !== undefined &&
+        (closed || !!mine);
+      var countsVisible = closed && !!st &&
+        st.total !== null && st.total !== undefined;
+
+      el.classList.toggle("closed", closed);
+      el.querySelectorAll(".vote-btn").forEach(function (btn) {
+        btn.disabled = closed;
+        btn.classList.toggle("selected", btn.dataset.choice === mine);
+      });
+
+      var eastEl = el.querySelector('[data-count="east"]');
+      var westEl = el.querySelector('[data-count="west"]');
+      if (countsVisible) {
+        eastEl.textContent = st.east_count + "票" +
+          (st.total > 0 ? "（" + fmtPct(st.east_pct) + "）" : "");
+        westEl.textContent = st.west_count + "票" +
+          (st.total > 0 ? "（" + fmtPct(100 - st.east_pct) + "）" : "");
+      } else if (pctVisible) {
+        eastEl.textContent = fmtPct(st.east_pct);
+        westEl.textContent = fmtPct(100 - st.east_pct);
+      } else {
+        eastEl.textContent = "";
+        westEl.textContent = "";
+      }
+
+      var bar = el.querySelector(".vote-bar");
+      bar.hidden = !pctVisible;
+      if (pctVisible) {
+        el.querySelector(".vote-bar-east").style.width = st.east_pct + "%";
+      }
+
+      var note = el.querySelector("[data-note]");
+      if (closed) {
+        note.textContent = countsVisible && st.total === 0
+          ? "投票は締め切りました（投票はありませんでした）"
+          : "投票は締め切りました";
+      } else if (!mine) {
+        note.textContent = currentUser
+          ? "投票すると支持率が見られます"
+          : "ログインして投票すると支持率が見られます";
+      } else if (!pctVisible) {
+        note.textContent = "支持率は集計準備中です";
+      } else {
+        note.textContent = "投票数は締切後に公開されます";
+      }
+    });
+  }
+
+  function renderStatus() {
+    if (currentUser) {
+      statusEl.innerHTML = "";
+      statusEl.textContent = currentUser.email +
+        " でログイン中。牛名を押すと投票できます（締切までは変更もできます）。";
+      statusEl.className = "auth-message auth-ok";
+    } else {
+      statusEl.innerHTML =
+        '投票するには<a href="login.html">ログイン／会員登録</a>が必要です。';
+      statusEl.className = "auth-message";
+    }
+  }
+
+  // 集計は vote_stats() RPC 経由（公開ルールはDB側でも強制される）。
+  // 追加SQL（supabase/vote_rules.sql）未実行の間はエラーになるが、
+  // その場合は統計非表示のまま画面を壊さない。
+  function loadStats() {
+    return sb.rpc("vote_stats").then(function (res) {
+      stats = {};
+      if (!res.error && res.data) {
+        res.data.forEach(function (row) { stats[row.match_key] = row; });
+      }
+      render();
+    }).catch(function () {
+      stats = {};
+      render();
+    });
+  }
+
+  function loadMine() {
+    if (!currentUser) {
+      myVotes = {};
+      render();
+      return Promise.resolve();
+    }
+    return sb.from("votes").select("match_key, choice")
+      .eq("user_id", currentUser.id).in("match_key", keys)
+      .then(function (res) {
+        myVotes = {};
+        if (!res.error) {
+          res.data.forEach(function (row) { myVotes[row.match_key] = row.choice; });
+        }
+        render();
+      });
+  }
+
+  function refresh() {
+    renderStatus();
+    loadMine();
+    loadStats();
+  }
+
+  matchEls.forEach(function (el) {
+    el.querySelectorAll(".vote-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (isClosed(el)) return;
+        if (!currentUser) {
+          window.location.href = "login.html";
+          return;
+        }
+        var key = el.dataset.matchKey;
+        var choice = btn.dataset.choice;
+        if (myVotes[key] === choice) return;
+        el.querySelectorAll(".vote-btn").forEach(function (b) { b.disabled = true; });
+        sb.from("votes").upsert(
+          { user_id: currentUser.id, match_key: key, choice: choice },
+          { onConflict: "user_id,match_key" }
+        ).then(function (res) {
+          if (res.error) {
+            statusEl.textContent = "投票できませんでした：" + res.error.message;
+            statusEl.className = "auth-message auth-error";
+            render();
+            return;
+          }
+          myVotes[key] = choice;
+          renderStatus();
+          render();
+          loadStats();
+        });
+      });
+    });
+  });
+
+  sb.auth.getSession().then(function (res) {
+    currentUser = res.data.session ? res.data.session.user : null;
+    refresh();
+  });
+  sb.auth.onAuthStateChange(function (_event, session) {
+    currentUser = session ? session.user : null;
+    refresh();
+  });
+})();
+</script>
