@@ -1,0 +1,25 @@
+<h1>戦歴検索</h1>
+<p>牛の名前を入力してください。現在の名前でも、改名する前の名前（元名）でも検索できます。</p>
+<p><input type="search" id="q" placeholder="例：天昇龍" autocomplete="off"></p>
+<ul id="results"></ul>
+<script>
+let bulls = [];
+fetch('data/bulls.json').then(r => r.json()).then(d => { bulls = d; });
+document.getElementById('q').addEventListener('input', e => {
+  const q = e.target.value.trim();
+  const ul = document.getElementById('results');
+  ul.innerHTML = '';
+  if (!q) return;
+  bulls.filter(b =>
+    b.name.includes(q) || b.title.includes(q) ||
+    b.former.some(f => f.includes(q))
+  ).slice(0, 50).forEach(b => {
+    const li = document.createElement('li');
+    const a = document.createElement('a');
+    a.href = 'bulls/' + b.id + '.html';
+    a.textContent = b.name + (b.former.length ? '（元：' + b.former.join(' / ') + '）' : '');
+    li.appendChild(a);
+    ul.appendChild(li);
+  });
+});
+</script>
