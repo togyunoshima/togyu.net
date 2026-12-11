@@ -2,7 +2,7 @@
 <div class="vote-howto">
 <p class="vote-howto-title">勝つと思う牛をタップして予想しよう！</p>
 <ul>
-<li>投票できるのは<strong>ログインした会員</strong>だけです（一人一票、締切までは何度でも変更OK）</li>
+<li>投票できるのは<strong>ログインした会員</strong>だけです（一人一票、締切までは何度でも変更・取り消しOK）</li>
 <li>締切は各大会の<strong>対戦開始時間</strong>です（大会名の下に表示しています）</li>
 <li>みんなの支持率は、<strong>投票した人だけ</strong>締切前に見られます。投票数は締切後に公開されます</li>
 <li>迷ったら、牛名の下の「戦歴を見る」から過去の試合をチェックできます</li>
@@ -25,6 +25,17 @@
 
   function isClosed(el) {
     return Date.now() >= Date.parse(el.dataset.deadline);
+  }
+
+  // 取り消しは誤操作防止に2段階（1回目で確認表示、2回目で実行）
+  function resetCancel(btn) {
+    btn.dataset.confirming = "";
+    btn.textContent = "投票を取り消す";
+    btn.classList.remove("confirming");
+    if (btn._cancelTimer) {
+      clearTimeout(btn._cancelTimer);
+      btn._cancelTimer = null;
+    }
   }
 
   function fmtPct(p) {
@@ -51,6 +62,13 @@
         btn.disabled = closed;
         btn.classList.toggle("selected", btn.dataset.choice === mine);
       });
+
+      // 取り消しボタンは「投票済み・締切前」のときだけ出す
+      var cancelBtn = el.querySelector("[data-cancel]");
+      if (cancelBtn) {
+        cancelBtn.hidden = !(mine && !closed);
+        if (cancelBtn.hidden) resetCancel(cancelBtn);
+      }
 
       var eastEl = el.querySelector('[data-count="east"]');
       var westEl = el.querySelector('[data-count="west"]');
@@ -94,7 +112,7 @@
     if (currentUser) {
       statusEl.innerHTML = "";
       statusEl.textContent = currentUser.email +
-        " でログイン中。牛名を押すと投票できます（締切までは変更もできます）。";
+        " でログイン中。牛名を押すと投票できます（締切までは変更・取り消しもできます）。";
       statusEl.className = "auth-message auth-ok";
     } else {
       statusEl.innerHTML =
@@ -165,12 +183,52 @@
             return;
           }
           myVotes[key] = choice;
+          var cb = el.querySelector("[data-cancel]");
+          if (cb) resetCancel(cb);
           renderStatus();
           render();
           loadStats();
         });
       });
     });
+
+    var cancelBtn = el.querySelector("[data-cancel]");
+    if (cancelBtn) {
+      cancelBtn.addEventListener("click", function () {
+        if (isClosed(el) || !currentUser) return;
+        var key = el.dataset.matchKey;
+        if (!myVotes[key]) return;
+        if (!cancelBtn.dataset.confirming) {
+          cancelBtn.dataset.confirming = "1";
+          cancelBtn.textContent = "本当に取り消しますか？もう一度押すと取り消します";
+          cancelBtn.classList.add("confirming");
+          cancelBtn._cancelTimer = setTimeout(function () {
+            resetCancel(cancelBtn);
+          }, 4000);
+          return;
+        }
+        resetCancel(cancelBtn);
+        cancelBtn.disabled = true;
+        el.querySelectorAll(".vote-btn").forEach(function (b) { b.disabled = true; });
+        sb.from("votes").delete()
+          .eq("user_id", currentUser.id).eq("match_key", key)
+          .select("match_key")
+          .then(function (res) {
+            cancelBtn.disabled = false;
+            if (res.error || !res.data || res.data.length === 0) {
+              statusEl.textContent = "投票を取り消せませんでした" +
+                (res.error ? "：" + res.error.message : "");
+              statusEl.className = "auth-message auth-error";
+              render();
+              return;
+            }
+            delete myVotes[key];
+            renderStatus();
+            render();
+            loadStats();
+          });
+      });
+    }
   });
 
   sb.auth.getSession().then(function (res) {

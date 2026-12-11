@@ -1754,3 +1754,26 @@ html[data-theme="light"] .program-table th.th-west { color: #241d16; }
 .year-tab {
   padding: 3px 10px; font-size: 12px; line-height: 1.5;
 }
+
+/* ---------- 2026-12-12 追加要望（css24） ---------- */
+/* 予想の投票取り消しボタン（投票済み・締切前のカードにだけ表示）。
+   誤操作防止に2段階確認で、確認中は赤く目立たせる。 */
+.vote-cancel {
+  display: block; margin: 8px 2px 0; padding: 6px 14px;
+  font-size: .85rem; line-height: 1.5; cursor: pointer;
+  color: #b8ab98; background: transparent;
+  border: 1px solid rgba(184, 171, 152, .55); border-radius: 99px;
+}
+.vote-cancel[hidden] { display: none; }
+.vote-cancel:hover { color: #f5f1e8; border-color: #b8ab98; }
+.vote-cancel.confirming {
+  color: #fff; background: #d9261c; border-color: #d9261c; font-weight: 700;
+}
+.vote-cancel:disabled { cursor: default; opacity: .6; }
+html[data-theme="light"] .vote-cancel {
+  color: #777; border-color: rgba(119, 119, 119, .55);
+}
+html[data-theme="light"] .vote-cancel:hover { color: #222; border-color: #777; }
+html[data-theme="light"] .vote-cancel.confirming {
+  color: #fff; background: #d9261c; border-color: #d9261c;
+}
