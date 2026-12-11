@@ -48,7 +48,23 @@
     <button type="submit" class="primary" id="auth-login-btn">ログイン</button>
     <button type="button" id="auth-signup-btn">新規登録</button>
   </p>
+  <p>
+    <button type="button" id="auth-reset-btn">パスワードを忘れた方</button>
+  </p>
   <p id="auth-message" class="auth-message" role="status"></p>
+</form>
+
+<form id="auth-new-password-form" class="auth-box" novalidate hidden>
+  <p>新しいパスワードを設定してください。</p>
+  <p>
+    <label for="auth-new-password">新しいパスワード（6文字以上）</label><br>
+    <input type="password" id="auth-new-password" autocomplete="new-password"
+           required minlength="6">
+  </p>
+  <p>
+    <button type="submit" class="primary" id="auth-new-password-btn">パスワードを変更する</button>
+  </p>
+  <p id="auth-new-password-message" class="auth-message" role="status"></p>
 </form>
 
 <script>
@@ -61,6 +77,12 @@
   var messageEl = document.getElementById("auth-message");
   var loginBtn = document.getElementById("auth-login-btn");
   var signupBtn = document.getElementById("auth-signup-btn");
+  var resetBtn = document.getElementById("auth-reset-btn");
+  var newPasswordForm = document.getElementById("auth-new-password-form");
+  var newPasswordEl = document.getElementById("auth-new-password");
+  var newPasswordBtn = document.getElementById("auth-new-password-btn");
+  var newPasswordMessageEl = document.getElementById("auth-new-password-message");
+  var recovering = /type=recovery/.test(window.location.hash);
 
   function showMessage(text, isError) {
     messageEl.textContent = text;
@@ -68,7 +90,11 @@
   }
 
   function render(user) {
-    if (user) {
+    if (recovering) {
+      form.hidden = true;
+      loggedInBox.hidden = true;
+      newPasswordForm.hidden = false;
+    } else if (user) {
       form.hidden = true;
       loggedInBox.hidden = false;
       document.getElementById("auth-user-email").textContent =
@@ -76,12 +102,14 @@
     } else {
       form.hidden = false;
       loggedInBox.hidden = true;
+      newPasswordForm.hidden = true;
     }
   }
 
   function setBusy(busy) {
     loginBtn.disabled = busy;
     signupBtn.disabled = busy;
+    resetBtn.disabled = busy;
   }
 
   function credentials() {
@@ -141,6 +169,54 @@
     });
   });
 
+  resetBtn.addEventListener("click", function () {
+    var email = emailEl.value.trim();
+    if (!email) {
+      showMessage("再設定メールを送るので、メールアドレスを入力してください。", true);
+      return;
+    }
+    setBusy(true);
+    showMessage("再設定メールを送っています…", false);
+    sb.auth.resetPasswordForEmail(email, {
+      redirectTo: new URL("login.html", window.location.href).href
+    }).then(function (res) {
+      setBusy(false);
+      if (res.error) {
+        showMessage("再設定メールを送れませんでした：" + res.error.message, true);
+      } else {
+        showMessage(
+          "再設定メールを送りました。メール内のリンクを開いて、新しいパスワードを設定してください。",
+          false);
+      }
+    });
+  });
+
+  newPasswordForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var password = newPasswordEl.value;
+    if (password.length < 6) {
+      newPasswordMessageEl.textContent = "パスワードは6文字以上にしてください。";
+      newPasswordMessageEl.className = "auth-message auth-error";
+      return;
+    }
+    newPasswordBtn.disabled = true;
+    newPasswordMessageEl.textContent = "変更中…";
+    newPasswordMessageEl.className = "auth-message auth-ok";
+    sb.auth.updateUser({ password: password }).then(function (res) {
+      newPasswordBtn.disabled = false;
+      if (res.error) {
+        newPasswordMessageEl.textContent =
+          "変更できませんでした：" + res.error.message;
+        newPasswordMessageEl.className = "auth-message auth-error";
+      } else {
+        recovering = false;
+        history.replaceState(null, "", window.location.pathname);
+        render(res.data.user);
+        showMessage("パスワードを変更しました。そのままログインしています。", false);
+      }
+    });
+  });
+
   document.getElementById("auth-logout").addEventListener("click", function () {
     sb.auth.signOut().then(function () {
       render(null);
@@ -151,7 +227,8 @@
   sb.auth.getSession().then(function (res) {
     render(res.data.session ? res.data.session.user : null);
   });
-  sb.auth.onAuthStateChange(function (_event, session) {
+  sb.auth.onAuthStateChange(function (event, session) {
+    if (event === "PASSWORD_RECOVERY") recovering = true;
     render(session ? session.user : null);
   });
 })();
