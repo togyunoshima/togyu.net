@@ -197,7 +197,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css17">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css18">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -1652,15 +1652,16 @@ def side_td(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
 def banzuke_html(banzuke, col_vw=COL_VW_BANZUKE_PROGRAM, has_time=False):
     """番付は現行サイトと同じく空白の位置で改行する（全島一／王者決定戦 等）。
     各行が収まるよう長さと画面幅から決定的に文字サイズを決める。
-    スペシャルマッチのような長い番付も現行サイト通り1行にし、文字を小さくする。"""
+    スペシャルマッチのような長い番付も現行サイト通り1行にし、番付の文字だけ小さくする。
+    牛名など他の文字サイズには一切影響させない（ゆぴ指定 2026-12-12）。"""
     parts = [p for p in (banzuke or "").split(" ") if p]
     if not parts:
         return ""
     units = max(_text_units(p) for p in parts)
     # 番付の文字サイズはプログラム／結果で同一にする（ベースは
     # プログラムの形。結果との違いは対戦タイム＋○だけ。ゆぴ指定）
-    # 改行位置は現行サイト通りに固定し、長い行は文字を小さくして1行に収める
-    # （スペシャルマッチ等を途中で折り返さない。ゆぴ指定 2026-12-12）
+    # 改行は空白位置のみ（現行サイト通り）。長い行は番付の文字だけを
+    # 小さくして1行に収め、牛名等のサイズ計算には触れない。
     frac = {1: 0.34, 2: 0.27}.get(len(parts), 0.20)
     style = _vw_font_style(units, col_vw, 16, height_frac=frac)
     inner = "".join(
