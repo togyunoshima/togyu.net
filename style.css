@@ -981,3 +981,66 @@ button.primary { background: #d9261c; border-radius: 12px; font-weight: 900; }
   background: #26221d; color: #f5f1e8; font-weight: 800;
   padding: 6px 5px;
 }
+
+/* ---------- 2026-12-11 追加要望（ゆぴ指定） ---------- */
+/* スワイプでサイズが変わらない：dvh（ブラウザUIで伸縮）→ svh（固定） */
+@media (max-width: 600px) {
+  body.tournament-page .tournament-table-wrap {
+    --row-budget: calc((100svh - var(--screen-reserve, 190px))
+                       / var(--match-rows, 10));
+  }
+  /* 日時・場所・主催・入場料は1項目1行で綺麗に改行 */
+  body.tournament-page .program-meta {
+    display: block;
+    margin: 1px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+  body.tournament-page .program-meta::after { content: none; }
+  /* 項目は基本上に置く：大会ページではコンパクトに */
+  body.tournament-page .page-menu { padding: 4px 0 6px; gap: 6px; }
+  body.tournament-page .page-menu a { padding: 6px 2px; font-size: 12px; }
+}
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.page-menu { padding-top: 2px; padding-bottom: 12px; }
+
+/* 対戦表一覧：現行サイトと同じ改行（大会名は空白位置で折り返し、
+   ほとんどは1行に収まる文字サイズ・列幅に） */
+.program-list-table { font-size: clamp(9.5px, 2.7vw, 13px); line-height: 1.5; }
+.program-list-table th, .program-list-table td { padding: 7px 4px; }
+.program-list-table .prog-date { width: 23%; font-size: .96em; letter-spacing: -.02em; }
+.program-list-table .prog-result { width: 11%; }
+.program-list-table .prog-title {
+  word-break: keep-all; overflow-wrap: break-word; line-height: 1.45;
+}
+
+/* 歴代王者：現行サイトと同じ並び。表を少し広げ、備考欄の途中から
+   横スワイプではみ出してよい（ゆぴ指定）。名前・場所は空白位置でのみ
+   折り返し、日付は年で折り返せるようにする。 */
+.rekidai-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.rekidai-table {
+  min-width: 540px;
+  font-size: clamp(10px, 2.8vw, 13px); line-height: 1.45;
+}
+.rekidai-table th, .rekidai-table td { padding: 6px 4px; }
+.rekidai-table td:nth-child(2), .rekidai-table td:nth-child(3),
+.rekidai-table td:nth-child(6) {
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.rekidai-table .rekidai-date {
+  white-space: normal; word-break: keep-all; overflow-wrap: break-word;
+  letter-spacing: 0; font-size: 1em;
+}
+.rekidai-table .rekidai-date a { color: #8ec9ff; text-decoration: underline; }
+.rekidai-table .rekidai-note { overflow-wrap: anywhere; }
+
+/* 予想ページ：大会ドロップダウン・タイトルリンク */
+.vote-select-label { display: block; font-weight: 800; margin: 14px 0 6px; }
+.vote-select {
+  width: 100%; max-width: 100%; padding: 12px 10px; font-size: 15px;
+  font-weight: 700; color: #f5f1e8; background: #26221d;
+  border: 1px solid #3a352c; border-radius: 10px;
+}
+.vote-tournament h2 a { color: inherit; text-decoration: underline; }
+.vote-banzuke:empty { display: none; }
+footer p a { color: #b8ab98; }

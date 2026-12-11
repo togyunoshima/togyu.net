@@ -189,21 +189,22 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css11">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css12">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
 <body{(" class=\"" + body_class + "\"") if body_class else ""}>
 <main>
+{menu_html}
 {crumb_html}
 {body}
-{menu_html}
 </main>
 <footer>
   <nav class="footer-nav" aria-label="主なページ">
     {nav}
     <a id="nav-login" class="footer-login" href="{prefix}login.html">ログイン</a>
   </nav>
+  <p><a href="{prefix}privacy-policy/">プライバシーポリシー</a></p>
   <p>徳之島闘牛サイト</p>
 </footer>
 <script src="{prefix}assets/auth-nav.js"></script>
@@ -500,10 +501,10 @@ def tournament_screen_vars(title, meta_lines, rows, notes_count=0):
     文字サイズの上限（--row-budget比例）が安全側になるようにする。
     場所表・戻るリンク・フッターは1画面の対象外（表の下に残す）。"""
     title_lines = max(1, -(-len(title or "") // 20))
-    meta_chars = sum(len(x or "") for x in meta_lines)
-    meta_lines_est = max(1, -(-meta_chars // 32)) if meta_chars else 0
-    # 上部ナビは削除済み（2026-12-11）なので、その分の高さは含めない
-    reserve = (8 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
+    # 日時・場所・主催・入場料は1項目1行で綺麗に改行する（ゆぴ指定）
+    meta_lines_est = sum(max(1, -(-len(x or "") // 30)) for x in meta_lines)
+    # 項目（メニュータイル）は基本上に置く（ゆぴ指定）ので高さに含める
+    reserve = (8 + 58 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
                + 26 + notes_count * 22 + 34)
     return (f'style="--match-rows:{max(rows, 1)};'
             f'--screen-reserve:{reserve}px"')
@@ -745,7 +746,11 @@ def build_vote_matches():
     大会が変わったら upcoming.json を差し替えて再ビルドする。"""
     data = json.loads((DATA_DIR / "upcoming.json").read_text(encoding="utf-8"))
     sections = []
-    for t in data["tournaments"]:
+    options = []
+    for idx, t in enumerate(data["tournaments"]):
+        y0, mo0, d0 = (int(p) for p in t["date"].split("-"))
+        options.append(
+            f'<option value="vote-t-{idx}">{y0}年{mo0}月{d0}日 {esc(t["title"])}</option>')
         y, mo, d = (int(p) for p in t["date"].split("-"))
         # 投票締切：大会ごとの deadline（無ければ大会日当日 0:00 JST）
         deadline = t.get("deadline") or f"{t['date']}T00:00:00+09:00"
@@ -754,10 +759,10 @@ def build_vote_matches():
         dl_hh, dl_mm = (int(p) for p in dl_time[:5].split(":"))
         cards = []
         for m in t["matches"]:
-            banzuke = f'・{esc(m["banzuke"])}' if m.get("banzuke") else ""
+            banzuke = esc(m["banzuke"]) if m.get("banzuke") else ""
             cards.append(f"""
 <div class="vote-match" data-match-key="{esc(m['match_key'])}" data-deadline="{esc(deadline)}">
-  <div class="vote-banzuke">第{m['no']}試合{banzuke}</div>
+  <div class="vote-banzuke">{banzuke}</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -774,13 +779,23 @@ def build_vote_matches():
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
 </div>""")
+        idx = len(sections)
+        prog_href = f"{y:04d}{mo:02d}{d:02d}program/"
         sections.append(f"""
-<section>
-<h2>{y}年{mo}月{d}日 {esc(t['title'])}</h2>
+<section class="vote-tournament" id="vote-t-{idx}"{' hidden' if idx else ''}>
+<h2><a href="{prog_href}">{y}年{mo}月{d}日 {esc(t['title'])}</a></h2>
 <p class="vote-deadline">投票締切：{dl_mo}月{dl_d}日 {dl_hh}:{dl_mm:02d}</p>
 {''.join(cards)}
 </section>""")
-    return "\n".join(sections)
+    select_html = (
+        '<label class="vote-select-label" for="vote-tournament-select">大会を選ぶ</label>'
+        '<select id="vote-tournament-select" class="vote-select">'
+        + "".join(options) + "</select>"
+        '<script>(function(){var sel=document.getElementById("vote-tournament-select");'
+        'sel.addEventListener("change",function(){'
+        'document.querySelectorAll(".vote-tournament").forEach(function(sec){'
+        'sec.hidden = sec.id !== sel.value;});});})();</script>')
+    return select_html + "\n" + "\n".join(sections)
 
 
 def build_vote_login():
@@ -1496,7 +1511,7 @@ REKIDAI_CLASSES = [
 ]
 
 
-def build_rekidai():
+def build_rekidai(program_dates=()):
     """徳之島闘牛歴代王者。現行サイトの階級別4ページの内容を
     data/rekidai/*.txt に移行し、新サイト内で表示する（ゆぴ指定：内容は同じで）。
     データ形式：1行1試合「No|チャンピオン名|対戦相手|対戦タイム|日付|場所|備考」、
@@ -1527,14 +1542,24 @@ def build_rekidai():
             trs = []
             for cells in rows:
                 no, champ, opp, time_, date, place, note = (cells + [""] * 7)[:7]
+                # 日付：新サイト内にプログラムページがある日付はリンク（ゆぴ指定）
+                date_html = esc(date)
+                dm = re.match(r"(令和|平成|昭和)(\d+)年(\d+)月(\d+)日", date or "")
+                if dm:
+                    era_base = {"令和": 2018, "平成": 1988, "昭和": 1925}[dm.group(1)]
+                    dk = (era_base + int(dm.group(2)),
+                          int(dm.group(3)), int(dm.group(4)))
+                    if dk in program_dates:
+                        date_html = (f'<a href="{program_href(dk)}">'
+                                     f'{esc(date)}</a>')
                 trs.append(
                     f'<tr><td class="rekidai-no">{esc(no)}</td>'
                     f'<td class="rekidai-champ">{esc(champ)}</td>'
                     f'<td>{esc(opp)}</td><td class="rekidai-time">{esc(time_)}</td>'
-                    f'<td class="rekidai-date">{esc(date)}</td>'
+                    f'<td class="rekidai-date">{date_html}</td>'
                     f'<td>{esc(place)}</td><td class="rekidai-note">{esc(note)}</td></tr>')
             parts.append(
-                '<div class="table-wrap"><table class="rekidai-table"><thead><tr>'
+                '<div class="table-wrap rekidai-wrap"><table class="rekidai-table"><thead><tr>'
                 '<th>No.</th><th>チャンピオン名</th><th>対戦相手</th>'
                 '<th>対戦タイム</th><th>日付</th><th>場所</th><th>備考</th>'
                 f'</tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
@@ -1566,6 +1591,28 @@ def build_rekidai():
         (DIST / f"{slug}.html").write_text(
             page(title, "\n".join(parts), active="rekidai",
                  breadcrumb=["徳之島闘牛歴代王者", title]), encoding="utf-8")
+
+
+def build_privacy():
+    """プライバシーポリシー。現行サイト https://togyu.net/privacy-policy/ から
+    移行（広告に関する記述は、ゆぴ指定で今は書かない）。URLも現行と同じ形。"""
+    body = """
+<h1>プライバシーポリシー</h1>
+<h2 class="section-title">個人情報の利用目的</h2>
+<p class="lead">当ブログでは、お問い合わせや記事へのコメントの際、名前やメールアドレス等の個人情報を入力いただく場合がございます。</p>
+<p class="lead">取得した個人情報は、お問い合わせに対する回答や必要な情報を電子メールなどでご連絡する場合に利用させていただくものであり、これらの目的以外では利用いたしません。</p>
+<h2 class="section-title">アクセス解析ツールについて</h2>
+<p class="lead">当ブログでは、Googleによるアクセス解析ツール「Googleアナリティクス」を利用しています。このGoogleアナリティクスはトラフィックデータの収集のためにクッキー（Cookie）を使用しております。トラフィックデータは匿名で収集されており、個人を特定するものではありません。</p>
+<h2 class="section-title">コメントについて</h2>
+<p class="lead">当ブログへのコメントを残す際に、IP アドレスを収集しています。</p>
+<p class="lead">これはブログの標準機能としてサポートされている機能で、スパムや荒らしへの対応以外にこのIPアドレスを使用することはありません。</p>
+<p class="lead">なお、全てのコメントは管理人が事前にその内容を確認し、承認した上での掲載となります。あらかじめご了承ください。</p>
+"""
+    out = DIST / "privacy-policy"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(
+        page("プライバシーポリシー", body, depth=1,
+             breadcrumb=["プライバシーポリシー"]), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- メイン
@@ -1609,7 +1656,8 @@ def main():
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
     build_vote_login()
-    build_rekidai()
+    build_rekidai(program_dates)
+    build_privacy()
 
     print(f"bulls: {len(bulls)} / matches: {len(matches)} / tournaments: {len(tournaments)}"
           f" / result pages: {len(by_date)} / program pages: {len(program_dates)}")

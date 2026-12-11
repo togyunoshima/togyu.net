@@ -6,25 +6,27 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>予想ページ | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="style.css?v=20261211-css11">
+<link rel="stylesheet" href="style.css?v=20261211-css12">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
 </head>
 <body>
 <main>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a></nav>
 <nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 予想ページ</nav>
 <h1>予想・投票</h1>
 <p class="lead">年末年始4大会の勝敗予想投票です。投票は<strong>ログインした会員のみ</strong>参加できます（一人一票、締切までは変更もできます）。</p>
 <p class="lead">支持率は<strong>投票した人だけ</strong>締切前に見られます。投票数は締切後に公開されます。締切は各大会の対戦開始時間です（各大会の見出しの下に表示しています）。</p>
 <p id="vote-status" class="auth-message" role="status">読み込み中…</p>
 
+<label class="vote-select-label" for="vote-tournament-select">大会を選ぶ</label><select id="vote-tournament-select" class="vote-select"><option value="vote-t-0">2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会</option><option value="vote-t-1">2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</option><option value="vote-t-2">2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</option><option value="vote-t-3">2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</option></select><script>(function(){var sel=document.getElementById("vote-tournament-select");sel.addEventListener("change",function(){document.querySelectorAll(".vote-tournament").forEach(function(sec){sec.hidden = sec.id !== sel.value;});});})();</script>
 
-<section>
-<h2>2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会</h2>
+<section class="vote-tournament" id="vote-t-0">
+<h2><a href="20261230program/">2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会</a></h2>
 <p class="vote-deadline">投票締切：12月30日 13:00</p>
 
 <div class="vote-match" data-match-key="20261230-01" data-deadline="2026-12-30T13:00:00+09:00">
-  <div class="vote-banzuke">第1試合・結びの大一番</div>
+  <div class="vote-banzuke">結びの大一番</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -42,7 +44,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20261230-02" data-deadline="2026-12-30T13:00:00+09:00">
-  <div class="vote-banzuke">第2試合・大関</div>
+  <div class="vote-banzuke">大関</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -60,7 +62,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20261230-03" data-deadline="2026-12-30T13:00:00+09:00">
-  <div class="vote-banzuke">第3試合・大型特別</div>
+  <div class="vote-banzuke">大型特別</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -78,7 +80,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20261230-04" data-deadline="2026-12-30T13:00:00+09:00">
-  <div class="vote-banzuke">第4試合・スペシャルマッチ</div>
+  <div class="vote-banzuke">スペシャルマッチ</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -96,7 +98,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20261230-05" data-deadline="2026-12-30T13:00:00+09:00">
-  <div class="vote-banzuke">第5試合・特別</div>
+  <div class="vote-banzuke">特別</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -114,7 +116,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20261230-06" data-deadline="2026-12-30T13:00:00+09:00">
-  <div class="vote-banzuke">第6試合・若手特別</div>
+  <div class="vote-banzuke">若手特別</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -132,7 +134,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20261230-07" data-deadline="2026-12-30T13:00:00+09:00">
-  <div class="vote-banzuke">第7試合・特別</div>
+  <div class="vote-banzuke">特別</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -150,7 +152,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20261230-08" data-deadline="2026-12-30T13:00:00+09:00">
-  <div class="vote-banzuke">第8試合・封切特別</div>
+  <div class="vote-banzuke">封切特別</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -169,12 +171,12 @@
 </div>
 </section>
 
-<section>
-<h2>2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</h2>
+<section class="vote-tournament" id="vote-t-1" hidden>
+<h2><a href="20270101program/">2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</a></h2>
 <p class="vote-deadline">投票締切：1月1日 13:00</p>
 
 <div class="vote-match" data-match-key="20270101-01" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">第1試合・軽量級 優勝旗争奪戦</div>
+  <div class="vote-banzuke">軽量級 優勝旗争奪戦</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -192,7 +194,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270101-02" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">第2試合・県対抗</div>
+  <div class="vote-banzuke">県対抗</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -210,7 +212,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270101-03" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">第3試合・関脇</div>
+  <div class="vote-banzuke">関脇</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -228,7 +230,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270101-04" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">第4試合・小結</div>
+  <div class="vote-banzuke">小結</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -246,7 +248,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270101-05" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">第5試合・指名特番</div>
+  <div class="vote-banzuke">指名特番</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -264,7 +266,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270101-06" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">第6試合・成人杯 優勝旗争奪戦</div>
+  <div class="vote-banzuke">成人杯 優勝旗争奪戦</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -282,7 +284,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270101-07" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">第7試合・花形</div>
+  <div class="vote-banzuke">花形</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -300,7 +302,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270101-08" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">第8試合・特番</div>
+  <div class="vote-banzuke">特番</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -318,7 +320,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270101-09" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">第9試合・2027年開幕 大型ドリームマッチ</div>
+  <div class="vote-banzuke">2027年開幕 大型ドリームマッチ</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -337,12 +339,12 @@
 </div>
 </section>
 
-<section>
-<h2>2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</h2>
+<section class="vote-tournament" id="vote-t-2" hidden>
+<h2><a href="20270102program/">2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</a></h2>
 <p class="vote-deadline">投票締切：1月2日 9:30</p>
 
 <div class="vote-match" data-match-key="20270102-01" data-deadline="2027-01-02T09:30:00+09:00">
-  <div class="vote-banzuke">第1試合・中量級 優勝旗争奪戦</div>
+  <div class="vote-banzuke">中量級 優勝旗争奪戦</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -360,7 +362,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270102-02" data-deadline="2027-01-02T09:30:00+09:00">
-  <div class="vote-banzuke">第2試合・VS</div>
+  <div class="vote-banzuke">VS</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -378,7 +380,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270102-03" data-deadline="2027-01-02T09:30:00+09:00">
-  <div class="vote-banzuke">第3試合・VS</div>
+  <div class="vote-banzuke">VS</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -396,7 +398,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270102-04" data-deadline="2027-01-02T09:30:00+09:00">
-  <div class="vote-banzuke">第4試合・VS</div>
+  <div class="vote-banzuke">VS</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -414,7 +416,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270102-05" data-deadline="2027-01-02T09:30:00+09:00">
-  <div class="vote-banzuke">第5試合</div>
+  <div class="vote-banzuke"></div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -432,7 +434,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270102-06" data-deadline="2027-01-02T09:30:00+09:00">
-  <div class="vote-banzuke">第6試合・VS</div>
+  <div class="vote-banzuke">VS</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -450,7 +452,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270102-07" data-deadline="2027-01-02T09:30:00+09:00">
-  <div class="vote-banzuke">第7試合・VS</div>
+  <div class="vote-banzuke">VS</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -468,7 +470,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270102-08" data-deadline="2027-01-02T09:30:00+09:00">
-  <div class="vote-banzuke">第8試合・封切り特別</div>
+  <div class="vote-banzuke">封切り特別</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -487,12 +489,12 @@
 </div>
 </section>
 
-<section>
-<h2>2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</h2>
+<section class="vote-tournament" id="vote-t-3" hidden>
+<h2><a href="20270103program/">2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</a></h2>
 <p class="vote-deadline">投票締切：1月3日 13:00</p>
 
 <div class="vote-match" data-match-key="20270103-01" data-deadline="2027-01-03T13:00:00+09:00">
-  <div class="vote-banzuke">第1試合・全島一 優勝旗争奪戦</div>
+  <div class="vote-banzuke">全島一 優勝旗争奪戦</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -510,7 +512,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270103-02" data-deadline="2027-01-03T13:00:00+09:00">
-  <div class="vote-banzuke">第2試合・大関</div>
+  <div class="vote-banzuke">大関</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -528,7 +530,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270103-03" data-deadline="2027-01-03T13:00:00+09:00">
-  <div class="vote-banzuke">第3試合・関脇</div>
+  <div class="vote-banzuke">関脇</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -546,7 +548,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270103-04" data-deadline="2027-01-03T13:00:00+09:00">
-  <div class="vote-banzuke">第4試合・小結</div>
+  <div class="vote-banzuke">小結</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -564,7 +566,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270103-05" data-deadline="2027-01-03T13:00:00+09:00">
-  <div class="vote-banzuke">第5試合・ミニ軽量級 優勝旗争奪戦</div>
+  <div class="vote-banzuke">ミニ軽量級 優勝旗争奪戦</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -582,7 +584,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270103-06" data-deadline="2027-01-03T13:00:00+09:00">
-  <div class="vote-banzuke">第6試合・特別</div>
+  <div class="vote-banzuke">特別</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -600,7 +602,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270103-07" data-deadline="2027-01-03T13:00:00+09:00">
-  <div class="vote-banzuke">第7試合・若手特別</div>
+  <div class="vote-banzuke">若手特別</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -618,7 +620,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270103-08" data-deadline="2027-01-03T13:00:00+09:00">
-  <div class="vote-banzuke">第8試合・花形</div>
+  <div class="vote-banzuke">花形</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -636,7 +638,7 @@
   <p class="vote-note" data-note></p>
 </div>
 <div class="vote-match" data-match-key="20270103-09" data-deadline="2027-01-03T13:00:00+09:00">
-  <div class="vote-banzuke">第9試合・封切 スペシャルマッチ</div>
+  <div class="vote-banzuke">封切 スペシャルマッチ</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
@@ -826,7 +828,6 @@
 })();
 </script>
 
-<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a></nav>
 </main>
 <footer>
   <nav class="footer-nav" aria-label="主なページ">
@@ -837,6 +838,7 @@
     <a href="rekidai.html">歴代王者</a>
     <a id="nav-login" class="footer-login" href="login.html">ログイン</a>
   </nav>
+  <p><a href="privacy-policy/">プライバシーポリシー</a></p>
   <p>徳之島闘牛サイト</p>
 </footer>
 <script src="assets/auth-nav.js"></script>
