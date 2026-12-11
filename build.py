@@ -1391,6 +1391,14 @@ CELL_DISPLAY_OVERRIDES = {
 ("20261230", "east", "進撃"): {"prefix": "", "name": "進撃 赤荒嵐"},
 ("20261230", "west", "靁"): {"prefix": "", "name": "靁 Raihou 宝"},
     ("20260101", "west", "祝成人 優愛"): {"prefix": "祝成人 優愛", "name": "3-3突撃白嵐"},
+# 勝鬨（6198）：現行サイトでは生年表記が牛名の上の行、牛名は下の行
+# （20270101は「平成18・19年生」／「勝 -KachiDoki- 鬨」、
+#  20260814は「18･19年生」／「勝-KachiDoki-鬨」）。
+# 生年表記を牛名と同じ行の小文字にすると1行に詰まって小さくなりすぎる
+("20270101", "east", "平成18・19年生"): {"prefix": "平成18・19年生",
+"name": "勝 -KachiDoki- 鬨", "birth_small": False},
+("20260814", "west", "18･19年生"): {"prefix": "18･19年生",
+"name": "勝-KachiDoki-鬨", "birth_small": False},
 }
 # 同じ日付・東西に複数セルある場合は head の先頭で振り分ける
 CELL_DISPLAY_OVERRIDES_BY_HEAD = {
