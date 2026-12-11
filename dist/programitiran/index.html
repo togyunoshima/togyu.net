@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>対戦表 | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="../style.css?v=20261212-css16">
+<link rel="stylesheet" href="../style.css?v=20261212-css17">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="../assets/supabase-config.js"></script>
@@ -28,102 +28,106 @@
 <button type="button" class="year-tab" data-year-filter="2025" aria-pressed="false">2025年（20）</button>
 <button type="button" class="year-tab" data-year-filter="2024" aria-pressed="false">2024年（18）</button>
 </nav>
+<div class="sort-filter" role="group" aria-label="並び順">
+<span class="sort-filter-label">並び順</span>
+<button type="button" class="year-tab sort-tab active" data-sort-order="desc" aria-pressed="true">降順（新しい順）</button>
+<button type="button" class="year-tab sort-tab" data-sort-order="asc" aria-pressed="false">昇順（古い順）</button>
+</div>
 <div class="table-wrap"><table class="program-list-table" id="program-list">
 <thead><tr><th class="prog-date">日付</th><th>大会名(プログラム)</th><th class="prog-result">結果</th></tr></thead>
 <tbody>
 <tr class="basho-sep"><td colspan="3">2027年正月場所</td></tr>
-<tr data-year="2027"><td class="prog-date">2027年1月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.240vw))"><a href="../20270103program/">第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
-<tr data-year="2027"><td class="prog-date">2027年1月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.937vw))"><a href="../20270102program/">第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
-<tr data-year="2027"><td class="prog-date">2027年1月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.956vw))"><a href="../20270101program/">第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
+<tr data-year="2027" data-date="20270103"><td class="prog-date">2027年1月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.240vw))"><a href="../20270103program/">第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
+<tr data-year="2027" data-date="20270102"><td class="prog-date">2027年1月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.937vw))"><a href="../20270102program/">第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
+<tr data-year="2027" data-date="20270101"><td class="prog-date">2027年1月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.956vw))"><a href="../20270101program/">第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年12月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年12月30日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.039vw))"><a href="../20261230program/">昭和42.43年生還暦記念大抽選会付闘牛大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
+<tr data-year="2026" data-date="20261230"><td class="prog-date">2026年12月30日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.039vw))"><a href="../20261230program/">昭和42.43年生還暦記念大抽選会付闘牛大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年10月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年10月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.160vw))"><a href="../20261004program/">第44回 徳之島全島一決定戦・軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20261004result/">結果</a></td></tr>
-<tr data-year="2026"><td class="prog-date">2026年10月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.196vw))"><a href="../20261003program/">第44回 徳之島中量級･ミニ軽量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20261003result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20261004"><td class="prog-date">2026年10月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.160vw))"><a href="../20261004program/">第44回 徳之島全島一決定戦・軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20261004result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20261003"><td class="prog-date">2026年10月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.196vw))"><a href="../20261003program/">第44回 徳之島中量級･ミニ軽量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20261003result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年9月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年9月19日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.969vw))"><a href="../20260919program/">平成八・九年生 三十路記念ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260919result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260919"><td class="prog-date">2026年9月19日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.969vw))"><a href="../20260919program/">平成八・九年生 三十路記念ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260919result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年8月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年8月14日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.327vw))"><a href="../20260814program/">お盆若手花形ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260814result/">結果</a></td></tr>
-<tr data-year="2026"><td class="prog-date">2026年8月13日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20260813program/">お盆ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260813result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260814"><td class="prog-date">2026年8月14日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.327vw))"><a href="../20260814program/">お盆若手花形ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260814result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260813"><td class="prog-date">2026年8月13日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20260813program/">お盆ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260813result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年7月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年7月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.569vw))"><a href="../20260704program/">2026 トライアスロンin徳之島 ウエルカム闘牛大会</a></td><td class="prog-result"><a href="../20260704result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260704"><td class="prog-date">2026年7月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.569vw))"><a href="../20260704program/">2026 トライアスロンin徳之島 ウエルカム闘牛大会</a></td><td class="prog-result"><a href="../20260704result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年6月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年6月7日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20260607program/">畜産農家感謝闘牛大会</a></td><td class="prog-result"><a href="../20260607result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260607"><td class="prog-date">2026年6月7日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20260607program/">畜産農家感謝闘牛大会</a></td><td class="prog-result"><a href="../20260607result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年5月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年5月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.521vw))"><a href="../20260504program/">わいど〜む あまぎ落成記念 第43回 徳之島全島一・ミニ軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20260504result/">結果</a></td></tr>
-<tr data-year="2026"><td class="prog-date">2026年5月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.879vw))"><a href="../20260503program/">第43回 徳之島中量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20260503result/">結果</a></td></tr>
-<tr data-year="2026"><td class="prog-date">2026年5月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.160vw))"><a href="../20260502program/">第43回 徳之島軽量級優勝旗争奪戦 徳之島町ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260502result/">結果</a></td></tr>
-<tr data-year="2026"><td class="prog-date">2026年5月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,5.048vw))"><a href="../20260501program/">ナイター若手花形闘牛大会</a></td><td class="prog-result"><a href="../20260501result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260504"><td class="prog-date">2026年5月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.521vw))"><a href="../20260504program/">わいど〜む あまぎ落成記念 第43回 徳之島全島一・ミニ軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20260504result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260503"><td class="prog-date">2026年5月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.879vw))"><a href="../20260503program/">第43回 徳之島中量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20260503result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260502"><td class="prog-date">2026年5月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.160vw))"><a href="../20260502program/">第43回 徳之島軽量級優勝旗争奪戦 徳之島町ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260502result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260501"><td class="prog-date">2026年5月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,5.048vw))"><a href="../20260501program/">ナイター若手花形闘牛大会</a></td><td class="prog-result"><a href="../20260501result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年4月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年4月19日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.182vw))"><a href="../20260419program/">第11回 きびまつり 製糖終了なくさみ大会</a></td><td class="prog-result"><a href="../20260419result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260419"><td class="prog-date">2026年4月19日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.182vw))"><a href="../20260419program/">第11回 きびまつり 製糖終了なくさみ大会</a></td><td class="prog-result"><a href="../20260419result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年3月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年3月8日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.582vw))"><a href="../20260308program/">玉城千春(kiroro)スペシャルミニライブ&amp;平成19･20年生卒業記念ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260308result/">結果</a></td></tr>
-<tr data-year="2026"><td class="prog-date">2026年3月7日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.071vw))"><a href="../20260307program/">2026 卒業記念ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260307result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260308"><td class="prog-date">2026年3月8日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.582vw))"><a href="../20260308program/">玉城千春(kiroro)スペシャルミニライブ&amp;平成19･20年生卒業記念ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260308result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260307"><td class="prog-date">2026年3月7日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.071vw))"><a href="../20260307program/">2026 卒業記念ナイター闘牛大会</a></td><td class="prog-result"><a href="../20260307result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2026年正月場所</td></tr>
-<tr data-year="2026"><td class="prog-date">2026年1月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.160vw))"><a href="../20260103program/">第42回 徳之島全島一・ミニ軽量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20260103result/">結果</a></td></tr>
-<tr data-year="2026"><td class="prog-date">2026年1月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.031vw))"><a href="../20260102program/">第42回 徳之島中量級優勝旗争奪戦 平成2･3年厄払い記念闘牛大会</a></td><td class="prog-result"><a href="../20260102result/">結果</a></td></tr>
-<tr data-year="2026"><td class="prog-date">2026年1月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.950vw))"><a href="../20260101program/">第42回 徳之島軽量級優勝旗争奪戦 平成17･18年生成人記念闘牛大会</a></td><td class="prog-result"><a href="../20260101result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260103"><td class="prog-date">2026年1月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.160vw))"><a href="../20260103program/">第42回 徳之島全島一・ミニ軽量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20260103result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260102"><td class="prog-date">2026年1月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.031vw))"><a href="../20260102program/">第42回 徳之島中量級優勝旗争奪戦 平成2･3年厄払い記念闘牛大会</a></td><td class="prog-result"><a href="../20260102result/">結果</a></td></tr>
+<tr data-year="2026" data-date="20260101"><td class="prog-date">2026年1月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.950vw))"><a href="../20260101program/">第42回 徳之島軽量級優勝旗争奪戦 平成17･18年生成人記念闘牛大会</a></td><td class="prog-result"><a href="../20260101result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2025年12月場所</td></tr>
-<tr data-year="2025"><td class="prog-date">2025年12月31日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.578vw))"><a href="../20251231program/">若手オールスター忘年会2025 1時だよ！全員集合！</a></td><td class="prog-result"><a href="../20251231result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20251231"><td class="prog-date">2025年12月31日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.578vw))"><a href="../20251231program/">若手オールスター忘年会2025 1時だよ！全員集合！</a></td><td class="prog-result"><a href="../20251231result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2025年10月場所</td></tr>
-<tr data-year="2025"><td class="prog-date">2025年10月19日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.731vw))"><a href="../20251019program/">目手久闘牛稽古大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年10月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.326vw))"><a href="../20251005program/">第41回 徳之島全島一・軽量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20251005result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年10月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.278vw))"><a href="../20251004program/">第41回 徳之島中量級･ミニ軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20251004result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20251019"><td class="prog-date">2025年10月19日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.731vw))"><a href="../20251019program/">目手久闘牛稽古大会</a></td><td class="prog-result"><span class="basho-noresult">結果</span></td></tr>
+<tr data-year="2025" data-date="20251005"><td class="prog-date">2025年10月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.326vw))"><a href="../20251005program/">第41回 徳之島全島一・軽量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20251005result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20251004"><td class="prog-date">2025年10月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.278vw))"><a href="../20251004program/">第41回 徳之島中量級･ミニ軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20251004result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2025年9月場所</td></tr>
-<tr data-year="2025"><td class="prog-date">2025年9月22日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20250922program/">秋のナイター闘牛大会</a></td><td class="prog-result"><a href="../20250922result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250922"><td class="prog-date">2025年9月22日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20250922program/">秋のナイター闘牛大会</a></td><td class="prog-result"><a href="../20250922result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2025年8月場所</td></tr>
-<tr data-year="2025"><td class="prog-date">2025年8月14日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20250814program/">お盆ナイター闘牛大会</a></td><td class="prog-result"><a href="../20250814result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年8月13日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.327vw))"><a href="../20250813program/">お盆若手オールスター闘牛大会</a></td><td class="prog-result"><a href="../20250813result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250814"><td class="prog-date">2025年8月14日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20250814program/">お盆ナイター闘牛大会</a></td><td class="prog-result"><a href="../20250814result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250813"><td class="prog-date">2025年8月13日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.327vw))"><a href="../20250813program/">お盆若手オールスター闘牛大会</a></td><td class="prog-result"><a href="../20250813result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2025年6月場所</td></tr>
-<tr data-year="2025"><td class="prog-date">2025年6月28日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.387vw))"><a href="../20250628program/">2025 トライアスロンIN徳之島 WELCOME闘牛大会</a></td><td class="prog-result"><a href="../20250628result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250628"><td class="prog-date">2025年6月28日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.387vw))"><a href="../20250628program/">2025 トライアスロンIN徳之島 WELCOME闘牛大会</a></td><td class="prog-result"><a href="../20250628result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2025年5月場所</td></tr>
-<tr data-year="2025"><td class="prog-date">2025年5月19日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.676vw))"><a href="../20250519program/">第66回 奄美群島市町村議員大会開催記念闘牛大会</a></td><td class="prog-result"><a href="../20250519result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年5月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.185vw))"><a href="../20250505program/">第3回 子どもの日フェスティバル闘牛大会</a></td><td class="prog-result"><a href="../20250505result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年5月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.287vw))"><a href="../20250504program/">第40回 徳之島全島一&amp;ミニ軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20250504result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年5月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.748vw))"><a href="../20250503program/">第40回 徳之島中量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20250503result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年5月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.879vw))"><a href="../20250502program/">第40回 徳之島軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20250502result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250519"><td class="prog-date">2025年5月19日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.676vw))"><a href="../20250519program/">第66回 奄美群島市町村議員大会開催記念闘牛大会</a></td><td class="prog-result"><a href="../20250519result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250505"><td class="prog-date">2025年5月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.185vw))"><a href="../20250505program/">第3回 子どもの日フェスティバル闘牛大会</a></td><td class="prog-result"><a href="../20250505result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250504"><td class="prog-date">2025年5月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.287vw))"><a href="../20250504program/">第40回 徳之島全島一&amp;ミニ軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20250504result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250503"><td class="prog-date">2025年5月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.748vw))"><a href="../20250503program/">第40回 徳之島中量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20250503result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250502"><td class="prog-date">2025年5月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.879vw))"><a href="../20250502program/">第40回 徳之島軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20250502result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2025年4月場所</td></tr>
-<tr data-year="2025"><td class="prog-date">2025年4月20日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.138vw))"><a href="../20250420program/">第10回 きびまつりなくさみ大会</a></td><td class="prog-result"><a href="../20250420result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250420"><td class="prog-date">2025年4月20日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.138vw))"><a href="../20250420program/">第10回 きびまつりなくさみ大会</a></td><td class="prog-result"><a href="../20250420result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2025年3月場所</td></tr>
-<tr data-year="2025"><td class="prog-date">2025年3月9日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.365vw))"><a href="../20250309program/">卒業記念全島若手オールスター闘牛大会</a></td><td class="prog-result"><a href="../20250309result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年3月8日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.030vw))"><a href="../20250308program/">平成18･19年生卒業記念闘牛大会</a></td><td class="prog-result"><a href="../20250308result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250309"><td class="prog-date">2025年3月9日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.365vw))"><a href="../20250309program/">卒業記念全島若手オールスター闘牛大会</a></td><td class="prog-result"><a href="../20250309result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250308"><td class="prog-date">2025年3月8日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.030vw))"><a href="../20250308program/">平成18･19年生卒業記念闘牛大会</a></td><td class="prog-result"><a href="../20250308result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2025年正月場所</td></tr>
-<tr data-year="2025"><td class="prog-date">2025年1月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.575vw))"><a href="../20250104program/">昭和40年生還暦記念闘牛大会</a></td><td class="prog-result"><a href="../20250104result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年1月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.287vw))"><a href="../20250103program/">第39回 徳之島全島一&amp;ミニ軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20250103result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年1月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.005vw))"><a href="../20250102program/">第39回 徳之島中量級優勝旗争奪戦 平成元･2年厄払い記念闘牛大会</a></td><td class="prog-result"><a href="../20250102result/">結果</a></td></tr>
-<tr data-year="2025"><td class="prog-date">2025年1月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.950vw))"><a href="../20250101program/">第39回 徳之島軽量級優勝旗争奪戦 平成16･17年生成人記念闘牛大会</a></td><td class="prog-result"><a href="../20250101result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250104"><td class="prog-date">2025年1月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.575vw))"><a href="../20250104program/">昭和40年生還暦記念闘牛大会</a></td><td class="prog-result"><a href="../20250104result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250103"><td class="prog-date">2025年1月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.287vw))"><a href="../20250103program/">第39回 徳之島全島一&amp;ミニ軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20250103result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250102"><td class="prog-date">2025年1月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.005vw))"><a href="../20250102program/">第39回 徳之島中量級優勝旗争奪戦 平成元･2年厄払い記念闘牛大会</a></td><td class="prog-result"><a href="../20250102result/">結果</a></td></tr>
+<tr data-year="2025" data-date="20250101"><td class="prog-date">2025年1月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.950vw))"><a href="../20250101program/">第39回 徳之島軽量級優勝旗争奪戦 平成16･17年生成人記念闘牛大会</a></td><td class="prog-result"><a href="../20250101result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2024年12月場所</td></tr>
-<tr data-year="2024"><td class="prog-date">2024年12月31日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.629vw))"><a href="../20241231program/">第2回 若手オールスター忘年会 1時だよ全員集合！</a></td><td class="prog-result"><a href="../20241231result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年12月22日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.292vw))"><a href="../20241222program/">道の駅とくのしま オープン記念闘牛大会</a></td><td class="prog-result"><a href="../20241222result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20241231"><td class="prog-date">2024年12月31日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.629vw))"><a href="../20241231program/">第2回 若手オールスター忘年会 1時だよ全員集合！</a></td><td class="prog-result"><a href="../20241231result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20241222"><td class="prog-date">2024年12月22日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.292vw))"><a href="../20241222program/">道の駅とくのしま オープン記念闘牛大会</a></td><td class="prog-result"><a href="../20241222result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2024年10月場所</td></tr>
-<tr data-year="2024"><td class="prog-date">2024年10月6日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.419vw))"><a href="../20241006program/">第38回 徳之島全島一・軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20241006result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年10月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.240vw))"><a href="../20241005program/">第38回 徳之島中量級・ミニ軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20241005result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20241006"><td class="prog-date">2024年10月6日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.419vw))"><a href="../20241006program/">第38回 徳之島全島一・軽量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20241006result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20241005"><td class="prog-date">2024年10月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.240vw))"><a href="../20241005program/">第38回 徳之島中量級・ミニ軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20241005result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2024年8月場所</td></tr>
-<tr data-year="2024"><td class="prog-date">2024年8月14日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20240814program/">お盆ナイター闘牛大会</a></td><td class="prog-result"><a href="../20240814result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年8月11日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.786vw))"><a href="../20240811program/">若手オールスターナイター闘牛大会</a></td><td class="prog-result"><a href="../20240811result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240814"><td class="prog-date">2024年8月14日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,6.058vw))"><a href="../20240814program/">お盆ナイター闘牛大会</a></td><td class="prog-result"><a href="../20240814result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240811"><td class="prog-date">2024年8月11日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.786vw))"><a href="../20240811program/">若手オールスターナイター闘牛大会</a></td><td class="prog-result"><a href="../20240811result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2024年7月場所</td></tr>
-<tr data-year="2024"><td class="prog-date">2024年7月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.365vw))"><a href="../20240705program/">徳之島中央家畜市場購買者歓迎闘牛大会</a></td><td class="prog-result"><a href="../20240705result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240705"><td class="prog-date">2024年7月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,3.365vw))"><a href="../20240705program/">徳之島中央家畜市場購買者歓迎闘牛大会</a></td><td class="prog-result"><a href="../20240705result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2024年6月場所</td></tr>
-<tr data-year="2024"><td class="prog-date">2024年6月22日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.613vw))"><a href="../20240622program/">2024トライアスロンin徳之島 ウエルカム闘牛大会</a></td><td class="prog-result"><a href="../20240622result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240622"><td class="prog-date">2024年6月22日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.613vw))"><a href="../20240622program/">2024トライアスロンin徳之島 ウエルカム闘牛大会</a></td><td class="prog-result"><a href="../20240622result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2024年5月場所</td></tr>
-<tr data-year="2024"><td class="prog-date">2024年5月12日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.828vw))"><a href="../20240512program/">第9回 徳之島きびまつり 製糖終了なぐさみ大会</a></td><td class="prog-result"><a href="../20240512result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年5月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.033vw))"><a href="../20240505program/">第2回 子どもの日フェスティバル</a></td><td class="prog-result"><a href="../20240505result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年5月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.204vw))"><a href="../20240504program/">第37回 徳之島全島一&amp;ミニ軽量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20240504result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年5月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.879vw))"><a href="../20240503program/">第37回 徳之島中量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20240503result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年5月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.879vw))"><a href="../20240502program/">第37回 徳之島軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20240502result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240512"><td class="prog-date">2024年5月12日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.828vw))"><a href="../20240512program/">第9回 徳之島きびまつり 製糖終了なぐさみ大会</a></td><td class="prog-result"><a href="../20240512result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240505"><td class="prog-date">2024年5月5日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,4.033vw))"><a href="../20240505program/">第2回 子どもの日フェスティバル</a></td><td class="prog-result"><a href="../20240505result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240504"><td class="prog-date">2024年5月4日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.204vw))"><a href="../20240504program/">第37回 徳之島全島一&amp;ミニ軽量級優勝旗争奪戦 徳之島町大会</a></td><td class="prog-result"><a href="../20240504result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240503"><td class="prog-date">2024年5月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.879vw))"><a href="../20240503program/">第37回 徳之島中量級優勝旗争奪戦 伊仙町大会</a></td><td class="prog-result"><a href="../20240503result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240502"><td class="prog-date">2024年5月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.879vw))"><a href="../20240502program/">第37回 徳之島軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20240502result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2024年3月場所</td></tr>
-<tr data-year="2024"><td class="prog-date">2024年3月31日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.607vw))"><a href="../20240331program/">丸正グループ45周年記念若手オールスター闘牛大会</a></td><td class="prog-result"><a href="../20240331result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年3月9日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,7.572vw))"><a href="../20240309program/">卒業記念闘牛大会</a></td><td class="prog-result"><a href="../20240309result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240331"><td class="prog-date">2024年3月31日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.607vw))"><a href="../20240331program/">丸正グループ45周年記念若手オールスター闘牛大会</a></td><td class="prog-result"><a href="../20240331result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240309"><td class="prog-date">2024年3月9日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,7.572vw))"><a href="../20240309program/">卒業記念闘牛大会</a></td><td class="prog-result"><a href="../20240309result/">結果</a></td></tr>
 <tr class="basho-sep"><td colspan="3">2024年正月場所</td></tr>
-<tr data-year="2024"><td class="prog-date">2024年1月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.287vw))"><a href="../20240103program/">第36回 徳之島全島一&amp;ミニ軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20240103result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年1月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.750vw))"><a href="../20240102program/">第36回 徳之島中量級優勝旗争奪戦 昭和63･64･平成元年厄払い記念闘牛大会</a></td><td class="prog-result"><a href="../20240102result/">結果</a></td></tr>
-<tr data-year="2024"><td class="prog-date">2024年1月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.950vw))"><a href="../20240101program/">第36回 徳之島軽量級優勝旗争奪戦 平成15･16年生成人記念闘牛大会</a></td><td class="prog-result"><a href="../20240101result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240103"><td class="prog-date">2024年1月3日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,2.287vw))"><a href="../20240103program/">第36回 徳之島全島一&amp;ミニ軽量級優勝旗争奪戦 天城町大会</a></td><td class="prog-result"><a href="../20240103result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240102"><td class="prog-date">2024年1月2日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.750vw))"><a href="../20240102program/">第36回 徳之島中量級優勝旗争奪戦 昭和63･64･平成元年厄払い記念闘牛大会</a></td><td class="prog-result"><a href="../20240102result/">結果</a></td></tr>
+<tr data-year="2024" data-date="20240101"><td class="prog-date">2024年1月1日</td><td class="prog-title" style="font-size:max(8.5px,min(12.5px,1.950vw))"><a href="../20240101program/">第36回 徳之島軽量級優勝旗争奪戦 平成15･16年生成人記念闘牛大会</a></td><td class="prog-result"><a href="../20240101result/">結果</a></td></tr>
 </tbody>
 </table></div>
 <script>
 (function () {
   var tabs = document.querySelectorAll("[data-year-filter]");
-  var rows = document.querySelectorAll("#program-list tbody tr");
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       var year = tab.getAttribute("data-year-filter");
@@ -132,6 +136,7 @@
         t.classList.toggle("active", on);
         t.setAttribute("aria-pressed", on ? "true" : "false");
       });
+      var rows = document.querySelectorAll("#program-list tbody tr");
       var sep = null, sepHasVisible = false;
       function flushSep() {
         if (sep) sep.style.display = sepHasVisible ? "" : "none";
@@ -147,6 +152,46 @@
         if (show) sepHasVisible = true;
       });
       flushSep();
+    });
+  });
+  // 昇順／降順の切替（ゆぴ指定 2026-12-12）：場所グループごと並び替える
+  var tbody = document.querySelector("#program-list tbody");
+  var sortTabs = document.querySelectorAll("[data-sort-order]");
+  sortTabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var asc = tab.getAttribute("data-sort-order") === "asc";
+      sortTabs.forEach(function (t) {
+        var on = t === tab;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+      var groups = [], cur = null;
+      Array.prototype.forEach.call(tbody.rows, function (row) {
+        if (row.classList.contains("basho-sep")) {
+          cur = { sep: row, items: [] };
+          groups.push(cur);
+        } else if (cur) {
+          cur.items.push(row);
+        }
+      });
+      function keyOf(g) {
+        var ds = g.items.map(function (r) {
+          return parseInt(r.getAttribute("data-date"), 10) || 0;
+        });
+        return asc ? Math.min.apply(null, ds) : Math.max.apply(null, ds);
+      }
+      groups.sort(function (a, b) {
+        return asc ? keyOf(a) - keyOf(b) : keyOf(b) - keyOf(a);
+      });
+      groups.forEach(function (g) {
+        g.items.sort(function (a, b) {
+          var da = parseInt(a.getAttribute("data-date"), 10) || 0;
+          var db = parseInt(b.getAttribute("data-date"), 10) || 0;
+          return asc ? da - db : db - da;
+        });
+        tbody.appendChild(g.sep);
+        g.items.forEach(function (r) { tbody.appendChild(r); });
+      });
     });
   });
 })();

@@ -197,7 +197,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css16">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css17">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -237,6 +237,15 @@ def bull_link(bid, name, depth=1, bold=False):
 def former_display(f):
     """元名表示：ラベルと重複する先頭の「元」を落とす（元沖縄 ○○→沖縄 ○○）。"""
     return re.sub(r"^元\s*", "", f or "").strip()
+
+
+def former_chip(f):
+    """戦歴ページの元名チップ。「元沖縄 ○○」は「元名：沖縄 ○○」ではなく
+    「元沖縄名：○○」と表示する（ゆぴ指定 2026-12-12）。八重山も同様。"""
+    for prefix in ("元沖縄", "元八重山"):
+        if (f or "").startswith(prefix):
+            return f"{prefix}名：{f[len(prefix):].strip()}"
+    return f"元名：{former_display(f)}"
 
 
 def result_badge(result):
@@ -289,7 +298,7 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
 <section class="hero">
 <div class="hero-shade"></div>
 <div class="hero-in">
-<p class="hero-kicker">NEXT TOURNAMENT</p>
+<p class="hero-kicker">NEXT FIGHT</p>
 <h1 class="hero-title"><a href="{esc(internal_href(nxt))}">{esc(nxt['title'])}</a></h1>
 <p class="hero-when">{dk[1]}月{dk[2]}日（{weekday}）{('　' + meta_line) if meta_line else ''}</p>
 </div>
@@ -390,7 +399,7 @@ def build_bull_pages(bulls, matches):
             )
         former_html = ""
         if b["former"]:
-            chips = "".join(f'<span class="chip">元名：{esc(former_display(f))}</span>' for f in b["former"])
+            chips = "".join(f'<span class="chip">{esc(former_chip(f))}</span>' for f in b["former"])
             former_html = f'<div class="chips">{chips}</div>'
         total = len(mine)
         win_rate = f"{win / total * 100:.0f}%" if total else "—"
@@ -748,7 +757,8 @@ def build_tournaments(tournaments, by_date, program_dates):
             coeff = 63.0 / (_text_units(t["title"]) * 1.04)
             title_style = (f"font-size:max(8.5px,min(12.5px,{coeff:.3f}vw))")
             rows.append(
-                f'<tr data-year="{dk[0]}"><td class="prog-date">{esc(jp_date(dk))}</td>'
+                f'<tr data-year="{dk[0]}" data-date="{dk[0] * 10000 + dk[1] * 100 + dk[2]}">'
+                f'<td class="prog-date">{esc(jp_date(dk))}</td>'
                 f'<td class="prog-title" style="{title_style}">{title_html}</td>'
                 f'<td class="prog-result">{result_html}</td></tr>')
     # 年ごとのカテゴリ（ゆぴ指定 2026-12-12）：年タブで絞り込める。
@@ -769,6 +779,11 @@ def build_tournaments(tournaments, by_date, program_dates):
 <nav class="year-filter" aria-label="年で絞り込む">
 {chr(10).join(year_tabs)}
 </nav>
+<div class="sort-filter" role="group" aria-label="並び順">
+<span class="sort-filter-label">並び順</span>
+<button type="button" class="year-tab sort-tab active" data-sort-order="desc" aria-pressed="true">降順（新しい順）</button>
+<button type="button" class="year-tab sort-tab" data-sort-order="asc" aria-pressed="false">昇順（古い順）</button>
+</div>
 <div class="table-wrap"><table class="program-list-table" id="program-list">
 <thead><tr><th class="prog-date">日付</th><th>大会名(プログラム)</th><th class="prog-result">結果</th></tr></thead>
 <tbody>
@@ -778,7 +793,6 @@ def build_tournaments(tournaments, by_date, program_dates):
 <script>
 (function () {{
   var tabs = document.querySelectorAll("[data-year-filter]");
-  var rows = document.querySelectorAll("#program-list tbody tr");
   tabs.forEach(function (tab) {{
     tab.addEventListener("click", function () {{
       var year = tab.getAttribute("data-year-filter");
@@ -787,6 +801,7 @@ def build_tournaments(tournaments, by_date, program_dates):
         t.classList.toggle("active", on);
         t.setAttribute("aria-pressed", on ? "true" : "false");
       }});
+      var rows = document.querySelectorAll("#program-list tbody tr");
       var sep = null, sepHasVisible = false;
       function flushSep() {{
         if (sep) sep.style.display = sepHasVisible ? "" : "none";
@@ -802,6 +817,46 @@ def build_tournaments(tournaments, by_date, program_dates):
         if (show) sepHasVisible = true;
       }});
       flushSep();
+    }});
+  }});
+  // 昇順／降順の切替（ゆぴ指定 2026-12-12）：場所グループごと並び替える
+  var tbody = document.querySelector("#program-list tbody");
+  var sortTabs = document.querySelectorAll("[data-sort-order]");
+  sortTabs.forEach(function (tab) {{
+    tab.addEventListener("click", function () {{
+      var asc = tab.getAttribute("data-sort-order") === "asc";
+      sortTabs.forEach(function (t) {{
+        var on = t === tab;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      }});
+      var groups = [], cur = null;
+      Array.prototype.forEach.call(tbody.rows, function (row) {{
+        if (row.classList.contains("basho-sep")) {{
+          cur = {{ sep: row, items: [] }};
+          groups.push(cur);
+        }} else if (cur) {{
+          cur.items.push(row);
+        }}
+      }});
+      function keyOf(g) {{
+        var ds = g.items.map(function (r) {{
+          return parseInt(r.getAttribute("data-date"), 10) || 0;
+        }});
+        return asc ? Math.min.apply(null, ds) : Math.max.apply(null, ds);
+      }}
+      groups.sort(function (a, b) {{
+        return asc ? keyOf(a) - keyOf(b) : keyOf(b) - keyOf(a);
+      }});
+      groups.forEach(function (g) {{
+        g.items.sort(function (a, b) {{
+          var da = parseInt(a.getAttribute("data-date"), 10) || 0;
+          var db = parseInt(b.getAttribute("data-date"), 10) || 0;
+          return asc ? da - db : db - da;
+        }});
+        tbody.appendChild(g.sep);
+        g.items.forEach(function (r) {{ tbody.appendChild(r); }});
+      }});
     }});
   }});
 }})();
@@ -1747,7 +1802,7 @@ def build_rekidai(program_dates=()):
                 trs.append(
                     f'<tr><td class="rekidai-no">{esc(no)}</td>'
                     f'<td class="rekidai-champ">{esc(champ)}</td>'
-                    f'<td>{esc(opp)}</td><td class="rekidai-time">{esc(time_)}</td>'
+                    f'<td class="rekidai-opp">{esc(opp)}</td><td class="rekidai-time">{esc(time_)}</td>'
                     f'<td class="rekidai-date">{date_html}</td>'
                     f'<td class="rekidai-place">{esc(place)}</td>'
                     f'<td class="rekidai-note">{esc(note)}</td></tr>')

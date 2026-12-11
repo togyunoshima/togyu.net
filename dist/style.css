@@ -1476,3 +1476,132 @@ html[data-theme="light"] .year-tab:hover {
 html[data-theme="light"] .year-tab.active {
   background: #d9261c; border-color: #d9261c; color: #fff;
 }
+
+/* ---------- 2026-12-12 追加要望（css17） ---------- */
+/* 1) モード切替アイコンはドラッグで移動できる（位置は保存）。
+   タップ＝切替、ドラッグ＝移動。 */
+.theme-fab {
+  touch-action: none; cursor: grab;
+  -webkit-user-select: none; user-select: none;
+  -webkit-touch-callout: none;
+}
+.theme-fab.theme-fab-dragging {
+  cursor: grabbing; opacity: .92;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .55);
+}
+
+/* 2) 項目（メニュータイル）は偏りのない均等配置に。
+   右上アイコン分の右余白（左に寄って見えた）をやめ、全タイル同幅。 */
+.menu-tiles { width: 100%; }
+.menu-tiles a { flex: 1 1 0; min-width: 0; }
+.page-menu {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding-right: 0;
+}
+@media (max-width: 600px) {
+  .page-menu, body.tournament-page .page-menu { padding-right: 0; }
+}
+.rekidai-tabs a { flex: 1 1 0; }
+
+/* 3) 対戦表一覧：昇順／降順の切替（年タブの近く） */
+.sort-filter {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 8px; padding: 0 0 12px;
+}
+.sort-filter-label { font-size: 13px; font-weight: 800; color: #ffb3ab; }
+html[data-theme="light"] .sort-filter-label { color: #c0392b; }
+
+/* 5) ヒーローの大会名と日時は、モード関係なくナイトの時の白で */
+.hero .hero-title, .hero .hero-when,
+html[data-theme="light"] .hero .hero-title,
+html[data-theme="light"] .hero .hero-when {
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+}
+.hero .hero-title a,
+html[data-theme="light"] .hero .hero-title a { color: #fff; }
+
+/* 6) 場所表（○年○月場所）にも透かしを入れる：
+   対戦表と同じ写真＋半透明の地で馴染ませる */
+.basho-table {
+  background:
+    linear-gradient(rgba(30, 27, 23, .82), rgba(30, 27, 23, .78)),
+    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+      center / cover no-repeat;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+}
+.basho-table td { background: transparent; }
+html[data-theme="light"] .basho-table {
+  background:
+    linear-gradient(rgba(250, 244, 233, .80), rgba(241, 231, 214, .74)),
+    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+      center / cover no-repeat;
+}
+html[data-theme="light"] .basho-table td { background: transparent; }
+
+/* 7) ライト（通常）モードの対戦表は透かしをもう少し強く。
+   文字は濃いままなので見やすさは保つ。 */
+html[data-theme="light"] .program-table {
+  background:
+    linear-gradient(rgba(250, 244, 233, .78), rgba(241, 231, 214, .70)),
+    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+      center / cover no-repeat;
+}
+
+/* 8) 戦歴ページの牛名・勝率まわりはモード関係なくナイトの白のまま */
+.bull-hero .bull-hero-name, .bull-hero .bull-hero-rec,
+html[data-theme="light"] .bull-hero .bull-hero-name,
+html[data-theme="light"] .bull-hero .bull-hero-rec {
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, .65);
+}
+.bull-hero .bull-hero-rec b,
+html[data-theme="light"] .bull-hero .bull-hero-rec b { color: #ff8a7a; }
+html[data-theme="light"] .bull-hero .chip {
+  background: rgba(20, 18, 16, .65); color: #f5f1e8; border-color: #3a352c;
+}
+
+/* 9) 戦歴の表は小さくなっていいから全部改行しない */
+.senreki-table {
+  table-layout: auto; width: 100%;
+  font-size: clamp(7px, 1.9vw, 13px); line-height: 1.45;
+  letter-spacing: -.02em;
+}
+.senreki-table th, .senreki-table td {
+  white-space: nowrap; overflow-wrap: normal; word-break: normal;
+  padding: 5px 2px;
+}
+.senreki-table th:nth-child(1), .senreki-table td:nth-child(1),
+.senreki-table th:nth-child(2), .senreki-table td:nth-child(2),
+.senreki-table th:nth-child(3), .senreki-table td:nth-child(3),
+.senreki-table th:nth-child(4), .senreki-table td:nth-child(4),
+.senreki-table th:nth-child(5), .senreki-table td:nth-child(5) { width: auto; }
+
+/* 10) 下のログインは赤をやめる（選択中ページの赤と紛らわしいため）。
+    ログインは青、選択中は赤のまま。 */
+.footer-nav a.footer-login,
+html[data-theme="light"] .footer-nav a.footer-login {
+  background: #2e5a88; border-color: #2e5a88; color: #fff;
+}
+.footer-nav a.footer-login:hover,
+html[data-theme="light"] .footer-nav a.footer-login:hover {
+  background: #23476d; border-color: #23476d; color: #fff;
+}
+.footer-nav a.footer-login.active,
+html[data-theme="light"] .footer-nav a.footer-login.active {
+  background: #2e5a88; border-color: #8ec9ff; color: #fff;
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .55);
+}
+
+/* 11) 歴代王者：対戦相手はチャンピオン名と同じ大きさに。
+    日付・場所は改行なし、スワイプ前で場所＋備考の一部が見える幅。 */
+.rekidai-table { min-width: 470px; }
+.rekidai-table .rekidai-champ,
+.rekidai-table .rekidai-opp {
+  font-size: 1em; line-height: 1.4;
+  max-width: 80px;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.rekidai-table .rekidai-date,
+.rekidai-table .rekidai-place { white-space: nowrap; }
+.rekidai-table .rekidai-note { min-width: 100px; }
