@@ -163,7 +163,7 @@ NAV = [
 # ヘッダーは写真なしでナビ＋ログインだけ（ゆぴ指定）。透かし背景は style.css 側
 
 
-def page(title, body, depth=0, active="", breadcrumb=None):
+def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
     prefix = "../" * depth
     nav = "\n    ".join(
         f'<a href="{prefix}{href}"'
@@ -181,11 +181,11 @@ def page(title, body, depth=0, active="", breadcrumb=None):
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css2">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css3">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
-<body>
+<body{(" class=\"" + body_class + "\"") if body_class else ""}>
 <header>
   <nav class="global-nav">
     {nav}
@@ -417,10 +417,45 @@ def basho_table_html(date_key, tournaments, programs_by_date, by_date, depth=1):
 </table></div>"""
 
 
+def tournament_screen_vars(title, meta_lines, rows, notes_count=0):
+    """1画面表示用：対戦表の行数と、表以外（ナビ・タイトル・日時等）の
+    高さ見積もり(px)をCSS変数で渡す。見積もりは実際より少し大きめに取り、
+    文字サイズの上限（--row-budget比例）が安全側になるようにする。
+    場所表・戻るリンク・フッターは1画面の対象外（表の下に残す）。"""
+    title_lines = max(1, -(-len(title or "") // 20))
+    meta_chars = sum(len(x or "") for x in meta_lines)
+    meta_lines_est = max(1, -(-meta_chars // 32)) if meta_chars else 0
+    reserve = (34 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
+               + 26 + notes_count * 22 + 34)
+    return (f'style="--match-rows:{max(rows, 1)};'
+            f'--screen-reserve:{reserve}px"')
+
+
+def time_line_html(time_text, east_win, west_win, col_vw, max_px=13.5,
+                   wrap_units=5.5):
+    """対戦タイムの行：○はタイムの隣（東勝ち=左、西勝ち=右）に置く。
+    左右に同じ幅の○用スロットを常時確保するので、○の有無・左右で
+    タイムは常に真ん中固定（ずれない）。"""
+    if not time_text and not (east_win or west_win):
+        return ""
+    units = _text_units(time_text) if time_text else 5.0
+    wrap = " wrap-ok" if units > wrap_units else ""
+    # ○スロット2つ分（各1.15em）を幅予算に含める
+    style = _vw_font_style(min(units, wrap_units) + 2.3, col_vw, max_px,
+                           height_frac=0.19)
+    left = '<span class="win-mark">○</span>' if east_win else ""
+    right = '<span class="win-mark">○</span>' if west_win else ""
+    text = esc(time_text) if time_text else "&nbsp;"
+    return (f'<span class="time-line" style="{style}">'
+            f'<span class="win-slot">{left}</span>'
+            f'<span class="match-time{wrap}">{text}</span>'
+            f'<span class="win-slot">{right}</span></span>')
+
+
 def build_result_pages(matches, tournaments, programs_by_date):
     """結果個別ページを <YYYYMMDD>result/index.html に生成する（現行サイトと同じURL・構成）。
     プログラムデータがある大会はB案の対戦表形式（東方｜番付｜西方の3列、地区は牛名の上に小さく、
-    番付の下に対戦タイム）で、勝ち牛に○を付ける。
+    番付の下に対戦タイム、その隣に勝ち○を付ける。
     無い大会は戦歴データから再構成した対戦表を出す。"""
     by_date = defaultdict(list)
     for m in matches:
@@ -467,25 +502,24 @@ def build_result_pages(matches, tournaments, programs_by_date):
                         if len(cands) == 1:
                             m = cands[0]
                 east_win = west_win = False
-                time_html = ""
+                time_text = ""
                 if m:
                     east_is_a = (east["bull_id"] and east["bull_id"] == m["a_id"]) or \
                         _norm_name(east["name"]) == _norm_name(m["a_name"])
                     if m["winner"] in ("A", "B"):
                         east_win = (m["winner"] == "A") == bool(east_is_a)
                         west_win = not east_win
-                    if m["time"]:
-                        t_units = _text_units(m["time"])
-                        t_wrap = " wrap-ok" if t_units > 5.5 else ""
-                        style = _vw_font_style(
-                            min(t_units, 5.5), COL_VW_BANZUKE_RESULT, 13.5)
-                        time_html = f'<span class="match-time{t_wrap}" style="{style}">{esc(m["time"])}</span>'
+                    time_text = m["time"] or ""
+                time_html = time_line_html(
+                    time_text, east_win, west_win, COL_VW_BANZUKE_RESULT)
                 trs.append(
-                    f'<tr>{side_td(east, east_win, COL_VW_RESULT_SIDE)}'
-                    f'<td class="banzuke">{banzuke_html(pm["banzuke"], COL_VW_BANZUKE_RESULT)}{time_html}</td>'
-                    f'{side_td(west, west_win, COL_VW_RESULT_SIDE)}</tr>')
+                    f'<tr>{side_td(east, col_vw=COL_VW_RESULT_SIDE)}'
+                    f'<td class="banzuke">{banzuke_html(pm["banzuke"], COL_VW_BANZUKE_RESULT, has_time=bool(time_html))}{time_html}</td>'
+                    f'{side_td(west, col_vw=COL_VW_RESULT_SIDE)}</tr>')
+            screen_vars = tournament_screen_vars(
+                title, prog["meta"], len(trs), len(prog["notes"]))
             table_html = f"""
-<div class="table-wrap"><table class="program-table result-program-table">
+<div class="table-wrap tournament-table-wrap" {screen_vars}><table class="program-table result-program-table">
 <thead><tr><th class="th-east">東方</th><th class="th-banzuke">番付</th><th class="th-west">西方</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
@@ -506,30 +540,29 @@ def build_result_pages(matches, tournaments, programs_by_date):
             for place, ms in sorted(by_place.items(), key=lambda kv: -len(kv[1])):
                 trs = []
                 for m in ms:
-                    a_mark = '<span class="win-mark-inline">○</span>' if m["winner"] == "A" else ""
-                    b_mark = '<span class="win-mark-inline">○</span>' if m["winner"] == "B" else ""
-                    a_cls = "side-cell winner-cell" if m["winner"] == "A" else "side-cell"
-                    b_cls = "side-cell winner-cell" if m["winner"] == "B" else "side-cell"
                     draw = "（引き分け）" if m["winner"] == "引き分け" else ""
                     a_style = _vw_font_style(
-                        _text_units(m["a_name"]), COL_VW_FALLBACK_SIDE, 20)
+                        _text_units(m["a_name"]), COL_VW_FALLBACK_SIDE, 20,
+                        height_frac=0.38)
                     b_style = _vw_font_style(
-                        _text_units(m["b_name"]), COL_VW_FALLBACK_SIDE, 20)
+                        _text_units(m["b_name"]), COL_VW_FALLBACK_SIDE, 20,
+                        height_frac=0.38)
                     time_text = f'{m["time"]}{draw}'
-                    t_units = _text_units(time_text)
-                    t_wrap = " wrap-ok" if t_units > 8 else ""
-                    t_style = _vw_font_style(
-                        min(t_units, 8), COL_VW_FALLBACK_TIME, 14)
+                    time_html = time_line_html(
+                        time_text, m["winner"] == "A", m["winner"] == "B",
+                        COL_VW_FALLBACK_TIME, max_px=14, wrap_units=8)
                     trs.append(
-                        f'<tr><td class="{a_cls}">{a_mark}'
+                        f'<tr><td class="side-cell">'
                         f'<span class="bull-name" style="{a_style}">{esc(m["a_name"])}</span></td>'
-                        f'<td class="banzuke"><span class="fallback-time{t_wrap}" style="{t_style}">{esc(time_text)}</span></td>'
-                        f'<td class="{b_cls}">{b_mark}'
+                        f'<td class="banzuke">{time_html}</td>'
+                        f'<td class="side-cell">'
                         f'<span class="bull-name" style="{b_style}">{esc(m["b_name"])}</span></td></tr>')
                 heading = f"<h2>{esc(place)}</h2>" if len(by_place) > 1 and place else ""
+                screen_vars = tournament_screen_vars(
+                    title, meta_lines, len(trs))
                 sections.append(f"""
 {heading}
-<div class="table-wrap"><table class="program-table result-fallback-table">
+<div class="table-wrap tournament-table-wrap" {screen_vars}><table class="program-table result-fallback-table">
 <thead><tr><th class="th-east">東方</th><th class="th-banzuke">対戦タイム</th><th class="th-west">西方</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
@@ -550,7 +583,8 @@ def build_result_pages(matches, tournaments, programs_by_date):
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(
             page(title, body, depth=1, active="tournaments",
-                 breadcrumb=tournament_breadcrumb(date_key, title)), encoding="utf-8")
+                 breadcrumb=tournament_breadcrumb(date_key, title),
+                 body_class="tournament-page"), encoding="utf-8")
     return by_date
 
 
@@ -943,21 +977,27 @@ def _text_units(text):
 # B案（2026-12-11 ゆぴ選択）：地区列をなくし地区は牛名の上に小さく統合、
 # 東／番付／西の3列（38%｜24%｜38%）にして横幅に余裕を持たせる
 COL_VW_PROGRAM_SIDE = 35.8    # プログラム東・西（38%列）
-COL_VW_RESULT_SIDE = 35.8     # 結果東・西（38%列、○はセル内）
+COL_VW_RESULT_SIDE = 35.8     # 結果東・西（38%列）
 COL_VW_BANZUKE_PROGRAM = 22.2  # プログラム番付（24%列）
 COL_VW_BANZUKE_RESULT = 22.2   # 結果番付・対戦タイム（24%列）
 COL_VW_FALLBACK_SIDE = 35.8   # 結果フォールバック東・西（38%列）
 COL_VW_FALLBACK_TIME = 22.2   # 結果フォールバック対戦タイム（24%列）
 
 
-def _vw_font_style(units, col_vw, max_px):
+def _vw_font_style(units, col_vw, max_px, height_frac=None):
     """画面幅に比例する決定的なフォントサイズ指定を返す。
 
     font-size:min(上限px, ○○vw) として、文字数（units）から
     列幅（col_vw）内に必ず収まるサイズをCSSだけで決める。
     JSの実測には頼らない（実機で効かず文字が切れたため。2026-12-11）。
-    安全係数1.04で字幅の見積もり誤差を吸収する。"""
+    安全係数1.04で字幅の見積もり誤差を吸収する。
+    height_frac を渡すと、1画面表示用に「1行分の高さ予算
+    （--row-budget）の○倍」も上限に加える（スマホのtournament-page
+    でのみ --row-budget が定義され、PCでは効かない）。"""
     coeff = col_vw / (max(units, 1.0) * 1.04)
+    if height_frac:
+        return (f"font-size:min({max_px:g}px,{coeff:.3f}vw,"
+                f"calc(var(--row-budget,999px)*{height_frac:g}))")
     return f"font-size:min({max_px:g}px,{coeff:.3f}vw)"
 
 
@@ -972,12 +1012,6 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE):
     """B案の並び：地区（小）／前付け表記（小）／牛名（大・太字）／戦績・牛主（小）、中央揃え。"""
     lines = []
     district = (cell.get("district") or "").strip()
-    if district:
-        d_units = _text_units(district)
-        d_wrap = " wrap-ok" if d_units > 8 else ""
-        d_style = _vw_font_style(min(d_units, 8), col_vw, 11)
-        lines.append(
-            f'<span class="district-inline{d_wrap}" style="{d_style}">{esc(district)}</span>')
     name = cell["name"]
     prefix = cell["prefix"]
     # チャンピオン／チャレンジャーが牛名側に残っている場合は前付け行へ回す
@@ -1000,18 +1034,28 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE):
     if _READING_RE.search(cell["head"]) and \
             _norm_name(cell["head"]) == _norm_name((prefix + " " + name).strip()):
         name = cell["head"][len(prefix):].strip() if prefix and cell["head"].startswith(prefix) else cell["head"]
-    if prefix:
-        # 前付けは小さい文字で1行。極端に長い場合だけ折り返しを許す
-        units = _text_units(prefix)
+    if district or prefix:
+        # 地区と前付けは同じ小さい1行に並べる（1画面表示のため行数を節約）。
+        # 極端に長い場合だけ折り返しを許す
+        top_plain = " ".join(x for x in (district, prefix) if x)
+        units = _text_units(top_plain)
         wrap = " wrap-ok" if units > 14 else ""
-        style = _vw_font_style(min(units, 14), col_vw, 11.5)
+        style = _vw_font_style(min(units, 14), col_vw, 11.5,
+                               height_frac=0.16)
+        inner = ""
+        if district:
+            inner += f'<span class="district-inline">{esc(district)}</span>'
+        if district and prefix:
+            inner += " "
+        if prefix:
+            inner += f'<span class="prefix">{_color_prefix(prefix)}</span>'
         lines.append(
-            f'<span class="prefix{wrap}" style="{style}">{_color_prefix(prefix)}</span>')
+            f'<span class="cell-top{wrap}" style="{style}">{inner}</span>')
     if name:
         # 牛名自体にはリンクを貼らない（現行サイト通り）。
         # 牛名は一番目立たせ（大きく太く）、長さと画面幅から決定的に
         # サイズを決めて必ず1行で枠内に収める
-        style = _vw_font_style(_text_units(name), col_vw, 20)
+        style = _vw_font_style(_text_units(name), col_vw, 20, height_frac=0.31)
         lines.append(
             f'<span class="bull-name" style="{style}">{esc(name)}</span>')
     # 戦績・牛主の行：戦績／デビュー・祝／元名／注記／牛主をそれぞれ
@@ -1055,26 +1099,24 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE):
     if chunks:
         total_units = sum(_text_units(p) for _, p in chunks)
         longest_units = max(_text_units(p) for _, p in chunks)
-        # 375px幅で8.2px以上を保って1行に収まる長さなら、少し縮めて1行に。
-        # それより長い行は無理に小さくせず、境目で改行する前提で
-        # 一番長い単位が収まるサイズにする（上限10.6px）
-        one_line_limit = (col_vw * 3.75) / 8.2
+        # 1画面表示のため、375px幅で7px以上を保って1行に収まる長さなら
+        # 少し縮めて1行に。それより長い行は無理に小さくせず、境目で
+        # 改行する前提で一番長い単位が収まるサイズにする（上限11px）
+        one_line_limit = (col_vw * 3.75) / 7.0
         denom = total_units if total_units <= one_line_limit else longest_units
-        style = _vw_font_style(denom, col_vw, 11)
+        style = _vw_font_style(denom, col_vw, 11, height_frac=0.16)
         inner = "".join(
             f'<span class="sub-chunk">{html}</span>' for html, _ in chunks)
         lines.append(f'<span class="cell-sub" style="{style}">{inner}</span>')
     return "".join(lines)
 
 
-def side_td(cell, win=False, col_vw=COL_VW_PROGRAM_SIDE):
-    """東・西セル。勝った方は○をセル上部に大きく出し、薄い赤の下地で強調する。"""
-    mark = '<span class="win-mark-inline">○</span>' if win else ""
-    cls = "side-cell winner-cell" if win else "side-cell"
-    return f'<td class="{cls}">{mark}{render_program_cell(cell, col_vw)}</td>'
+def side_td(cell, col_vw=COL_VW_PROGRAM_SIDE):
+    """東・西セル。勝ち○は番付列の対戦タイムの隣に出す（ゆぴ指定）。"""
+    return f'<td class="side-cell">{render_program_cell(cell, col_vw)}</td>'
 
 
-def banzuke_html(banzuke, col_vw=COL_VW_BANZUKE_PROGRAM):
+def banzuke_html(banzuke, col_vw=COL_VW_BANZUKE_PROGRAM, has_time=False):
     """番付は現行サイトと同じく空白の位置で改行する（全島一／王者決定戦 等）。
     各行が収まるよう長さと画面幅から決定的に文字サイズを決める。
     スペシャルマッチのような長い番付は折り返し可（切れないことが優先）。"""
@@ -1083,7 +1125,12 @@ def banzuke_html(banzuke, col_vw=COL_VW_BANZUKE_PROGRAM):
         return ""
     units = max(_text_units(p) for p in parts)
     wrap = " wrap-ok" if units > 5.2 else ""
-    style = _vw_font_style(min(units, 5.2), col_vw, 16)
+    # 1画面表示：番付の行数と対戦タイムの有無で高さ上限を変える
+    if has_time:
+        frac = {1: 0.28, 2: 0.22}.get(len(parts), 0.15)
+    else:
+        frac = {1: 0.34, 2: 0.27}.get(len(parts), 0.20)
+    style = _vw_font_style(min(units, 5.2), col_vw, 16, height_frac=frac)
     inner = "".join(
         f'<span class="banzuke-part">{esc(p)}</span>' for p in parts)
     return f'<span class="banzuke-text{wrap}" style="{style}">{inner}</span>'
@@ -1132,11 +1179,13 @@ def build_program_pages(programs, by_date, tournaments):
         published = published_by_date.get(date_key, "")
         pub_html = (f'<p class="published">◷ {esc(published.replace("-", "."))}</p>'
                     if published else "")
+        screen_vars = tournament_screen_vars(
+            p["title"], p["meta"], len(trs), len(p["notes"]))
         body = f"""
 <h1>{esc(p['title'])}</h1>
 {pub_html}
 {meta_html}
-<div class="table-wrap"><table class="program-table">
+<div class="table-wrap tournament-table-wrap" {screen_vars}><table class="program-table">
 <thead><tr><th class="th-east">東方</th><th class="th-banzuke">番付</th><th class="th-west">西方</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
@@ -1150,7 +1199,8 @@ def build_program_pages(programs, by_date, tournaments):
         out.mkdir(parents=True, exist_ok=True)
         (out / "index.html").write_text(
             page(p["title"], body, depth=1, active="tournaments",
-                 breadcrumb=tournament_breadcrumb(date_key, p["title"])), encoding="utf-8")
+                 breadcrumb=tournament_breadcrumb(date_key, p["title"]),
+                 body_class="tournament-page"), encoding="utf-8")
     return generated
 
 

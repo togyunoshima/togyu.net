@@ -260,8 +260,9 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 /* ---------- プログラム・結果（対戦表）B案（2026-12-11 ゆぴ選択） ----------
    東方(赤地白文字)｜番付(黒地白文字)｜西方(白地黒文字) の3列。
    地区列はなくし、地区は牛名の上に小さく表示する。
-   セル中央揃え。地区(小)／前付け(小)／牛名(大・太字)／戦績・牛主(小)。
-   結果は勝った方のセル上部に○、薄い赤の下地で強調。番付の下に対戦タイム。 */
+   セル中央揃え。地区＋前付け(小・同じ1行)／牛名(大・太字)／戦績・牛主(小)。
+   結果の○は番付列の対戦タイムの隣（東勝ち=左、西勝ち=右）。
+   タイムは左右に同じ幅の○スロットを常時確保し、常に真ん中固定。 */
 .program-meta {
   margin: 0;
   font-size: .98rem;
@@ -286,21 +287,31 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table th.th-east { background: var(--red); color: #fff; }
 .program-table th.th-west { background: #fff; color: #000; }
 .program-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, .035); }
-.program-table .district-inline {
+.program-table .cell-top {
   display: block;
-  font-size: 11px; /* 実際は生成時のインライン指定 min(上限px, ○○vw) */
+  font-size: 11.5px; /* 実際は生成時のインライン指定 min(上限px, ○○vw, 高さ上限) */
   white-space: nowrap;
+  line-height: 1.35;
+}
+.program-table .district-inline {
   color: var(--muted);
   letter-spacing: .15em;
-  line-height: 1.4;
 }
-.program-table td.winner-cell { background: rgba(230, 0, 51, .06); }
-.program-table .win-mark-inline {
-  display: block;
+/* 対戦タイムの行：[○スロット][タイム][○スロット] の3分割。
+   左右スロットは同じ幅を常時確保するので、○が左でも右でも無くても
+   タイムは常に真ん中に来る（ゆぴ指定：真ん中統一） */
+.program-table .time-line {
+  display: grid;
+  grid-template-columns: 1.15em 1fr 1.15em;
+  align-items: center;
+  margin-top: 3px;
+  font-size: 13.5px; /* 実際は生成時のインライン指定 */
+  line-height: 1.35;
+}
+.program-table .win-slot { text-align: center; }
+.program-table .win-mark {
   color: var(--red);
-  font-size: 20px;
   font-weight: 800;
-  line-height: 1.15;
 }
 .program-table td.banzuke { font-weight: 700; line-height: 1.45; }
 .program-table .banzuke-text {
@@ -314,21 +325,17 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.program-table .district-inline.wrap-ok,
-.program-table .prefix.wrap-ok,
-.program-table .match-time.wrap-ok,
-.program-table .fallback-time.wrap-ok {
+.program-table .cell-top.wrap-ok,
+.program-table .match-time.wrap-ok {
   white-space: normal;
   overflow-wrap: anywhere;
 }
 .program-table .match-time {
-  display: block;
   white-space: nowrap;
   font-weight: 400;
-  font-size: 13.5px; /* 実際は生成時のインライン指定 */
   color: var(--link);
   text-decoration: underline;
-  margin-top: 3px;
+  text-align: center;
 }
 .program-table tfoot .notes-row td {
   text-align: center;
@@ -337,12 +344,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   padding: 12px 6px;
 }
 /* セル内の3行 */
-.program-table .prefix {
-  display: block;
-  white-space: nowrap;
-  font-size: 11.5px; /* 実際は生成時のインライン指定 */
-  line-height: 1.4;
-}
+.program-table .prefix { white-space: nowrap; }
 .program-table .bull-name {
   display: block;
   font-size: 20px; /* 実際は生成時のインライン指定 min(20px, ○○vw) */
@@ -367,7 +369,6 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   display: inline-block;
   white-space: nowrap;
 }
-.program-table .fallback-time { display: block; white-space: nowrap; }
 .program-table .record-link { color: var(--link); text-decoration: underline; }
 .program-table .champion { color: var(--red); font-weight: 700; font-style: italic; }
 .program-table .challenger { color: #1e88c7; font-weight: 700; font-style: italic; }
@@ -376,6 +377,64 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table th:nth-child(1), .program-table td:nth-child(1) { width: 38%; }
 .program-table th:nth-child(2), .program-table td:nth-child(2) { width: 24%; }
 .program-table th:nth-child(3), .program-table td:nth-child(3) { width: 38%; }
+
+/* ---------- 1画面表示（スマホのプログラム・結果ページ、ゆぴ指定） ----------
+   上下左右スクロールなしで、ナビ＋タイトル＋日時等＋対戦表全体が
+   スマホ1画面（100dvh）に収まるようにする。少し全体小さくなってよい。
+   場所表・戻るリンク・フッターは表の下に残す（1画面の対象外）。
+   文字サイズは生成時に min(上限px, ○○vw, --row-budget×係数) で決め、
+   --row-budget = (100dvh - 表以外の高さ見積もり) ÷ 試合数。
+   試合数が少ない大会では上限pxが効いて無駄に小さくならない。 */
+@media (max-width: 600px) {
+  body.tournament-page .breadcrumb { display: none; }
+  body.tournament-page main { padding-top: 8px; }
+  body.tournament-page h1 {
+    font-size: clamp(14px, 4.3vw, 17px);
+    line-height: 1.35;
+    margin: 0;
+    padding-bottom: 3px;
+  }
+  body.tournament-page .published {
+    font-size: 10px;
+    line-height: 1.3;
+    margin: 1px 0 2px;
+  }
+  /* 日時・場所・主催・入場料は横に並べて折り返す（行数を節約） */
+  body.tournament-page .program-meta {
+    display: inline;
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  body.tournament-page .program-meta::after { content: "　"; }
+  body.tournament-page .tournament-table-wrap {
+    --row-budget: calc((100dvh - var(--screen-reserve, 190px))
+                       / var(--match-rows, 10));
+    margin: 6px 0 10px;
+  }
+  body.tournament-page .program-table th,
+  body.tournament-page .program-table td { padding: 2px 1px; }
+  body.tournament-page .program-table thead th {
+    font-size: 12.5px;
+    padding: 3px 1px;
+    line-height: 1.35;
+  }
+  body.tournament-page .program-table tfoot .notes-row td {
+    font-size: 11.5px;
+    padding: 4px 4px;
+    line-height: 1.4;
+  }
+  body.tournament-page .program-table .cell-top { line-height: 1.25; }
+  body.tournament-page .program-table .bull-name { line-height: 1.25; }
+  body.tournament-page .program-table .cell-sub {
+    line-height: 1.3;
+    margin-top: 0;
+  }
+  body.tournament-page .program-table td.banzuke { line-height: 1.3; }
+  body.tournament-page .program-table .time-line {
+    margin-top: 1px;
+    line-height: 1.25;
+  }
+}
 
 /* 場所表（○年○月場所：同じ場所のプログラム／結果リンク、現行サイトと同じ） */
 .basho-wrap { display: flex; justify-content: center; }
