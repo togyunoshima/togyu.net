@@ -260,8 +260,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 /* ---------- プログラム・結果（対戦表）B案（2026-12-11 ゆぴ選択） ----------
    東方(赤地白文字)｜番付(黒地白文字)｜西方(白地黒文字) の3列。
    地区列はなくし、地区は牛名の上に小さく表示する。
-   セル中央揃え。地区＋前付け(小・同じ1行、地区は両端・前付けは中央)／
-   牛名(大・太字)／戦績・牛主(小)。
+   セル中央揃え。並びは現行サイト通り：地区(小・両端寄せ)／
+   前付け表記(牛名の上の独立行・中央)／牛名(大・太字)／戦績・牛主(小)。
    結果の○は番付列の対戦タイムの隣（東勝ち=左、西勝ち=右）。
    タイムは左右に同じ幅の○スロットを常時確保し、常に真ん中固定。 */
 .program-meta {
@@ -288,25 +288,33 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table th.th-east { background: var(--red); color: #fff; }
 .program-table th.th-west { background: #fff; color: #000; }
 .program-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, .035); }
-/* 地区＋前付けの行：[地区スロット][前付け][地区スロット] の3分割。
-   地区は両端に寄せる（東=左寄せ、西=右寄せ。ゆぴ指定 2026-12-11）。
-   左右スロットは同じ幅なので、前付けは常に真ん中固定でずれない */
-.program-table .cell-top {
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  align-items: baseline;
-  font-size: 11.5px; /* 実際は生成時のインライン指定 min(上限px, ○○vw, 高さ上限) */
+/* 地区の行：両端に寄せる（東=左寄せ、西=右寄せ。ゆぴ指定 2026-12-11）。
+   前付けとは同じ行に混ぜない（並びは現行サイト通り） */
+.program-table .cell-district {
+  display: block;
+  font-size: 10.5px; /* 実際は生成時のインライン指定 min(上限px, ○○vw, 高さ上限) */
   white-space: nowrap;
-  line-height: 1.35;
+  line-height: 1.25;
+  color: #555;
+  letter-spacing: .08em;
 }
-.program-table .cell-top .district-slot { min-width: 0; }
-.program-table .cell-top-east .district-slot { text-align: left; }
-.program-table .cell-top-west .district-slot { text-align: right; }
-.program-table .cell-top .prefix { text-align: center; }
-.program-table .district-inline {
-  color: var(--muted);
-  letter-spacing: .15em;
+.program-table .cell-district-east { text-align: left; }
+.program-table .cell-district-west { text-align: right; }
+/* 前付け表記の行：現行サイト通り牛名の上の独立行に中央揃え。
+   文字サイズは牛名の約2/3（上限13.5px、チャンピオン／チャレンジャーは14.5px） */
+.program-table .cell-prefix {
+  display: block;
+  font-size: 13.5px; /* 実際は生成時のインライン指定 */
+  white-space: nowrap;
+  line-height: 1.3;
+  text-align: center;
 }
+.program-table .cell-prefix.wrap-ok {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+/* 牛名の中の代目・生年（昭和56年生等）は現行サイト通り少し小さい文字 */
+.program-table .bull-name .name-small { font-size: .72em; font-weight: 700; }
 /* 対戦タイムの行：[○スロット][タイム][○スロット] の3分割。
    左右スロットは同じ幅を常時確保するので、○が左でも右でも無くても
    タイムは常に真ん中に来る（ゆぴ指定：真ん中統一） */
@@ -335,7 +343,6 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.program-table .cell-top.wrap-ok,
 .program-table .match-time.wrap-ok {
   white-space: normal;
   overflow-wrap: anywhere;
@@ -353,8 +360,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   background: rgba(0, 0, 0, .05);
   padding: 12px 6px;
 }
-/* セル内の3行 */
-.program-table .prefix { white-space: nowrap; }
+/* セル内の並び：地区／前付け／牛名／戦績・牛主（現行サイト通り） */
 .program-table .bull-name {
   display: block;
   font-size: 20px; /* 実際は生成時のインライン指定 min(20px, ○○vw) */
@@ -380,6 +386,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   white-space: nowrap;
 }
 .program-table .record-link { color: var(--link); text-decoration: underline; }
+.program-table .sub-chunk .former-name { margin-left: .45em; }
 .program-table .champion { color: var(--red); font-weight: 700; font-style: italic; }
 .program-table .challenger { color: #1e88c7; font-weight: 700; font-style: italic; }
 
@@ -433,7 +440,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
     padding: 4px 4px;
     line-height: 1.4;
   }
-  body.tournament-page .program-table .cell-top { line-height: 1.25; }
+  body.tournament-page .program-table .cell-district { line-height: 1.2; }
+  body.tournament-page .program-table .cell-prefix { line-height: 1.25; }
   body.tournament-page .program-table .bull-name { line-height: 1.25; }
   body.tournament-page .program-table .cell-sub {
     line-height: 1.3;

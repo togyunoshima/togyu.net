@@ -181,7 +181,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css4">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css5">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
@@ -1009,9 +1009,11 @@ def _split_chunks(text):
 
 
 def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
-    """B案の並び：地区（小）／前付け表記（小）／牛名（大・太字）／戦績・牛主（小）。
-    地区は両端に寄せる（東=左寄せ、西=右寄せ。ゆぴ指定 2026-12-11）。
-    前付け表記は今まで通り中央に置く。"""
+    """現行サイト通りの並び（ゆぴ指定 2026-12-11）：
+    地区（小・両端寄せ：東=左、西=右）／前付け表記（牛名の上の独立行・中央）／
+    牛名（大・太字）／戦績・牛主（小）。
+    前付け・牛名・牛主の上下順と文字サイズのバランスは現行サイトに合わせる
+    （牛名20px前後、前付け13px前後、戦績・牛主11px前後が上限の目安）。"""
     lines = []
     district = (cell.get("district") or "").strip()
     name = cell["name"]
@@ -1021,58 +1023,88 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
         if name.startswith(word):
             prefix = (prefix + " " + word).strip()
             name = name[len(word):].strip()
-    # 二代目 力道山 のように代目は牛名と同格で同じ行に置く（現行サイト通り）
+    # 二代目 力道山 のように代目は牛名と同じ行に置く（現行サイト通り。
+    # 代目の部分だけ牛名より少し小さい文字にする）
     if re.fullmatch(r"(初代|二代目|三代目|四代目|五代目)", prefix or ""):
         name = (prefix + " " + name).strip()
         prefix = ""
-    # 三代目七錻会 華 七 のように団体名が牛名側に残る場合は前付け行へ回す
+    # 三代目七錻会 華 七／大勝同志会 RYOMA のように団体名が牛名側に
+    # 残る場合は前付け行へ回す（現行サイトでは団体名が牛名の上の行）
     tokens = name.split(" ")
     if not prefix and len(tokens) >= 2 and \
             re.search(r"(会|同志会|一家)$", tokens[0]) and \
-            len("".join(tokens[1:])) <= 4:
+            len("".join(tokens[1:])) <= 6:
         prefix = tokens[0]
         name = " ".join(tokens[1:])
     # 読み仮名付き表記（小(くゎりき)力）は現行サイト通り読みも表示する
     if _READING_RE.search(cell["head"]) and \
             _norm_name(cell["head"]) == _norm_name((prefix + " " + name).strip()):
         name = cell["head"][len(prefix):].strip() if prefix and cell["head"].startswith(prefix) else cell["head"]
-    if district or prefix:
-        # 地区と前付けは同じ小さい1行に並べる（1画面表示のため行数を節約）。
-        # 地区は両端へ寄せ（東=左、西=右）、前付けは中央固定にするため
-        # [地区スロット][前付け][地区スロット] の3分割にする。
-        # 左右スロットは同じ幅なので前付けは常に真ん中に来る。
-        # その分、地区がスロット（=(列幅-前付け幅)/2）に収まるよう
-        # 文字サイズは「前付け幅+地区幅×2」でも決める。
-        # 地区の字間（letter-spacing .15em）も幅に含める。
-        district_units = _text_units(district) * 1.15 if district else 0
-        prefix_units = _text_units(prefix) if prefix else 0
-        total_units = district_units + prefix_units + \
-            (0.55 if district and prefix else 0)
-        needed_units = max(total_units, prefix_units + district_units * 2)
-        # 極端に長い場合だけ折り返しを許す（切れないことが優先）
-        wrap = " wrap-ok" if needed_units > 14 else ""
-        style = _vw_font_style(min(needed_units, 14), col_vw, 11.5,
-                               height_frac=0.16)
-        district_html = (f'<span class="district-inline">{esc(district)}</span>'
-                         if district else "")
-        prefix_html = (f'<span class="prefix">{_color_prefix(prefix)}</span>'
-                       if prefix else '<span class="prefix"></span>')
-        if side == "west":
-            inner = (f'<span class="district-slot"></span>{prefix_html}'
-                     f'<span class="district-slot">{district_html}</span>')
-        else:
-            inner = (f'<span class="district-slot">{district_html}</span>'
-                     f'{prefix_html}<span class="district-slot"></span>')
+    # 生年表記（昭和56年生／平成16・17年生）は現行サイト通り
+    # 牛名と同じ行に小さい文字で入れる（前付け行には出さない）
+    birth = ""
+    birth_pos = "head"  # head=牛名の前、middle=牛名の途中（栄 昭和56年生 勝）
+    if re.fullmatch(r"(昭和|平成|令和)[0-9０-９・･]+年生", prefix or ""):
+        birth = prefix
+        prefix = ""
+        birth_pos = "middle" if " " in name else "head"
+    else:
+        m = re.match(r"^((?:昭和|平成|令和)[0-9０-９・･]+年生)\s+(.+)$", name)
+        if m:
+            birth, name = m.group(1), m.group(2)
+    if district:
+        # 地区は両端に寄せる（東=左寄せ、西=右寄せ。ゆぴ指定 2026-12-11）。
+        # 前付けとは同じ行に混ぜず、地区だけの小さい行にする
+        style = _vw_font_style(_text_units(district) * 1.08, col_vw, 10.5,
+                               height_frac=0.11)
         lines.append(
-            f'<span class="cell-top cell-top-{side}{wrap}" '
-            f'style="{style}">{inner}</span>')
-    if name:
+            f'<span class="cell-district cell-district-{side}" '
+            f'style="{style}">{esc(district)}</span>')
+    if prefix:
+        # 前付け表記は現行サイト通り牛名の上の独立行に中央揃え。
+        # チャンピオン／チャレンジャーは少し大きく（赤／青・斜体はCSS側）
+        units = _text_units(prefix)
+        wrap = " wrap-ok" if units > 13 else ""
+        max_px = 14.5 if ("チャンピオン" in prefix or
+                          "チャレンジャー" in prefix) else 13.5
+        style = _vw_font_style(min(units, 13), col_vw, max_px,
+                               height_frac=0.17)
+        lines.append(
+            f'<span class="cell-prefix{wrap}" style="{style}">'
+            f'{_color_prefix(prefix)}</span>')
+    if name or birth:
         # 牛名自体にはリンクを貼らない（現行サイト通り）。
         # 牛名は一番目立たせ（大きく太く）、長さと画面幅から決定的に
-        # サイズを決めて必ず1行で枠内に収める
-        style = _vw_font_style(_text_units(name), col_vw, 20, height_frac=0.31)
+        # サイズを決めて必ず1行で枠内に収める。
+        # 代目・生年の部分は現行サイト通り少し小さい文字（0.72em）にする
+        small = lambda t: f'<span class="name-small">{esc(t)}</span>'
+        daime = ""
+        m = re.match(r"^(初代|二代目|三代目|四代目|五代目)\s+(.+)$", name)
+        if m:
+            daime, name = m.group(1), m.group(2)
+        parts = []        # 表示する部品（html）
+        eff_units = 0.0   # 小さい文字を割り引いた実効幅
+        if daime:
+            parts.append(small(daime))
+            eff_units += _text_units(daime) * 0.72 + 0.3
+        if birth and birth_pos == "head":
+            parts.append(small(birth))
+            eff_units += _text_units(birth) * 0.62 + 0.3
+        if birth and birth_pos == "middle" and " " in name:
+            first, rest = name.split(" ", 1)
+            parts.append(esc(first))
+            parts.append(small(birth))
+            parts.append(esc(rest))
+            eff_units += (_text_units(first) + _text_units(rest)
+                          + _text_units(birth) * 0.62 + 0.6)
+        elif name:
+            parts.append(esc(name))
+            eff_units += _text_units(name)
+        style = _vw_font_style(max(eff_units, 1.0), col_vw, 20,
+                               height_frac=0.29)
         lines.append(
-            f'<span class="bull-name" style="{style}">{esc(name)}</span>')
+            f'<span class="bull-name" style="{style}">'
+            f'{" ".join(parts)}</span>')
     # 戦績・牛主の行：戦績／デビュー・祝／元名／注記／牛主をそれぞれ
     # 折り返し単位（inline-block）にする。短ければ1行、長ければ
     # 戦績と牛主の境目で改行し、牛主名の途中では切れない（ゆぴ指定）。
@@ -1119,7 +1151,7 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
         # 改行する前提で一番長い単位が収まるサイズにする（上限11px）
         one_line_limit = (col_vw * 3.75) / 7.0
         denom = total_units if total_units <= one_line_limit else longest_units
-        style = _vw_font_style(denom, col_vw, 11, height_frac=0.16)
+        style = _vw_font_style(denom, col_vw, 11, height_frac=0.15)
         inner = "".join(
             f'<span class="sub-chunk">{html}</span>' for html, _ in chunks)
         lines.append(f'<span class="cell-sub" style="{style}">{inner}</span>')
