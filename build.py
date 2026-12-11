@@ -160,10 +160,7 @@ NAV = [
     ("rekidai", "rekidai.html", "徳之島闘牛歴代王者"),
 ]
 
-# ヘッダー画像・ロゴは現行サイト（ゆぴ自身のサイト）のもの
-HEADER_BG = "https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg"
-HEADER_LOGO = ("https://togyu.net/wp-content/uploads/2024/06/"
-               "%E5%90%8D%E7%A7%B0%E6%9C%AA%E8%A8%AD%E5%AE%9A%E3%81%AE%E3%83%87%E3%82%B6%E3%82%A4%E3%83%B3.png")
+# ヘッダーは写真なしでナビ＋ログインだけ（ゆぴ指定）。透かし背景は style.css 側
 
 
 def page(title, body, depth=0, active="", breadcrumb=None):
@@ -183,18 +180,15 @@ def page(title, body, depth=0, active="", breadcrumb=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-fit1">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-fit2">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
 <body>
 <header>
-  <div class="header-banner">
-    <a class="header-logo" href="{prefix}index.html"><img src="{HEADER_LOGO}" alt="徳之島闘牛サイト"></a>
-    <a id="nav-login" class="header-login" href="{prefix}login.html">ログイン</a>
-  </div>
   <nav class="global-nav">
     {nav}
+    <a id="nav-login" class="header-login" href="{prefix}login.html">ログイン</a>
   </nav>
 </header>
 <main>
@@ -203,7 +197,7 @@ def page(title, body, depth=0, active="", breadcrumb=None):
 </main>
 <footer><p>徳之島闘牛サイト</p></footer>
 <script src="{prefix}assets/auth-nav.js"></script>
-<script src="{prefix}assets/fit-table.js?v=20261211-fit1"></script>
+<script src="{prefix}assets/fit-table.js?v=20261211-fit2"></script>
 </body>
 </html>
 """
@@ -481,7 +475,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
                         east_win = (m["winner"] == "A") == bool(east_is_a)
                         west_win = not east_win
                     if m["time"]:
-                        time_html = f'<span class="match-time fit-line" data-fit-min="8">{esc(m["time"])}</span>'
+                        time_html = f'<span class="match-time fit-line" data-fit-min="7">{esc(m["time"])}</span>'
                 trs.append(
                     f'<tr>{district_cell(east["district"])}'
                     f'<td class="side-cell">{render_program_cell(east, width_px=110)}</td>'
@@ -518,7 +512,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
                     trs.append(
                         f'<tr><td class="side-cell">{a_mark}'
                         f'<span class="bull-name fit-line" data-fit-min="9" style="--bull-name-size:{_name_font_px(m["a_name"], 132, max_px=19.0, min_px=11.5)}px">{esc(m["a_name"])}</span></td>'
-                        f'<td class="banzuke"><span class="fallback-time fit-line" data-fit-min="8">{esc(m["time"])}{draw}</span></td>'
+                        f'<td class="banzuke"><span class="fallback-time fit-line" data-fit-min="7">{esc(m["time"])}{draw}</span></td>'
                         f'<td class="side-cell">{b_mark}'
                         f'<span class="bull-name fit-line" data-fit-min="9" style="--bull-name-size:{_name_font_px(m["b_name"], 132, max_px=19.0, min_px=11.5)}px">{esc(m["b_name"])}</span></td></tr>')
                 heading = f"<h2>{esc(place)}</h2>" if len(by_place) > 1 and place else ""
@@ -954,7 +948,7 @@ def render_program_cell(cell, width_px=121):
             _norm_name(cell["head"]) == _norm_name((prefix + " " + name).strip()):
         name = cell["head"][len(prefix):].strip() if prefix and cell["head"].startswith(prefix) else cell["head"]
     if prefix:
-        lines.append(f'<span class="prefix fit-line" data-fit-min="8">{_color_prefix(prefix)}</span>')
+        lines.append(f'<span class="prefix fit-line" data-fit-min="7">{_color_prefix(prefix)}</span>')
     if name:
         # 牛名自体にはリンクを貼らない（現行サイト通り）
         size = _name_font_px(name, width_px, max_px=19.0, min_px=11.5)
@@ -993,24 +987,24 @@ def render_program_cell(cell, width_px=121):
         sub_plain.append(cell["owner"])
         sub.append(f'<span class="owner">{esc(cell["owner"])}</span>')
     if sub:
-        # 戦績・牛主の行の初期サイズ（見積もり）。実際の1行化は
-        # assets/fit-table.js がセルの実幅を実測して行い、8px未満まで
-        # 小さくしないと収まらない行だけ2行折り返しを許容する。
-        # ここはJSが効かない環境向けに安全側（小さめ）に見積もる。
+        # 戦績・牛主の行：短ければ1行、長ければ無理に小さくせず
+        # 戦績と牛主の境目で改行する（ゆぴ指定）。
+        # 実際の判定は assets/fit-table.js がセルの実幅を実測して行い、
+        # 8px未満まで小さくしないと1行に収まらない行は牛主の前で改行する。
+        # ここではJSが効かない環境向けに見積もりで同じ判定を先に付ける。
         plain = "".join(sub_plain)
         needed_px = (width_px * 0.94) / (_text_units(plain) * 0.92)
-        sub_size = round(max(8.0, min(10.6, needed_px)), 1)
-        nowrap = " nowrap" if needed_px >= 8.0 else ""
+        break_owner = " break-owner" if (cell["owner"] and needed_px < 8.51) else ""
         lines.append(
-            f'<span class="cell-sub fit-line{nowrap}" data-fit-min="8" '
-            f'style="--cell-sub-size:{sub_size}px">' + "".join(sub) + "</span>")
+            f'<span class="cell-sub fit-line nowrap{break_owner}" data-fit-min="8" '
+            f'style="--cell-sub-size:10.4px">' + "".join(sub) + "</span>")
     return "".join(lines)
 
 
 def district_cell(district):
     size = _name_font_px(district or "", 27, max_px=15.0, min_px=9.0)
     return (f'<td class="district" style="--district-size:{size}px">'
-            f'<span class="district-text fit-line" data-fit-min="8">'
+            f'<span class="district-text fit-line" data-fit-min="7">'
             f'{esc(district)}</span></td>')
 
 
@@ -1022,7 +1016,7 @@ def banzuke_html(banzuke):
         return ""
     size = _name_font_px(max(parts, key=_text_units), 52, max_px=15.0, min_px=8.8)
     inner = "<br>".join(esc(p) for p in parts)
-    return f'<span class="banzuke-text fit-line" data-fit-min="8" style="--banzuke-size:{size}px">{inner}</span>'
+    return f'<span class="banzuke-text fit-line" data-fit-min="7" style="--banzuke-size:{size}px">{inner}</span>'
 
 
 def notes_row(notes, colspan):

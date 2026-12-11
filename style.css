@@ -1,6 +1,6 @@
 /* 徳之島闘牛サイト（新）共通スタイル
    現行サイト（WordPress）の見た目にまるまる寄せる：
-   写真ヘッダー＋ロゴバナー、明朝系フォント、薄い写真の透かし背景、
+   ヘッダーは写真なしでナビ＋ログインだけ、明朝系フォント、薄い写真の透かし背景、
    対戦表は 地区(黒)｜東方(赤)｜番付(黒)｜西方(白)｜地区(黒) で中央揃え。
    表はスマホ幅でも横スクロールなしで全体が見えるよう列幅を割合で固定する。 */
 :root {
@@ -14,7 +14,7 @@
   --draw: #888;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body {
   margin: 0;
   font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho",
@@ -37,38 +37,6 @@ body::before {
 a { color: var(--link); }
 a:hover { color: #d32f2f; }
 
-/* ---------- ヘッダー（写真背景＋ロゴバナー） ---------- */
-.header-banner {
-  position: relative;
-  height: 92px;
-  overflow: hidden;
-  background: url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
-    center 35% / cover no-repeat;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.header-logo img {
-  display: block;
-  width: auto;
-  max-width: min(430px, 68vw);
-  height: 52px;
-  object-fit: contain;
-  background: #fff;
-}
-.header-login {
-  position: absolute;
-  top: 8px;
-  right: 10px;
-  font-size: .78rem;
-  color: #fff;
-  text-decoration: none;
-  background: rgba(0, 0, 0, .45);
-  padding: 2px 10px;
-  border-radius: 999px;
-}
-.header-login:hover { color: #fff; text-decoration: underline; }
-
 /* ---------- グローバルナビ（現行サイトと同じ5項目） ---------- */
 .global-nav {
   display: flex;
@@ -89,6 +57,18 @@ a:hover { color: #d32f2f; }
 }
 .global-nav a:hover { color: var(--red); }
 .global-nav a.active { color: var(--red); }
+/* ログインはナビ右端に小さく（ヘッダーは写真なし：ゆぴ指定） */
+.global-nav a.header-login {
+  flex: 0 0 auto;
+  align-self: center;
+  font-size: .78rem;
+  font-weight: 400;
+  color: var(--muted);
+  border-left: 1px solid var(--line);
+  padding: 4px 12px;
+  margin-right: 2px;
+}
+.global-nav a.header-login:hover { color: var(--red); }
 
 /* ---------- 本文 ---------- */
 main {
@@ -363,10 +343,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   letter-spacing: -.05em;
   margin-top: 1px;
 }
-/* 戦績・牛主の行：fit-table.js が実測で1行に収める。
-   8px未満まで小さくしないと収まらない行だけ .fit-wrap で2行を許容する */
+/* 戦績・牛主の行：短ければ1行、長ければ戦績と牛主の境目で改行する。
+   fit-table.js が実測で判定し、牛主名の途中で折り返さない */
 .program-table .cell-sub.nowrap,
 .program-table .cell-sub.fit-nowrap { white-space: nowrap; }
+.program-table .cell-sub.break-owner .owner { display: block; }
 .program-table .fit-line.fit-wrap { white-space: normal; overflow-wrap: anywhere; }
 .program-table .fallback-time { display: block; white-space: nowrap; }
 .program-table .record-link { color: var(--link); text-decoration: underline; }
@@ -416,9 +397,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 
 /* ---------- スマホ（現行サイトのスマホ表示の文字サイズ感） ---------- */
 @media (max-width: 600px) {
-  .header-banner { height: 78px; }
-  .header-logo img { height: 42px; max-width: 64vw; }
   .global-nav a { font-size: .72rem; padding: 8px 0; }
+  .global-nav a.header-login { font-size: .66rem; padding: 4px 7px; }
   main { padding: 12px 4px 36px; }
   h1 { font-size: 1.08rem; }
   .program-meta { font-size: .9rem; }
