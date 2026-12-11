@@ -1406,3 +1406,73 @@ html[data-theme="light"] .rekidai-table .rekidai-note { color: #555; }
 .rekidai-table .rekidai-date,
 .rekidai-table .rekidai-place { font-size: .95em; white-space: nowrap; }
 .rekidai-table .rekidai-note { min-width: 100px; }
+
+/* ---------- 2026-12-12 追加要望（css16） ---------- */
+/* 3) ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定）。
+   固定配置で画面内に収める（見切れNG）。表示は今のモード
+   （通常=☀明るい／ナイト=🌙暗い、既定はナイト）。
+   項目タイル内の切替は廃止。 */
+.theme-bar { display: none; }
+.menu-tiles .theme-toggle { display: none; }
+.theme-fab {
+  display: inline-flex; align-items: center; gap: 5px;
+  position: fixed; z-index: 60;
+  top: calc(10px + env(safe-area-inset-top, 0px));
+  /* 本文（最大900px）の右端に合わせ、スマホでは画面右端から12px */
+  right: max(12px, calc((100vw - 900px) / 2 + 12px));
+  max-width: calc(100vw - 24px);
+  background: rgba(38, 34, 29, .82); border: 1px solid #574e3f;
+  border-radius: 999px; padding: 6px 13px;
+  font-size: 12.5px; font-weight: 800; line-height: 1.4;
+  color: #f5f1e8; cursor: pointer; font-family: inherit;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .45);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+.theme-fab:hover { color: #ff8a7a; border-color: #d9261c; }
+.theme-fab-icon { font-size: 14px; line-height: 1; }
+/* 右上アイコンが項目タイルに被ってタップを邪魔しないよう、
+   項目の右側にアイコン分の余白を空ける（トップのヒーロー上では被ってよい） */
+.page-menu { padding-right: 92px; }
+@media (max-width: 600px) {
+  .theme-fab { padding: 5px 11px; font-size: 12px; }
+  .page-menu { padding-right: 86px; }
+  /* 大会ページの1画面表示：アイコンは固定配置で高さを取らないため
+     高さ見積もりはそのまま（安全側）で崩れない */
+  body.tournament-page .page-menu { padding-right: 86px; }
+}
+html[data-theme="light"] .theme-fab {
+  background: rgba(255, 255, 255, .88); border-color: #ccc; color: #222;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, .18);
+}
+html[data-theme="light"] .theme-fab:hover {
+  color: #d9261c; border-color: #d9261c;
+}
+
+/* 2) 対戦表一覧：年ごとのカテゴリ（年タブで絞り込み） */
+.year-filter-label {
+  margin: 10px 0 6px; font-size: 13px; font-weight: 800; color: #ffb3ab;
+}
+.year-filter {
+  display: flex; flex-wrap: wrap; gap: 8px; padding: 0 0 12px;
+}
+.year-tab {
+  background: #26221d; border: 1px solid #3a352c; border-radius: 999px;
+  padding: 8px 16px; font-size: 13.5px; font-weight: 800;
+  color: #f5f1e8; cursor: pointer; font-family: inherit; line-height: 1.4;
+  white-space: nowrap;
+}
+.year-tab:hover { color: #ff8a7a; border-color: #d9261c; }
+.year-tab.active {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}
+html[data-theme="light"] .year-filter-label { color: #c0392b; }
+html[data-theme="light"] .year-tab {
+  background: #fff; border-color: #ddd; color: #222;
+}
+html[data-theme="light"] .year-tab:hover {
+  color: #d9261c; border-color: #d9261c;
+}
+html[data-theme="light"] .year-tab.active {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}

@@ -184,8 +184,6 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
                          f'{" class=\"active\" aria-current=\"page\"" if key == active else ""}>'
                          f'{label}</a>'
                          for key, href, label in tiles)
-                     # モード切替は項目の中に置く（右上アイコンは見切れるため廃止、ゆぴ指定 2026-12-12）
-                     + '<button type="button" class="theme-toggle" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-toggle-icon" aria-hidden="true">🌙</span> <span class="theme-toggle-label">ナイト</span></button>'
                      + '</nav>')
     crumb_html = ""
     if breadcrumb:
@@ -199,12 +197,15 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css15">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css16">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
 <body{(" class=\"" + body_class + "\"") if body_class else ""}>
+<!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
+     固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
+<button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
 <main>
 {menu_html}
 {crumb_html}
@@ -341,7 +342,6 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
 <a href="search.html">戦歴検索</a>
 <a href="vote.html">予想ページ</a>
 <a href="rekidai.html">歴代王者</a>
-<button type="button" class="theme-toggle" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-toggle-icon" aria-hidden="true">🌙</span> <span class="theme-toggle-label">ナイト</span></button>
 </nav>
 {schedule_html}
 <h2 class="section-title">最新記事</h2>
@@ -748,17 +748,64 @@ def build_tournaments(tournaments, by_date, program_dates):
             coeff = 63.0 / (_text_units(t["title"]) * 1.04)
             title_style = (f"font-size:max(8.5px,min(12.5px,{coeff:.3f}vw))")
             rows.append(
-                f'<tr><td class="prog-date">{esc(jp_date(dk))}</td>'
+                f'<tr data-year="{dk[0]}"><td class="prog-date">{esc(jp_date(dk))}</td>'
                 f'<td class="prog-title" style="{title_style}">{title_html}</td>'
                 f'<td class="prog-result">{result_html}</td></tr>')
+    # 年ごとのカテゴリ（ゆぴ指定 2026-12-12）：年タブで絞り込める。
+    # 場所グループの表示はそのまま（該当大会が無い場所の区切り行は隠す）。
+    year_counts = {}
+    for t in programs:
+        year_counts[t["date_key"][0]] = year_counts.get(t["date_key"][0], 0) + 1
+    year_tabs = [
+        '<button type="button" class="year-tab active" data-year-filter="" '
+        f'aria-pressed="true">すべて（{len(programs)}）</button>']
+    for year in sorted(year_counts, reverse=True):
+        year_tabs.append(
+            f'<button type="button" class="year-tab" data-year-filter="{year}" '
+            f'aria-pressed="false">{year}年（{year_counts[year]}）</button>')
     body = f"""
 <h1>対戦表</h1>
-<div class="table-wrap"><table class="program-list-table">
+<p class="year-filter-label">年で見る</p>
+<nav class="year-filter" aria-label="年で絞り込む">
+{chr(10).join(year_tabs)}
+</nav>
+<div class="table-wrap"><table class="program-list-table" id="program-list">
 <thead><tr><th class="prog-date">日付</th><th>大会名(プログラム)</th><th class="prog-result">結果</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody>
 </table></div>
+<script>
+(function () {{
+  var tabs = document.querySelectorAll("[data-year-filter]");
+  var rows = document.querySelectorAll("#program-list tbody tr");
+  tabs.forEach(function (tab) {{
+    tab.addEventListener("click", function () {{
+      var year = tab.getAttribute("data-year-filter");
+      tabs.forEach(function (t) {{
+        var on = t === tab;
+        t.classList.toggle("active", on);
+        t.setAttribute("aria-pressed", on ? "true" : "false");
+      }});
+      var sep = null, sepHasVisible = false;
+      function flushSep() {{
+        if (sep) sep.style.display = sepHasVisible ? "" : "none";
+      }}
+      rows.forEach(function (row) {{
+        if (row.classList.contains("basho-sep")) {{
+          flushSep();
+          sep = row; sepHasVisible = false;
+          return;
+        }}
+        var show = !year || row.getAttribute("data-year") === year;
+        row.style.display = show ? "" : "none";
+        if (show) sepHasVisible = true;
+      }});
+      flushSep();
+    }});
+  }});
+}})();
+</script>
 """
     out = DIST / "programitiran"
     out.mkdir(parents=True, exist_ok=True)
@@ -1664,14 +1711,15 @@ def build_rekidai(program_dates=()):
         f'<span class="dark-row-main">{esc(title)}</span>'
         f'<span class="dark-row-date">›</span></a>'
         for slug, title in REKIDAI_CLASSES)
+    # 最初のページは項目（メニュー）あり・階級タイルなし（ゆぴ指定 2026-12-12。
+    # 階級への導線は下の一覧で残す。各階級ページの階級タイルはそのまま）
     body = f"""
-{rekidai_tabs()}
 <h1>徳之島闘牛歴代王者</h1>
-<p class="lead">歴代王者を階級別にまとめたページです。上の階級タイルからも選べます。</p>
+<p class="lead">歴代王者を階級別にまとめたページです。見たい階級を選んでください。</p>
 {links}
 """
     (DIST / "rekidai.html").write_text(
-        page("徳之島闘牛歴代王者", body, active="rekidai", menu=False,
+        page("徳之島闘牛歴代王者", body, active="rekidai",
              breadcrumb=["徳之島闘牛歴代王者"]), encoding="utf-8")
 
     for slug, title in REKIDAI_CLASSES:
