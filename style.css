@@ -1703,3 +1703,30 @@ html[data-theme="light"] .senreki-table {
 .senreki-table td.time { text-align: center; }
 .senreki-table td.date, .senreki-table td:nth-child(3),
 .senreki-table td.time { font-size: 1.15em; }
+
+/* ---------- 2026-12-12 追加要望（css22） ---------- */
+/* 表の透かしをもう少しだけ強くし、全部の表で同じくらいに揃える。
+   地の不透明度を全表 .80→.76 のグラデーションに統一（従来 .78〜.93 で
+   バラついていた）。見出し行は .84。読みやすさは維持。 */
+table { background: linear-gradient(rgba(30, 27, 23, .80), rgba(30, 27, 23, .76)); }
+thead th { background: rgba(38, 34, 29, .84); }
+html[data-theme="light"] table { background: linear-gradient(rgba(250, 244, 233, .80), rgba(241, 231, 214, .76)); }
+html[data-theme="light"] thead th { background: rgba(245, 245, 245, .84); }
+.program-table,
+html[data-theme="light"] .program-table {
+  background: linear-gradient(rgba(250, 244, 233, .80), rgba(241, 231, 214, .76));
+}
+.basho-table,
+.senreki-table,
+.program-list-table {
+  background: linear-gradient(rgba(30, 27, 23, .80), rgba(30, 27, 23, .76));
+}
+html[data-theme="light"] .basho-table,
+html[data-theme="light"] .senreki-table,
+html[data-theme="light"] .program-list-table {
+  background: linear-gradient(rgba(250, 244, 233, .80), rgba(241, 231, 214, .76));
+}
+.program-list-table thead th { background: rgba(20, 18, 16, .84); }
+.program-list-table tr.basho-sep td { background: rgba(38, 34, 29, .84); }
+html[data-theme="light"] .program-list-table thead th { background: rgba(245, 245, 245, .84); }
+html[data-theme="light"] .program-list-table tr.basho-sep td { background: rgba(241, 231, 214, .84); }
