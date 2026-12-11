@@ -1256,3 +1256,126 @@ html[data-theme="light"] .footer-nav a.footer-login {
   background: #d9261c; border-color: #d9261c; color: #fff;
 }
 html[data-theme="light"] footer p a { color: #777; }
+
+/* ---------- 2026-12-12 追加要望（css14） ---------- */
+/* 1) モード切替は項目に並べず、右上にアイコンで置く。
+   ボタン表示は「今のモード」（通常=☀明るい／ナイト=🌙暗い）。 */
+.theme-bar {
+  display: flex; justify-content: flex-end;
+  padding: 2px 0 0; margin: 0;
+}
+.theme-fab {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: #26221d; border: 1px solid #3a352c; border-radius: 999px;
+  padding: 5px 12px; font-size: 12.5px; font-weight: 800;
+  color: #f5f1e8; cursor: pointer; font-family: inherit; line-height: 1.4;
+}
+.theme-fab:hover { color: #ff8a7a; border-color: #d9261c; }
+.theme-fab-icon { font-size: 14px; line-height: 1; }
+body.tournament-page .theme-bar { padding: 0; }
+body.tournament-page .theme-fab { padding: 3px 10px; font-size: 11.5px; }
+/* 項目タイル内の旧切替ボタンは廃止（残っていた場合の保険） */
+.menu-tiles .theme-toggle { display: none; }
+
+/* 2) 歴代王者：日付と場所は改行させず、備考欄の途中くらいから
+   横スワイプではみ出す形にする */
+.rekidai-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.rekidai-table {
+  min-width: 560px; width: 100%; table-layout: auto;
+  font-size: clamp(10.5px, 2.9vw, 13px); line-height: 1.45;
+}
+.rekidai-table th, .rekidai-table td { padding: 6px 5px; }
+.rekidai-table th { white-space: nowrap; }
+.rekidai-table .rekidai-no { white-space: nowrap; }
+.rekidai-table .rekidai-champ,
+.rekidai-table td:nth-child(3) {
+  word-break: keep-all; overflow-wrap: break-word;
+}
+.rekidai-table .rekidai-time { white-space: nowrap; }
+.rekidai-table .rekidai-date {
+  white-space: nowrap; word-break: normal; overflow-wrap: normal;
+  font-size: 1em; letter-spacing: 0;
+}
+.rekidai-table .rekidai-place {
+  white-space: nowrap; word-break: normal; overflow-wrap: normal;
+}
+.rekidai-table .rekidai-note {
+  min-width: 150px; text-align: left; overflow-wrap: anywhere;
+}
+
+/* 3) 歴代王者の階級タイル（項目の下に項目っぽく） */
+.rekidai-tabs { padding: 8px 0 4px; }
+.rekidai-tabs a { padding: 9px 2px; font-size: 13px; }
+
+/* 5) 予想の説明：分かりやすい案内ボックス */
+.vote-howto {
+  background: #1e1b17; border: 1px solid #3a352c; border-radius: 14px;
+  padding: 14px 16px 10px; margin: 12px 0 4px;
+}
+.vote-howto-title {
+  margin: 0 0 8px; font-size: 16px; font-weight: 900; color: #fff;
+}
+.vote-howto ul { margin: 0; padding-left: 1.2em; }
+.vote-howto li { margin: 4px 0; line-height: 1.6; color: #e8ded0; }
+.vote-howto strong { color: #ffb3ab; }
+
+/* 6) 「大会を選ぶ」は説明文と見分けがつくボックスにする */
+.vote-select-box {
+  background: #26221d; border: 2px solid #d9261c; border-radius: 14px;
+  padding: 12px 14px 14px; margin: 16px 0 6px;
+}
+.vote-select-box .vote-select-label {
+  display: block; margin: 0; font-size: 16px; font-weight: 900; color: #fff;
+}
+.vote-select-hint {
+  margin: 2px 0 10px; font-size: 12.5px; color: #b8ab98; line-height: 1.5;
+}
+.vote-select-box .vote-select {
+  background: #141210; border: 1px solid #574e3f; color: #f5f1e8;
+  font-size: 15px; padding: 13px 10px;
+}
+
+/* 7) 予想：各牛の戦歴リンク（投票ボタンとは別行） */
+.vote-record-links {
+  display: flex; gap: 8px; margin-top: 8px;
+}
+.vote-record-link {
+  flex: 1; min-width: 0; text-align: center;
+  font-size: 12.5px; font-weight: 800; line-height: 1.5;
+  color: #8ec9ff; text-decoration: underline;
+  overflow-wrap: anywhere;
+}
+.vote-record-none { text-decoration: none; }
+
+/* 4) ログインページも通常／ナイト両モード対象（明るい側を補強） */
+html[data-theme="light"] .theme-fab {
+  background: #fff; border-color: #ddd; color: #222;
+}
+html[data-theme="light"] .theme-fab:hover {
+  color: #d9261c; border-color: #d9261c;
+}
+html[data-theme="light"] .vote-howto {
+  background: #fff; border-color: #e3ddd2;
+}
+html[data-theme="light"] .vote-howto-title { color: #222; }
+html[data-theme="light"] .vote-howto li { color: #333; }
+html[data-theme="light"] .vote-howto strong { color: #c0392b; }
+html[data-theme="light"] .vote-select-box {
+  background: #fff7f5; border-color: #d9261c;
+}
+html[data-theme="light"] .vote-select-box .vote-select-label { color: #222; }
+html[data-theme="light"] .vote-select-hint { color: #777; }
+html[data-theme="light"] .vote-select-box .vote-select {
+  background: #fff; border-color: #ccc; color: #222;
+}
+html[data-theme="light"] .vote-record-link { color: #1a5fb4; }
+html[data-theme="light"] .auth-box {
+  background: #fff; border-color: #ddd; color: #222;
+}
+html[data-theme="light"] .auth-box p { color: #222; }
+html[data-theme="light"] .auth-box input[type="email"],
+html[data-theme="light"] .auth-box input[type="password"] {
+  background: #fff; border-color: #bbb; color: #222;
+}
+html[data-theme="light"] .badge-soon { background: #d9261c; color: #fff; }
+html[data-theme="light"] .rekidai-table .rekidai-note { color: #555; }

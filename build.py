@@ -184,8 +184,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
                          f'{" class=\"active\" aria-current=\"page\"" if key == active else ""}>'
                          f'{label}</a>'
                          for key, href, label in tiles)
-                     + '<button type="button" class="theme-toggle" '
-                       'data-theme-toggle>通常モード</button></nav>')
+                     + '</nav>')
     crumb_html = ""
     if breadcrumb:
         items = [f'<a href="{prefix}index.html">ホーム</a>'] + [esc(c) for c in breadcrumb]
@@ -198,13 +197,14 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css13">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css14">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
 <body{(" class=\"" + body_class + "\"") if body_class else ""}>
 <main>
+<div class="theme-bar"><button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button></div>
 {menu_html}
 {crumb_html}
 {body}
@@ -340,7 +340,6 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
 <a href="search.html">戦歴検索</a>
 <a href="vote.html">予想ページ</a>
 <a href="rekidai.html">歴代王者</a>
-<button type="button" class="theme-toggle" data-theme-toggle>通常モード</button>
 </nav>
 {schedule_html}
 <h2 class="section-title">最新記事</h2>
@@ -533,7 +532,7 @@ def tournament_screen_vars(title, meta_lines, rows, notes_count=0):
     # 日時・場所・主催・入場料は1項目1行で綺麗に改行する（ゆぴ指定）
     meta_lines_est = sum(max(1, -(-len(x or "") // 30)) for x in meta_lines)
     # 項目（メニュータイル）は基本上に置く（ゆぴ指定）ので高さに含める
-    reserve = (8 + 94 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
+    reserve = (8 + 38 + 94 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
                + 26 + notes_count * 22 + 34)
     return (f'style="--match-rows:{max(rows, 1)};'
             f'--screen-reserve:{reserve}px"')
@@ -774,7 +773,7 @@ def build_tournaments(tournaments, by_date, program_dates):
         '</body></html>\n', encoding="utf-8")
 
 
-def build_vote_matches(matches=()):
+def build_vote_matches(matches=(), bulls=()):
     """data/upcoming.json（投票対象の大会・対戦）から投票カードHTMLを生成する。
     大会が変わったら upcoming.json を差し替えて再ビルドする。
     過去の予想結果も入れられるよう、終わった大会は data/vote_archive.json
@@ -822,6 +821,29 @@ def build_vote_matches(matches=()):
             return f"{winner_name} の勝ち"
         return None
 
+    # 各牛の戦歴ページへのリンク用（名前照合は対戦表と同じ仕組み）
+    bull_index = _bull_name_index(bulls) if bulls else {}
+
+    def record_link(name):
+        bid = PROGRAM_ALIASES.get(_norm_name(name))
+        if not bid and bull_index:
+            bid, _method = _resolve(bull_index, name)
+        if not bid and bull_index:
+            # 「進撃 赤荒嵐」のように団体名等が前に付いた表記は、
+            # 後ろだけが現在名と完全一致する場合に限って照合する
+            tokens = name.split()
+            for i in range(1, len(tokens)):
+                entry = bull_index.get(_norm_name(" ".join(tokens[i:])))
+                if entry:
+                    ids = [b for b, kind in entry.items() if kind == 4]
+                    if len(ids) == 1:
+                        bid = ids[0]
+                        break
+        if not bid:
+            return '<span class="vote-record-link vote-record-none"></span>'
+        return (f'<a class="vote-record-link" href="bulls/{esc(bid)}.html">'
+                f'{esc(name)}の戦歴を見る ›</a>')
+
     sections = []
     opt_upcoming, opt_past = [], []
     for idx, (t, past_flag) in enumerate(ordered):
@@ -859,6 +881,7 @@ def build_vote_matches(matches=()):
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links">{record_link(m['east'])}{record_link(m['west'])}</div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   {result_html}
@@ -883,9 +906,13 @@ def build_vote_matches(matches=()):
     else:
         options = "".join(opt_upcoming + opt_past)
     select_html = (
-        '<label class="vote-select-label" for="vote-tournament-select">大会を選ぶ</label>'
+        '<div class="vote-select-box">'
+        '<label class="vote-select-label" for="vote-tournament-select">'
+        '📅 予想する大会を選ぶ</label>'
+        '<p class="vote-select-hint">タップして大会を切り替えられます'
+        '（過去の大会の予想結果も見られます）</p>'
         '<select id="vote-tournament-select" class="vote-select">'
-        + options + "</select>"
+        + options + "</select></div>"
         '<script>(function(){var sel=document.getElementById("vote-tournament-select");'
         'sel.addEventListener("change",function(){'
         'document.querySelectorAll(".vote-tournament").forEach(function(sec){'
@@ -893,9 +920,9 @@ def build_vote_matches(matches=()):
     return select_html + "\n" + "\n".join(sections)
 
 
-def build_vote_login(matches=()):
+def build_vote_login(matches=(), bulls=()):
     vote_body = read_template("vote_body.html").replace(
-        "<!-- VOTE_MATCHES -->", build_vote_matches(matches))
+        "<!-- VOTE_MATCHES -->", build_vote_matches(matches, bulls))
     (DIST / "vote.html").write_text(page("予想ページ", vote_body, active="vote", breadcrumb=["予想ページ"]), encoding="utf-8")
     login_body = read_template("login_body.html")
     (DIST / "login.html").write_text(page("ログイン", login_body, active="login", breadcrumb=["ログイン"]), encoding="utf-8")
@@ -1606,6 +1633,25 @@ REKIDAI_CLASSES = [
 ]
 
 
+REKIDAI_SHORT = {
+    "zentoitirekidai": "全島一",
+    "tyuryokyurekidai": "中量級",
+    "keiryokyurekidai": "軽量級",
+    "minirekidai": "ミニ軽量級",
+}
+
+
+def rekidai_tabs(current=""):
+    """歴代王者の階級タイル（項目の下に項目っぽく並べる）。"""
+    return ('<nav class="menu-tiles rekidai-tabs" aria-label="歴代王者の階級">'
+            + "".join(
+                f'<a href="{slug}.html"'
+                f'{" class=\"active\" aria-current=\"page\"" if slug == current else ""}>'
+                f'{REKIDAI_SHORT[slug]}</a>'
+                for slug, _title in REKIDAI_CLASSES)
+            + "</nav>")
+
+
 def build_rekidai(program_dates=()):
     """徳之島闘牛歴代王者。現行サイトの階級別4ページの内容を
     data/rekidai/*.txt に移行し、新サイト内で表示する（ゆぴ指定：内容は同じで）。
@@ -1617,8 +1663,9 @@ def build_rekidai(program_dates=()):
         f'<span class="dark-row-date">›</span></a>'
         for slug, title in REKIDAI_CLASSES)
     body = f"""
+{rekidai_tabs()}
 <h1>徳之島闘牛歴代王者</h1>
-<p class="lead">歴代王者を階級別にまとめたページです。</p>
+<p class="lead">歴代王者を階級別にまとめたページです。上の階級タイルからも選べます。</p>
 {links}
 """
     (DIST / "rekidai.html").write_text(
@@ -1628,7 +1675,7 @@ def build_rekidai(program_dates=()):
     for slug, title in REKIDAI_CLASSES:
         lines = (DATA_DIR / "rekidai" / f"{slug}.txt").read_text(
             encoding="utf-8").splitlines()
-        parts = [f"<h1>{esc(title)}</h1>"]
+        parts = [rekidai_tabs(slug), f"<h1>{esc(title)}</h1>"]
         rows = []
 
         def flush_table():
@@ -1638,7 +1685,7 @@ def build_rekidai(program_dates=()):
             for cells in rows:
                 no, champ, opp, time_, date, place, note = (cells + [""] * 7)[:7]
                 # 日付：新サイト内にプログラムページがある日付はリンク（ゆぴ指定）
-                date_html = esc(date).replace("年", "年<wbr>", 1)
+                date_html = esc(date)
                 dm = re.match(r"(令和|平成|昭和)(\d+)年(\d+)月(\d+)日", date or "")
                 if dm:
                     era_base = {"令和": 2018, "平成": 1988, "昭和": 1925}[dm.group(1)]
@@ -1646,13 +1693,14 @@ def build_rekidai(program_dates=()):
                           int(dm.group(3)), int(dm.group(4)))
                     if dk in program_dates:
                         date_html = (f'<a href="{program_href(dk)}">'
-                                     f'{esc(date).replace("年", "年<wbr>", 1)}</a>')
+                                     f'{esc(date)}</a>')
                 trs.append(
                     f'<tr><td class="rekidai-no">{esc(no)}</td>'
                     f'<td class="rekidai-champ">{esc(champ)}</td>'
                     f'<td>{esc(opp)}</td><td class="rekidai-time">{esc(time_)}</td>'
                     f'<td class="rekidai-date">{date_html}</td>'
-                    f'<td>{esc(place)}</td><td class="rekidai-note">{esc(note)}</td></tr>')
+                    f'<td class="rekidai-place">{esc(place)}</td>'
+                    f'<td class="rekidai-note">{esc(note)}</td></tr>')
             parts.append(
                 '<div class="table-wrap rekidai-wrap"><table class="rekidai-table"><thead><tr>'
                 '<th>No.</th><th>チャンピオン名</th><th>対戦相手</th>'
@@ -1676,13 +1724,6 @@ def build_rekidai(program_dates=()):
             elif "|" in line:
                 rows.append([c.strip() for c in line.split("|")])
         flush_table()
-        # 他の階級への導線
-        others = "\n".join(
-            f'<a class="dark-row" href="{s}.html">'
-            f'<span class="dark-row-main">{esc(t)}</span>'
-            f'<span class="dark-row-date">›</span></a>'
-            for s, t in REKIDAI_CLASSES if s != slug)
-        parts.append(f'<h2 class="section-title">他の階級の歴代王者</h2>\n{others}')
         (DIST / f"{slug}.html").write_text(
             page(title, "\n".join(parts), active="rekidai",
                  breadcrumb=["徳之島闘牛歴代王者", title]), encoding="utf-8")
@@ -1750,7 +1791,7 @@ def main():
     build_bull_pages(bulls, matches)
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
-    build_vote_login(matches)
+    build_vote_login(matches, bulls)
     build_rekidai(program_dates)
     build_privacy()
 

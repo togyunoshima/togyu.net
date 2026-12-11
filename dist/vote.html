@@ -6,21 +6,30 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>予想ページ | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="style.css?v=20261211-css13">
+<link rel="stylesheet" href="style.css?v=20261212-css14">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
 </head>
 <body>
 <main>
-<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html" class="active" aria-current="page">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a><button type="button" class="theme-toggle" data-theme-toggle>通常モード</button></nav>
+<div class="theme-bar"><button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button></div>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html" class="active" aria-current="page">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a></nav>
 <nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 予想ページ</nav>
 <h1>予想・投票</h1>
-<p class="lead">大会の勝敗予想投票です。過去の大会の予想結果も、大会を選んで見ることができます。投票は<strong>ログインした会員のみ</strong>参加できます（一人一票、締切までは変更もできます）。</p>
-<p class="lead">支持率は<strong>投票した人だけ</strong>締切前に見られます。投票数は締切後に公開されます。締切は各大会の対戦開始時間です（各大会の見出しの下に表示しています）。</p>
+<div class="vote-howto">
+<p class="vote-howto-title">勝つと思う牛をタップして予想しよう！</p>
+<ul>
+<li>投票できるのは<strong>ログインした会員</strong>だけです（一人一票、締切までは何度でも変更OK）</li>
+<li>締切は各大会の<strong>対戦開始時間</strong>です（大会名の下に表示しています）</li>
+<li>みんなの支持率は、<strong>投票した人だけ</strong>締切前に見られます。投票数は締切後に公開されます</li>
+<li>迷ったら、牛名の下の「戦歴を見る」から過去の試合をチェックできます</li>
+<li>終わった大会の予想結果も、下の「大会を選ぶ」から見られます</li>
+</ul>
+</div>
 <p id="vote-status" class="auth-message" role="status">読み込み中…</p>
 
-<label class="vote-select-label" for="vote-tournament-select">大会を選ぶ</label><select id="vote-tournament-select" class="vote-select"><option value="vote-t-0">2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会</option><option value="vote-t-1">2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</option><option value="vote-t-2">2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</option><option value="vote-t-3">2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</option></select><script>(function(){var sel=document.getElementById("vote-tournament-select");sel.addEventListener("change",function(){document.querySelectorAll(".vote-tournament").forEach(function(sec){sec.hidden = sec.id !== sel.value;});});})();</script>
+<div class="vote-select-box"><label class="vote-select-label" for="vote-tournament-select">📅 予想する大会を選ぶ</label><p class="vote-select-hint">タップして大会を切り替えられます（過去の大会の予想結果も見られます）</p><select id="vote-tournament-select" class="vote-select"><option value="vote-t-0">2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会</option><option value="vote-t-1">2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</option><option value="vote-t-2">2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</option><option value="vote-t-3">2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</option></select></div><script>(function(){var sel=document.getElementById("vote-tournament-select");sel.addEventListener("change",function(){document.querySelectorAll(".vote-tournament").forEach(function(sec){sec.hidden = sec.id !== sel.value;});});})();</script>
 
 <section class="vote-tournament" id="vote-t-0">
 <h2><a href="20261230program/">2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会</a></h2>
@@ -41,6 +50,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6261.html">龍弦福力の戦歴を見る ›</a><a class="vote-record-link" href="bulls/8386.html">BIG(勝)大神の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -60,6 +70,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/5060.html">健宝の戦歴を見る ›</a><a class="vote-record-link" href="bulls/1036.html">森組竜芯☆煌輝の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -79,6 +90,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/8380.html">与那国大力の戦歴を見る ›</a><a class="vote-record-link" href="bulls/1034.html">二代目 友心花形の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -98,6 +110,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/5498.html">海(絆)心天叢雲剣の戦歴を見る ›</a><a class="vote-record-link" href="bulls/8373.html">神三郎の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -117,6 +130,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/5775.html">闘神煌希の戦歴を見る ›</a><a class="vote-record-link" href="bulls/3979.html">彊寅花姫の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -136,6 +150,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/7674.html">強慎皇の戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -155,6 +170,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/2986.html">進撃 赤荒嵐の戦歴を見る ›</a><a class="vote-record-link" href="bulls/3535.html">陽莉號の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -174,6 +190,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/8068.html">珀銀の戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -199,6 +216,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/717.html">突撃☆ヤッチャの戦歴を見る ›</a><a class="vote-record-link" href="bulls/3542.html">鷹 OZAN 山の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -218,6 +236,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/8076.html">大翔王の戦歴を見る ›</a><a class="vote-record-link" href="bulls/8367.html">大来真ジョリーの戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -237,6 +256,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6198.html">18･19年生 勝鬨の戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -256,6 +276,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/4152.html">凜道の戦歴を見る ›</a><a class="vote-record-link" href="bulls/8435.html">寿覇の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -275,6 +296,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/5224.html">突撃白嵐の戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -294,6 +316,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6971.html">竜捷の戦歴を見る ›</a><a class="vote-record-link" href="bulls/6444.html">しぃじゃ白タビ茉也號の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -313,6 +336,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><span class="vote-record-link vote-record-none"></span><a class="vote-record-link" href="bulls/3533.html">輝赤の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -332,6 +356,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/3884.html">だだ吉☆二世の戦歴を見る ›</a><a class="vote-record-link" href="bulls/8045.html">荒天真優葉の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -351,6 +376,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6614.html">牛若琉輝丸の戦歴を見る ›</a><a class="vote-record-link" href="bulls/7809.html">(遊)焰バンビの戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -376,6 +402,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/791.html">秀吉大宝の戦歴を見る ›</a><a class="vote-record-link" href="bulls/4277.html">56赤棟蛇の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -395,6 +422,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/799.html">林山いとこ会 はる次郎の戦歴を見る ›</a><a class="vote-record-link" href="bulls/6141.html">彩剣トガイの戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -414,6 +442,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><span class="vote-record-link vote-record-none"></span><a class="vote-record-link" href="bulls/8066.html">レオ☆キングの戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -433,6 +462,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/1243.html">猛者の戦歴を見る ›</a><a class="vote-record-link" href="bulls/6960.html">力拳心鉄の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -452,6 +482,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6135.html">平成3.4年 心凰の戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -471,6 +502,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><span class="vote-record-link vote-record-none"></span><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -490,6 +522,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><span class="vote-record-link vote-record-none"></span><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -509,6 +542,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/990.html">ぎのわんニーズの戦歴を見る ›</a><a class="vote-record-link" href="bulls/4220.html">晃竜トガイの戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -534,6 +568,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/4213.html">琴龍王の戦歴を見る ›</a><a class="vote-record-link" href="bulls/7469.html">まさみ号の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -553,6 +588,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/3550.html">大勝同志会 RYOMAの戦歴を見る ›</a><a class="vote-record-link" href="bulls/4048.html">大心ニーズの戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -572,6 +608,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/7807.html">瑛宝の戦歴を見る ›</a><a class="vote-record-link" href="bulls/3012.html">重田建設號の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -591,6 +628,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/1026.html">GOLD☆萌愛の戦歴を見る ›</a><a class="vote-record-link" href="bulls/2711.html">旭天砲の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -610,6 +648,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/1409.html">TYSONの戦歴を見る ›</a><a class="vote-record-link" href="bulls/2977.html">平成16・17年生 千寿の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -629,6 +668,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/7801.html">ゆかり雷電の戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -648,6 +688,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6930.html">二代目 流星美龍の戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -667,6 +708,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/8072.html">それいけ!!真平の戦歴を見る ›</a><a class="vote-record-link" href="bulls/7485.html">小 くゎりき 力の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
@@ -686,6 +728,7 @@
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6796.html">シンバル會 赤鷲の戦歴を見る ›</a><a class="vote-record-link" href="bulls/4737.html">大麒麟の戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   
