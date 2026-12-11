@@ -169,14 +169,23 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
         f'{" class=\"active\"" if key == active else ""}>{label}</a>'
         for key, href, label in NAV)
     # ホーム以外のページにも項目（メニュータイル）をつける（ゆぴ指定 2026-12-11）
+    # 今開いている項目には色をつける（ゆぴ指定 2026-12-11）
     menu_html = ""
     if menu:
-        tiles = [("index.html", "ホーム"), ("programitiran/", "対戦表"),
-                 ("search.html", "戦歴検索"), ("vote.html", "予想ページ"),
-                 ("rekidai.html", "歴代王者"), ("login.html", "ログイン")]
+        tiles = [("index", "index.html", "ホーム"),
+                 ("tournaments", "programitiran/", "対戦表"),
+                 ("search", "search.html", "戦歴検索"),
+                 ("vote", "vote.html", "予想ページ"),
+                 ("rekidai", "rekidai.html", "歴代王者"),
+                 ("login", "login.html", "ログイン")]
         menu_html = ('<nav class="menu-tiles page-menu" aria-label="主なページ">'
-                     + "".join(f'<a href="{prefix}{href}">{label}</a>'
-                               for href, label in tiles) + "</nav>")
+                     + "".join(
+                         f'<a href="{prefix}{href}"'
+                         f'{" class=\"active\" aria-current=\"page\"" if key == active else ""}>'
+                         f'{label}</a>'
+                         for key, href, label in tiles)
+                     + '<button type="button" class="theme-toggle" '
+                       'data-theme-toggle>通常モード</button></nav>')
     crumb_html = ""
     if breadcrumb:
         items = [f'<a href="{prefix}index.html">ホーム</a>'] + [esc(c) for c in breadcrumb]
@@ -189,7 +198,8 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css12">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css13">
+<script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
@@ -202,12 +212,13 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <footer>
   <nav class="footer-nav" aria-label="主なページ">
     {nav}
-    <a id="nav-login" class="footer-login" href="{prefix}login.html">ログイン</a>
+    <a id="nav-login" class="footer-login{" active" if active == "login" else ""}" href="{prefix}login.html">ログイン</a>
   </nav>
   <p><a href="{prefix}privacy-policy/">プライバシーポリシー</a></p>
   <p>徳之島闘牛サイト</p>
 </footer>
 <script src="{prefix}assets/auth-nav.js"></script>
+<script src="{prefix}assets/theme.js"></script>
 </body>
 </html>
 """
@@ -301,24 +312,42 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
 </section>"""
         schedule_html = ""
 
+    # 闘牛場をタップしたらGoogleマップが下に開く（ゆぴ指定 2026-12-11）
+    import urllib.parse
+    venue_items = []
+    for vname, vaddr in [
+            ("徳之島なくさみ館", "鹿児島県大島郡伊仙町大字目手久626"),
+            ("わいど〜む あまぎ", "鹿児島県大島郡天城町大字浅間331-6"),
+            ("松原闘牛場", "鹿児島県大島郡天城町松原57"),
+            ("花徳闘牛場", "鹿児島県大島郡徳之島町花徳3357-1")]:
+        q = urllib.parse.quote(f"{vname} {vaddr}")
+        venue_items.append(f"""
+<details class="venue">
+<summary><strong>{esc(vname)}</strong><span>住所：{esc(vaddr)}</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="{esc(vname)}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q={q}&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>""")
+    venues_html = "".join(venue_items)
+
     body = f"""
 {hero_html}
 <nav class="menu-tiles" aria-label="主なページ">
+<a href="index.html" class="active" aria-current="page">ホーム</a>
 <a href="programitiran/">対戦表</a>
 <a href="search.html">戦歴検索</a>
-<a href="vote.html">予想</a>
+<a href="vote.html">予想ページ</a>
 <a href="rekidai.html">歴代王者</a>
+<button type="button" class="theme-toggle" data-theme-toggle>通常モード</button>
 </nav>
-<a class="vote-cta" href="vote.html">勝敗予想に投票する</a>
 {schedule_html}
 <h2 class="section-title">最新記事</h2>
 {''.join(latest_items)}
 <h2 class="section-title">闘牛場</h2>
 <div class="venues">
-<p><strong>徳之島なくさみ館</strong><br>住所：鹿児島県大島郡伊仙町大字目手久626</p>
-<p><strong>わいど〜む あまぎ</strong><br>住所：鹿児島県大島郡天城町大字浅間331-6</p>
-<p><strong>松原闘牛場</strong><br>住所：鹿児島県大島郡天城町松原57</p>
-<p><strong>花徳闘牛場</strong><br>住所：鹿児島県大島郡徳之島町花徳3357-1</p>
+{venues_html}
 </div>
 """
     (DIST / "index.html").write_text(
@@ -504,7 +533,7 @@ def tournament_screen_vars(title, meta_lines, rows, notes_count=0):
     # 日時・場所・主催・入場料は1項目1行で綺麗に改行する（ゆぴ指定）
     meta_lines_est = sum(max(1, -(-len(x or "") // 30)) for x in meta_lines)
     # 項目（メニュータイル）は基本上に置く（ゆぴ指定）ので高さに含める
-    reserve = (8 + 58 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
+    reserve = (8 + 94 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
                + 26 + notes_count * 22 + 34)
     return (f'style="--match-rows:{max(rows, 1)};'
             f'--screen-reserve:{reserve}px"')
@@ -713,9 +742,13 @@ def build_tournaments(tournaments, by_date, program_dates):
             else:
                 # まだ結果が無い場合はリンクなしで「結果」の文字だけ
                 result_html = '<span class="basho-noresult">結果</span>'
+            # 大会名は現行サイトと同じく、ほとんど1行・長いものだけ
+            # 空白位置で2行になるよう、題名の長さで文字サイズを決める
+            coeff = 63.0 / (_text_units(t["title"]) * 1.04)
+            title_style = (f"font-size:max(8.5px,min(12.5px,{coeff:.3f}vw))")
             rows.append(
                 f'<tr><td class="prog-date">{esc(jp_date(dk))}</td>'
-                f'<td class="prog-title">{title_html}</td>'
+                f'<td class="prog-title" style="{title_style}">{title_html}</td>'
                 f'<td class="prog-result">{result_html}</td></tr>')
     body = f"""
 <h1>対戦表</h1>
@@ -741,25 +774,75 @@ def build_tournaments(tournaments, by_date, program_dates):
         '</body></html>\n', encoding="utf-8")
 
 
-def build_vote_matches():
+def build_vote_matches(matches=()):
     """data/upcoming.json（投票対象の大会・対戦）から投票カードHTMLを生成する。
-    大会が変わったら upcoming.json を差し替えて再ビルドする。"""
+    大会が変わったら upcoming.json を差し替えて再ビルドする。
+    過去の予想結果も入れられるよう、終わった大会は data/vote_archive.json
+    （upcoming.json と同じ形式）に移すと「過去の予想結果」として
+    ドロップダウンに残り、締切後の投票数・支持率と実際の勝者が表示される。
+    upcoming.json 内でも締切を過ぎた大会は自動で過去分として扱う。"""
     data = json.loads((DATA_DIR / "upcoming.json").read_text(encoding="utf-8"))
+    archive_path = DATA_DIR / "vote_archive.json"
+    archive = (json.loads(archive_path.read_text(encoding="utf-8"))
+               if archive_path.exists() else {"tournaments": []})
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+
+    def deadline_of(t):
+        return t.get("deadline") or f"{t['date']}T00:00:00+09:00"
+
+    def is_past(t):
+        try:
+            return now >= datetime.datetime.fromisoformat(deadline_of(t))
+        except ValueError:
+            return False
+
+    all_t = list(data["tournaments"]) + list(archive.get("tournaments", []))
+    upcoming = sorted((t for t in all_t if not is_past(t)),
+                      key=lambda t: t["date"])
+    past = sorted((t for t in all_t if is_past(t)),
+                  key=lambda t: t["date"], reverse=True)
+    ordered = [(t, False) for t in upcoming] + [(t, True) for t in past]
+
+    # 実際の勝者（過去分の結果表示用）：その日の試合と名前で照合する
+    by_date = {}
+    for m in matches:
+        if m["date_key"]:
+            by_date.setdefault(m["date_key"], []).append(m)
+
+    def actual_winner(t, m):
+        y, mo, d = (int(x) for x in t["date"].split("-"))
+        east, west = _norm_name(m["east"]), _norm_name(m["west"])
+        for r in by_date.get((y, mo, d), []):
+            a, b = _norm_name(r["a_name"]), _norm_name(r["b_name"])
+            if {a, b} != {east, west}:
+                continue
+            if r["winner"] == "引き分け":
+                return "引き分け"
+            winner_name = r["a_name"] if r["winner"] == "A" else r["b_name"]
+            return f"{winner_name} の勝ち"
+        return None
+
     sections = []
-    options = []
-    for idx, t in enumerate(data["tournaments"]):
-        y0, mo0, d0 = (int(p) for p in t["date"].split("-"))
-        options.append(
-            f'<option value="vote-t-{idx}">{y0}年{mo0}月{d0}日 {esc(t["title"])}</option>')
-        y, mo, d = (int(p) for p in t["date"].split("-"))
-        # 投票締切：大会ごとの deadline（無ければ大会日当日 0:00 JST）
-        deadline = t.get("deadline") or f"{t['date']}T00:00:00+09:00"
+    opt_upcoming, opt_past = [], []
+    for idx, (t, past_flag) in enumerate(ordered):
+        y, mo, d = (int(x) for x in t["date"].split("-"))
+        label = f"{y}年{mo}月{d}日 {esc(t['title'])}"
+        (opt_past if past_flag else opt_upcoming).append(
+            f'<option value="vote-t-{idx}">{label}</option>')
+        deadline = deadline_of(t)
         dl_date, _, dl_time = deadline.partition("T")
-        dl_y, dl_mo, dl_d = (int(p) for p in dl_date.split("-"))
-        dl_hh, dl_mm = (int(p) for p in dl_time[:5].split(":"))
+        dl_y, dl_mo, dl_d = (int(x) for x in dl_date.split("-"))
+        dl_hh, dl_mm = (int(x) for x in dl_time[:5].split(":"))
         cards = []
         for m in t["matches"]:
             banzuke = esc(m["banzuke"]) if m.get("banzuke") else ""
+            result_html = ""
+            if past_flag:
+                winner = actual_winner(t, m)
+                if winner:
+                    result_html = (f'<p class="vote-result">結果：{esc(winner)}'
+                                   f'　<a href="{y:04d}{mo:02d}{d:02d}result/">'
+                                   f'結果ページ</a></p>')
             cards.append(f"""
 <div class="vote-match" data-match-key="{esc(m['match_key'])}" data-deadline="{esc(deadline)}">
   <div class="vote-banzuke">{banzuke}</div>
@@ -778,19 +861,31 @@ def build_vote_matches():
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  {result_html}
 </div>""")
-        idx = len(sections)
         prog_href = f"{y:04d}{mo:02d}{d:02d}program/"
+        past_badge = ('<p class="vote-deadline">過去の予想結果'
+                      '（投票数・支持率は締切後に公開されています）</p>'
+                      if past_flag else
+                      f'<p class="vote-deadline">投票締切：{dl_mo}月{dl_d}日 '
+                      f'{dl_hh}:{dl_mm:02d}</p>')
         sections.append(f"""
-<section class="vote-tournament" id="vote-t-{idx}"{' hidden' if idx else ''}>
+<section class="vote-tournament{' vote-past' if past_flag else ''}" id="vote-t-{idx}"{' hidden' if idx else ''}>
 <h2><a href="{prog_href}">{y}年{mo}月{d}日 {esc(t['title'])}</a></h2>
-<p class="vote-deadline">投票締切：{dl_mo}月{dl_d}日 {dl_hh}:{dl_mm:02d}</p>
+{past_badge}
 {''.join(cards)}
 </section>""")
+    options = ""
+    if opt_upcoming and opt_past:
+        options = ('<optgroup label="開催予定の大会">' + "".join(opt_upcoming)
+                   + '</optgroup><optgroup label="過去の予想結果">'
+                   + "".join(opt_past) + "</optgroup>")
+    else:
+        options = "".join(opt_upcoming + opt_past)
     select_html = (
         '<label class="vote-select-label" for="vote-tournament-select">大会を選ぶ</label>'
         '<select id="vote-tournament-select" class="vote-select">'
-        + "".join(options) + "</select>"
+        + options + "</select>"
         '<script>(function(){var sel=document.getElementById("vote-tournament-select");'
         'sel.addEventListener("change",function(){'
         'document.querySelectorAll(".vote-tournament").forEach(function(sec){'
@@ -798,9 +893,9 @@ def build_vote_matches():
     return select_html + "\n" + "\n".join(sections)
 
 
-def build_vote_login():
+def build_vote_login(matches=()):
     vote_body = read_template("vote_body.html").replace(
-        "<!-- VOTE_MATCHES -->", build_vote_matches())
+        "<!-- VOTE_MATCHES -->", build_vote_matches(matches))
     (DIST / "vote.html").write_text(page("予想ページ", vote_body, active="vote", breadcrumb=["予想ページ"]), encoding="utf-8")
     login_body = read_template("login_body.html")
     (DIST / "login.html").write_text(page("ログイン", login_body, active="login", breadcrumb=["ログイン"]), encoding="utf-8")
@@ -1543,7 +1638,7 @@ def build_rekidai(program_dates=()):
             for cells in rows:
                 no, champ, opp, time_, date, place, note = (cells + [""] * 7)[:7]
                 # 日付：新サイト内にプログラムページがある日付はリンク（ゆぴ指定）
-                date_html = esc(date)
+                date_html = esc(date).replace("年", "年<wbr>", 1)
                 dm = re.match(r"(令和|平成|昭和)(\d+)年(\d+)月(\d+)日", date or "")
                 if dm:
                     era_base = {"令和": 2018, "平成": 1988, "昭和": 1925}[dm.group(1)]
@@ -1551,7 +1646,7 @@ def build_rekidai(program_dates=()):
                           int(dm.group(3)), int(dm.group(4)))
                     if dk in program_dates:
                         date_html = (f'<a href="{program_href(dk)}">'
-                                     f'{esc(date)}</a>')
+                                     f'{esc(date).replace("年", "年<wbr>", 1)}</a>')
                 trs.append(
                     f'<tr><td class="rekidai-no">{esc(no)}</td>'
                     f'<td class="rekidai-champ">{esc(champ)}</td>'
@@ -1655,7 +1750,7 @@ def main():
     build_bull_pages(bulls, matches)
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
-    build_vote_login()
+    build_vote_login(matches)
     build_rekidai(program_dates)
     build_privacy()
 

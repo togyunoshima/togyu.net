@@ -6,17 +6,18 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>戦歴検索 | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="style.css?v=20261211-css12">
+<link rel="stylesheet" href="style.css?v=20261211-css13">
+<script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
 </head>
 <body>
 <main>
-<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a></nav>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html" class="active" aria-current="page">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a><button type="button" class="theme-toggle" data-theme-toggle>通常モード</button></nav>
 <nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 戦歴検索</nav>
 <h1>戦歴検索</h1>
 <p class="lead">牛の名前を入力してください。現在の名前でも、改名する前の名前（元名）でも検索できます。</p>
-<p><input type="search" id="q" placeholder="例：天昇龍" autocomplete="off" aria-label="牛の名前"></p>
+<p><input type="search" id="q" placeholder="牛名を入力してください。" autocomplete="off" aria-label="牛の名前"></p>
 <p class="note" id="count">名前を入力すると候補が表示されます。</p>
 <ul id="results"></ul>
 <script>
@@ -77,5 +78,6 @@ document.getElementById('q').addEventListener('input', e => {
   <p>徳之島闘牛サイト</p>
 </footer>
 <script src="assets/auth-nav.js"></script>
+<script src="assets/theme.js"></script>
 </body>
 </html>

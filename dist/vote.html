@@ -6,16 +6,17 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>予想ページ | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="style.css?v=20261211-css12">
+<link rel="stylesheet" href="style.css?v=20261211-css13">
+<script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
 </head>
 <body>
 <main>
-<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a></nav>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html" class="active" aria-current="page">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a><button type="button" class="theme-toggle" data-theme-toggle>通常モード</button></nav>
 <nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 予想ページ</nav>
 <h1>予想・投票</h1>
-<p class="lead">年末年始4大会の勝敗予想投票です。投票は<strong>ログインした会員のみ</strong>参加できます（一人一票、締切までは変更もできます）。</p>
+<p class="lead">大会の勝敗予想投票です。過去の大会の予想結果も、大会を選んで見ることができます。投票は<strong>ログインした会員のみ</strong>参加できます（一人一票、締切までは変更もできます）。</p>
 <p class="lead">支持率は<strong>投票した人だけ</strong>締切前に見られます。投票数は締切後に公開されます。締切は各大会の対戦開始時間です（各大会の見出しの下に表示しています）。</p>
 <p id="vote-status" class="auth-message" role="status">読み込み中…</p>
 
@@ -42,6 +43,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20261230-02" data-deadline="2026-12-30T13:00:00+09:00">
   <div class="vote-banzuke">大関</div>
@@ -60,6 +62,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20261230-03" data-deadline="2026-12-30T13:00:00+09:00">
   <div class="vote-banzuke">大型特別</div>
@@ -78,6 +81,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20261230-04" data-deadline="2026-12-30T13:00:00+09:00">
   <div class="vote-banzuke">スペシャルマッチ</div>
@@ -96,6 +100,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20261230-05" data-deadline="2026-12-30T13:00:00+09:00">
   <div class="vote-banzuke">特別</div>
@@ -114,6 +119,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20261230-06" data-deadline="2026-12-30T13:00:00+09:00">
   <div class="vote-banzuke">若手特別</div>
@@ -132,6 +138,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20261230-07" data-deadline="2026-12-30T13:00:00+09:00">
   <div class="vote-banzuke">特別</div>
@@ -150,6 +157,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20261230-08" data-deadline="2026-12-30T13:00:00+09:00">
   <div class="vote-banzuke">封切特別</div>
@@ -168,6 +176,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 </section>
 
@@ -192,6 +201,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270101-02" data-deadline="2027-01-01T13:00:00+09:00">
   <div class="vote-banzuke">県対抗</div>
@@ -210,6 +220,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270101-03" data-deadline="2027-01-01T13:00:00+09:00">
   <div class="vote-banzuke">関脇</div>
@@ -228,6 +239,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270101-04" data-deadline="2027-01-01T13:00:00+09:00">
   <div class="vote-banzuke">小結</div>
@@ -246,6 +258,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270101-05" data-deadline="2027-01-01T13:00:00+09:00">
   <div class="vote-banzuke">指名特番</div>
@@ -264,6 +277,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270101-06" data-deadline="2027-01-01T13:00:00+09:00">
   <div class="vote-banzuke">成人杯 優勝旗争奪戦</div>
@@ -282,6 +296,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270101-07" data-deadline="2027-01-01T13:00:00+09:00">
   <div class="vote-banzuke">花形</div>
@@ -300,6 +315,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270101-08" data-deadline="2027-01-01T13:00:00+09:00">
   <div class="vote-banzuke">特番</div>
@@ -318,6 +334,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270101-09" data-deadline="2027-01-01T13:00:00+09:00">
   <div class="vote-banzuke">2027年開幕 大型ドリームマッチ</div>
@@ -336,6 +353,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 </section>
 
@@ -360,6 +378,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270102-02" data-deadline="2027-01-02T09:30:00+09:00">
   <div class="vote-banzuke">VS</div>
@@ -378,6 +397,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270102-03" data-deadline="2027-01-02T09:30:00+09:00">
   <div class="vote-banzuke">VS</div>
@@ -396,6 +416,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270102-04" data-deadline="2027-01-02T09:30:00+09:00">
   <div class="vote-banzuke">VS</div>
@@ -414,6 +435,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270102-05" data-deadline="2027-01-02T09:30:00+09:00">
   <div class="vote-banzuke"></div>
@@ -432,6 +454,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270102-06" data-deadline="2027-01-02T09:30:00+09:00">
   <div class="vote-banzuke">VS</div>
@@ -450,6 +473,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270102-07" data-deadline="2027-01-02T09:30:00+09:00">
   <div class="vote-banzuke">VS</div>
@@ -468,6 +492,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270102-08" data-deadline="2027-01-02T09:30:00+09:00">
   <div class="vote-banzuke">封切り特別</div>
@@ -486,6 +511,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 </section>
 
@@ -510,6 +536,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270103-02" data-deadline="2027-01-03T13:00:00+09:00">
   <div class="vote-banzuke">大関</div>
@@ -528,6 +555,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270103-03" data-deadline="2027-01-03T13:00:00+09:00">
   <div class="vote-banzuke">関脇</div>
@@ -546,6 +574,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270103-04" data-deadline="2027-01-03T13:00:00+09:00">
   <div class="vote-banzuke">小結</div>
@@ -564,6 +593,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270103-05" data-deadline="2027-01-03T13:00:00+09:00">
   <div class="vote-banzuke">ミニ軽量級 優勝旗争奪戦</div>
@@ -582,6 +612,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270103-06" data-deadline="2027-01-03T13:00:00+09:00">
   <div class="vote-banzuke">特別</div>
@@ -600,6 +631,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270103-07" data-deadline="2027-01-03T13:00:00+09:00">
   <div class="vote-banzuke">若手特別</div>
@@ -618,6 +650,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270103-08" data-deadline="2027-01-03T13:00:00+09:00">
   <div class="vote-banzuke">花形</div>
@@ -636,6 +669,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 <div class="vote-match" data-match-key="20270103-09" data-deadline="2027-01-03T13:00:00+09:00">
   <div class="vote-banzuke">封切 スペシャルマッチ</div>
@@ -654,6 +688,7 @@
   </div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
+  
 </div>
 </section>
 
@@ -842,5 +877,6 @@
   <p>徳之島闘牛サイト</p>
 </footer>
 <script src="assets/auth-nav.js"></script>
+<script src="assets/theme.js"></script>
 </body>
 </html>

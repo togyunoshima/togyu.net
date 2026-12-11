@@ -1044,3 +1044,215 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .vote-tournament h2 a { color: inherit; text-decoration: underline; }
 .vote-banzuke:empty { display: none; }
 footer p a { color: #b8ab98; }
+
+/* ---------- 2026-12-11 追加要望（css13） ---------- */
+/* 1) 項目で今開いているところに色をつける */
+.menu-tiles a.active {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}
+.menu-tiles a.active:hover { color: #fff; }
+.footer-nav a.active {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}
+/* 8) 通常／ナイトモード切替ボタン（項目タイルと同じ形） */
+.menu-tiles .theme-toggle {
+  flex: 1; min-width: 0; text-align: center;
+  background: #26221d; border: 1px solid #3a352c; border-radius: 10px;
+  padding: 11px 2px; font-size: 13px; font-weight: 800;
+  color: #f5f1e8; white-space: nowrap; cursor: pointer; font-family: inherit;
+}
+.menu-tiles .theme-toggle:hover { color: #ff8a7a; border-color: #d9261c; }
+body.tournament-page .page-menu .theme-toggle { padding: 6px 2px; font-size: 12px; }
+
+/* 2) 闘牛場タップでGoogleマップが下に開く */
+.venue {
+  background: #1e1b17; border-radius: 10px;
+  padding: 12px 13px; margin: 0 0 8px; line-height: 1.6;
+}
+.venue summary { cursor: pointer; list-style: none; }
+.venue summary::-webkit-details-marker { display: none; }
+.venue summary strong { color: #fff; display: block; }
+.venue summary span { display: block; }
+.venue .venue-map-label { color: #ff8a7a; font-weight: 800; font-size: 13px; }
+.venue[open] .venue-map-label { color: #b8ab98; }
+.venue-map { margin-top: 10px; }
+.venue-map iframe {
+  width: 100%; height: 260px; border: 0; border-radius: 10px;
+  display: block; background: #26221d;
+}
+.venue-map p { margin: 8px 0 0; }
+.venues p { background: none; padding: 0; }
+
+/* 4) 対戦表一覧：大会名は題名ごとの文字サイズ（生成時インライン）で
+   現行サイトと同じく、ほとんど1行・長いものだけ空白位置で2行 */
+.program-list-table { font-size: clamp(9px, 2.6vw, 13px); }
+.program-list-table .prog-date { width: 22%; }
+.program-list-table .prog-result { width: 10%; }
+.program-list-table .prog-title { line-height: 1.4; }
+
+/* 5) 予想：過去の予想結果 */
+.vote-result { margin: 8px 2px 0; font-weight: 800; color: #ffb3ab; }
+.vote-result a { color: #8ec9ff; }
+
+/* 7) 歴代王者：できるだけスワイプなし。少し小さくなってよいので
+   今のサイトの形（並び・改行）のまま画面幅に収める */
+.rekidai-wrap { overflow-x: visible; }
+.rekidai-table {
+  min-width: 0; width: 100%; table-layout: fixed;
+  font-size: clamp(7.5px, 2.1vw, 11.5px); line-height: 1.4;
+}
+.rekidai-table th, .rekidai-table td { padding: 5px 2px; }
+.rekidai-table th:nth-child(1), .rekidai-table td:nth-child(1) { width: 5%; }
+.rekidai-table th:nth-child(2), .rekidai-table td:nth-child(2) { width: 19%; }
+.rekidai-table th:nth-child(3), .rekidai-table td:nth-child(3) { width: 19%; }
+.rekidai-table th:nth-child(4), .rekidai-table td:nth-child(4) { width: 11%; }
+.rekidai-table th:nth-child(5), .rekidai-table td:nth-child(5) { width: 15%; }
+.rekidai-table th:nth-child(6), .rekidai-table td:nth-child(6) { width: 11%; }
+.rekidai-table th:nth-child(7), .rekidai-table td:nth-child(7) { width: 20%; }
+.rekidai-table .rekidai-date { font-size: .92em; letter-spacing: -.03em; }
+.rekidai-table .rekidai-note { text-align: left; overflow-wrap: anywhere; }
+
+/* ---------- 8) 通常モード（明るい配色） ----------
+   既定はナイトモード（B案「写真主役」の暗色）。通常モードは
+   明るい地に濃い文字で、どちらも読みやすくする。
+   対戦表は両モードとも生成り地のまま（読みやすさ優先）。 */
+html[data-theme="light"] body { background: #f4f2ef; color: #222; }
+html[data-theme="light"] body::before { opacity: .14; }
+html[data-theme="light"] footer {
+  color: #666; border-top-color: #ddd;
+}
+html[data-theme="light"] a { color: #1a5fb4; }
+html[data-theme="light"] a:hover { color: #d32f2f; }
+html[data-theme="light"] h1 { color: #222; border-bottom-color: #f2d7da; }
+html[data-theme="light"] h2, html[data-theme="light"] h3 { color: #222; }
+html[data-theme="light"] .lead { color: #333; }
+html[data-theme="light"] .note,
+html[data-theme="light"] .published,
+html[data-theme="light"] .breadcrumb,
+html[data-theme="light"] .breadcrumb a { color: #777; }
+html[data-theme="light"] .program-meta { color: #333; }
+html[data-theme="light"] .menu-tiles a,
+html[data-theme="light"] .menu-tiles .theme-toggle {
+  background: #fff; border-color: #ddd; color: #222;
+}
+html[data-theme="light"] .menu-tiles a:hover,
+html[data-theme="light"] .menu-tiles .theme-toggle:hover {
+  color: #d9261c; border-color: #d9261c;
+}
+html[data-theme="light"] .menu-tiles a.active {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}
+html[data-theme="light"] .dark-row {
+  background: #fff; color: #222; border: 1px solid #e3ddd2;
+}
+html[data-theme="light"] .dark-row:hover { color: #d9261c; }
+html[data-theme="light"] .dark-row-main small { color: #777; }
+html[data-theme="light"] .dark-row-date { color: #d9261c; }
+html[data-theme="light"] .venue {
+  background: #fff; border: 1px solid #e3ddd2;
+}
+html[data-theme="light"] .venue summary strong { color: #222; }
+html[data-theme="light"] .venue .venue-map-label { color: #d9261c; }
+html[data-theme="light"] .venue-map iframe { background: #eee; }
+html[data-theme="light"] .list li { border-bottom-color: #eee; }
+html[data-theme="light"] .list .date { color: #d9261c; }
+html[data-theme="light"] .list a { color: #222; }
+html[data-theme="light"] .badge { background: #f0f0f0; color: #555; }
+html[data-theme="light"] .badge-result { background: #fdecea; color: #a8321e; }
+html[data-theme="light"] .badge-program { background: #e8f0e8; color: #3d5a3d; }
+html[data-theme="light"] .filters button {
+  background: #fff; border-color: #ddd; color: #222;
+}
+html[data-theme="light"] table { background: rgba(255,255,255,.85); color: #222; }
+html[data-theme="light"] th, html[data-theme="light"] td { border-color: #ddd; }
+html[data-theme="light"] thead th { background: #f5f5f5; color: #222; }
+html[data-theme="light"] .senreki-table a { color: #1a5fb4; }
+html[data-theme="light"] .result-win { color: #c0392b; }
+html[data-theme="light"] .result-lose { color: #5d6d7e; }
+html[data-theme="light"] .result-draw { color: #888; }
+html[data-theme="light"] .record .stat {
+  background: #fff; border-color: #e3ddd2;
+}
+html[data-theme="light"] .record .stat .num { color: #d9261c; }
+html[data-theme="light"] .record .stat .label { color: #777; }
+html[data-theme="light"] .winbar { background: #eee; }
+html[data-theme="light"] .chip { background: #f0f0f0; color: #222; }
+html[data-theme="light"] .empty { border-color: #ddd; color: #777; }
+html[data-theme="light"] input[type="search"],
+html[data-theme="light"] input[type="email"],
+html[data-theme="light"] input[type="password"] {
+  background: #fff; border-color: #bbb; color: #222;
+}
+html[data-theme="light"] input::placeholder { color: #999; }
+html[data-theme="light"] #results li { border-bottom-color: #eee; }
+html[data-theme="light"] #results li a { color: #222; }
+html[data-theme="light"] #results .former { color: #777; }
+html[data-theme="light"] .auth-box {
+  background: rgba(255,255,255,.9); border-color: #ddd;
+}
+html[data-theme="light"] .auth-box label { color: #222; }
+html[data-theme="light"] .auth-box button,
+html[data-theme="light"] .button-link {
+  background: #fff; border-color: #ccc; color: #222;
+}
+html[data-theme="light"] .auth-box button.primary {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}
+html[data-theme="light"] .auth-ok { color: #3d5a3d; }
+html[data-theme="light"] .auth-error { color: #c0392b; }
+html[data-theme="light"] .vote-match {
+  background: rgba(255,255,255,.9); border-color: #ddd;
+}
+html[data-theme="light"] .vote-banzuke { color: #222; }
+html[data-theme="light"] .vote-btn {
+  background: #fff; border-color: #ddd; color: #222;
+}
+html[data-theme="light"] .vote-btn.selected {
+  border-color: #d9261c; background: #fdf3f5;
+}
+html[data-theme="light"] .vote-btn.selected .vote-name::after { color: #d9261c; }
+html[data-theme="light"] .vote-name { color: #222; }
+html[data-theme="light"] .vote-count { color: #c0392b; }
+html[data-theme="light"] .vote-vs { color: #777; }
+html[data-theme="light"] .vote-deadline { color: #c0392b; }
+html[data-theme="light"] .vote-note { color: #777; }
+html[data-theme="light"] .vote-result { color: #c0392b; }
+html[data-theme="light"] .vote-result a { color: #1a5fb4; }
+html[data-theme="light"] .vote-select {
+  background: #fff; border-color: #ccc; color: #222;
+}
+html[data-theme="light"] .basho-table { background: rgba(255,255,255,.88); }
+html[data-theme="light"] .basho-table td {
+  background: rgba(255,255,255,.88); border-color: #ddd; color: #222;
+}
+html[data-theme="light"] .basho-table td.basho-name { color: #c0392b; }
+html[data-theme="light"] .basho-table a { color: #1a5fb4; }
+html[data-theme="light"] .basho-table .basho-current { color: #222; }
+html[data-theme="light"] .basho-noresult { color: #999; }
+html[data-theme="light"] .program-list-table {
+  background: rgba(255,255,255,.88);
+}
+html[data-theme="light"] .program-list-table th,
+html[data-theme="light"] .program-list-table td { border-color: #ddd; }
+html[data-theme="light"] .program-list-table thead th {
+  background: #222; color: #fff;
+}
+html[data-theme="light"] .program-list-table .prog-title a,
+html[data-theme="light"] .program-list-table .prog-result a { color: #1a5fb4; }
+html[data-theme="light"] .program-list-table tr.basho-sep td {
+  background: #f0ece4; color: #222;
+}
+html[data-theme="light"] .rekidai-table .rekidai-champ { color: #222; }
+html[data-theme="light"] .rekidai-table .rekidai-date a { color: #1a5fb4; }
+html[data-theme="light"] .rekidai-table .rekidai-note { color: #666; }
+html[data-theme="light"] .footer-nav a {
+  background: #fff; border-color: #ddd; color: #222;
+}
+html[data-theme="light"] .footer-nav a:hover,
+html[data-theme="light"] .footer-nav a.active {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}
+html[data-theme="light"] .footer-nav a.footer-login {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}
+html[data-theme="light"] footer p a { color: #777; }

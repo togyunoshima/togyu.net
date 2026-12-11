@@ -6,7 +6,8 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>トップ | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="style.css?v=20261211-css12">
+<link rel="stylesheet" href="style.css?v=20261211-css13">
+<script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
 </head>
@@ -25,12 +26,13 @@
 </div>
 </section>
 <nav class="menu-tiles" aria-label="主なページ">
+<a href="index.html" class="active" aria-current="page">ホーム</a>
 <a href="programitiran/">対戦表</a>
 <a href="search.html">戦歴検索</a>
-<a href="vote.html">予想</a>
+<a href="vote.html">予想ページ</a>
 <a href="rekidai.html">歴代王者</a>
+<button type="button" class="theme-toggle" data-theme-toggle>通常モード</button>
 </nav>
-<a class="vote-cta" href="vote.html">勝敗予想に投票する</a>
 
 <h2 class="section-title">闘牛大会日程</h2>
 <a class="dark-row" href="20261230program/"><span class="dark-row-main">昭和42.43年生還暦記念大抽選会付闘牛大会</span><span class="dark-row-date">12/30</span></a>
@@ -61,10 +63,39 @@
 </a>
 <h2 class="section-title">闘牛場</h2>
 <div class="venues">
-<p><strong>徳之島なくさみ館</strong><br>住所：鹿児島県大島郡伊仙町大字目手久626</p>
-<p><strong>わいど〜む あまぎ</strong><br>住所：鹿児島県大島郡天城町大字浅間331-6</p>
-<p><strong>松原闘牛場</strong><br>住所：鹿児島県大島郡天城町松原57</p>
-<p><strong>花徳闘牛場</strong><br>住所：鹿児島県大島郡徳之島町花徳3357-1</p>
+
+<details class="venue">
+<summary><strong>徳之島なくさみ館</strong><span>住所：鹿児島県大島郡伊仙町大字目手久626</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="徳之島なくさみ館の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q=%E5%BE%B3%E4%B9%8B%E5%B3%B6%E3%81%AA%E3%81%8F%E3%81%95%E3%81%BF%E9%A4%A8%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E4%BC%8A%E4%BB%99%E7%94%BA%E5%A4%A7%E5%AD%97%E7%9B%AE%E6%89%8B%E4%B9%85626&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%B3%E4%B9%8B%E5%B3%B6%E3%81%AA%E3%81%8F%E3%81%95%E3%81%BF%E9%A4%A8%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E4%BC%8A%E4%BB%99%E7%94%BA%E5%A4%A7%E5%AD%97%E7%9B%AE%E6%89%8B%E4%B9%85626" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>
+<details class="venue">
+<summary><strong>わいど〜む あまぎ</strong><span>住所：鹿児島県大島郡天城町大字浅間331-6</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="わいど〜む あまぎの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q=%E3%82%8F%E3%81%84%E3%81%A9%E3%80%9C%E3%82%80%20%E3%81%82%E3%81%BE%E3%81%8E%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%A4%A9%E5%9F%8E%E7%94%BA%E5%A4%A7%E5%AD%97%E6%B5%85%E9%96%93331-6&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%8F%E3%81%84%E3%81%A9%E3%80%9C%E3%82%80%20%E3%81%82%E3%81%BE%E3%81%8E%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%A4%A9%E5%9F%8E%E7%94%BA%E5%A4%A7%E5%AD%97%E6%B5%85%E9%96%93331-6" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>
+<details class="venue">
+<summary><strong>松原闘牛場</strong><span>住所：鹿児島県大島郡天城町松原57</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="松原闘牛場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q=%E6%9D%BE%E5%8E%9F%E9%97%98%E7%89%9B%E5%A0%B4%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%A4%A9%E5%9F%8E%E7%94%BA%E6%9D%BE%E5%8E%9F57&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E5%8E%9F%E9%97%98%E7%89%9B%E5%A0%B4%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%A4%A9%E5%9F%8E%E7%94%BA%E6%9D%BE%E5%8E%9F57" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>
+<details class="venue">
+<summary><strong>花徳闘牛場</strong><span>住所：鹿児島県大島郡徳之島町花徳3357-1</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="花徳闘牛場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q=%E8%8A%B1%E5%BE%B3%E9%97%98%E7%89%9B%E5%A0%B4%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%BE%B3%E4%B9%8B%E5%B3%B6%E7%94%BA%E8%8A%B1%E5%BE%B33357-1&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%BE%B3%E9%97%98%E7%89%9B%E5%A0%B4%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%BE%B3%E4%B9%8B%E5%B3%B6%E7%94%BA%E8%8A%B1%E5%BE%B33357-1" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>
 </div>
 
 </main>
@@ -81,5 +112,6 @@
   <p>徳之島闘牛サイト</p>
 </footer>
 <script src="assets/auth-nav.js"></script>
+<script src="assets/theme.js"></script>
 </body>
 </html>
