@@ -1453,6 +1453,8 @@ def main():
     shutil.copy(ROOT / "style.css", DIST / "style.css")
     # 対戦表デザイン案モックアップ（単独ページ、既存ページには影響しない）
     shutil.copy(ROOT / "templates" / "mockup.html", DIST / "mockup.html")
+    # サイト全体リニューアル案モックアップ（単独ページ、既存ページには影響しない）
+    shutil.copy(ROOT / "templates" / "renewal-mockup.html", DIST / "renewal-mockup.html")
     shutil.copytree(ROOT / "assets", DIST / "assets")
     (DIST / "data").mkdir()
     shutil.copy(DATA_DIR / "bulls.json", DIST / "data" / "bulls.json")
