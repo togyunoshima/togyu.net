@@ -197,6 +197,8 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
+<link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
+<link rel="apple-touch-icon" href="{prefix}favicon.svg">
 <link rel="stylesheet" href="{prefix}style.css?v=20261212-css25">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1343,6 +1345,8 @@ def build_tournaments(tournaments, by_date, program_dates):
         '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">'
         '<meta http-equiv="refresh" content="0; url=programitiran/">'
         '<link rel="canonical" href="programitiran/">'
+        '<link rel="icon" type="image/svg+xml" href="favicon.svg">'
+        '<link rel="apple-touch-icon" href="favicon.svg">'
         '<title>対戦表 | 徳之島闘牛サイト</title></head>'
         '<body><p><a href="programitiran/">対戦表</a>へ移動しました。</p>'
         '</body></html>\n', encoding="utf-8")
@@ -2367,6 +2371,8 @@ def main():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
     shutil.copy(ROOT / "style.css", DIST / "style.css")
+    # サイトアイコン（闘牛イラスト。バイナリpush不可のためSVG＋data URI埋め込み）
+    shutil.copy(ROOT / "favicon.svg", DIST / "favicon.svg")
     # 対戦表デザイン案モックアップ（単独ページ、既存ページには影響しない）
     shutil.copy(ROOT / "templates" / "mockup.html", DIST / "mockup.html")
     # サイト全体リニューアル案モックアップ（単独ページ、既存ページには影響しない）
