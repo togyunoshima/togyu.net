@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
+<title>ホーム強化モックアップ | 徳之島闘牛サイト</title>
+<link rel="stylesheet" href="style.css?v=20261212-css25">
+<script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js"></script>
+</head>
+<body class="top-page hm-page">
+<!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
+     固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
+<button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
+<main>
+
+
+
+
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">NEXT FIGHT</p>
+<h1 class="hero-title"><a href="20261230program/">昭和42.43年生還暦記念大抽選会付闘牛大会</a></h1>
+<p class="hero-when">12月30日（水）　午後1時00分対戦開始予定</p>
+
+<div class="hm-countdown" data-countdown-to="2026-12-30T13:00:00+09:00">
+<span class="hm-countdown-label">対戦開始まで</span>
+<strong class="hm-countdown-value">あと計算中…</strong>
+</div>
+</div>
+</section>
+<nav class="menu-tiles" aria-label="主なページ">
+<a href="index.html" class="active" aria-current="page">ホーム</a>
+<a href="programitiran/">対戦表</a>
+<a href="search.html">戦歴検索</a>
+<a href="vote.html">予想ページ</a>
+<a href="rekidai.html">歴代王者</a>
+</nav>
+
+<h2 class="section-title">注目の対戦</h2>
+<p class="hm-section-lead">12月30日大会の目玉カード</p>
+
+<article class="hm-vs-card">
+<p class="hm-vs-banzuke">結びの大一番</p>
+<div class="hm-vs-grid">
+<div class="hm-vs-side hm-vs-east">
+<span class="hm-vs-district">南原</span>
+<strong class="hm-vs-name"><a href="bulls/6261.html">龍弦福力</a></strong>
+<span class="hm-vs-record">2連勝</span>
+</div><span class="hm-vs-mark">VS</span>
+<div class="hm-vs-side hm-vs-west">
+<span class="hm-vs-district">亀津</span>
+<strong class="hm-vs-name"><a href="bulls/8386.html">BIG(勝)大神</a></strong>
+<span class="hm-vs-record">2勝1敗</span>
+</div></div>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-01#vote-m-20261230-01">この対戦を予想する</a>
+</div>
+</article>
+<article class="hm-vs-card">
+<p class="hm-vs-banzuke">大関</p>
+<div class="hm-vs-grid">
+<div class="hm-vs-side hm-vs-east">
+<span class="hm-vs-district">亀津</span>
+<strong class="hm-vs-name"><a href="bulls/5060.html">健 宝</a></strong>
+<span class="hm-vs-record">2連勝</span>
+</div><span class="hm-vs-mark">VS</span>
+<div class="hm-vs-side hm-vs-west">
+<span class="hm-vs-district">西目手久</span>
+<strong class="hm-vs-name"><a href="bulls/1036.html">竜芯☆煌輝</a></strong>
+<span class="hm-vs-record">3勝1敗1引分</span>
+</div></div>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-02#vote-m-20261230-02">この対戦を予想する</a>
+</div>
+</article>
+<article class="hm-vs-card">
+<p class="hm-vs-banzuke">大型特別</p>
+<div class="hm-vs-grid">
+<div class="hm-vs-side hm-vs-east">
+<span class="hm-vs-district">石垣</span>
+<strong class="hm-vs-name"><a href="bulls/8380.html">与那国大力</a></strong>
+<span class="hm-vs-record">5勝1敗</span>
+</div><span class="hm-vs-mark">VS</span>
+<div class="hm-vs-side hm-vs-west">
+<span class="hm-vs-district">亀津</span>
+<strong class="hm-vs-name"><a href="bulls/1034.html">二代目 友心花形</a></strong>
+<span class="hm-vs-record">1勝1敗1引分</span>
+</div></div>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-03#vote-m-20261230-03">この対戦を予想する</a>
+</div>
+</article>
+
+<h2 class="section-title">勝敗予想 受付中</h2>
+<p class="hm-section-lead">勝つと思う牛をタップして予想しよう。締切までは変更・取り消しOK</p>
+
+<a class="hm-vote-row" href="vote.html?match=20261230-01#vote-m-20261230-01">
+<span class="hm-vote-date">12/30<small>（水）</small></span>
+<span class="hm-vote-main"><strong>昭和42.43年生還暦記念大抽選会付闘牛大会</strong>
+<small>全8試合・投票締切 12月30日 13:00</small></span>
+<span class="hm-vote-go">予想する ›</span>
+</a>
+<a class="hm-vote-row" href="vote.html?match=20270101-01#vote-m-20270101-01">
+<span class="hm-vote-date">1/1<small>（金）</small></span>
+<span class="hm-vote-main"><strong>第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</strong>
+<small>全9試合・投票締切 1月1日 13:00</small></span>
+<span class="hm-vote-go">予想する ›</span>
+</a>
+<a class="hm-vote-row" href="vote.html?match=20270102-01#vote-m-20270102-01">
+<span class="hm-vote-date">1/2<small>（土）</small></span>
+<span class="hm-vote-main"><strong>第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</strong>
+<small>全8試合・投票締切 1月2日 09:30</small></span>
+<span class="hm-vote-go">予想する ›</span>
+</a>
+<a class="hm-vote-row" href="vote.html?match=20270103-01#vote-m-20270103-01">
+<span class="hm-vote-date">1/3<small>（日）</small></span>
+<span class="hm-vote-main"><strong>第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</strong>
+<small>全9試合・投票締切 1月3日 13:00</small></span>
+<span class="hm-vote-go">予想する ›</span>
+</a>
+<a class="vote-cta" href="vote.html">予想ページで投票する</a>
+
+<h2 class="section-title">闘牛大会日程</h2>
+<a class="dark-row" href="20261230program/"><span class="dark-row-main">昭和42.43年生還暦記念大抽選会付闘牛大会</span><span class="dark-row-date">12/30</span></a>
+<a class="dark-row" href="20270101program/"><span class="dark-row-main">第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</span><span class="dark-row-date">1/1</span></a>
+<a class="dark-row" href="20270102program/"><span class="dark-row-main">第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</span><span class="dark-row-date">1/2</span></a>
+<a class="dark-row" href="20270103program/"><span class="dark-row-main">第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</span><span class="dark-row-date">1/3</span></a>
+
+<h2 class="section-title">連勝中の牛</h2>
+<p class="hm-section-lead">今いちばん勢いのある牛たち</p>
+
+<a class="hm-rank-row" href="bulls/791.html">
+<span class="hm-rank-no">1</span>
+<span class="hm-rank-main"><strong>秀吉大宝</strong>
+<small>12勝0敗0分・最終戦 令和8年10月3日</small></span>
+<span class="hm-streak-badge">12連勝中</span>
+</a>
+<a class="hm-rank-row" href="bulls/5224.html">
+<span class="hm-rank-no">2</span>
+<span class="hm-rank-main"><strong>突撃白嵐</strong>
+<small>10勝2敗0分・最終戦 令和8年6月7日</small></span>
+<span class="hm-streak-badge">6連勝中</span>
+</a>
+<a class="hm-rank-row" href="bulls/990.html">
+<span class="hm-rank-no">3</span>
+<span class="hm-rank-main"><strong>ぎのわんニーズ</strong>
+<small>6勝0敗0分・最終戦 令和8年5月1日</small></span>
+<span class="hm-streak-badge">6連勝中</span>
+</a>
+<a class="hm-rank-row" href="bulls/3002.html">
+<span class="hm-rank-no">4</span>
+<span class="hm-rank-main"><strong>戦闘刃牙實工業</strong>
+<small>5勝0敗0分・最終戦 令和8年8月13日</small></span>
+<span class="hm-streak-badge">5連勝中</span>
+</a>
+<a class="hm-rank-row" href="bulls/1519.html">
+<span class="hm-rank-no">5</span>
+<span class="hm-rank-main"><strong>友羽総業天王鬼</strong>
+<small>10勝2敗0分・最終戦 令和7年1月4日</small></span>
+<span class="hm-streak-badge">4連勝中</span>
+</a>
+<a class="hm-rank-row" href="bulls/2977.html">
+<span class="hm-rank-no">6</span>
+<span class="hm-rank-main"><strong>平成16・17年生 千寿</strong>
+<small>5勝1敗0分・最終戦 令和6年12月31日</small></span>
+<span class="hm-streak-badge">4連勝中</span>
+</a>
+<a class="hm-rank-row" href="bulls/4213.html">
+<span class="hm-rank-no">7</span>
+<span class="hm-rank-main"><strong>琴龍王</strong>
+<small>4勝0敗0分・最終戦 令和8年10月4日</small></span>
+<span class="hm-streak-badge">4連勝中</span>
+</a>
+<a class="hm-rank-row" href="bulls/7469.html">
+<span class="hm-rank-no">8</span>
+<span class="hm-rank-main"><strong>まさみ号</strong>
+<small>4勝0敗0分・最終戦 令和8年7月4日</small></span>
+<span class="hm-streak-badge">4連勝中</span>
+</a>
+
+<h2 class="section-title">現チャンピオン</h2>
+<div class="hm-champ-grid">
+<article class="hm-champ-card">
+<p class="hm-champ-class">全島一チャンピオン</p>
+<strong class="hm-champ-name"><a href="bulls/4213.html">琴龍王</a></strong>
+<p class="hm-champ-meta">令和8年10月4日・わいど〜む あまぎ<br>二代目 力道山に勝利</p>
+<a class="hm-card-link" href="zentoitirekidai.html">歴代王者を見る</a>
+</article>
+<article class="hm-champ-card">
+<p class="hm-champ-class">中量級チャンピオン</p>
+<strong class="hm-champ-name"><a href="bulls/791.html">秀吉大宝</a></strong>
+<p class="hm-champ-meta">令和8年10月3日・なくさみ館<br>S56 H11 福龍桜に勝利</p>
+<a class="hm-card-link" href="tyuryokyurekidai.html">歴代王者を見る</a>
+</article>
+<article class="hm-champ-card">
+<p class="hm-champ-class">軽量級チャンピオン</p>
+<strong class="hm-champ-name"><a href="bulls/717.html">突撃 ヤッチャうよ</a></strong>
+<p class="hm-champ-meta">令和8年10月4日・わいど〜む あまぎ<br>憲(壽)龍に勝利</p>
+<a class="hm-card-link" href="keiryokyurekidai.html">歴代王者を見る</a>
+</article>
+<article class="hm-champ-card">
+<p class="hm-champ-class">ミニ軽量級チャンピオン</p>
+<strong class="hm-champ-name"><a href="bulls/1409.html">Tyson</a></strong>
+<p class="hm-champ-meta">令和8年10月3日・なくさみ館<br>平成18･19年生 侍衛に勝利</p>
+<a class="hm-card-link" href="minirekidai.html">歴代王者を見る</a>
+</article></div>
+
+<h2 class="section-title">最近の結果</h2>
+<p class="hm-section-lead">10月4日 第44回 徳之島全島一決定戦・軽量級優勝旗争奪戦 天城町大会</p>
+<div class="hm-result-grid">
+<div class="hm-result-row">
+<span class="hm-result-banzuke">全島一 王者決定戦</span>
+<span class="hm-result-main"><strong>○ 琴龍王</strong>
+<small>対 二代目 力道山</small></span>
+<span class="hm-result-time">1分12秒</span>
+</div>
+<div class="hm-result-row">
+<span class="hm-result-banzuke">大関</span>
+<span class="hm-result-main"><strong>○ 兄丸トガイ</strong>
+<small>対 大翔王</small></span>
+<span class="hm-result-time">0分26秒</span>
+</div>
+<div class="hm-result-row">
+<span class="hm-result-banzuke">特別</span>
+<span class="hm-result-main"><strong>○ 竜 捷</strong>
+<small>対 ホワイトウルフ</small></span>
+<span class="hm-result-time">2分43秒</span>
+</div>
+<div class="hm-result-row">
+<span class="hm-result-banzuke">小型特別</span>
+<span class="hm-result-main"><strong>○ 小美剣 武V威</strong>
+<small>対 三強大力ひまり号</small></span>
+<span class="hm-result-time">1分09秒</span>
+</div>
+<div class="hm-result-row">
+<span class="hm-result-banzuke">指名特別</span>
+<span class="hm-result-main"><strong>○ 雷神桜華キズナ號</strong>
+<small>対 結一千</small></span>
+<span class="hm-result-time">13分42秒</span>
+</div>
+<div class="hm-result-row">
+<span class="hm-result-banzuke">特別</span>
+<span class="hm-result-main"><strong>○ 栄 昭和56年生 勝</strong>
+<small>対 小力</small></span>
+<span class="hm-result-time">13分56秒</span>
+</div>
+<div class="hm-result-row">
+<span class="hm-result-banzuke">若手花形</span>
+<span class="hm-result-main"><strong>○ それいけ!!真平</strong>
+<small>対 富山牛</small></span>
+<span class="hm-result-time">0分32秒</span>
+</div>
+<div class="hm-result-row">
+<span class="hm-result-banzuke">特別</span>
+<span class="hm-result-main"><strong>○ 珀 銀</strong>
+<small>対 酒呑童子べる</small></span>
+<span class="hm-result-time">6分20秒</span>
+</div>
+<div class="hm-result-row">
+<span class="hm-result-banzuke">花形</span>
+<span class="hm-result-main"><strong>○ 三代目七錻会 華 七</strong>
+<small>対 レオ☆キング</small></span>
+<span class="hm-result-time">0分26秒</span>
+</div>
+<div class="hm-result-row">
+<span class="hm-result-banzuke">軽量級 優勝旗争奪戦</span>
+<span class="hm-result-main"><strong>○ 突撃 ヤッチャうよ</strong>
+<small>対 憲(壽)龍</small></span>
+<span class="hm-result-time">20分00秒</span>
+</div></div>
+<a class="hm-more-link" href="20261004result/">この大会の結果を全部見る ›</a>
+<h2 class="section-title">最新記事</h2>
+
+<a class="dark-row" href="20270103program/">
+<span class="dark-row-main">第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会<small>プログラム</small></span>
+<span class="dark-row-date">1/3</span>
+</a>
+<a class="dark-row" href="20270102program/">
+<span class="dark-row-main">第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会<small>プログラム</small></span>
+<span class="dark-row-date">1/2</span>
+</a>
+<a class="dark-row" href="20270101program/">
+<span class="dark-row-main">第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会<small>プログラム</small></span>
+<span class="dark-row-date">1/1</span>
+</a>
+<a class="dark-row" href="20261230program/">
+<span class="dark-row-main">昭和42.43年生還暦記念大抽選会付闘牛大会<small>プログラム</small></span>
+<span class="dark-row-date">12/30</span>
+</a>
+<a class="dark-row" href="20261004result/">
+<span class="dark-row-main">第44回 徳之島全島一決定戦・軽量級優勝旗争奪戦 天城町大会(結果)<small>結果</small></span>
+<span class="dark-row-date">10/4</span>
+</a>
+<h2 class="section-title">闘牛場</h2>
+<div class="venues">
+
+<details class="venue">
+<summary><strong>徳之島なくさみ館</strong><span>住所：鹿児島県大島郡伊仙町大字目手久626</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="徳之島なくさみ館の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q=%E5%BE%B3%E4%B9%8B%E5%B3%B6%E3%81%AA%E3%81%8F%E3%81%95%E3%81%BF%E9%A4%A8%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E4%BC%8A%E4%BB%99%E7%94%BA%E5%A4%A7%E5%AD%97%E7%9B%AE%E6%89%8B%E4%B9%85626&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%BE%B3%E4%B9%8B%E5%B3%B6%E3%81%AA%E3%81%8F%E3%81%95%E3%81%BF%E9%A4%A8%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E4%BC%8A%E4%BB%99%E7%94%BA%E5%A4%A7%E5%AD%97%E7%9B%AE%E6%89%8B%E4%B9%85626" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>
+<details class="venue">
+<summary><strong>わいど〜む あまぎ</strong><span>住所：鹿児島県大島郡天城町大字浅間331-6</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="わいど〜む あまぎの地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q=%E3%82%8F%E3%81%84%E3%81%A9%E3%80%9C%E3%82%80%20%E3%81%82%E3%81%BE%E3%81%8E%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%A4%A9%E5%9F%8E%E7%94%BA%E5%A4%A7%E5%AD%97%E6%B5%85%E9%96%93331-6&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%8F%E3%81%84%E3%81%A9%E3%80%9C%E3%82%80%20%E3%81%82%E3%81%BE%E3%81%8E%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%A4%A9%E5%9F%8E%E7%94%BA%E5%A4%A7%E5%AD%97%E6%B5%85%E9%96%93331-6" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>
+<details class="venue">
+<summary><strong>松原闘牛場</strong><span>住所：鹿児島県大島郡天城町松原57</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="松原闘牛場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q=%E6%9D%BE%E5%8E%9F%E9%97%98%E7%89%9B%E5%A0%B4%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%A4%A9%E5%9F%8E%E7%94%BA%E6%9D%BE%E5%8E%9F57&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E5%8E%9F%E9%97%98%E7%89%9B%E5%A0%B4%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%A4%A9%E5%9F%8E%E7%94%BA%E6%9D%BE%E5%8E%9F57" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>
+<details class="venue">
+<summary><strong>花徳闘牛場</strong><span>住所：鹿児島県大島郡徳之島町花徳3357-1</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="花徳闘牛場の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q=%E8%8A%B1%E5%BE%B3%E9%97%98%E7%89%9B%E5%A0%B4%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%BE%B3%E4%B9%8B%E5%B3%B6%E7%94%BA%E8%8A%B1%E5%BE%B33357-1&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E8%8A%B1%E5%BE%B3%E9%97%98%E7%89%9B%E5%A0%B4%20%E9%B9%BF%E5%85%90%E5%B3%B6%E7%9C%8C%E5%A4%A7%E5%B3%B6%E9%83%A1%E5%BE%B3%E4%B9%8B%E5%B3%B6%E7%94%BA%E8%8A%B1%E5%BE%B33357-1" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>
+</div>
+<p class="hm-mockup-note">※ホーム強化のモックアップです（本体のホームはまだ変更していません）</p>
+
+<script>
+(function () {
+  var box = document.querySelector("[data-countdown-to]");
+  if (!box) return;
+  var target = new Date(box.getAttribute("data-countdown-to")).getTime();
+  var value = box.querySelector(".hm-countdown-value");
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) { value.textContent = "対戦開始！"; return; }
+    var s = Math.floor(diff / 1000);
+    var d = Math.floor(s / 86400);
+    var h = Math.floor((s % 86400) / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    value.textContent = "あと" + d + "日 " + pad(h) + "時間"
+      + pad(m) + "分" + pad(sec) + "秒";
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+
+</main>
+<footer>
+  <nav class="footer-nav" aria-label="主なページ">
+    <a href="index.html" class="active">ホーム</a>
+    <a href="programitiran/">対戦表</a>
+    <a href="search.html">戦歴検索</a>
+    <a href="vote.html">予想ページ</a>
+    <a href="rekidai.html">歴代王者</a>
+    <a id="nav-login" class="footer-login" href="login.html">ログイン</a>
+  </nav>
+  <p><a href="privacy-policy/">プライバシーポリシー</a></p>
+  <p>徳之島闘牛サイト</p>
+</footer>
+<script src="assets/auth-nav.js"></script>
+<script src="assets/theme.js"></script>
+</body>
+</html>

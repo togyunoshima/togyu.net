@@ -197,7 +197,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css24">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css25">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -362,6 +362,419 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
 """
     (DIST / "index.html").write_text(
         page("トップ", body, active="index", body_class="top-page", menu=False), encoding="utf-8")
+
+
+
+def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
+                      programs_by_date):
+    """ホーム強化モックアップ（別ページ home-mockup.html）。
+    本体のホーム（index.html）は変更せず、完成形の提案として生成する。
+    カウントダウン／注目の対戦／連勝ランキング／現チャンピオン／
+    最近の結果／予想導線を、現在のホーム構成に組み込んだ形。"""
+    import urllib.parse
+    today = datetime.date.today()
+    today_key = (today.year, today.month, today.day)
+    jst = datetime.timezone(datetime.timedelta(hours=9))
+    now = datetime.datetime.now(jst)
+    bull_by_id = {b["id"]: b for b in bulls}
+    bull_index = _bull_name_index(bulls)
+
+    def internal_href(t):
+        dk = t["date_key"]
+        if t["kind"] == "プログラム" and dk in program_dates:
+            return program_href(dk)
+        if t["kind"] == "結果" and dk in by_date:
+            return result_href(dk)
+        return t["url"]
+
+    # 予想対象大会（締切前）
+    vote_tournaments = []
+    upcoming_path = DATA_DIR / "upcoming.json"
+    if upcoming_path.exists():
+        data = json.loads(upcoming_path.read_text(encoding="utf-8"))
+        for t in sorted(data.get("tournaments", []), key=lambda x: x["date"]):
+            try:
+                deadline = datetime.datetime.fromisoformat(
+                    t.get("deadline") or f"{t['date']}T00:00:00+09:00")
+            except ValueError:
+                continue
+            if now < deadline:
+                vote_tournaments.append((t, deadline))
+    vote_by_date = {t["date"]: t for t, _ in vote_tournaments}
+
+    # 今後の大会とヒーロー（カウントダウン付き）
+    upcoming = [t for t in tournaments
+                if t["kind"] == "プログラム" and t["date_key"]
+                and t["date_key"] >= today_key]
+    upcoming.sort(key=lambda t: t["date_key"])
+    nxt = upcoming[0] if upcoming else None
+    countdown_html = ""
+    countdown_script = ""
+    featured_html = ""
+    schedule_html = ""
+    if nxt:
+        dk = nxt["date_key"]
+        weekday = "月火水木金土日"[datetime.date(*dk).weekday()]
+        prog = programs_by_date.get(dk)
+        meta_line = ""
+        if prog and prog.get("meta"):
+            meta_line = esc(re.sub(r"^日\s*時：.*?日\s*", "", prog["meta"][0]))
+        vote_t = vote_by_date.get(slug(dk)[:4] + "-" + slug(dk)[4:6]
+                                  + "-" + slug(dk)[6:8])
+        deadline = None
+        for t, dl in vote_tournaments:
+            if t["date"] == f"{dk[0]:04d}-{dk[1]:02d}-{dk[2]:02d}":
+                deadline = dl
+                break
+        if deadline is None:
+            deadline = datetime.datetime(dk[0], dk[1], dk[2], 13, 0, tzinfo=jst)
+        countdown_html = f"""
+<div class="hm-countdown" data-countdown-to="{esc(deadline.isoformat())}">
+<span class="hm-countdown-label">対戦開始まで</span>
+<strong class="hm-countdown-value">あと計算中…</strong>
+</div>"""
+        countdown_script = """
+<script>
+(function () {
+  var box = document.querySelector("[data-countdown-to]");
+  if (!box) return;
+  var target = new Date(box.getAttribute("data-countdown-to")).getTime();
+  var value = box.querySelector(".hm-countdown-value");
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function tick() {
+    var diff = target - Date.now();
+    if (diff <= 0) { value.textContent = "対戦開始！"; return; }
+    var s = Math.floor(diff / 1000);
+    var d = Math.floor(s / 86400);
+    var h = Math.floor((s % 86400) / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var sec = s % 60;
+    value.textContent = "あと" + d + "日 " + pad(h) + "時間"
+      + pad(m) + "分" + pad(sec) + "秒";
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>"""
+        hero_html = f"""
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">NEXT FIGHT</p>
+<h1 class="hero-title"><a href="{esc(internal_href(nxt))}">{esc(nxt['title'])}</a></h1>
+<p class="hero-when">{dk[1]}月{dk[2]}日（{weekday}）{('　' + meta_line) if meta_line else ''}</p>
+{countdown_html}
+</div>
+</section>"""
+        rows = "\n".join(
+            f'<a class="dark-row" href="{esc(internal_href(t))}">'
+            f'<span class="dark-row-main">{esc(t["title"])}</span>'
+            f'<span class="dark-row-date">{t["date_key"][1]}/{t["date_key"][2]}</span></a>'
+            for t in upcoming)
+        schedule_html = f"""
+<h2 class="section-title">闘牛大会日程</h2>
+{rows}"""
+
+        # 注目の対戦：結び・優勝旗争奪戦・大関などを優先して3試合
+        if prog and prog.get("matches"):
+            def featured_score(item):
+                idx, pm = item
+                banzuke = pm.get("banzuke") or ""
+                score = 0
+                for word, point in (("結び", 100), ("優勝旗", 90),
+                                    ("全島一", 85), ("大一番", 80),
+                                    ("大関", 70), ("大型", 60),
+                                    ("スペシャル", 50), ("特別", 40)):
+                    if word in banzuke:
+                        score = max(score, point)
+                return (-score, idx)
+            picked = sorted(enumerate(prog["matches"]),
+                            key=featured_score)[:3]
+            picked.sort(key=lambda x: x[0])
+            cards = []
+            for idx, pm in picked:
+                sides = []
+                for side_key in ("east", "west"):
+                    cell = pm.get(side_key) or {}
+                    name = cell.get("name") or cell.get("head") or ""
+                    bid = cell.get("bull_id") or ""
+                    name_html = (f'<a href="bulls/{esc(bid)}.html">{esc(name)}</a>'
+                                 if bid in bull_by_id else esc(name))
+                    district = cell.get("district") or pm.get(
+                        f"{side_key}_district") or ""
+                    record = cell.get("record") or ""
+                    sides.append(f"""
+<div class="hm-vs-side hm-vs-{side_key}">
+<span class="hm-vs-district">{esc(district)}</span>
+<strong class="hm-vs-name">{name_html}</strong>
+<span class="hm-vs-record">{esc(record)}</span>
+</div>""")
+                vote_link = ""
+                if vote_t and idx < len(vote_t.get("matches", [])):
+                    mk = vote_t["matches"][idx]["match_key"]
+                    vote_link = (f'<a class="hm-card-link hm-card-vote" '
+                                 f'href="vote.html?match={esc(mk)}'
+                                 f'#vote-m-{esc(mk)}">この対戦を予想する</a>')
+                cards.append(f"""
+<article class="hm-vs-card">
+<p class="hm-vs-banzuke">{esc(pm.get('banzuke') or '対戦')}</p>
+<div class="hm-vs-grid">{sides[0]}<span class="hm-vs-mark">VS</span>{sides[1]}</div>
+<div class="hm-card-links">
+<a class="hm-card-link" href="{esc(internal_href(nxt))}">プログラムを見る</a>
+{vote_link}
+</div>
+</article>""")
+            if cards:
+                featured_html = f"""
+<h2 class="section-title">注目の対戦</h2>
+<p class="hm-section-lead">{dk[1]}月{dk[2]}日大会の目玉カード</p>
+{''.join(cards)}"""
+    else:
+        hero_html = """
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">TOKNOSHIMA BULLFIGHTING</p>
+<h1 class="hero-title">徳之島闘牛サイト</h1>
+<p class="hero-when">対戦表・結果と、各牛の戦歴</p>
+</div>
+</section>"""
+
+    # 予想の盛り上がり（投票受付中大会への導線）
+    vote_html = ""
+    if vote_tournaments:
+        vote_rows = []
+        for t, deadline in vote_tournaments:
+            y, mo, d = (int(x) for x in t["date"].split("-"))
+            weekday = "月火水木金土日"[datetime.date(y, mo, d).weekday()]
+            first_key = (t["matches"][0]["match_key"]
+                         if t.get("matches") else "")
+            href = (f"vote.html?match={esc(first_key)}#vote-m-{esc(first_key)}"
+                    if first_key else "vote.html")
+            vote_rows.append(f"""
+<a class="hm-vote-row" href="{href}">
+<span class="hm-vote-date">{mo}/{d}<small>（{weekday}）</small></span>
+<span class="hm-vote-main"><strong>{esc(t['title'])}</strong>
+<small>全{len(t.get('matches', []))}試合・投票締切 {mo}月{d}日 {deadline:%H:%M}</small></span>
+<span class="hm-vote-go">予想する ›</span>
+</a>""")
+        vote_html = f"""
+<h2 class="section-title">勝敗予想 受付中</h2>
+<p class="hm-section-lead">勝つと思う牛をタップして予想しよう。締切までは変更・取り消しOK</p>
+{''.join(vote_rows)}
+<a class="vote-cta" href="vote.html">予想ページで投票する</a>"""
+
+    # 連勝中の牛ランキング（直近2年以内に試合がある牛）
+    results_by_bull = defaultdict(list)
+    for m in matches:
+        for side in ("a", "b"):
+            bid = m[f"{side}_id"]
+            if bid not in bull_by_id:
+                continue
+            if m["winner"] == "引き分け":
+                result = "分"
+            elif (m["winner"] == "A") == (side == "a"):
+                result = "勝"
+            else:
+                result = "敗"
+            results_by_bull[bid].append((m["date_key"] or (0, 0, 0), result, m))
+    streak_rows = []
+    cutoff = (today - datetime.timedelta(days=730))
+    cutoff_key = (cutoff.year, cutoff.month, cutoff.day)
+    for bid, rows in results_by_bull.items():
+        rows.sort(key=lambda x: x[0], reverse=True)
+        if not rows or rows[0][0] < cutoff_key:
+            continue
+        streak = 0
+        for _dk, result, _m in rows:
+            if result == "勝":
+                streak += 1
+            else:
+                break
+        if streak < 3:
+            continue
+        wins = sum(1 for _dk, r, _m in rows if r == "勝")
+        losses = sum(1 for _dk, r, _m in rows if r == "敗")
+        draws = sum(1 for _dk, r, _m in rows if r == "分")
+        streak_rows.append((streak, wins, rows[0][0], bid, losses, draws,
+                            rows[0][2]["date"]))
+    streak_rows.sort(reverse=True)
+    streak_html = ""
+    if streak_rows:
+        items = []
+        for rank, (streak, wins, _dk, bid, losses, draws, last_date) in \
+                enumerate(streak_rows[:8], 1):
+            items.append(f"""
+<a class="hm-rank-row" href="bulls/{esc(bid)}.html">
+<span class="hm-rank-no">{rank}</span>
+<span class="hm-rank-main"><strong>{esc(bull_by_id[bid]['name'])}</strong>
+<small>{wins}勝{losses}敗{draws}分・最終戦 {esc(last_date)}</small></span>
+<span class="hm-streak-badge">{streak}連勝中</span>
+</a>""")
+        streak_html = f"""
+<h2 class="section-title">連勝中の牛</h2>
+<p class="hm-section-lead">今いちばん勢いのある牛たち</p>
+{''.join(items)}"""
+
+    # 歴代王者ハイライト（現チャンピオン4階級）
+    champ_cards = []
+    for slug_name, _title in REKIDAI_CLASSES:
+        path = DATA_DIR / "rekidai" / f"{slug_name}.txt"
+        if not path.exists():
+            continue
+        first = None
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if "|" in line and not line.startswith(("#", ">", "!")):
+                first = [c.strip() for c in line.split("|")]
+                break
+        if not first:
+            continue
+        _no, champ, opp, _time, date, place, _note = (first + [""] * 7)[:7]
+        bid = _resolve_vote_name(bull_index, champ)
+        champ_html = (f'<a href="bulls/{esc(bid)}.html">{esc(champ)}</a>'
+                      if bid in bull_by_id else esc(champ))
+        champ_cards.append(f"""
+<article class="hm-champ-card">
+<p class="hm-champ-class">{esc(REKIDAI_SHORT[slug_name])}チャンピオン</p>
+<strong class="hm-champ-name">{champ_html}</strong>
+<p class="hm-champ-meta">{esc(date)}・{esc(place)}<br>{esc(opp)}に勝利</p>
+<a class="hm-card-link" href="{esc(slug_name)}.html">歴代王者を見る</a>
+</article>""")
+    champ_html = ""
+    if champ_cards:
+        champ_html = f"""
+<h2 class="section-title">現チャンピオン</h2>
+<div class="hm-champ-grid">{''.join(champ_cards)}</div>"""
+
+    # 最近の結果ダイジェスト（直近の結果大会）
+    recent_html = ""
+    result_tournaments = [t for t in tournaments
+                          if t["kind"] == "結果" and t["date_key"]
+                          and t["date_key"] <= today_key
+                          and t["date_key"] in by_date]
+    result_tournaments.sort(key=lambda t: t["date_key"], reverse=True)
+    if result_tournaments:
+        rt = result_tournaments[0]
+        dk = rt["date_key"]
+        rows = by_date[dk]
+        digest = []
+        prog = programs_by_date.get(dk)
+        if prog and prog.get("matches"):
+            by_ids, by_names = {}, {}
+            for m in rows:
+                if m["a_id"] and m["b_id"]:
+                    by_ids[frozenset((m["a_id"], m["b_id"]))] = m
+                by_names[frozenset((_norm_name(m["a_name"]),
+                                    _norm_name(m["b_name"])))] = m
+            for pm in prog["matches"]:
+                east, west = pm["east"], pm["west"]
+                m = None
+                if east["bull_id"] and west["bull_id"]:
+                    m = by_ids.get(frozenset((east["bull_id"],
+                                              west["bull_id"])))
+                if m is None:
+                    m = by_names.get(frozenset((_norm_name(east["name"]),
+                                                _norm_name(west["name"]))))
+                if not m:
+                    continue
+                east_is_a = ((east["bull_id"]
+                              and east["bull_id"] == m["a_id"])
+                             or _norm_name(east["name"])
+                             == _norm_name(m["a_name"]))
+                if m["winner"] == "引き分け":
+                    winner, loser = east["name"], west["name"]
+                    mark = "分"
+                elif (m["winner"] == "A") == bool(east_is_a):
+                    winner, loser, mark = east["name"], west["name"], "○"
+                else:
+                    winner, loser, mark = west["name"], east["name"], "○"
+                digest.append((pm.get("banzuke") or "", winner, loser,
+                               m["time"], mark))
+        else:
+            for m in rows:
+                if m["winner"] == "引き分け":
+                    digest.append(("", m["a_name"], m["b_name"],
+                                   m["time"], "分"))
+                elif m["winner"] == "A":
+                    digest.append(("", m["a_name"], m["b_name"],
+                                   m["time"], "○"))
+                else:
+                    digest.append(("", m["b_name"], m["a_name"],
+                                   m["time"], "○"))
+        if digest:
+            items = "".join(f"""
+<div class="hm-result-row">
+<span class="hm-result-banzuke">{esc(banzuke)}</span>
+<span class="hm-result-main"><strong>{esc(mark)} {esc(winner)}</strong>
+<small>対 {esc(loser)}</small></span>
+<span class="hm-result-time">{esc(time_text)}</span>
+</div>""" for banzuke, winner, loser, time_text, mark in digest)
+            recent_html = f"""
+<h2 class="section-title">最近の結果</h2>
+<p class="hm-section-lead">{dk[1]}月{dk[2]}日 {esc(re.sub(r'\(結果\)$', '', rt['title']))}</p>
+<div class="hm-result-grid">{items}</div>
+<a class="hm-more-link" href="{esc(result_href(dk))}">この大会の結果を全部見る ›</a>"""
+
+    # 最新記事（現在のホームと同じ）
+    def pub_key(t):
+        return (t["published"] or "", t["date_key"] or (0, 0, 0))
+    latest = sorted(tournaments, key=pub_key, reverse=True)[:5]
+    latest_items = []
+    for t in latest:
+        dk = t["date_key"]
+        date_label = f"{dk[1]}/{dk[2]}" if dk else ""
+        kind = "結果" if t["kind"] == "結果" else "プログラム"
+        latest_items.append(f"""
+<a class="dark-row" href="{esc(internal_href(t))}">
+<span class="dark-row-main">{esc(t['title'])}<small>{kind}</small></span>
+<span class="dark-row-date">{esc(date_label)}</span>
+</a>""")
+
+    # 闘牛場マップ（現在のホームと同じ）
+    venue_items = []
+    for vname, vaddr in [
+            ("徳之島なくさみ館", "鹿児島県大島郡伊仙町大字目手久626"),
+            ("わいど〜む あまぎ", "鹿児島県大島郡天城町大字浅間331-6"),
+            ("松原闘牛場", "鹿児島県大島郡天城町松原57"),
+            ("花徳闘牛場", "鹿児島県大島郡徳之島町花徳3357-1")]:
+        q = urllib.parse.quote(f"{vname} {vaddr}")
+        venue_items.append(f"""
+<details class="venue">
+<summary><strong>{esc(vname)}</strong><span>住所：{esc(vaddr)}</span><span class="venue-map-label">地図を開く</span></summary>
+<div class="venue-map">
+<iframe title="{esc(vname)}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+ src="https://www.google.com/maps?q={q}&amp;output=embed"></iframe>
+<p><a href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">Googleマップで開く</a></p>
+</div>
+</details>""")
+
+    body = f"""
+{hero_html}
+<nav class="menu-tiles" aria-label="主なページ">
+<a href="index.html" class="active" aria-current="page">ホーム</a>
+<a href="programitiran/">対戦表</a>
+<a href="search.html">戦歴検索</a>
+<a href="vote.html">予想ページ</a>
+<a href="rekidai.html">歴代王者</a>
+</nav>
+{featured_html}
+{vote_html}
+{schedule_html}
+{streak_html}
+{champ_html}
+{recent_html}
+<h2 class="section-title">最新記事</h2>
+{''.join(latest_items)}
+<h2 class="section-title">闘牛場</h2>
+<div class="venues">
+{''.join(venue_items)}
+</div>
+<p class="hm-mockup-note">※ホーム強化のモックアップです（本体のホームはまだ変更していません）</p>
+{countdown_script}
+"""
+    (DIST / "home-mockup.html").write_text(
+        page("ホーム強化モックアップ", body, active="index",
+             body_class="top-page hm-page", menu=False), encoding="utf-8")
 
 
 def _resolve_vote_name(bull_index, name):
@@ -1975,6 +2388,7 @@ def main():
     by_date = build_result_pages(matches, tournaments, programs_by_date)
     program_dates = build_program_pages(programs, by_date, tournaments)
     build_index(bulls, matches, tournaments, by_date, program_dates, programs_by_date)
+    build_home_mockup(bulls, matches, tournaments, by_date, program_dates, programs_by_date)
     build_bull_pages(bulls, matches)
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
