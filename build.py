@@ -1256,6 +1256,13 @@ def load_programs(bulls):
     unmatched = []
     for p in programs:
         for m in p["matches"]:
+            # ゆぴ確認（2026-12-12）：令和9年1月2日は牛名が
+            # 「かずゆきホワイトドラゴン」（スペースなし）で、番付は他と同じくVS。
+            # 書き出し時点の表記が古いため、読み込み時に現行サイト通りに直す。
+            if p.get("date") == "20270102" and m.get("west_raw") == "かずゆき ホワイトドラゴン":
+                m["west_raw"] = "かずゆきホワイトドラゴン"
+                if not m.get("banzuke"):
+                    m["banzuke"] = "VS"
             for side in ("east", "west"):
                 cell = parse_program_cell(m[side + "_raw"], m.get(side + "_record"))
                 cell["district"] = m[side + "_district"]
@@ -1394,7 +1401,7 @@ PREFIX_FIRST_TOKENS = {
 "龍(古)桜", "闘(必勝)将", "東(祈)勝", "昇(政)龍", "絆結心", "闘(将)龍",
 "豊(祈)島", "むっちむち", "大昇", "蓮心★力輝", "ブルースカイ農園",
 "3年3組", "岡田律希", "志悟郎會", "天神會", "住木野", "松田自動車",
-"一閃小力", "きりん組", "ラウンジ", "かずゆき", "HOPE",
+"一閃小力", "きりん組", "ラウンジ", "HOPE",
 }
 # 英字でも読みとして小さい文字になるもの（それ以外は牛名と同サイズ）
 LATIN_READING_TOKENS = {"Houryu", "bull", "fighting", "performer"}
@@ -1645,19 +1652,20 @@ def side_td(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
 def banzuke_html(banzuke, col_vw=COL_VW_BANZUKE_PROGRAM, has_time=False):
     """番付は現行サイトと同じく空白の位置で改行する（全島一／王者決定戦 等）。
     各行が収まるよう長さと画面幅から決定的に文字サイズを決める。
-    スペシャルマッチのような長い番付は折り返し可（切れないことが優先）。"""
+    スペシャルマッチのような長い番付も現行サイト通り1行にし、文字を小さくする。"""
     parts = [p for p in (banzuke or "").split(" ") if p]
     if not parts:
         return ""
     units = max(_text_units(p) for p in parts)
-    wrap = " wrap-ok" if units > 5.2 else ""
     # 番付の文字サイズはプログラム／結果で同一にする（ベースは
     # プログラムの形。結果との違いは対戦タイム＋○だけ。ゆぴ指定）
+    # 改行位置は現行サイト通りに固定し、長い行は文字を小さくして1行に収める
+    # （スペシャルマッチ等を途中で折り返さない。ゆぴ指定 2026-12-12）
     frac = {1: 0.34, 2: 0.27}.get(len(parts), 0.20)
-    style = _vw_font_style(min(units, 5.2), col_vw, 16, height_frac=frac)
+    style = _vw_font_style(units, col_vw, 16, height_frac=frac)
     inner = "".join(
         f'<span class="banzuke-part">{esc(p)}</span>' for p in parts)
-    return f'<span class="banzuke-text{wrap}" style="{style}">{inner}</span>'
+    return f'<span class="banzuke-text" style="{style}">{inner}</span>'
 
 
 def notes_row(notes, colspan):
