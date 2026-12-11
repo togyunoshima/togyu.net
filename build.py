@@ -1062,17 +1062,28 @@ def build_vote_matches(matches=(), bulls=()):
         '（過去の大会の予想結果も見られます）</p>'
         '<select id="vote-tournament-select" class="vote-select">'
         + options + "</select></div>"
-        '<script>(function(){var sel=document.getElementById("vote-tournament-select");'
+        # このスクリプトは大会セクションより前に置かれるため、
+        # 対戦カードを探す処理は DOM 構築完了後に実行する
+        # （即時実行だとカードがまだ無く、?match= が空振りする）
+        '<script>(function(){function init(){'
+        'var sel=document.getElementById("vote-tournament-select");'
         'function show(id){document.querySelectorAll(".vote-tournament").forEach(function(sec){'
         'sec.hidden = sec.id !== id;});}'
         'sel.addEventListener("change",function(){show(sel.value);});'
-        # 戦歴ページから ?match=<match_key> で来たら、その大会を表示して対戦へ
+        # 戦歴ページから ?match=<match_key>（無ければ #vote-m-<match_key>）で
+        # 来たら、その大会を表示して対戦へスクロールし、目印を付ける
         'var key=new URLSearchParams(location.search).get("match");'
-        'if(key){var card=document.querySelector(\'.vote-match[data-match-key="\'+key+\'"]\');'
+        'if(!key&&location.hash.indexOf("#vote-m-")===0)'
+        'key=decodeURIComponent(location.hash.slice(8));'
+        'if(key){var card=document.getElementById("vote-m-"+key);'
         'if(card){var sec=card.closest(".vote-tournament");'
         'if(sec){sel.value=sec.id;show(sec.id);}'
         'card.classList.add("vote-match-focus");'
-        'setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"center"});},50);}}'
+        'requestAnimationFrame(function(){setTimeout(function(){'
+        'card.scrollIntoView({behavior:"smooth",block:"center"});},50);});}}'
+        '}'
+        'if(document.readyState==="loading")'
+        'document.addEventListener("DOMContentLoaded",init);else init();'
         '})();</script>')
     return select_html + "\n" + "\n".join(sections)
 
