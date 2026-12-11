@@ -1730,3 +1730,27 @@ html[data-theme="light"] .program-list-table {
 .program-list-table tr.basho-sep td { background: rgba(38, 34, 29, .84); }
 html[data-theme="light"] .program-list-table thead th { background: rgba(245, 245, 245, .84); }
 html[data-theme="light"] .program-list-table tr.basho-sep td { background: rgba(241, 231, 214, .84); }
+
+/* ---------- 2026-12-12 追加要望（css23） ---------- */
+/* 1) ライト（通常）モードで表の見出しが見えるように。
+   css21/22で見出しの地だけ明るく半透明にしたが、対戦表一覧は
+   白文字（color:#fff）が残っていて白地に白文字になっていた。
+   ライトでは見出し文字を濃色に統一する（対戦表の東方=赤地・
+   番付=黒地の白文字はそのまま）。 */
+html[data-theme="light"] thead th { color: #222; }
+html[data-theme="light"] .program-list-table thead th { color: #222; }
+html[data-theme="light"] .program-table th.th-east { color: #fff; }
+html[data-theme="light"] .program-table th.th-banzuke { color: #f5f1e8; }
+html[data-theme="light"] .program-table th.th-west { color: #241d16; }
+
+/* 2) 対戦表一覧のカテゴリー（年で見る）と並び順をコンパクトに。
+   ボタンを小さくし、余白を詰めて行数・高さを減らす。 */
+.year-filter-label {
+  margin: 6px 0 4px; font-size: 12px;
+}
+.year-filter { gap: 6px; padding: 0 0 6px; }
+.sort-filter { gap: 6px; padding: 0 0 8px; }
+.sort-filter-label { font-size: 12px; }
+.year-tab {
+  padding: 3px 10px; font-size: 12px; line-height: 1.5;
+}
