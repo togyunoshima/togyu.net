@@ -863,3 +863,121 @@ button.primary { background: #d9261c; border-radius: 12px; font-weight: 900; }
   .rekidai-table .rekidai-note { font-size: .68rem; }
   .footer-nav a { padding: 6px 11px; font-size: 12px; }
 }
+
+/* ---------- 2026-12-11 追加要望（css11） ---------- */
+/* 1) 対戦表をサイトの雰囲気に馴染ませる：透かし写真を混ぜた
+   温かみのある半透明の生成り地＋茶系の罫線。文字は濃いまま
+   コントラストを保ち、見やすさを落とさない。 */
+.program-table {
+  background:
+    linear-gradient(rgba(250, 244, 233, .87), rgba(241, 231, 214, .84)),
+    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+      center / cover no-repeat;
+  color: #241d16;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .45);
+}
+.program-table th, .program-table td { border-color: rgba(107, 84, 58, .38); }
+.program-table thead th { background: rgba(243, 234, 218, .9); color: #241d16; }
+.program-table th.th-east { background: rgba(196, 24, 18, .94); color: #fff; }
+.program-table th.th-banzuke { background: rgba(24, 20, 17, .94); color: #f5f1e8; }
+.program-table th.th-west { background: rgba(250, 244, 233, .92); color: #241d16; }
+.program-table tbody tr:nth-child(even) { background: rgba(122, 90, 56, .09); }
+.program-table tfoot .notes-row td {
+  background: rgba(122, 90, 56, .14); color: #241d16;
+}
+.program-table .cell-district { color: #6b5a44; }
+.program-table .bull-name { color: #1d1712; }
+.program-table .record-link, .program-table .match-time { color: #14559c; }
+.program-table .win-mark { color: #c41812; }
+.program-table .champion { color: #c41812; }
+.program-table .challenger { color: #1668a8; }
+
+/* 2) 場所表（○年○月場所）をコンパクトに：全幅・固定レイアウトで
+   場所名が縦書き化せず、文字もレイアウトに合わせて小さめに。
+   自ページはリンクなし（太字）、結果未確定は「結果」の文字だけ。 */
+.basho-wrap { display: block; }
+.basho-table {
+  width: 100%; table-layout: fixed;
+  font-size: clamp(10.5px, 3.1vw, 13px); line-height: 1.4;
+  background: rgba(30, 27, 23, .88);
+}
+.basho-table td {
+  padding: 6px 4px;
+  background: rgba(30, 27, 23, .88);
+  border-color: #3a352c; color: #f5f1e8;
+  overflow-wrap: anywhere;
+}
+.basho-table td.basho-name {
+  font-weight: 800; line-height: 1.45; white-space: nowrap;
+  color: #ffb3ab;
+}
+.basho-table a { color: #ffb3ab; }
+.basho-table .basho-current { font-weight: 800; color: #fff; }
+.basho-noresult { color: #b8ab98; }
+
+/* 3) ホーム以外のページの項目（メニュータイル）：本文下に3列で */
+.page-menu {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; padding: 18px 0 2px;
+}
+.page-menu a { padding: 11px 2px; }
+
+/* 4) 歴代王者表：小さくなっていいから現行サイトと同じ並び・改行に。
+   列幅を固定し、名前・日付・場所は途中で割らず（空白位置でのみ折り返し）、
+   備考だけ折り返す。 */
+.rekidai-table {
+  table-layout: fixed; width: 100%;
+  font-size: clamp(8px, 2.25vw, 12px); line-height: 1.4;
+}
+.rekidai-table th, .rekidai-table td {
+  padding: 5px 3px; text-align: center; vertical-align: middle;
+  overflow-wrap: normal; word-break: normal;
+}
+.rekidai-table th { white-space: nowrap; font-size: .92em; }
+.rekidai-table th:nth-child(1), .rekidai-table td:nth-child(1) { width: 5%; }
+.rekidai-table th:nth-child(2), .rekidai-table td:nth-child(2) { width: 20%; }
+.rekidai-table th:nth-child(3), .rekidai-table td:nth-child(3) { width: 20%; }
+.rekidai-table th:nth-child(4), .rekidai-table td:nth-child(4) { width: 11%; }
+.rekidai-table th:nth-child(5), .rekidai-table td:nth-child(5) { width: 16%; }
+.rekidai-table th:nth-child(6), .rekidai-table td:nth-child(6) { width: 12%; }
+.rekidai-table th:nth-child(7), .rekidai-table td:nth-child(7) { width: 16%; }
+.rekidai-table .rekidai-no { width: auto; }
+.rekidai-table .rekidai-champ { width: auto; }
+.rekidai-table .rekidai-time { width: auto; white-space: nowrap; }
+.rekidai-table .rekidai-date {
+  width: auto; white-space: nowrap; letter-spacing: -.04em; font-size: .94em;
+}
+.rekidai-table .rekidai-note {
+  font-size: .92em; text-align: left; overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .rekidai-table { font-size: clamp(8px, 2.25vw, 12px); }
+  .rekidai-table th, .rekidai-table td { padding: 4px 2px; }
+  .rekidai-table .rekidai-date { white-space: nowrap; }
+  .rekidai-table .rekidai-note { font-size: .92em; }
+}
+
+/* 5) 対戦表一覧（現行 /programitiran/ と同じ形）：
+   日付／大会名(プログラム)／結果、場所ごとの区切り行。
+   改行は歴代王者表と同じく、途中で割らず小さめの文字で。 */
+.program-list-table {
+  table-layout: fixed; width: 100%;
+  font-size: clamp(10.5px, 3vw, 14px); line-height: 1.45;
+  background: rgba(30, 27, 23, .88);
+}
+.program-list-table th, .program-list-table td {
+  padding: 7px 5px; text-align: center; vertical-align: middle;
+  border-color: #3a352c;
+  overflow-wrap: normal; word-break: normal;
+}
+.program-list-table thead th {
+  background: #141210; color: #f5f1e8; font-weight: 800; white-space: nowrap;
+}
+.program-list-table .prog-date { width: 25%; white-space: nowrap; font-size: .94em; }
+.program-list-table .prog-result { width: 14%; white-space: nowrap; }
+.program-list-table .prog-title a { color: #8ec9ff; text-decoration: underline; }
+.program-list-table .prog-result a { color: #8ec9ff; text-decoration: underline; }
+.program-list-table tr.basho-sep td {
+  background: #26221d; color: #f5f1e8; font-weight: 800;
+  padding: 6px 5px;
+}

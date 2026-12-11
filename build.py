@@ -8,7 +8,7 @@
 #   index.html            トップ
 #   bulls/<投稿ID>.html   牛ごとの戦歴
 #   search.html           戦歴検索（現在名＋元名）
-#   tournaments.html      対戦表・結果の一覧（年別・種別フィルタ付き）
+#   programitiran/index.html 対戦表一覧（現行サイトと同じ形。tournaments.htmlは転送）
 #   <YYYYMMDD>result/index.html   結果個別ページ（現行サイトと同じURL形式）
 #   <YYYYMMDD>program/index.html  プログラム個別ページ（同上）
 #   vote.html             予想・投票（data/upcoming.json の対戦に Supabase で投票）
@@ -155,19 +155,28 @@ def load_tournaments():
 # 導線はページ下部のフッターナビ（ログイン／ログアウト含む）に置く。
 NAV = [
     ("index", "index.html", "ホーム"),
-    ("tournaments", "tournaments.html", "対戦表"),
+    ("tournaments", "programitiran/", "対戦表"),
     ("search", "search.html", "戦歴検索"),
     ("vote", "vote.html", "予想ページ"),
     ("rekidai", "rekidai.html", "歴代王者"),
 ]
 
 
-def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
+def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=True):
     prefix = "../" * depth
     nav = "\n    ".join(
         f'<a href="{prefix}{href}"'
         f'{" class=\"active\"" if key == active else ""}>{label}</a>'
         for key, href, label in NAV)
+    # ホーム以外のページにも項目（メニュータイル）をつける（ゆぴ指定 2026-12-11）
+    menu_html = ""
+    if menu:
+        tiles = [("index.html", "ホーム"), ("programitiran/", "対戦表"),
+                 ("search.html", "戦歴検索"), ("vote.html", "予想ページ"),
+                 ("rekidai.html", "歴代王者"), ("login.html", "ログイン")]
+        menu_html = ('<nav class="menu-tiles page-menu" aria-label="主なページ">'
+                     + "".join(f'<a href="{prefix}{href}">{label}</a>'
+                               for href, label in tiles) + "</nav>")
     crumb_html = ""
     if breadcrumb:
         items = [f'<a href="{prefix}index.html">ホーム</a>'] + [esc(c) for c in breadcrumb]
@@ -180,7 +189,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css10">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css11">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
@@ -188,6 +197,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
 <main>
 {crumb_html}
 {body}
+{menu_html}
 </main>
 <footer>
   <nav class="footer-nav" aria-label="主なページ">
@@ -293,7 +303,7 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
     body = f"""
 {hero_html}
 <nav class="menu-tiles" aria-label="主なページ">
-<a href="tournaments.html">対戦表</a>
+<a href="programitiran/">対戦表</a>
 <a href="search.html">戦歴検索</a>
 <a href="vote.html">予想</a>
 <a href="rekidai.html">歴代王者</a>
@@ -311,7 +321,7 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
 </div>
 """
     (DIST / "index.html").write_text(
-        page("トップ", body, active="index", body_class="top-page"), encoding="utf-8")
+        page("トップ", body, active="index", body_class="top-page", menu=False), encoding="utf-8")
 
 
 def build_bull_pages(bulls, matches):
@@ -424,7 +434,7 @@ def _basho_label(title):
     return t.strip() or title
 
 
-def basho_table_html(date_key, tournaments, programs_by_date, by_date, depth=1):
+def basho_table_html(date_key, tournaments, programs_by_date, by_date, depth=1, current_kind="program"):
     """現行サイトと同じ「○年○月場所」表：同じ場所の大会のプログラム／結果リンク。
     場所のグルーピングは投稿カテゴリー（○年○月場所）を使う。"""
     y, mo, _d = date_key
@@ -447,23 +457,36 @@ def basho_table_html(date_key, tournaments, programs_by_date, by_date, depth=1):
         res_t = dates[dk].get("結果")
         title = (prog_t or res_t or {}).get("title") or jp_date(dk)
         label = _basho_label(title)
-        if dk in programs_by_date and programs_by_date[dk].get("matches"):
+        # 開いているページ自身へのリンクは貼らない（ゆぴ指定 2026-12-11）
+        if dk == date_key and current_kind == "program":
+            head = f'<span class="basho-current">{esc(label)}</span>'
+        elif dk in programs_by_date and programs_by_date[dk].get("matches"):
             head = f'<a href="{program_href(dk, depth=depth)}">{esc(label)}</a>'
         elif prog_t:
             head = f'<a href="{esc(prog_t["url"])}">{esc(label)}</a>'
         else:
             head = esc(label)
-        if dk in by_date:
+        if dk == date_key and current_kind == "result":
+            result = '<span class="basho-current">結果</span>'
+        elif dk in by_date:
             result = f'<a href="{result_href(dk, depth=depth)}">結果</a>'
         elif res_t:
             result = f'<a href="{esc(res_t["url"])}">結果</a>'
         else:
-            result = ""
+            # まだ結果が無い場合はリンクなしで「結果」の文字だけ
+            result = '<span class="basho-noresult">結果</span>'
         cols.append((head, result))
     head_cells = "".join(f"<td>{h}</td>" for h, _ in cols)
     result_cells = "".join(f"<td>{r}</td>" for _, r in cols)
+    # コンパクトに：場所名の列幅を確保して縦書き化を防ぎ、残りを等分する
+    n = max(1, len(cols))
+    name_w = 19
+    col_w = (100 - name_w) / n
+    colgroup = (f'<col style="width:{name_w}%">'
+                + f'<col style="width:{col_w:.1f}%">' * n)
     return f"""
 <div class="table-wrap basho-wrap"><table class="basho-table">
+<colgroup>{colgroup}</colgroup>
 <tbody>
 <tr><td class="basho-name" rowspan="2">{y}年<br>{mo}月場所</td>{head_cells}</tr>
 <tr>{result_cells}</tr>
@@ -630,14 +653,14 @@ def build_result_pages(matches, tournaments, programs_by_date):
 </table></div>""")
             table_html = "".join(sections)
 
-        basho_html = basho_table_html(date_key, tournaments, programs_by_date, by_date)
+        basho_html = basho_table_html(date_key, tournaments, programs_by_date, by_date, current_kind="result")
         body = f"""
 <h1>{esc(title)}</h1>
 {pub_html}
 {meta_html}
 {table_html}
 {basho_html}
-<p class="back-link"><a href="../tournaments.html">← 対戦表・結果の一覧に戻る</a></p>
+<p class="back-link"><a href="../programitiran/">← 対戦表・結果の一覧に戻る</a></p>
 """
         out = DIST / f"{slug(date_key)}result"
         out.mkdir(parents=True, exist_ok=True)
@@ -658,71 +681,63 @@ def build_search():
 
 
 def build_tournaments(tournaments, by_date, program_dates):
-    today = datetime.date.today()
-    today_key = (today.year, today.month, today.day)
-    by_year = defaultdict(list)
-    for t in tournaments:
-        year = t["date_key"][0] if t["date_key"] else 0
-        by_year[year].append(t)
-
-    sections = []
-    for year in sorted(by_year, reverse=True):
-        rows = []
-        for t in by_year[year]:
+    """対戦表一覧。現行サイト https://togyu.net/programitiran/ と同じ形：
+    日付／大会名(プログラム)／結果 の表を、場所（○年○月場所／正月場所）
+    ごとに区切って並べる。結果がまだ無い大会は「結果」の文字だけ（リンクなし）。
+    URLも現行と同じ /programitiran/。旧 tournaments.html は転送ページにする。"""
+    programs = [t for t in tournaments if t["kind"] == "プログラム" and t["date_key"]]
+    result_posts = {t["date_key"]: t for t in tournaments
+                    if t["kind"] == "結果" and t["date_key"]}
+    groups = {}
+    for t in programs:
+        groups.setdefault(t["basho"] or f"{t['date_key'][0]}年{t['date_key'][1]}月場所",
+                          []).append(t)
+    ordered = sorted(groups.items(),
+                     key=lambda kv: max(t["date_key"] for t in kv[1]),
+                     reverse=True)
+    rows = []
+    for basho, items in ordered:
+        label = basho.replace("1月場所", "正月場所")
+        rows.append(f'<tr class="basho-sep"><td colspan="3">{esc(label)}</td></tr>')
+        for t in sorted(items, key=lambda x: x["date_key"], reverse=True):
             dk = t["date_key"]
-            kind_badge = (f'<span class="badge badge-result">結果</span>' if t["kind"] == "結果"
-                          else f'<span class="badge badge-program">プログラム</span>')
-            soon = (' <span class="badge badge-soon">開催予定</span>'
-                    if dk and dk >= today_key and t["kind"] == "プログラム" else "")
-            if t["kind"] == "結果" and dk in by_date:
-                title_html = f'<a href="{result_href(dk)}">{esc(t["title"])}</a>'
-                ext = f' <a class="badge badge-ext" href="{esc(t["url"])}">現行サイト</a>'
-            elif t["kind"] == "プログラム" and dk in program_dates:
-                title_html = f'<a href="{program_href(dk)}">{esc(t["title"])}</a>'
-                ext = f' <a class="badge badge-ext" href="{esc(t["url"])}">現行サイト</a>'
+            if dk in program_dates:
+                title_html = f'<a href="../{program_href(dk)}">{esc(t["title"])}</a>'
             else:
                 title_html = f'<a href="{esc(t["url"])}">{esc(t["title"])}</a>'
-                ext = ' <span class="badge badge-ext">現行サイト</span>'
+            if dk in by_date:
+                result_html = f'<a href="../{result_href(dk)}">結果</a>'
+            elif dk in result_posts:
+                result_html = f'<a href="{esc(result_posts[dk]["url"])}">結果</a>'
+            else:
+                # まだ結果が無い場合はリンクなしで「結果」の文字だけ
+                result_html = '<span class="basho-noresult">結果</span>'
             rows.append(
-                f'<li data-kind="{esc(t["kind"])}"><span class="date">{esc(jp_date(dk))}</span>'
-                f'{kind_badge}{soon}<span>{title_html}{ext}</span></li>')
-        sections.append(f"""
-<section class="year-block">
-<h2>{year}年</h2>
-<ul class="list">
-{chr(10).join(rows)}
-</ul>
-</section>""")
-
+                f'<tr><td class="prog-date">{esc(jp_date(dk))}</td>'
+                f'<td class="prog-title">{title_html}</td>'
+                f'<td class="prog-result">{result_html}</td></tr>')
     body = f"""
-<h1>対戦表・結果の一覧</h1>
-<p class="lead">プログラム（対戦表）と結果は新サイト内でも見られます。
-結果ページは戦歴データから再構成したものです。</p>
-<div class="filters" role="group" aria-label="種別で絞り込む">
-  <button type="button" class="active" data-filter="all">すべて</button>
-  <button type="button" data-filter="プログラム">プログラム</button>
-  <button type="button" data-filter="結果">結果</button>
-</div>
-{''.join(sections)}
-<script>
-document.querySelectorAll('.filters button').forEach(btn => {{
-  btn.addEventListener('click', () => {{
-    document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const f = btn.dataset.filter;
-    document.querySelectorAll('li[data-kind]').forEach(li => {{
-      li.style.display = (f === 'all' || li.dataset.kind === f) ? '' : 'none';
-    }});
-    document.querySelectorAll('.year-block').forEach(sec => {{
-      const any = [...sec.querySelectorAll('li[data-kind]')].some(li => li.style.display !== 'none');
-      sec.style.display = any ? '' : 'none';
-    }});
-  }});
-}});
-</script>
+<h1>対戦表</h1>
+<div class="table-wrap"><table class="program-list-table">
+<thead><tr><th class="prog-date">日付</th><th>大会名(プログラム)</th><th class="prog-result">結果</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+</table></div>
 """
+    out = DIST / "programitiran"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(
+        page("対戦表", body, depth=1, active="tournaments", breadcrumb=["対戦表"]),
+        encoding="utf-8")
+    # 旧URL tournaments.html は /programitiran/ へ転送
     (DIST / "tournaments.html").write_text(
-        page("対戦表・結果", body, active="tournaments", breadcrumb=["対戦表"]), encoding="utf-8")
+        '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">'
+        '<meta http-equiv="refresh" content="0; url=programitiran/">'
+        '<link rel="canonical" href="programitiran/">'
+        '<title>対戦表 | 徳之島闘牛サイト</title></head>'
+        '<body><p><a href="programitiran/">対戦表</a>へ移動しました。</p>'
+        '</body></html>\n', encoding="utf-8")
 
 
 def build_vote_matches():
@@ -1444,7 +1459,7 @@ def build_program_pages(programs, by_date, tournaments):
             if prog.get("date") and len(prog["date"]) == 8:
                 dk = (int(prog["date"][:4]), int(prog["date"][4:6]), int(prog["date"][6:8]))
                 programs_by_date[dk] = prog
-        basho_html = basho_table_html(date_key, tournaments, programs_by_date, by_date)
+        basho_html = basho_table_html(date_key, tournaments, programs_by_date, by_date, current_kind="program")
         published = published_by_date.get(date_key, "")
         pub_html = (f'<p class="published">◷ {esc(published.replace("-", "."))}</p>'
                     if published else "")
@@ -1462,7 +1477,7 @@ def build_program_pages(programs, by_date, tournaments):
 {notes_html}
 </table></div>
 {basho_html}
-<p class="back-link"><a href="../tournaments.html">← 対戦表・結果の一覧に戻る</a></p>
+<p class="back-link"><a href="../programitiran/">← 対戦表・結果の一覧に戻る</a></p>
 """
         out = DIST / f"{p['date']}program"
         out.mkdir(parents=True, exist_ok=True)
