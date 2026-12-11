@@ -181,7 +181,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css7">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css8">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
@@ -742,9 +742,9 @@ _OWNER_RE = re.compile(
 _OWNER_BARE_RE = re.compile(r"\s*(?:代表|調教師|牛主)\s*[:：]\s*\S+\s*$")
 _RECORD_RE = re.compile(
     r"【[^】]*】"
-    r"|(?:只今)?(?:沖縄含む|沖縄|八重山含む|八重山)?\s*\d+\s*(?:勝|連勝|敗|引分)"
+    r"|(?:只今)?(?:沖縄含む|沖縄|八重山含む|八重山|徳之島)?\s*\d+\s*(?:勝|連勝|敗|引分)"
     r"(?:\s*\d+\s*(?:勝|敗|引分))*(?:中)?")
-_FORMER_RE = re.compile(r"(?:^|\s)(元沖縄|元八重山|元)\s*(.+)$")
+_FORMER_RE = re.compile(r"(?:^|[\s)）】])(元沖縄|元八重山|元)\s*(.+)$")
 _READING_RE = re.compile(r"[(（][ぁ-んァ-ヶー]+[)）]")
 _ANNOTATION_RE = re.compile(r"\d[\d,]*\s*kg|\d+歳(?:\d+ヶ月|\d+日)?")
 
@@ -823,11 +823,17 @@ def parse_program_cell(raw, record_override=None):
     if record_override:
         record_override = re.sub(r"^【|】$", "", record_override.strip())
     celebration = None
+    # 【元○○】／(元 ○○) 形式の元名（戦績リンクと紛らわしいので先に取る）
+    bracket_former = None
+    m = re.search(r"【(元[^】]*)】", s)
+    if not m:
+        m = re.search(r"[(（](元\s*[^)）]+)[)）]\s*$", s)
+    if m:
+        bracket_former = re.sub(r"\s+", " ", m.group(1)).strip()
+        s = (s[:m.start()] + " " + s[m.end():]).strip()
     # 牛名の後ろに付く祝○○（例：それいけ!!真平 デビュー戦 祝1歳茉莉）は
     # 牛名と同格にせず、小さい文字の行へ回す
     m = re.search(r"\s(祝\s*\d+歳\s*\S+)\s*$", s)
-    if not m:
-        m = re.search(r"\s(祝\s+\S+?(?:おめでとう|記念))\s+", s)
     if m:
         celebration = re.sub(r"\s+", " ", m.group(1)).strip()
         s = (s[:m.start()] + " " + s[m.end():]).strip()
@@ -837,19 +843,31 @@ def parse_program_cell(raw, record_override=None):
         if not record:
             record = m.group(0).strip()
         s = (s[:m.start()] + " " + s[m.end():]).strip()
-    debut = "デビュー戦" in s
-    s = s.replace("デビュー戦", " ").strip()
-    notes = _ANNOTATION_RE.findall(s)
-    s = _ANNOTATION_RE.sub(" ", s).strip()
-    former = None
+    debut_label = None
+    m = re.search(r"(徳之島デビュー戦|デビュー戦)", s)
+    if m:
+        debut_label = m.group(1)
+        s = (s[:m.start()] + " " + s[m.end():]).strip()
+    debut = debut_label is not None
+    # 注記（体重・年齢）は牛主の後ろ等、末尾にあるものだけ取る。
+    # 祝1歳○○／○○1歳おめでとう の「1歳」は前付けの一部なので取らない
+    notes = []
+    for m in list(_ANNOTATION_RE.finditer(s)):
+        if "kg" in m.group(0) or not s[m.end():].strip():
+            notes.append(m.group(0))
+    for note in notes:
+        s = s.replace(note, " ", 1)
+    s = re.sub(r"\s+", " ", s).strip()
+    former = bracket_former
     m = _FORMER_RE.search(s)
-    if m and m.start() > 0 and m.group(2).strip():
+    if not former and m and m.start() > 0 and m.group(2).strip():
         former = (m.group(1) + " " + m.group(2).strip()).strip()
-        s = s[:m.start()].strip()
+        s = s[:m.start() + (1 if m.group(0)[0] in ")）" else 0)].strip()
     s = re.sub(r"\s+元$", "", s).strip()  # 「元」だけ残った断片を落とす
     head = re.sub(r"\s+", " ", s).strip()
     return {"raw": raw, "head": head, "record": record, "owner": owner,
-            "former": former, "debut": debut, "note": " ".join(notes) or None,
+            "former": former, "debut": debut, "debut_label": debut_label,
+            "note": " ".join(notes) or None,
             "celebration": celebration}
 
 
@@ -906,9 +924,10 @@ def match_program_cell(cell, index):
         for j in range(i + 1, min(i + 4, len(tokens))):
             bid, status = _resolve(index, tokens[i] + tokens[j])
             if status == "ok":
-                prefix = " ".join(t for t_i, t in enumerate(tokens) if t_i not in (i, j))
-                cell.update({"bull_id": bid, "prefix": prefix,
-                             "name": tokens[i] + " " + tokens[j], "method": "split-name"})
+                # 覇 晃建設従業員 久／極 ごくしょう 昇 のように間の団体名・読みは
+                # 現行サイトでは牛名と同じ行。並びを変えず、前付けは先頭部分だけ
+                cell.update({"bull_id": bid, "prefix": " ".join(tokens[:i]),
+                             "name": " ".join(tokens[i:]), "method": "split-name"})
                 return cell
     if former_id:
         cell.update({"bull_id": former_id, "method": "former-only"})
@@ -929,6 +948,8 @@ def load_programs(bulls):
             for side in ("east", "west"):
                 cell = parse_program_cell(m[side + "_raw"], m.get(side + "_record"))
                 cell["district"] = m[side + "_district"]
+                cell["_date"] = p["date"]
+                cell["_side"] = side
                 match_program_cell(cell, index)
                 m[side] = cell
                 stats[cell["method"]] += 1
@@ -1013,6 +1034,60 @@ def _split_chunks(text):
     return [p for p in parts if p.strip()] or ([text] if text else [])
 
 
+# 現行サイト全ページ照合（2026-12-11）で確認した個別例外。
+# キーは (日付, 東西)。prefix/name の分解、sub末尾の注記(tail)、
+# デビュー前に置く注記(note_before_debut)、牛主の後ろのデビュー
+# (debut_after_owner)、取得データに無かった(former) を指定する。
+CELL_DISPLAY_OVERRIDES = {
+("20240102", "west", "ヤンバシ会"): {"prefix": "", "name": "ヤンバシ会 Kｰ３"},
+("20240331", "west", "がんばれ"): {"prefix": "がんばれ凜樹・大翔", "name": "大砲",
+"tail": "岩手県産"},
+("20240504", "west", "伊仙中"): {"name": "伊仙中41年生号", "tail": "代表 森一仁"},
+("20240504", "east", "南郷豪龍"): {"prefix": "南郷豪龍 祝 中学入学おめでとう",
+"name": "GOLD☆萌愛"},
+("20240505", "west", "将"): {"prefix": "", "name": "将 大勝同志会 軍"},
+("20240512", "west", "Bar"): {"prefix": "Bar Shinka", "name": "武虎煌",
+"tail": "調教師：光輝"},
+("20240811", "west", "昇龍拳"): {"debut_after_owner": True},
+("20250101", "east", "祝成人 藍海"): {"prefix": "祝成人 藍海･莉緒斗",
+"name": "覇 晃建設従業員 久"},
+("20250102", "west", "ヤンバシ会"): {"prefix": "", "name": "ヤンバシ会 闘心ニーズ"},
+("20250628", "east", "サムライ"): {"prefix": "", "name": "サムライ",
+"tail": "王鯱の代理出場"},
+("20260101", "west", "輝赤"): {"former": "元 虎王"},
+("20260102", "east", "祝1周年"): {"prefix": "祝1周年IZARABI",
+"name": "覇 晃建設従業員 久"},
+("20260102", "west", "兄丸トガイ"): {"name": "兄丸トガイ", "tail": "(松原・松元産駒・木脇黒岩)"},
+("20260307", "west", "小美剣"): {"prefix": "小美剣", "name": "武 V 威"},
+("20260308", "west", "希"): {"former": "元 希燗"},
+("20260419", "west", "浜心隆"): {"former": "元 平成13･14年生 Z"},
+("20260501", "west", "平成20年"): {"prefix": "", "name": "平成20年 はろじ同志会 鼠", "birth_small": False},
+("20260502", "west", "也"): {"prefix": "", "name": "也 Ya-hho 宝"},
+("20260503", "east", "一撃グラタン"): {"former": "元 シロインジャー"},
+("20260503", "west", "ミニエルマッチョ"): {"former": "元 ミニハヤテ號"},
+("20260607", "east", "小原闘神会"): {"prefix": "", "name": "小原闘神会 大輔"},
+("20261230", "east", "進撃"): {"prefix": "", "name": "進撃 赤荒嵐"},
+("20261230", "west", "靁"): {"prefix": "", "name": "靁 Raihou 宝"},
+    ("20260101", "west", "祝成人 優愛"): {"prefix": "祝成人 優愛", "name": "3-3突撃白嵐"},
+}
+# 同じ日付・東西に複数セルある場合は head の先頭で振り分ける
+CELL_DISPLAY_OVERRIDES_BY_HEAD = {
+("20240331", "west", "二代目"): {"prefix": "二代目 七錻会", "name": "カイドウ"},
+("20240309", "west", "暴れ無法松"): {"prefix": "", "name": "暴れ無法松",
+"note_before_debut": "前心☆美乱の兄弟"},
+("20240309", "west", "輝・望"): {"prefix": "輝・望卒業記念 東(祈)勝", "name": "ゴン"},
+("20260308", "west", "祝 力斗"): {"former": "元ブルースカイ農園栄号"},
+}
+# 牛名の先頭トークンが現行サイトで上の行（小さい文字）になる団体名等
+PREFIX_FIRST_TOKENS = {
+"龍(古)桜", "闘(必勝)将", "東(祈)勝", "昇(政)龍", "絆結心", "闘(将)龍",
+"豊(祈)島", "むっちむち", "大昇", "蓮心★力輝", "ブルースカイ農園",
+"3年3組", "岡田律希", "志悟郎會", "天神會", "住木野", "松田自動車",
+"一閃小力", "きりん組", "ラウンジ", "かずゆき", "HOPE",
+}
+# 英字でも読みとして小さい文字になるもの（それ以外は牛名と同サイズ）
+LATIN_READING_TOKENS = {"Houryu", "bull", "fighting", "performer"}
+
 def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     """現行サイト通りの並び（ゆぴ指定 2026-12-11）：
     地区（小・両端寄せ：東=左、西=右）／前付け表記（牛名の上の独立行・中央）／
@@ -1023,6 +1098,32 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     district = (cell.get("district") or "").strip()
     name = cell["name"]
     prefix = cell["prefix"]
+    ov = {}
+    if cell.get("_date"):
+        head_full = cell.get("head") or ""
+        for table in (CELL_DISPLAY_OVERRIDES, CELL_DISPLAY_OVERRIDES_BY_HEAD):
+            for (d, sd, hp), val in table.items():
+                if d == cell["_date"] and sd == cell["_side"] \
+                        and head_full.startswith(hp):
+                    ov.update(val)
+    if "prefix" in ov:
+        prefix = ov["prefix"]
+    if "name" in ov:
+        name = ov["name"]
+    if not prefix and not cell["bull_id"]:
+        tokens0 = name.split(" ")
+        if len(tokens0) >= 3 and tokens0[0] in ("祝成人", "祝還暦"):
+            prefix = " ".join(tokens0[:2])
+            name = " ".join(tokens0[2:])
+        elif len(tokens0) >= 2 and tokens0[0] == "祝成人":
+            prefix = tokens0[0]
+            name = " ".join(tokens0[1:])
+    if not prefix:
+        tokens0 = name.split(" ")
+        if len(tokens0) >= 3 and tokens0[0] == "Bar" and tokens0[1] == "Shinka":
+            prefix, name = "Bar Shinka", " ".join(tokens0[2:])
+        elif len(tokens0) >= 2 and tokens0[0] in PREFIX_FIRST_TOKENS:
+            prefix, name = tokens0[0], " ".join(tokens0[1:])
     # チャンピオン／チャレンジャーが牛名側に残っている場合は前付け行へ回す
     for word in ("チャンピオン", "チャレンジャー"):
         if name.startswith(word):
@@ -1036,7 +1137,7 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     # 三代目七錻会 華 七／大勝同志会 RYOMA のように団体名が牛名側に
     # 残る場合は前付け行へ回す（現行サイトでは団体名が牛名の上の行）
     tokens = name.split(" ")
-    if not prefix and len(tokens) >= 2 and (
+    if not prefix and "prefix" not in ov and len(tokens) >= 2 and (
             (re.search(r"(会|同志会|一家)$", tokens[0])
              and len("".join(tokens[1:])) <= 6)
             or re.search(r"(軍団|産業|グループ|総業|従業員|七錻会|七錻會)$",
@@ -1066,15 +1167,18 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     # 生年表記（昭和56年生／平成16・17年生）は現行サイト通り
     # 牛名と同じ行に小さい文字で入れる（前付け行には出さない）
     birth = ""
-    birth_pos = "head"  # head=牛名の前、middle=牛名の途中（栄 昭和56年生 勝）
-    if re.fullmatch(r"(昭和|平成|令和)[0-9０-９・･]+年生", prefix or "") or \
+    birth_pos = "head"
+    if ov.get("birth_small") is False:
+        birth_pos = "none"  # head=牛名の前、middle=牛名の途中（栄 昭和56年生 勝）
+    if birth_pos != "none" and re.fullmatch(r"(昭和|平成|令和)[0-9０-９・･.]+年生?", prefix or "") or \
             re.fullmatch(r"[SHR][0-9０-９]{1,2}(?:\s*[SHR][0-9０-９]{1,2})?",
                          prefix or ""):
         birth = prefix
         prefix = ""
-        birth_pos = "middle" if " " in name else "head"
+        birth_pos = "middle" if (" " in name and len(name.split(" ")) == 2
+                                 and all(len(t) <= 2 for t in name.split(" "))) else "head"
     else:
-        m = re.match(r"^((?:昭和|平成|令和)[0-9０-９・･]+年生)\s*(.+)$", name)
+        m = None if birth_pos == "none" else re.match(r"^((?:昭和|平成|令和)[0-9０-９・･.]+年生?|\d+[・･]\d+年生)\s+(.+)$", name)
         if not m:
             # S56 H11 福龍桜／S56 H11福龍桜 のような記号表記も小さく
             m = re.match(r"^([SHR][0-9０-９]{1,2}(?:\s*[SHR][0-9０-９]{1,2})?)"
@@ -1113,12 +1217,12 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
             daime, name = m.group(1), m.group(2)
         parts = []        # 表示する部品（html）
         eff_units = 0.0   # 小さい文字を割り引いた実効幅
-        if daime:
-            parts.append(small(daime))
-            eff_units += _text_units(daime) * 0.68 + 0.3
         if birth and birth_pos == "head":
             parts.append(small(birth))
             eff_units += _text_units(birth) * 0.68 + 0.3
+        if daime:
+            parts.append(small(daime))
+            eff_units += _text_units(daime) * 0.68 + 0.3
         if birth and birth_pos == "middle" and " " in name:
             first, rest = name.split(" ", 1)
             parts.append(esc(first))
@@ -1130,15 +1234,25 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
             # 岩 bull fighting performer 鶴／宝 Houryu 劉 のように
             # 空白で区切られた英字の読みは牛名と同じ行で小さくする
             ntokens = name.split(" ")
-            has_non_latin = any(re.search(r"[^\x00-\x7f]", t)
-                                for t in ntokens)
             for t in ntokens:
-                if has_non_latin and re.fullmatch(r"-?[A-Za-z][A-Za-z'-]*-?", t):
+                if ov.get("birth_small") is not False and re.fullmatch(r"(昭和|平成|令和)[0-9０-９・･.]+年生?", t):
+                    parts.append(small(t))
+                    eff_units += _text_units(t) * 0.68
+                elif t in LATIN_READING_TOKENS:
                     parts.append(small(t))
                     eff_units += _text_units(t) * 0.68
                 else:
-                    parts.append(esc(t))
-                    eff_units += _text_units(t)
+                    # 読みの括弧（(おこりんぼう)等）は小さい文字、
+                    # (古)(壽)等の漢字一字は牛名の一部として同サイズ
+                    for seg in re.split(r"([(（][ぁ-んァ-ヶー〜]+[)）])", t):
+                        if not seg:
+                            continue
+                        if re.fullmatch(r"[(（][ぁ-んァ-ヶー〜]+[)）]", seg):
+                            parts.append(small(seg))
+                            eff_units += _text_units(seg) * 0.68
+                        else:
+                            parts.append(esc(seg))
+                            eff_units += _text_units(seg)
             eff_units += 0.35 * max(len(ntokens) - 1, 0)
         style = _vw_font_style(max(eff_units, 1.0), col_vw, 20,
                                height_frac=0.29)
@@ -1167,24 +1281,34 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
         for piece in pieces:
             chunks.append((f'<span class="{cls}">{esc(piece)}</span>', piece))
 
-    debut_text = "デビュー戦" if cell["debut"] else ""
+    debut_text = cell.get("debut_label") or ("デビュー戦" if cell["debut"] else "")
+    if ov.get("note_before_debut"):
+        add_chunks(ov["note_before_debut"], "cell-note")
     celebration = cell.get("celebration")
     if debut_text or celebration:
         debut_plain = " ".join(x for x in (debut_text, celebration) if x)
         add_chunks(debut_plain, "debut")
+    if cell["owner"] and not ov.get("debut_after_owner"):
+        add_chunks(cell["owner"], "owner")
+    if ov.get("debut_after_owner") and debut_text:
+        chunks = [c for c in chunks if c[1] != debut_text]
+        if cell["owner"]:
+            add_chunks(cell["owner"], "owner")
+        add_chunks(debut_text, "debut")
     if cell["note"] and not celebration:
         add_chunks(cell["note"], "cell-note")
-    if cell["owner"]:
-        add_chunks(cell["owner"], "owner")
+    if ov.get("tail"):
+        add_chunks(ov["tail"], "cell-note")
     # 元名は現行サイト通り戦績・牛主の後ろに置く
     # （例：沖縄含む3勝1敗（牛主：大勝同志会）元 新垣ミィーズ）
-    if cell["former"]:
+    former_text = ov.get("former") or cell["former"]
+    if former_text:
         if not record and cell["bull_id"]:
             chunks.append((
                 f'<a class="former-name record-link" href="../bulls/{esc(cell["bull_id"])}.html">'
-                f'{esc(cell["former"])}</a>', cell["former"]))
+                f'{esc(former_text)}</a>', former_text))
         else:
-            add_chunks(cell["former"], "former-name")
+            add_chunks(former_text, "former-name")
     if chunks:
         total_units = sum(_text_units(p) for _, p in chunks)
         longest_units = max(_text_units(p) for _, p in chunks)
