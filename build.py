@@ -181,7 +181,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css3">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css4">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
@@ -513,9 +513,9 @@ def build_result_pages(matches, tournaments, programs_by_date):
                 time_html = time_line_html(
                     time_text, east_win, west_win, COL_VW_BANZUKE_RESULT)
                 trs.append(
-                    f'<tr>{side_td(east, col_vw=COL_VW_RESULT_SIDE)}'
+                    f'<tr>{side_td(east, col_vw=COL_VW_RESULT_SIDE, side="east")}'
                     f'<td class="banzuke">{banzuke_html(pm["banzuke"], COL_VW_BANZUKE_RESULT, has_time=bool(time_html))}{time_html}</td>'
-                    f'{side_td(west, col_vw=COL_VW_RESULT_SIDE)}</tr>')
+                    f'{side_td(west, col_vw=COL_VW_RESULT_SIDE, side="west")}</tr>')
             screen_vars = tournament_screen_vars(
                 title, prog["meta"], len(trs), len(prog["notes"]))
             table_html = f"""
@@ -1008,8 +1008,10 @@ def _split_chunks(text):
     return [p for p in parts if p.strip()] or ([text] if text else [])
 
 
-def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE):
-    """B案の並び：地区（小）／前付け表記（小）／牛名（大・太字）／戦績・牛主（小）、中央揃え。"""
+def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
+    """B案の並び：地区（小）／前付け表記（小）／牛名（大・太字）／戦績・牛主（小）。
+    地区は両端に寄せる（東=左寄せ、西=右寄せ。ゆぴ指定 2026-12-11）。
+    前付け表記は今まで通り中央に置く。"""
     lines = []
     district = (cell.get("district") or "").strip()
     name = cell["name"]
@@ -1036,21 +1038,34 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE):
         name = cell["head"][len(prefix):].strip() if prefix and cell["head"].startswith(prefix) else cell["head"]
     if district or prefix:
         # 地区と前付けは同じ小さい1行に並べる（1画面表示のため行数を節約）。
-        # 極端に長い場合だけ折り返しを許す
-        top_plain = " ".join(x for x in (district, prefix) if x)
-        units = _text_units(top_plain)
-        wrap = " wrap-ok" if units > 14 else ""
-        style = _vw_font_style(min(units, 14), col_vw, 11.5,
+        # 地区は両端へ寄せ（東=左、西=右）、前付けは中央固定にするため
+        # [地区スロット][前付け][地区スロット] の3分割にする。
+        # 左右スロットは同じ幅なので前付けは常に真ん中に来る。
+        # その分、地区がスロット（=(列幅-前付け幅)/2）に収まるよう
+        # 文字サイズは「前付け幅+地区幅×2」でも決める。
+        # 地区の字間（letter-spacing .15em）も幅に含める。
+        district_units = _text_units(district) * 1.15 if district else 0
+        prefix_units = _text_units(prefix) if prefix else 0
+        total_units = district_units + prefix_units + \
+            (0.55 if district and prefix else 0)
+        needed_units = max(total_units, prefix_units + district_units * 2)
+        # 極端に長い場合だけ折り返しを許す（切れないことが優先）
+        wrap = " wrap-ok" if needed_units > 14 else ""
+        style = _vw_font_style(min(needed_units, 14), col_vw, 11.5,
                                height_frac=0.16)
-        inner = ""
-        if district:
-            inner += f'<span class="district-inline">{esc(district)}</span>'
-        if district and prefix:
-            inner += " "
-        if prefix:
-            inner += f'<span class="prefix">{_color_prefix(prefix)}</span>'
+        district_html = (f'<span class="district-inline">{esc(district)}</span>'
+                         if district else "")
+        prefix_html = (f'<span class="prefix">{_color_prefix(prefix)}</span>'
+                       if prefix else '<span class="prefix"></span>')
+        if side == "west":
+            inner = (f'<span class="district-slot"></span>{prefix_html}'
+                     f'<span class="district-slot">{district_html}</span>')
+        else:
+            inner = (f'<span class="district-slot">{district_html}</span>'
+                     f'{prefix_html}<span class="district-slot"></span>')
         lines.append(
-            f'<span class="cell-top{wrap}" style="{style}">{inner}</span>')
+            f'<span class="cell-top cell-top-{side}{wrap}" '
+            f'style="{style}">{inner}</span>')
     if name:
         # 牛名自体にはリンクを貼らない（現行サイト通り）。
         # 牛名は一番目立たせ（大きく太く）、長さと画面幅から決定的に
@@ -1111,9 +1126,11 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE):
     return "".join(lines)
 
 
-def side_td(cell, col_vw=COL_VW_PROGRAM_SIDE):
-    """東・西セル。勝ち○は番付列の対戦タイムの隣に出す（ゆぴ指定）。"""
-    return f'<td class="side-cell">{render_program_cell(cell, col_vw)}</td>'
+def side_td(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
+    """東・西セル。勝ち○は番付列の対戦タイムの隣に出す（ゆぴ指定）。
+    地区は両端に寄せるため東／西を渡す。"""
+    return (f'<td class="side-cell">'
+            f'{render_program_cell(cell, col_vw, side)}</td>')
 
 
 def banzuke_html(banzuke, col_vw=COL_VW_BANZUKE_PROGRAM, has_time=False):
@@ -1165,10 +1182,11 @@ def build_program_pages(programs, by_date, tournaments):
                               for line in p["meta"])
         trs = []
         for m in p["matches"]:
+            # プログラムには対戦タイムも○も出さない（ゆぴ指定）
             trs.append(
-                f'<tr>{side_td(m["east"])}'
+                f'<tr>{side_td(m["east"], side="east")}'
                 f'<td class="banzuke">{banzuke_html(m["banzuke"])}</td>'
-                f'{side_td(m["west"])}</tr>')
+                f'{side_td(m["west"], side="west")}</tr>')
         notes_html = notes_row(p["notes"], 3)
         programs_by_date = {}
         for prog in programs:
