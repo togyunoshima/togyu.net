@@ -46,11 +46,13 @@ a:hover { color: #d32f2f; }
 }
 .global-nav a {
   flex: 1;
+  min-width: 0;
   text-align: center;
   color: var(--ink);
   text-decoration: none;
   font-weight: 700;
-  font-size: .9rem;
+  /* 画面幅に比例させ、狭い端末でも切れずに1行に収める */
+  font-size: clamp(9.5px, 2.95vw, 14.4px);
   padding: 9px 1px;
   letter-spacing: -.02em;
   white-space: nowrap;
@@ -61,7 +63,7 @@ a:hover { color: #d32f2f; }
 .global-nav a.header-login {
   flex: 0 0 auto;
   align-self: center;
-  font-size: .78rem;
+  font-size: clamp(9px, 2.6vw, 12.5px);
   font-weight: 400;
   color: var(--muted);
   border-left: 1px solid var(--line);
@@ -156,7 +158,7 @@ footer {
 .filters button.active { background: #333; color: #fff; border-color: #333; font-weight: 700; }
 
 /* ---------- 表（スマホ幅に収める：固定レイアウト＋折り返し） ---------- */
-.table-wrap { margin: 12px 0; max-width: 100%; overflow-x: hidden; }
+.table-wrap { margin: 12px 0; max-width: 100%; }
 table {
   width: 100%; border-collapse: collapse; table-layout: fixed;
   font-size: .95rem; background: rgba(255, 255, 255, .75);
@@ -265,9 +267,10 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   line-height: 1.9;
 }
 .program-table { font-size: 1rem; width: 100%; max-width: 100%; table-layout: fixed; }
-/* nowrapの行が枠を越えて隣の列に食い込まないようにする（実測フィットが主、これは保険） */
-.program-table td { overflow: hidden; }
-.program-table tfoot .notes-row td { overflow: visible; overflow-wrap: anywhere; }
+/* 文字は切らない：各行のフォントサイズは生成時に文字数と列幅から
+   min(上限px, ○○vw) で決定的に決め、枠内に収める（JS実測には頼らない）。
+   overflow:hidden で切る作りは禁止（2026-12-11 実機で文字が切れたため） */
+.program-table tfoot .notes-row td { overflow-wrap: anywhere; }
 .program-table th, .program-table td {
   text-align: center;
   vertical-align: middle;
@@ -287,22 +290,33 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table td.district { padding-left: 0; padding-right: 0; }
 .program-table .district-text {
   display: block;
-  font-size: calc(var(--district-size, 15px) * 1.08);
+  font-size: 15px; /* 実際は生成時のインライン指定 min(上限px, ○○vw) */
   white-space: nowrap;
-  letter-spacing: -.03em;
 }
 .program-table td.banzuke { font-weight: 700; line-height: 1.45; }
 .program-table .banzuke-text {
   display: block;
-  font-size: calc(var(--banzuke-size, 15px) * 1.08);
+  font-size: 15px; /* 実際は生成時のインライン指定 */
   white-space: nowrap;
-  letter-spacing: -.03em;
+}
+.program-table .banzuke-part { display: block; white-space: nowrap; }
+.program-table .banzuke-text.wrap-ok,
+.program-table .banzuke-text.wrap-ok .banzuke-part {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.program-table .district-text.wrap-ok,
+.program-table .prefix.wrap-ok,
+.program-table .match-time.wrap-ok,
+.program-table .fallback-time.wrap-ok {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .program-table .match-time {
   display: block;
   white-space: nowrap;
   font-weight: 400;
-  font-size: .88rem;
+  font-size: 12.8px; /* 実際は生成時のインライン指定 */
   color: var(--link);
   text-decoration: underline;
   margin-top: 3px;
@@ -322,15 +336,14 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table .prefix {
   display: block;
   white-space: nowrap;
-  font-size: .72rem;
+  font-size: 11.5px; /* 実際は生成時のインライン指定 */
   line-height: 1.4;
 }
 .program-table .bull-name {
   display: block;
-  font-size: calc(var(--bull-name-size, 18px) * 1.12);
+  font-size: 19px; /* 実際は生成時のインライン指定 min(19px, ○○vw) */
   white-space: nowrap;
   font-weight: 800;
-  letter-spacing: .01em;
   line-height: 1.35;
   color: var(--ink);
   text-decoration: none;
@@ -338,17 +351,18 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table a.bull-name:hover { color: var(--red); }
 .program-table .cell-sub {
   display: block;
-  font-size: calc(var(--cell-sub-size, 10.6px) * 1.18);
+  font-size: 10.6px; /* 実際は生成時のインライン指定 */
   line-height: 1.45;
-  letter-spacing: -.05em;
   margin-top: 1px;
+  text-align: center;
 }
-/* 戦績・牛主の行：短ければ1行、長ければ戦績と牛主の境目で改行する。
-   fit-table.js が実測で判定し、牛主名の途中で折り返さない */
-.program-table .cell-sub.nowrap,
-.program-table .cell-sub.fit-nowrap { white-space: nowrap; }
-.program-table .cell-sub.break-owner .owner { display: block; }
-.program-table .fit-line.fit-wrap { white-space: normal; overflow-wrap: anywhere; }
+/* 戦績・牛主の行：戦績／牛主などを折り返し単位（inline-block）にする。
+   短ければ1行、長ければ単位の境目（戦績と牛主の境目）で改行し、
+   牛主名の途中では切れない・はみ出さない */
+.program-table .sub-chunk {
+  display: inline-block;
+  white-space: nowrap;
+}
 .program-table .fallback-time { display: block; white-space: nowrap; }
 .program-table .record-link { color: var(--link); text-decoration: underline; }
 .program-table .champion { color: var(--red); font-weight: 700; font-style: italic; }
@@ -392,13 +406,14 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   padding: 8px 14px;
   background: rgba(0, 0, 0, .04);
 }
-.basho-table td.basho-name { white-space: nowrap; line-height: 1.5; }
+.basho-table td.basho-name { line-height: 1.5; overflow-wrap: anywhere; }
 .basho-table a { text-decoration: underline; }
 
 /* ---------- スマホ（現行サイトのスマホ表示の文字サイズ感） ---------- */
 @media (max-width: 600px) {
-  .global-nav a { font-size: .72rem; padding: 8px 0; }
-  .global-nav a.header-login { font-size: .66rem; padding: 4px 7px; }
+  /* ナビと対戦表の文字サイズは vw 比例の指定が担うのでここでは上書きしない */
+  .global-nav a { padding: 8px 0; }
+  .global-nav a.header-login { padding: 4px 7px; }
   main { padding: 12px 4px 36px; }
   h1 { font-size: 1.08rem; }
   .program-meta { font-size: .9rem; }
@@ -406,14 +421,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   th, td { padding: 6px 4px; }
   .program-table th, .program-table td { padding: 9px 1px; }
   .program-table thead th { font-size: .85rem; padding: 6px 1px; }
-  .program-table .district-text { font-size: calc(var(--district-size, 14px) * .94); }
-  .program-table .banzuke-text { font-size: calc(var(--banzuke-size, 14px) * .94); }
-  .program-table .match-time { font-size: .8rem; }
   .program-table td.win-mark { font-size: .8rem; padding-left: 0; padding-right: 0; }
   .program-table tfoot .notes-row td { font-size: .9rem; }
-  .program-table .bull-name { font-size: calc(var(--bull-name-size, 17px) * .94); }
-  .program-table .prefix { font-size: .66rem; }
-  .program-table .cell-sub { font-size: calc(var(--cell-sub-size, 10px) * .94); }
   .schedule-table td.schedule-date { width: 9.5em; }
   .basho-table { font-size: .8rem; }
   .basho-table td { padding: 7px 8px; }

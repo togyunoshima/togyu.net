@@ -178,9 +178,10 @@ def page(title, body, depth=0, active="", breadcrumb=None):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-fit2">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css1">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
@@ -197,7 +198,6 @@ def page(title, body, depth=0, active="", breadcrumb=None):
 </main>
 <footer><p>徳之島闘牛サイト</p></footer>
 <script src="{prefix}assets/auth-nav.js"></script>
-<script src="{prefix}assets/fit-table.js?v=20261211-fit2"></script>
 </body>
 </html>
 """
@@ -475,14 +475,18 @@ def build_result_pages(matches, tournaments, programs_by_date):
                         east_win = (m["winner"] == "A") == bool(east_is_a)
                         west_win = not east_win
                     if m["time"]:
-                        time_html = f'<span class="match-time fit-line" data-fit-min="7">{esc(m["time"])}</span>'
+                        t_units = _text_units(m["time"])
+                        t_wrap = " wrap-ok" if t_units > 5.5 else ""
+                        style = _vw_font_style(
+                            min(t_units, 5.5), COL_VW_BANZUKE_RESULT, 12.8)
+                        time_html = f'<span class="match-time{t_wrap}" style="{style}">{esc(m["time"])}</span>'
                 trs.append(
                     f'<tr>{district_cell(east["district"])}'
-                    f'<td class="side-cell">{render_program_cell(east, width_px=110)}</td>'
+                    f'<td class="side-cell">{render_program_cell(east, COL_VW_RESULT_SIDE)}</td>'
                     f'<td class="win-mark">{"○" if east_win else ""}</td>'
-                    f'<td class="banzuke">{banzuke_html(pm["banzuke"])}{time_html}</td>'
+                    f'<td class="banzuke">{banzuke_html(pm["banzuke"], COL_VW_BANZUKE_RESULT)}{time_html}</td>'
                     f'<td class="win-mark">{"○" if west_win else ""}</td>'
-                    f'<td class="side-cell">{render_program_cell(west, width_px=110)}</td>'
+                    f'<td class="side-cell">{render_program_cell(west, COL_VW_RESULT_SIDE)}</td>'
                     f'{district_cell(west["district"])}</tr>')
             table_html = f"""
 <div class="table-wrap"><table class="program-table result-program-table">
@@ -509,12 +513,21 @@ def build_result_pages(matches, tournaments, programs_by_date):
                     a_mark = "○ " if m["winner"] == "A" else ""
                     b_mark = "○ " if m["winner"] == "B" else ""
                     draw = "（引き分け）" if m["winner"] == "引き分け" else ""
+                    a_style = _vw_font_style(
+                        _text_units(m["a_name"]), COL_VW_FALLBACK_SIDE, 19)
+                    b_style = _vw_font_style(
+                        _text_units(m["b_name"]), COL_VW_FALLBACK_SIDE, 19)
+                    time_text = f'{m["time"]}{draw}'
+                    t_units = _text_units(time_text)
+                    t_wrap = " wrap-ok" if t_units > 8 else ""
+                    t_style = _vw_font_style(
+                        min(t_units, 8), COL_VW_FALLBACK_TIME, 14)
                     trs.append(
                         f'<tr><td class="side-cell">{a_mark}'
-                        f'<span class="bull-name fit-line" data-fit-min="9" style="--bull-name-size:{_name_font_px(m["a_name"], 132, max_px=19.0, min_px=11.5)}px">{esc(m["a_name"])}</span></td>'
-                        f'<td class="banzuke"><span class="fallback-time fit-line" data-fit-min="7">{esc(m["time"])}{draw}</span></td>'
+                        f'<span class="bull-name" style="{a_style}">{esc(m["a_name"])}</span></td>'
+                        f'<td class="banzuke"><span class="fallback-time{t_wrap}" style="{t_style}">{esc(time_text)}</span></td>'
                         f'<td class="side-cell">{b_mark}'
-                        f'<span class="bull-name fit-line" data-fit-min="9" style="--bull-name-size:{_name_font_px(m["b_name"], 132, max_px=19.0, min_px=11.5)}px">{esc(m["b_name"])}</span></td></tr>')
+                        f'<span class="bull-name" style="{b_style}">{esc(m["b_name"])}</span></td></tr>')
                 heading = f"<h2>{esc(place)}</h2>" if len(by_place) > 1 and place else ""
                 sections.append(f"""
 {heading}
@@ -905,24 +918,58 @@ def _color_prefix(prefix):
 
 
 def _text_units(text):
-    """表示幅の目安。全角=1、半角=0.55、空白=0.35。"""
+    """表示幅の目安（em単位）。全角=1、半角英数字=0.55、空白=0.4、中黒=0.65。
+    実フォントの字幅より少し大きめに見積もる安全側の値。"""
     units = 0.0
     for ch in text or "":
         if ch in " 　":
-            units += 0.35
-        elif ord(ch) < 128:
+            units += 0.4
+        elif ch == "･":
             units += 0.55
+        elif "A" <= ch <= "Z":
+            units += 0.9  # 明朝の英大文字は幅広（Mは約1em）
+        elif "a" <= ch <= "z":
+            units += 0.65
+        elif ch.isdigit():
+            units += 0.62
+        elif ord(ch) < 128:
+            units += 0.45
         else:
             units += 1.0
     return max(units, 1.0)
 
 
-def _name_font_px(name, width_px, max_px=18.0, min_px=11.0):
-    """牛名がスマホ幅で1行に収まるフォントサイズ(px)。"""
-    return round(max(min_px, min(max_px, width_px / _text_units(name))), 1)
+# 対戦表の列幅（style.css の割合）から求めた、各列で文字が使える幅の予算（vw）。
+# 表幅=画面幅-8px（main左右余白4pxずつ）、セル余白と罫線を引いた実内容幅より
+# 少し小さめに取り、どの端末幅でも枠内に収まるようにする。
+COL_VW_PROGRAM_SIDE = 32.6    # プログラム東・西（34.5%列）
+COL_VW_RESULT_SIDE = 30.6     # 結果東・西（32.5%列、○印列あり）
+COL_VW_DISTRICT = 7.3         # 地区（8%列）
+COL_VW_BANZUKE_PROGRAM = 13.7  # プログラム番付（15%列）
+COL_VW_BANZUKE_RESULT = 11.8   # 結果番付・対戦タイム（13%列）
+COL_VW_FALLBACK_SIDE = 36.2   # 結果フォールバック東・西（38%列）
+COL_VW_FALLBACK_TIME = 22.6   # 結果フォールバック対戦タイム（24%列）
 
 
-def render_program_cell(cell, width_px=121):
+def _vw_font_style(units, col_vw, max_px):
+    """画面幅に比例する決定的なフォントサイズ指定を返す。
+
+    font-size:min(上限px, ○○vw) として、文字数（units）から
+    列幅（col_vw）内に必ず収まるサイズをCSSだけで決める。
+    JSの実測には頼らない（実機で効かず文字が切れたため。2026-12-11）。
+    安全係数1.04で字幅の見積もり誤差を吸収する。"""
+    coeff = col_vw / (max(units, 1.0) * 1.04)
+    return f"font-size:min({max_px:g}px,{coeff:.3f}vw)"
+
+
+def _split_chunks(text):
+    """空白・中黒の位置で折り返し単位に分ける（区切りは前の単位に付ける）。
+    牛主名の途中で切れず、区切りの位置でのみ改行できるようにするため。"""
+    parts = re.findall(r"[^ 　・･]*[ 　・･]|[^ 　・･]+", text or "")
+    return [p for p in parts if p.strip()] or ([text] if text else [])
+
+
+def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE):
     """現行サイトと同じ並び：前付け表記（小）／牛名（大・太字）／戦績・牛主（小）の3行、中央揃え。"""
     lines = []
     name = cell["name"]
@@ -948,75 +995,95 @@ def render_program_cell(cell, width_px=121):
             _norm_name(cell["head"]) == _norm_name((prefix + " " + name).strip()):
         name = cell["head"][len(prefix):].strip() if prefix and cell["head"].startswith(prefix) else cell["head"]
     if prefix:
-        lines.append(f'<span class="prefix fit-line" data-fit-min="7">{_color_prefix(prefix)}</span>')
-    if name:
-        # 牛名自体にはリンクを貼らない（現行サイト通り）
-        size = _name_font_px(name, width_px, max_px=19.0, min_px=11.5)
+        # 前付けは小さい文字で1行。極端に長い場合だけ折り返しを許す
+        units = _text_units(prefix)
+        wrap = " wrap-ok" if units > 14 else ""
+        style = _vw_font_style(min(units, 14), col_vw, 11.5)
         lines.append(
-            f'<span class="bull-name fit-line" data-fit-min="9" style="--bull-name-size:{size}px">{esc(name)}</span>')
-    sub = []
-    sub_plain = []
+            f'<span class="prefix{wrap}" style="{style}">{_color_prefix(prefix)}</span>')
+    if name:
+        # 牛名自体にはリンクを貼らない（現行サイト通り）。
+        # 牛名は一番目立たせ（大きく太く）、長さと画面幅から決定的に
+        # サイズを決めて必ず1行で枠内に収める
+        style = _vw_font_style(_text_units(name), col_vw, 19)
+        lines.append(
+            f'<span class="bull-name" style="{style}">{esc(name)}</span>')
+    # 戦績・牛主の行：戦績／デビュー・祝／元名／注記／牛主をそれぞれ
+    # 折り返し単位（inline-block）にする。短ければ1行、長ければ
+    # 戦績と牛主の境目で改行し、牛主名の途中では切れない（ゆぴ指定）。
+    chunks = []  # (html, plain)
     # 戦歴へのリンクは戦績表記に貼る。戦績が無ければ元名部分に貼る
     record = re.sub(r"^【|】$", "", (cell["record"] or "").strip())
     if record:
-        sub_plain.append(record)
         if cell["bull_id"]:
-            sub.append(
+            chunks.append((
                 f'<a class="record-link" href="../bulls/{esc(cell["bull_id"])}.html">'
-                f'{esc(record)}</a>')
+                f'{esc(record)}</a>', record))
         else:
-            sub.append(f'<span class="record-link">{esc(record)}</span>')
+            chunks.append((f'<span class="record-link">{esc(record)}</span>', record))
+    # 単位が長すぎて1行に入らない場合だけ、区切りの位置でさらに分ける。
+    # 分けすぎると3行になってしまうため、通常は牛主全体を1単位にする
+    split_limit = (col_vw * 3.75) / 8.5
+
+    def add_chunks(text, cls):
+        pieces = _split_chunks(text) if _text_units(text) > split_limit else [text]
+        for piece in pieces:
+            chunks.append((f'<span class="{cls}">{esc(piece)}</span>', piece))
+
     debut_text = "デビュー戦" if cell["debut"] else ""
     celebration = cell.get("celebration")
     if debut_text or celebration:
         debut_plain = " ".join(x for x in (debut_text, celebration) if x)
-        sub_plain.append(debut_plain)
-        sub.append('<span class="debut">' + esc(debut_plain) + "</span>")
+        add_chunks(debut_plain, "debut")
     if cell["former"]:
-        sub_plain.append(cell["former"])
         if not record and cell["bull_id"]:
-            sub.append(
+            chunks.append((
                 f'<a class="former-name record-link" href="../bulls/{esc(cell["bull_id"])}.html">'
-                f'{esc(cell["former"])}</a>')
+                f'{esc(cell["former"])}</a>', cell["former"]))
         else:
-            sub.append(f'<span class="former-name">{esc(cell["former"])}</span>')
+            add_chunks(cell["former"], "former-name")
     if cell["note"] and not celebration:
-        sub_plain.append(cell["note"])
-        sub.append(f'<span class="cell-note">{esc(cell["note"])}</span>')
+        add_chunks(cell["note"], "cell-note")
     if cell["owner"]:
-        sub_plain.append(cell["owner"])
-        sub.append(f'<span class="owner">{esc(cell["owner"])}</span>')
-    if sub:
-        # 戦績・牛主の行：短ければ1行、長ければ無理に小さくせず
-        # 戦績と牛主の境目で改行する（ゆぴ指定）。
-        # 実際の判定は assets/fit-table.js がセルの実幅を実測して行い、
-        # 8px未満まで小さくしないと1行に収まらない行は牛主の前で改行する。
-        # ここではJSが効かない環境向けに見積もりで同じ判定を先に付ける。
-        plain = "".join(sub_plain)
-        needed_px = (width_px * 0.94) / (_text_units(plain) * 0.92)
-        break_owner = " break-owner" if (cell["owner"] and needed_px < 8.51) else ""
-        lines.append(
-            f'<span class="cell-sub fit-line nowrap{break_owner}" data-fit-min="8" '
-            f'style="--cell-sub-size:10.4px">' + "".join(sub) + "</span>")
+        add_chunks(cell["owner"], "owner")
+    if chunks:
+        total_units = sum(_text_units(p) for _, p in chunks)
+        longest_units = max(_text_units(p) for _, p in chunks)
+        # 375px幅で8.2px以上を保って1行に収まる長さなら、少し縮めて1行に。
+        # それより長い行は無理に小さくせず、境目で改行する前提で
+        # 一番長い単位が収まるサイズにする（上限10.6px）
+        one_line_limit = (col_vw * 3.75) / 8.2
+        denom = total_units if total_units <= one_line_limit else longest_units
+        style = _vw_font_style(denom, col_vw, 10.6)
+        inner = "".join(
+            f'<span class="sub-chunk">{html}</span>' for html, _ in chunks)
+        lines.append(f'<span class="cell-sub" style="{style}">{inner}</span>')
     return "".join(lines)
 
 
 def district_cell(district):
-    size = _name_font_px(district or "", 27, max_px=15.0, min_px=9.0)
-    return (f'<td class="district" style="--district-size:{size}px">'
-            f'<span class="district-text fit-line" data-fit-min="7">'
+    units = _text_units(district or "")
+    # 地区は1行。極端に長い場合だけ折り返しを許す（切れないことが優先）
+    wrap = " wrap-ok" if units > 3.4 else ""
+    style = _vw_font_style(min(units, 3.4), COL_VW_DISTRICT, 15)
+    return (f'<td class="district">'
+            f'<span class="district-text{wrap}" style="{style}">'
             f'{esc(district)}</span></td>')
 
 
-def banzuke_html(banzuke):
+def banzuke_html(banzuke, col_vw=COL_VW_BANZUKE_PROGRAM):
     """番付は現行サイトと同じく空白の位置で改行する（全島一／王者決定戦 等）。
-    各行が1行に収まるよう長さで文字サイズを調整する。"""
+    各行が収まるよう長さと画面幅から決定的に文字サイズを決める。
+    スペシャルマッチのような長い番付は折り返し可（切れないことが優先）。"""
     parts = [p for p in (banzuke or "").split(" ") if p]
     if not parts:
         return ""
-    size = _name_font_px(max(parts, key=_text_units), 52, max_px=15.0, min_px=8.8)
-    inner = "<br>".join(esc(p) for p in parts)
-    return f'<span class="banzuke-text fit-line" data-fit-min="7" style="--banzuke-size:{size}px">{inner}</span>'
+    units = max(_text_units(p) for p in parts)
+    wrap = " wrap-ok" if units > 5.2 else ""
+    style = _vw_font_style(min(units, 5.2), col_vw, 15)
+    inner = "".join(
+        f'<span class="banzuke-part">{esc(p)}</span>' for p in parts)
+    return f'<span class="banzuke-text{wrap}" style="{style}">{inner}</span>'
 
 
 def notes_row(notes, colspan):
