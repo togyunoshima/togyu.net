@@ -11,8 +11,8 @@
   function render() {
     var light = current() === "light";
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
-      var icon = btn.querySelector(".theme-fab-icon");
-      var label = btn.querySelector(".theme-fab-label");
+      var icon = btn.querySelector(".theme-toggle-icon, .theme-fab-icon");
+      var label = btn.querySelector(".theme-toggle-label, .theme-fab-label");
       if (icon) icon.textContent = light ? "☀️" : "🌙";
       if (label) label.textContent = light ? "通常" : "ナイト";
       btn.setAttribute(

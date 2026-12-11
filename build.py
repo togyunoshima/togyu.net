@@ -184,6 +184,8 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
                          f'{" class=\"active\" aria-current=\"page\"" if key == active else ""}>'
                          f'{label}</a>'
                          for key, href, label in tiles)
+                     # モード切替は項目の中に置く（右上アイコンは見切れるため廃止、ゆぴ指定 2026-12-12）
+                     + '<button type="button" class="theme-toggle" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-toggle-icon" aria-hidden="true">🌙</span> <span class="theme-toggle-label">ナイト</span></button>'
                      + '</nav>')
     crumb_html = ""
     if breadcrumb:
@@ -197,14 +199,13 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css14">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css15">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
 <body{(" class=\"" + body_class + "\"") if body_class else ""}>
 <main>
-<div class="theme-bar"><button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button></div>
 {menu_html}
 {crumb_html}
 {body}
@@ -340,6 +341,7 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
 <a href="search.html">戦歴検索</a>
 <a href="vote.html">予想ページ</a>
 <a href="rekidai.html">歴代王者</a>
+<button type="button" class="theme-toggle" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-toggle-icon" aria-hidden="true">🌙</span> <span class="theme-toggle-label">ナイト</span></button>
 </nav>
 {schedule_html}
 <h2 class="section-title">最新記事</h2>
@@ -842,7 +844,7 @@ def build_vote_matches(matches=(), bulls=()):
         if not bid:
             return '<span class="vote-record-link vote-record-none"></span>'
         return (f'<a class="vote-record-link" href="bulls/{esc(bid)}.html">'
-                f'{esc(name)}の戦歴を見る ›</a>')
+                f'戦歴を見る ›</a>')
 
     sections = []
     opt_upcoming, opt_past = [], []
@@ -1669,7 +1671,7 @@ def build_rekidai(program_dates=()):
 {links}
 """
     (DIST / "rekidai.html").write_text(
-        page("徳之島闘牛歴代王者", body, active="rekidai",
+        page("徳之島闘牛歴代王者", body, active="rekidai", menu=False,
              breadcrumb=["徳之島闘牛歴代王者"]), encoding="utf-8")
 
     for slug, title in REKIDAI_CLASSES:
