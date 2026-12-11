@@ -40,7 +40,8 @@ a:hover { color: #d32f2f; }
 /* ---------- ヘッダー（写真背景＋ロゴバナー） ---------- */
 .header-banner {
   position: relative;
-  height: 150px;
+  height: 92px;
+  overflow: hidden;
   background: url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
     center 35% / cover no-repeat;
   display: flex;
@@ -49,8 +50,10 @@ a:hover { color: #d32f2f; }
 }
 .header-logo img {
   display: block;
-  width: min(430px, 72vw);
-  height: auto;
+  width: auto;
+  max-width: min(430px, 68vw);
+  height: 52px;
+  object-fit: contain;
   background: #fff;
 }
 .header-login {
@@ -79,8 +82,9 @@ a:hover { color: #d32f2f; }
   color: var(--ink);
   text-decoration: none;
   font-weight: 700;
-  font-size: .92rem;
-  padding: 10px 2px;
+  font-size: .9rem;
+  padding: 9px 1px;
+  letter-spacing: -.02em;
   white-space: nowrap;
 }
 .global-nav a:hover { color: var(--red); }
@@ -297,8 +301,18 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table th.th-east { background: var(--red); color: #fff; }
 .program-table th.th-west { background: #fff; color: #000; }
 .program-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, .035); }
-.program-table td.district { font-size: 1rem; }
-.program-table td.banzuke { font-weight: 700; font-size: 1rem; line-height: 1.45; }
+.program-table td.district {
+  font-size: calc(var(--district-size, 15px) * 1.08);
+  white-space: nowrap;
+  letter-spacing: -.03em;
+}
+.program-table td.banzuke { font-weight: 700; line-height: 1.45; }
+.program-table .banzuke-text {
+  display: block;
+  font-size: calc(var(--banzuke-size, 15px) * 1.08);
+  white-space: nowrap;
+  letter-spacing: -.03em;
+}
 .program-table .match-time {
   display: block;
   font-weight: 400;
@@ -326,7 +340,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 }
 .program-table .bull-name {
   display: block;
-  font-size: 1.28rem;
+  font-size: calc(var(--bull-name-size, 18px) * 1.12);
+  white-space: nowrap;
   font-weight: 700;
   line-height: 1.35;
   color: var(--ink);
@@ -372,10 +387,23 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .result-fallback-table th:nth-child(2), .result-fallback-table td:nth-child(2) { width: 24%; }
 .result-fallback-table th:nth-child(3), .result-fallback-table td:nth-child(3) { width: 38%; }
 
+/* 場所表（○年○月場所：同じ場所のプログラム／結果リンク、現行サイトと同じ） */
+.basho-wrap { display: flex; justify-content: center; }
+.basho-table { width: auto; max-width: 100%; font-size: .88rem; }
+.basho-table td {
+  text-align: center;
+  vertical-align: middle;
+  padding: 8px 14px;
+  background: rgba(0, 0, 0, .04);
+}
+.basho-table td.basho-name { white-space: nowrap; line-height: 1.5; }
+.basho-table a { text-decoration: underline; }
+
 /* ---------- スマホ（現行サイトのスマホ表示の文字サイズ感） ---------- */
 @media (max-width: 600px) {
-  .header-banner { height: 128px; }
-  .global-nav a { font-size: .8rem; padding: 9px 1px; }
+  .header-banner { height: 78px; }
+  .header-logo img { height: 42px; max-width: 64vw; }
+  .global-nav a { font-size: .72rem; padding: 8px 0; }
   main { padding: 12px 8px 36px; }
   h1 { font-size: 1.08rem; }
   .program-meta { font-size: .9rem; }
@@ -383,12 +411,14 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   th, td { padding: 6px 4px; }
   .program-table th, .program-table td { padding: 9px 2px; }
   .program-table thead th { font-size: .85rem; padding: 6px 1px; }
-  .program-table td.district { font-size: .88rem; }
-  .program-table td.banzuke { font-size: .88rem; }
+  .program-table td.district { font-size: var(--district-size, 14px); }
+  .program-table .banzuke-text { font-size: var(--banzuke-size, 14px); }
   .program-table .match-time { font-size: .8rem; }
   .program-table td.win-mark { font-size: .9rem; }
   .program-table tfoot .notes-row td { font-size: .9rem; }
-  .program-table .bull-name { font-size: 1.12rem; }
+  .program-table .bull-name { font-size: var(--bull-name-size, 17px); }
   .program-table .prefix, .program-table .cell-sub { font-size: .66rem; }
   .schedule-table td.schedule-date { width: 9.5em; }
+  .basho-table { font-size: .8rem; }
+  .basho-table td { padding: 7px 8px; }
 }

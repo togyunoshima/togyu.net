@@ -38,7 +38,7 @@ document.getElementById('q').addEventListener('input', e => {
     if (b.former.length) {
       const former = document.createElement('span');
       former.className = 'former';
-      former.textContent = '（元：' + b.former.join(' / ') + '）';
+      former.textContent = '（元名：' + b.former.map(f => f.replace(/^元\s*/, '')).join(' / ') + '）';
       a.appendChild(former);
     }
     li.appendChild(a);
