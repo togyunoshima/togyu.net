@@ -257,10 +257,11 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .vote-match.closed .vote-btn.selected { opacity: 1; }
 .vote-btn:disabled { cursor: default; }
 
-/* ---------- プログラム・結果（対戦表）現行サイト仕様 ----------
-   地区(黒地白文字)｜東方(赤地白文字)｜番付(黒地白文字)｜西方(白地黒文字)｜地区(黒地白文字)
-   セル中央揃え。前付け(小)／牛名(大・太字)／戦績・牛主(小) の3行。
-   結果は東方・西方の内側に○印の狭い列、番付の下に対戦タイム。 */
+/* ---------- プログラム・結果（対戦表）B案（2026-12-11 ゆぴ選択） ----------
+   東方(赤地白文字)｜番付(黒地白文字)｜西方(白地黒文字) の3列。
+   地区列はなくし、地区は牛名の上に小さく表示する。
+   セル中央揃え。地区(小)／前付け(小)／牛名(大・太字)／戦績・牛主(小)。
+   結果は勝った方のセル上部に○、薄い赤の下地で強調。番付の下に対戦タイム。 */
 .program-meta {
   margin: 0;
   font-size: .98rem;
@@ -281,17 +282,25 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   font-weight: 600;
   padding: 7px 2px;
 }
-.program-table th.th-district,
-.program-table th.th-banzuke,
-.program-table th.th-mark { background: #000; color: #fff; }
+.program-table th.th-banzuke { background: #000; color: #fff; }
 .program-table th.th-east { background: var(--red); color: #fff; }
 .program-table th.th-west { background: #fff; color: #000; }
 .program-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, .035); }
-.program-table td.district { padding-left: 0; padding-right: 0; }
-.program-table .district-text {
+.program-table .district-inline {
   display: block;
-  font-size: 15px; /* 実際は生成時のインライン指定 min(上限px, ○○vw) */
+  font-size: 11px; /* 実際は生成時のインライン指定 min(上限px, ○○vw) */
   white-space: nowrap;
+  color: var(--muted);
+  letter-spacing: .15em;
+  line-height: 1.4;
+}
+.program-table td.winner-cell { background: rgba(230, 0, 51, .06); }
+.program-table .win-mark-inline {
+  display: block;
+  color: var(--red);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.15;
 }
 .program-table td.banzuke { font-weight: 700; line-height: 1.45; }
 .program-table .banzuke-text {
@@ -305,7 +314,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.program-table .district-text.wrap-ok,
+.program-table .district-inline.wrap-ok,
 .program-table .prefix.wrap-ok,
 .program-table .match-time.wrap-ok,
 .program-table .fallback-time.wrap-ok {
@@ -316,15 +325,10 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   display: block;
   white-space: nowrap;
   font-weight: 400;
-  font-size: 12.8px; /* 実際は生成時のインライン指定 */
+  font-size: 13.5px; /* 実際は生成時のインライン指定 */
   color: var(--link);
   text-decoration: underline;
   margin-top: 3px;
-}
-.program-table td.win-mark {
-  font-size: 1rem;
-  color: #333;
-  padding: 10px 0;
 }
 .program-table tfoot .notes-row td {
   text-align: center;
@@ -341,7 +345,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 }
 .program-table .bull-name {
   display: block;
-  font-size: 19px; /* 実際は生成時のインライン指定 min(19px, ○○vw) */
+  font-size: 20px; /* 実際は生成時のインライン指定 min(20px, ○○vw) */
   white-space: nowrap;
   font-weight: 800;
   line-height: 1.35;
@@ -351,7 +355,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table a.bull-name:hover { color: var(--red); }
 .program-table .cell-sub {
   display: block;
-  font-size: 10.6px; /* 実際は生成時のインライン指定 */
+  font-size: 11px; /* 実際は生成時のインライン指定 */
   line-height: 1.45;
   margin-top: 1px;
   text-align: center;
@@ -368,34 +372,10 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table .champion { color: var(--red); font-weight: 700; font-style: italic; }
 .program-table .challenger { color: #1e88c7; font-weight: 700; font-style: italic; }
 
-/* プログラム5列 */
-.program-table:not(.result-program-table):not(.result-fallback-table)
-  th:nth-child(1), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(1) { width: 8%; }
-.program-table:not(.result-program-table):not(.result-fallback-table)
-  th:nth-child(2), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(2) { width: 34.5%; }
-.program-table:not(.result-program-table):not(.result-fallback-table)
-  th:nth-child(3), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(3) { width: 15%; }
-.program-table:not(.result-program-table):not(.result-fallback-table)
-  th:nth-child(4), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(4) { width: 34.5%; }
-.program-table:not(.result-program-table):not(.result-fallback-table)
-  th:nth-child(5), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(5) { width: 8%; }
-/* 結果7列（○列入り） */
-.result-program-table th:nth-child(1), .result-program-table td:nth-child(1) { width: 8%; }
-.result-program-table th:nth-child(2), .result-program-table td:nth-child(2) { width: 32.5%; }
-.result-program-table th:nth-child(3), .result-program-table td:nth-child(3) { width: 3%; }
-.result-program-table th:nth-child(4), .result-program-table td:nth-child(4) { width: 13%; }
-.result-program-table th:nth-child(5), .result-program-table td:nth-child(5) { width: 3%; }
-.result-program-table th:nth-child(6), .result-program-table td:nth-child(6) { width: 32.5%; }
-.result-program-table th:nth-child(7), .result-program-table td:nth-child(7) { width: 8%; }
-/* 結果フォールバック3列 */
-.result-fallback-table th:nth-child(1), .result-fallback-table td:nth-child(1) { width: 38%; }
-.result-fallback-table th:nth-child(2), .result-fallback-table td:nth-child(2) { width: 24%; }
-.result-fallback-table th:nth-child(3), .result-fallback-table td:nth-child(3) { width: 38%; }
+/* 対戦表3列（東38%｜番付24%｜西38%）：プログラム・結果・フォールバック共通 */
+.program-table th:nth-child(1), .program-table td:nth-child(1) { width: 38%; }
+.program-table th:nth-child(2), .program-table td:nth-child(2) { width: 24%; }
+.program-table th:nth-child(3), .program-table td:nth-child(3) { width: 38%; }
 
 /* 場所表（○年○月場所：同じ場所のプログラム／結果リンク、現行サイトと同じ） */
 .basho-wrap { display: flex; justify-content: center; }
@@ -421,7 +401,6 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   th, td { padding: 6px 4px; }
   .program-table th, .program-table td { padding: 9px 1px; }
   .program-table thead th { font-size: .85rem; padding: 6px 1px; }
-  .program-table td.win-mark { font-size: .8rem; padding-left: 0; padding-right: 0; }
   .program-table tfoot .notes-row td { font-size: .9rem; }
   .schedule-table td.schedule-date { width: 9.5em; }
   .basho-table { font-size: .8rem; }
