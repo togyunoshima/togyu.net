@@ -1663,3 +1663,43 @@ html[data-theme="light"] .basho-table {
 .vote-match-focus {
   outline: 2px solid #d9261c; outline-offset: 2px;
 }
+
+/* ---------- 2026-12-12 追加要望（css21） ---------- */
+/* 1) 表の透かしはサイト自体の背景で。
+   対戦表・場所表・戦歴表ごとに写真を敷くのをやめ、表の地を半透明に
+   して、サイト全体の背景写真（body::before）が透けて見える形にする。
+   地の濃さは従来と同程度で、読みやすさは維持。 */
+body::before { opacity: .12; }
+table { background: rgba(30, 27, 23, .86); }
+thead th { background: rgba(38, 34, 29, .88); }
+html[data-theme="light"] thead th { background: rgba(245, 245, 245, .88); }
+.program-table {
+  background: linear-gradient(rgba(250, 244, 233, .87), rgba(241, 231, 214, .84));
+}
+html[data-theme="light"] .program-table {
+  background: linear-gradient(rgba(250, 244, 233, .88), rgba(241, 231, 214, .84));
+}
+.basho-table {
+  background: linear-gradient(rgba(30, 27, 23, .82), rgba(30, 27, 23, .78));
+}
+html[data-theme="light"] .basho-table {
+  background: linear-gradient(rgba(250, 244, 233, .90), rgba(241, 231, 214, .86));
+}
+.senreki-table {
+  background: linear-gradient(rgba(30, 27, 23, .90), rgba(30, 27, 23, .86));
+}
+html[data-theme="light"] .senreki-table {
+  background: linear-gradient(rgba(250, 244, 233, .93), rgba(241, 231, 214, .90));
+}
+.program-list-table { background: rgba(30, 27, 23, .86); }
+.program-list-table thead th { background: rgba(20, 18, 16, .90); }
+.program-list-table tr.basho-sep td { background: rgba(38, 34, 29, .88); }
+
+/* 2) 戦歴の日時・場所・対戦タイムは中央揃えで、余白の分少し大きく。
+   全行で幅に余裕があることを確認済み（改行なしのまま収まる）。 */
+.senreki-table th:nth-child(2), .senreki-table th:nth-child(3),
+.senreki-table th:nth-child(6),
+.senreki-table td.date, .senreki-table td:nth-child(3),
+.senreki-table td.time { text-align: center; }
+.senreki-table td.date, .senreki-table td:nth-child(3),
+.senreki-table td.time { font-size: 1.15em; }
