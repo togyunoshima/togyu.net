@@ -292,7 +292,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
    前付けとは同じ行に混ぜない（並びは現行サイト通り） */
 .program-table .cell-district {
   display: block;
-  font-size: 10.5px; /* 実際は生成時のインライン指定 min(上限px, ○○vw, 高さ上限) */
+  font-size: 10px; /* 実際は生成時のインライン指定 min(上限px, ○○vw, 高さ上限) */
   white-space: nowrap;
   line-height: 1.25;
   color: #555;
@@ -302,10 +302,10 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 /* letter-spacing 分だけ右端から浮くので相殺し、地区を右端にぴったり寄せる */
 .program-table .cell-district-west { text-align: right; margin-right: -.08em; }
 /* 前付け表記の行：現行サイト通り牛名の上の独立行に中央揃え。
-   文字サイズは牛名の約2/3（上限13.5px、チャンピオン／チャレンジャーは14.5px） */
+   文字サイズは牛名の約6割（上限12.5px、チャンピオン／チャレンジャーは13px） */
 .program-table .cell-prefix {
   display: block;
-  font-size: 13.5px; /* 実際は生成時のインライン指定 */
+  font-size: 12.5px; /* 実際は生成時のインライン指定 */
   white-space: nowrap;
   line-height: 1.3;
   text-align: center;
@@ -315,7 +315,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   overflow-wrap: anywhere;
 }
 /* 牛名の中の代目・生年（昭和56年生等）は現行サイト通り少し小さい文字 */
-.program-table .bull-name .name-small { font-size: .72em; font-weight: 700; }
+.program-table .bull-name .name-small { font-size: .62em; font-weight: 700; }
 /* 対戦タイムの行：[○スロット][タイム][○スロット] の3分割。
    左右スロットは同じ幅を常時確保するので、○が左でも右でも無くても
    タイムは常に真ん中に来る（ゆぴ指定：真ん中統一） */

@@ -181,7 +181,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css6">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css7">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
@@ -1036,11 +1036,29 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     # 三代目七錻会 華 七／大勝同志会 RYOMA のように団体名が牛名側に
     # 残る場合は前付け行へ回す（現行サイトでは団体名が牛名の上の行）
     tokens = name.split(" ")
-    if not prefix and len(tokens) >= 2 and \
-            re.search(r"(会|同志会|一家)$", tokens[0]) and \
-            len("".join(tokens[1:])) <= 6:
+    if not prefix and len(tokens) >= 2 and (
+            (re.search(r"(会|同志会|一家)$", tokens[0])
+             and len("".join(tokens[1:])) <= 6)
+            or re.search(r"(軍団|産業|グループ|総業|従業員|七錻会|七錻會)$",
+                         tokens[0])
+            or tokens[0] == "四強嵐"):
+        # 兄丸軍団／サウザー、眞喜屋産業／岩 bull fighting performer 鶴、
+        # 四強嵐／宝 Houryu 劉 のように団体名・前半部分は上の行に小さく
         prefix = tokens[0]
         name = " ".join(tokens[1:])
+    # 分割照合で読み（Houryu 等）が前付け側に残った場合は牛名の途中へ戻す
+    # （四強嵐 宝 Houryu 劉）。1文字の英字は牛名にくっつける（小美剣 武V威）
+    ptokens = prefix.split(" ") if prefix else []
+    if len(ptokens) >= 2 and " " in name and \
+            re.fullmatch(r"-?[A-Za-z][A-Za-z-]*-?", ptokens[-1]):
+        reading = ptokens[-1]
+        if len(reading) == 1:
+            name = cell["head"].replace(f" {reading} ", reading)
+            prefix = ""
+        else:
+            first, rest = name.split(" ", 1)
+            name = f"{first} {reading} {rest}"
+            prefix = " ".join(ptokens[:-1])
     # 読み仮名付き表記（小(くゎりき)力）は現行サイト通り読みも表示する
     if _READING_RE.search(cell["head"]) and \
             _norm_name(cell["head"]) == _norm_name((prefix + " " + name).strip()):
@@ -1049,18 +1067,24 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     # 牛名と同じ行に小さい文字で入れる（前付け行には出さない）
     birth = ""
     birth_pos = "head"  # head=牛名の前、middle=牛名の途中（栄 昭和56年生 勝）
-    if re.fullmatch(r"(昭和|平成|令和)[0-9０-９・･]+年生", prefix or ""):
+    if re.fullmatch(r"(昭和|平成|令和)[0-9０-９・･]+年生", prefix or "") or \
+            re.fullmatch(r"[SHR][0-9０-９]{1,2}(?:\s*[SHR][0-9０-９]{1,2})?",
+                         prefix or ""):
         birth = prefix
         prefix = ""
         birth_pos = "middle" if " " in name else "head"
     else:
-        m = re.match(r"^((?:昭和|平成|令和)[0-9０-９・･]+年生)\s+(.+)$", name)
+        m = re.match(r"^((?:昭和|平成|令和)[0-9０-９・･]+年生)\s*(.+)$", name)
+        if not m:
+            # S56 H11 福龍桜／S56 H11福龍桜 のような記号表記も小さく
+            m = re.match(r"^([SHR][0-9０-９]{1,2}(?:\s*[SHR][0-9０-９]{1,2})?)"
+                         r"\s*(.+)$", name)
         if m:
             birth, name = m.group(1), m.group(2)
     if district:
         # 地区は両端に寄せる（東=左寄せ、西=右寄せ。ゆぴ指定 2026-12-11）。
         # 前付けとは同じ行に混ぜず、地区だけの小さい行にする
-        style = _vw_font_style(_text_units(district) * 1.08, col_vw, 10.5,
+        style = _vw_font_style(_text_units(district) * 1.08, col_vw, 10,
                                height_frac=0.11)
         lines.append(
             f'<span class="cell-district cell-district-{side}" '
@@ -1070,8 +1094,8 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
         # チャンピオン／チャレンジャーは少し大きく（赤／青・斜体はCSS側）
         units = _text_units(prefix)
         wrap = " wrap-ok" if units > 13 else ""
-        max_px = 14.5 if ("チャンピオン" in prefix or
-                          "チャレンジャー" in prefix) else 13.5
+        max_px = 13 if ("チャンピオン" in prefix or
+                        "チャレンジャー" in prefix) else 12.5
         style = _vw_font_style(min(units, 13), col_vw, max_px,
                                height_frac=0.17)
         lines.append(
@@ -1081,7 +1105,7 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
         # 牛名自体にはリンクを貼らない（現行サイト通り）。
         # 牛名は一番目立たせ（大きく太く）、長さと画面幅から決定的に
         # サイズを決めて必ず1行で枠内に収める。
-        # 代目・生年の部分は現行サイト通り少し小さい文字（0.72em）にする
+        # 代目・生年・英字読みの部分は現行サイト通り小さい文字（0.62em）にする
         small = lambda t: f'<span class="name-small">{esc(t)}</span>'
         daime = ""
         m = re.match(r"^(初代|二代目|三代目|四代目|五代目)\s+(.+)$", name)
@@ -1091,20 +1115,31 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
         eff_units = 0.0   # 小さい文字を割り引いた実効幅
         if daime:
             parts.append(small(daime))
-            eff_units += _text_units(daime) * 0.72 + 0.3
+            eff_units += _text_units(daime) * 0.68 + 0.3
         if birth and birth_pos == "head":
             parts.append(small(birth))
-            eff_units += _text_units(birth) * 0.72 + 0.3
+            eff_units += _text_units(birth) * 0.68 + 0.3
         if birth and birth_pos == "middle" and " " in name:
             first, rest = name.split(" ", 1)
             parts.append(esc(first))
             parts.append(small(birth))
             parts.append(esc(rest))
             eff_units += (_text_units(first) + _text_units(rest)
-                          + _text_units(birth) * 0.72 + 0.6)
+                          + _text_units(birth) * 0.68 + 0.6)
         elif name:
-            parts.append(esc(name))
-            eff_units += _text_units(name)
+            # 岩 bull fighting performer 鶴／宝 Houryu 劉 のように
+            # 空白で区切られた英字の読みは牛名と同じ行で小さくする
+            ntokens = name.split(" ")
+            has_non_latin = any(re.search(r"[^\x00-\x7f]", t)
+                                for t in ntokens)
+            for t in ntokens:
+                if has_non_latin and re.fullmatch(r"-?[A-Za-z][A-Za-z'-]*-?", t):
+                    parts.append(small(t))
+                    eff_units += _text_units(t) * 0.68
+                else:
+                    parts.append(esc(t))
+                    eff_units += _text_units(t)
+            eff_units += 0.35 * max(len(ntokens) - 1, 0)
         style = _vw_font_style(max(eff_units, 1.0), col_vw, 20,
                                height_frac=0.29)
         lines.append(
@@ -1137,6 +1172,12 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     if debut_text or celebration:
         debut_plain = " ".join(x for x in (debut_text, celebration) if x)
         add_chunks(debut_plain, "debut")
+    if cell["note"] and not celebration:
+        add_chunks(cell["note"], "cell-note")
+    if cell["owner"]:
+        add_chunks(cell["owner"], "owner")
+    # 元名は現行サイト通り戦績・牛主の後ろに置く
+    # （例：沖縄含む3勝1敗（牛主：大勝同志会）元 新垣ミィーズ）
     if cell["former"]:
         if not record and cell["bull_id"]:
             chunks.append((
@@ -1144,10 +1185,6 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
                 f'{esc(cell["former"])}</a>', cell["former"]))
         else:
             add_chunks(cell["former"], "former-name")
-    if cell["note"] and not celebration:
-        add_chunks(cell["note"], "cell-note")
-    if cell["owner"]:
-        add_chunks(cell["owner"], "owner")
     if chunks:
         total_units = sum(_text_units(p) for _, p in chunks)
         longest_units = max(_text_units(p) for _, p in chunks)
