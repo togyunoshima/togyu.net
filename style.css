@@ -1605,3 +1605,61 @@ html[data-theme="light"] .footer-nav a.footer-login.active {
 .rekidai-table .rekidai-date,
 .rekidai-table .rekidai-place { white-space: nowrap; }
 .rekidai-table .rekidai-note { min-width: 100px; }
+
+/* ---------- 2026-12-12 追加要望（css20） ---------- */
+/* 1) 歴代王者：対戦相手をチャンピオン名と確実に同じ見た目に。
+   前回は文字サイズだけ同じで、太さ（900）と色（白）がチャンピオン名
+   だけに付いていたため、対戦相手が小さく見えていた。 */
+.rekidai-table td.rekidai-champ,
+.rekidai-table td.rekidai-opp {
+  font-size: 1em; font-weight: 900; color: #fff;
+  line-height: 1.4; max-width: 80px;
+  word-break: keep-all; overflow-wrap: break-word;
+}
+html[data-theme="light"] .rekidai-table td.rekidai-champ,
+html[data-theme="light"] .rekidai-table td.rekidai-opp { color: #222; }
+
+/* 2) 戦歴の表も軽く透かす：対戦表と同じ写真＋半透明の地（軽め）。
+   4) ライト（通常）モードは透かしを薄目に（地を濃くする）。 */
+.senreki-table {
+  background:
+    linear-gradient(rgba(30, 27, 23, .90), rgba(30, 27, 23, .86)),
+    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+      center / cover no-repeat;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
+}
+.senreki-table thead th { background: rgba(38, 34, 29, .82); }
+.senreki-table tbody tr:nth-child(even) { background: rgba(245, 241, 232, .05); }
+.senreki-table .senreki-no { text-align: center; }
+html[data-theme="light"] .senreki-table {
+  background:
+    linear-gradient(rgba(250, 244, 233, .93), rgba(241, 231, 214, .90)),
+    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+      center / cover no-repeat;
+}
+html[data-theme="light"] .senreki-table thead th {
+  background: rgba(245, 245, 245, .85);
+}
+html[data-theme="light"] .senreki-table tbody tr:nth-child(even) {
+  background: rgba(122, 90, 56, .06);
+}
+
+/* 4) 表のライト（通常）モードの透かしは少し強いので薄目に
+   （対戦表・場所表。地の不透明度を上げて写真を弱める） */
+html[data-theme="light"] .program-table {
+  background:
+    linear-gradient(rgba(250, 244, 233, .88), rgba(241, 231, 214, .84)),
+    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+      center / cover no-repeat;
+}
+html[data-theme="light"] .basho-table {
+  background:
+    linear-gradient(rgba(250, 244, 233, .90), rgba(241, 231, 214, .86)),
+    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+      center / cover no-repeat;
+}
+
+/* 3) 戦歴ページから飛んできた予想カードの目印 */
+.vote-match-focus {
+  outline: 2px solid #d9261c; outline-offset: 2px;
+}

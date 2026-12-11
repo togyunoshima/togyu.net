@@ -197,7 +197,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css19">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css20">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -364,9 +364,54 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
         page("トップ", body, active="index", body_class="top-page", menu=False), encoding="utf-8")
 
 
+def _resolve_vote_name(bull_index, name):
+    """予想ページの牛名表記から投稿IDを引く（対戦表と同じ照合）。"""
+    bid = PROGRAM_ALIASES.get(_norm_name(name))
+    if not bid and bull_index:
+        bid, _method = _resolve(bull_index, name)
+    if not bid and bull_index:
+        # 「進撃 赤荒嵐」のように団体名等が前に付いた表記は、
+        # 後ろだけが現在名と完全一致する場合に限って照合する
+        tokens = name.split()
+        for i in range(1, len(tokens)):
+            entry = bull_index.get(_norm_name(" ".join(tokens[i:])))
+            if entry:
+                ids = [b for b, kind in entry.items() if kind == 4]
+                if len(ids) == 1:
+                    bid = ids[0]
+                    break
+    return bid
+
+
+def _upcoming_vote_entries(bulls):
+    """出場予定（締切前の予想対象大会）の牛ID -> match_key。
+    戦歴ページの「次の大会を予想する」を出す牛の判定に使う。"""
+    path = DATA_DIR / "upcoming.json"
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+    bull_index = _bull_name_index(bulls)
+    entries = {}
+    for t in sorted(data.get("tournaments", []), key=lambda x: x["date"]):
+        deadline = t.get("deadline") or f"{t['date']}T00:00:00+09:00"
+        try:
+            if now >= datetime.datetime.fromisoformat(deadline):
+                continue
+        except ValueError:
+            continue
+        for m in t.get("matches", []):
+            for side in ("east", "west"):
+                bid = _resolve_vote_name(bull_index, m.get(side, ""))
+                if bid and bid not in entries:
+                    entries[bid] = m["match_key"]
+    return entries
+
+
 def build_bull_pages(bulls, matches):
     out = DIST / "bulls"
     out.mkdir(parents=True, exist_ok=True)
+    vote_entries = _upcoming_vote_entries(bulls)
     for b in bulls:
         mine = []
         for m in matches:
@@ -377,7 +422,9 @@ def build_bull_pages(bulls, matches):
         mine.sort(key=lambda x: x[0]["date_key"] or (0, 0, 0), reverse=True)
         win = lose = draw = 0
         trs = []
-        for m, side in mine:
+        # No.は現行サイトと同じく古い試合から1,2,3…（表示は新しい順のまま）
+        for idx, (m, side) in enumerate(mine):
+            no = len(mine) - idx
             if m["winner"] == "引き分け":
                 result = "引き分け"
                 draw += 1
@@ -393,7 +440,8 @@ def build_bull_pages(bulls, matches):
             if m["date_key"]:
                 date_html = f'<a href="{result_href(m["date_key"], depth=1)}">{esc(m["date"])}</a>'
             trs.append(
-                f'<tr><td class="date">{date_html}</td><td>{esc(m["place"])}</td>'
+                f'<tr><td class="senreki-no">{no}</td>'
+                f'<td class="date">{date_html}</td><td>{esc(m["place"])}</td>'
                 f'<td>{opp}</td><td>{result_badge(result)}</td>'
                 f'<td class="time">{esc(m["time"])}</td></tr>'
             )
@@ -427,13 +475,19 @@ def build_bull_pages(bulls, matches):
         if total:
             table_html = f"""
 <div class="table-wrap"><table class="senreki-table">
-<thead><tr><th>日時</th><th>場所</th><th>相手</th><th>勝敗</th><th>対戦タイム</th></tr></thead>
+<thead><tr><th>No.</th><th>日時</th><th>場所</th><th>相手</th><th>勝敗</th><th>対戦タイム</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
 </tbody>
 </table></div>"""
         else:
             table_html = '<div class="empty">まだ試合記録がありません（デビュー前、または記録未掲載）。</div>'
+        # 「次の大会を予想する」は出場予定の牛だけ表示し、
+        # 予想ページのその牛の対戦へ直接飛ぶ
+        match_key = vote_entries.get(b["id"])
+        vote_cta = (f'<a class="vote-cta" href="../vote.html?match={esc(match_key)}'
+                    f'#vote-m-{esc(match_key)}">次の大会を予想する</a>'
+                    if match_key else "")
         body = f"""
 <section class="bull-hero">
 <div class="hero-shade"></div>
@@ -453,7 +507,7 @@ def build_bull_pages(bulls, matches):
 {winbar}
 <h2 class="section-title">戦歴</h2>
 {table_html}
-<a class="vote-cta" href="../vote.html">次の大会を予想する</a>
+{vote_cta}
 <p class="back-link"><a href="../search.html">← 戦歴検索に戻る</a></p>
 """
         (out / f"{b['id']}.html").write_text(
@@ -933,20 +987,7 @@ def build_vote_matches(matches=(), bulls=()):
     bull_index = _bull_name_index(bulls) if bulls else {}
 
     def record_link(name):
-        bid = PROGRAM_ALIASES.get(_norm_name(name))
-        if not bid and bull_index:
-            bid, _method = _resolve(bull_index, name)
-        if not bid and bull_index:
-            # 「進撃 赤荒嵐」のように団体名等が前に付いた表記は、
-            # 後ろだけが現在名と完全一致する場合に限って照合する
-            tokens = name.split()
-            for i in range(1, len(tokens)):
-                entry = bull_index.get(_norm_name(" ".join(tokens[i:])))
-                if entry:
-                    ids = [b for b, kind in entry.items() if kind == 4]
-                    if len(ids) == 1:
-                        bid = ids[0]
-                        break
+        bid = _resolve_vote_name(bull_index, name)
         if not bid:
             return '<span class="vote-record-link vote-record-none"></span>'
         return (f'<a class="vote-record-link" href="bulls/{esc(bid)}.html">'
@@ -974,7 +1015,7 @@ def build_vote_matches(matches=(), bulls=()):
                                    f'　<a href="{y:04d}{mo:02d}{d:02d}result/">'
                                    f'結果ページ</a></p>')
             cards.append(f"""
-<div class="vote-match" data-match-key="{esc(m['match_key'])}" data-deadline="{esc(deadline)}">
+<div class="vote-match" id="vote-m-{esc(m['match_key'])}" data-match-key="{esc(m['match_key'])}" data-deadline="{esc(deadline)}">
   <div class="vote-banzuke">{banzuke}</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
@@ -1022,9 +1063,17 @@ def build_vote_matches(matches=(), bulls=()):
         '<select id="vote-tournament-select" class="vote-select">'
         + options + "</select></div>"
         '<script>(function(){var sel=document.getElementById("vote-tournament-select");'
-        'sel.addEventListener("change",function(){'
-        'document.querySelectorAll(".vote-tournament").forEach(function(sec){'
-        'sec.hidden = sec.id !== sel.value;});});})();</script>')
+        'function show(id){document.querySelectorAll(".vote-tournament").forEach(function(sec){'
+        'sec.hidden = sec.id !== id;});}'
+        'sel.addEventListener("change",function(){show(sel.value);});'
+        # 戦歴ページから ?match=<match_key> で来たら、その大会を表示して対戦へ
+        'var key=new URLSearchParams(location.search).get("match");'
+        'if(key){var card=document.querySelector(\'.vote-match[data-match-key="\'+key+\'"]\');'
+        'if(card){var sec=card.closest(".vote-tournament");'
+        'if(sec){sel.value=sec.id;show(sec.id);}'
+        'card.classList.add("vote-match-focus");'
+        'setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"center"});},50);}}'
+        '})();</script>')
     return select_html + "\n" + "\n".join(sections)
 
 
