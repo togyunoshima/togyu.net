@@ -6,11 +6,11 @@
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>トップ | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="style.css?v=20261211-css8">
+<link rel="stylesheet" href="style.css?v=20261211-css9">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
 </head>
-<body>
+<body class="top-page">
 <header>
   <nav class="global-nav">
     <a href="index.html" class="active">ホーム</a>
@@ -24,39 +24,50 @@
 <main>
 
 
-<h2 class="section-title">最新記事</h2>
 
-<article class="latest-item">
-<h3><a href="20270103program/">第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</a></h3>
-<p>日 時：令和9年1月3日 午後1時00分対戦開始<br>場 所：なくさみ館<br>主 催：伊仙町闘牛協会西部支部 後援：徳之島闘牛連合会<br>入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料</p>
-</article>
-<article class="latest-item">
-<h3><a href="20270102program/">第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</a></h3>
-<p>日 時：令和9年1月2日 9時30分対戦開始<br>場 所：なくさみ館<br>主 催：平成3･4年厄払い実行委員会 後援：徳之島闘牛連合会<br>入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料</p>
-</article>
-<article class="latest-item">
-<h3><a href="20270101program/">第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</a></h3>
-<p>日 時：令和9年1月1日 午後1時00分対戦開始<br>場 所：なくさみ館<br>主 催：平成18・19年生 後援：徳之島闘牛連合会<br>入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料</p>
-</article>
-<article class="latest-item">
-<h3><a href="20261230program/">昭和42.43年生還暦記念大抽選会付闘牛大会</a></h3>
-<p>日 時：令和8年12月30日 午後1時00分対戦開始予定<br>場 所：なくさみ館<br>主 催：昭和42.43年生有志一同</p>
-</article>
-<article class="latest-item">
-<h3><a href="20261004result/">第44回 徳之島全島一決定戦・軽量級優勝旗争奪戦 天城町大会(結果)</a></h3>
-<p>日 時：令和8年10月4日 午前10時00分対戦開始<br>場 所：わいど〜む あまぎ<br>主 催：天城町闘牛協会北部支部<br>入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料</p>
-</article>
+<section class="hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">NEXT TOURNAMENT</p>
+<h1 class="hero-title"><a href="20261230program/">昭和42.43年生還暦記念大抽選会付闘牛大会</a></h1>
+<p class="hero-when">12月30日（水）　午後1時00分対戦開始予定</p>
+</div>
+</section>
+<nav class="menu-tiles" aria-label="主なページ">
+<a href="tournaments.html">対戦表</a>
+<a href="search.html">戦歴検索</a>
+<a href="vote.html">予想</a>
+<a href="rekidai.html">歴代王者</a>
+</nav>
+<a class="vote-cta" href="vote.html">勝敗予想に投票する</a>
 
 <h2 class="section-title">闘牛大会日程</h2>
-<table class="schedule-table">
-<thead><tr><th>日付</th><th>大会名(プログラム)</th></tr></thead>
-<tbody>
-<tr><td class="schedule-date">令和8年12月30日</td><td><a href="20261230program/">昭和42.43年生還暦記念大抽選会付闘牛大会</a></td></tr>
-<tr><td class="schedule-date">令和9年1月1日</td><td><a href="20270101program/">第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</a></td></tr>
-<tr><td class="schedule-date">令和9年1月2日</td><td><a href="20270102program/">第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</a></td></tr>
-<tr><td class="schedule-date">令和9年1月3日</td><td><a href="20270103program/">第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</a></td></tr>
-</tbody>
-</table>
+<a class="dark-row" href="20261230program/"><span class="dark-row-main">昭和42.43年生還暦記念大抽選会付闘牛大会</span><span class="dark-row-date">12/30</span></a>
+<a class="dark-row" href="20270101program/"><span class="dark-row-main">第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</span><span class="dark-row-date">1/1</span></a>
+<a class="dark-row" href="20270102program/"><span class="dark-row-main">第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</span><span class="dark-row-date">1/2</span></a>
+<a class="dark-row" href="20270103program/"><span class="dark-row-main">第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</span><span class="dark-row-date">1/3</span></a>
+<h2 class="section-title">最新記事</h2>
+
+<a class="dark-row" href="20270103program/">
+<span class="dark-row-main">第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会<small>プログラム</small></span>
+<span class="dark-row-date">1/3</span>
+</a>
+<a class="dark-row" href="20270102program/">
+<span class="dark-row-main">第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会<small>プログラム</small></span>
+<span class="dark-row-date">1/2</span>
+</a>
+<a class="dark-row" href="20270101program/">
+<span class="dark-row-main">第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会<small>プログラム</small></span>
+<span class="dark-row-date">1/1</span>
+</a>
+<a class="dark-row" href="20261230program/">
+<span class="dark-row-main">昭和42.43年生還暦記念大抽選会付闘牛大会<small>プログラム</small></span>
+<span class="dark-row-date">12/30</span>
+</a>
+<a class="dark-row" href="20261004result/">
+<span class="dark-row-main">第44回 徳之島全島一決定戦・軽量級優勝旗争奪戦 天城町大会(結果)<small>結果</small></span>
+<span class="dark-row-date">10/4</span>
+</a>
 <h2 class="section-title">闘牛場</h2>
 <div class="venues">
 <p><strong>徳之島なくさみ館</strong><br>住所：鹿児島県大島郡伊仙町大字目手久626</p>

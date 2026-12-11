@@ -484,3 +484,328 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .basho-table { font-size: .8rem; }
   .basho-table td { padding: 7px 8px; }
 }
+
+/* ---------- B案「写真主役」リニューアル（2026-12-11 ゆぴ選択） ----------
+   サイト全体を暗色ポスター風に：背景 #141210、文字 #f5f1e8、赤 #d9261c、
+   闘牛写真を全面に、太い文字。ただしプログラム・結果の対戦表だけは
+   読みやすさ優先で明るいまま（下部で明示的に固定する）。 */
+body {
+  font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Hiragino Sans",
+    sans-serif;
+  background: #141210;
+  color: #f5f1e8;
+}
+body::before { opacity: .08; }
+main { background: transparent; }
+footer {
+  background: transparent;
+  color: #b8ab98;
+  border-top: 1px solid #3a352c;
+}
+a { color: #ffb3ab; }
+a:hover { color: #ff8a7a; }
+h1 {
+  color: #fff;
+  font-weight: 900;
+  border-left-color: #d9261c;
+  border-bottom-color: #3a352c;
+}
+h2 { color: #fff; font-weight: 900; }
+h2.section-title {
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: .15em;
+  border-left: 5px solid #d9261c;
+  padding-left: 9px;
+  margin: 22px 0 10px;
+}
+h3 { color: #fff; }
+.lead { color: #e8ded0; }
+.note, .published, .breadcrumb, .breadcrumb a { color: #b8ab98; }
+.breadcrumb a:hover { color: #ff8a7a; }
+
+/* ナビ：暗色バー＋ログインは赤ピル（高さは従来並みに保つ） */
+.global-nav {
+  background: #141210;
+  border-bottom: 1px solid #3a352c;
+  box-shadow: none;
+}
+.global-nav a { color: #f5f1e8; font-weight: 800; }
+.global-nav a:hover, .global-nav a.active { color: #ff5a4d; }
+.global-nav a.header-login {
+  background: #d9261c;
+  color: #fff;
+  border-left: none;
+  border-radius: 999px;
+  font-weight: 800;
+  padding: 2px 12px;
+  margin-right: 6px;
+}
+.global-nav a.header-login:hover { color: #fff; }
+
+/* ヒーロー（トップ・戦歴）：写真全面＋暗いグラデーション */
+.hero, .bull-hero {
+  position: relative;
+  margin: -14px -14px 0;
+  background: url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    center / cover no-repeat #26221d;
+  overflow: hidden;
+}
+.bull-hero { margin-top: 0; }
+.hero-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,.45),
+    rgba(0,0,0,.05) 40%, rgba(20,18,16,.94));
+}
+.hero-in, .bull-hero-in {
+  position: relative;
+  padding: 18px 18px 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.hero-in { min-height: 320px; }
+.bull-hero-in { min-height: 230px; padding-top: 64px; }
+.hero-kicker {
+  color: #ffb3ab;
+  font-weight: 800;
+  letter-spacing: .25em;
+  font-size: 12px;
+  margin: 0;
+}
+.hero-title {
+  border: none;
+  padding: 0;
+  margin: 8px 0;
+  font-size: clamp(24px, 7.2vw, 34px);
+  line-height: 1.3;
+  font-weight: 900;
+  text-shadow: 0 2px 10px rgba(0,0,0,.6);
+  overflow-wrap: anywhere;
+}
+.hero-title a { color: #fff; text-decoration: none; }
+.hero-when { font-size: 15px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.bull-hero-name {
+  border: none;
+  padding: 0;
+  margin: 4px 0;
+  font-size: clamp(30px, 9.5vw, 42px);
+  line-height: 1.25;
+  font-weight: 900;
+  text-shadow: 0 2px 10px rgba(0,0,0,.6);
+  overflow-wrap: anywhere;
+}
+.bull-hero-rec { font-size: 17px; font-weight: 800; margin: 0; }
+.bull-hero-rec b { color: #ff8a7a; font-size: 22px; }
+.bull-hero .chips { margin: 10px 0 0; }
+.bull-hero .chip {
+  background: rgba(20,18,16,.65);
+  color: #f5f1e8;
+  border: 1px solid #3a352c;
+  border-radius: 999px;
+}
+
+/* トップ：メニュータイル・投票CTA・暗色カード行 */
+.menu-tiles { display: flex; gap: 8px; padding: 14px 0 2px; }
+.menu-tiles a {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  background: #26221d;
+  border: 1px solid #3a352c;
+  border-radius: 10px;
+  padding: 11px 2px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #f5f1e8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.menu-tiles a:hover { color: #ff8a7a; border-color: #d9261c; }
+.vote-cta {
+  display: block;
+  text-align: center;
+  background: #d9261c;
+  color: #fff;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 14px 0;
+  font-size: 16px;
+  font-weight: 900;
+  letter-spacing: .1em;
+  text-decoration: none;
+}
+.vote-cta:hover { color: #fff; background: #b81f16; }
+.dark-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background: #1e1b17;
+  border-radius: 10px;
+  padding: 12px 13px;
+  margin-bottom: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #f5f1e8;
+  text-decoration: none;
+}
+.dark-row:hover { color: #ffb3ab; }
+.dark-row-main { min-width: 0; overflow-wrap: anywhere; }
+.dark-row-main small {
+  display: block;
+  color: #b8ab98;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.dark-row-date { color: #ff8a7a; font-weight: 800; white-space: nowrap; }
+.venues p {
+  background: #1e1b17;
+  border-radius: 10px;
+  padding: 12px 13px;
+  margin: 0 0 8px;
+  line-height: 1.6;
+}
+.venues strong { color: #fff; }
+
+/* 一覧・バッジ・フィルタ */
+.list li { border-bottom-color: #3a352c; }
+.list .date { color: #ff8a7a; font-weight: 800; }
+.list a { color: #f5f1e8; text-decoration: none; font-weight: 700; }
+.list a:hover { color: #ffb3ab; }
+.badge { background: #26221d; color: #b8ab98; border-radius: 999px; }
+.badge-result { background: rgba(217,38,28,.18); color: #ff8a7a; }
+.badge-program { background: rgba(245,241,232,.12); color: #f5f1e8; }
+.badge-soon { background: #d9261c; color: #fff; }
+.filters button {
+  background: #26221d;
+  border-color: #3a352c;
+  color: #f5f1e8;
+  border-radius: 999px;
+  font-weight: 800;
+}
+.filters button.active { background: #d9261c; border-color: #d9261c; color: #fff; }
+
+/* 表（戦歴表など）：暗色カード。対戦表は下で明るく固定 */
+table { background: #1e1b17; color: #f5f1e8; }
+th, td { border-color: #3a352c; }
+thead th { background: #26221d; color: #f5f1e8; }
+.senreki-table a { color: #ffb3ab; }
+.result-win { color: #ff8a7a; }
+.result-lose { color: #9db8cc; }
+.result-draw { color: #b8ab98; }
+
+/* 戦歴ページ：数字カード・勝率バー */
+.record { gap: 10px; margin: 14px 0 10px; flex-wrap: nowrap; }
+.record .stat {
+  flex: 1;
+  min-width: 0;
+  background: #1e1b17;
+  border: 1px solid #3a352c;
+  border-radius: 12px;
+  text-align: center;
+  padding: 12px 4px;
+}
+.record .stat .num { font-size: 21px; font-weight: 900; color: #ff8a7a; }
+.record .stat .label { color: #b8ab98; font-size: 11px; font-weight: 700; }
+.winbar { background: #3a352c; border-radius: 99px; margin: 0 0 6px; }
+.winbar > div { background: #d9261c; }
+.chip { background: #26221d; color: #f5f1e8; border-radius: 999px; }
+.empty { border-color: #3a352c; color: #b8ab98; }
+
+/* フォーム・検索 */
+input[type="search"], input[type="email"], input[type="password"] {
+  background: #1e1b17;
+  border: 1.5px solid #3a352c;
+  border-radius: 12px;
+  color: #f5f1e8;
+  padding: 13px 15px;
+}
+input::placeholder { color: #8a7d68; }
+input:focus { outline-color: #d9261c; }
+button.primary { background: #d9261c; border-radius: 12px; font-weight: 900; }
+#results li { border-bottom-color: #3a352c; }
+#results li a { color: #f5f1e8; font-weight: 700; }
+#results li a:hover { color: #ffb3ab; }
+#results .former { color: #b8ab98; }
+
+/* ログイン・投票 */
+.auth-box {
+  background: #1e1b17;
+  border: 1px solid #3a352c;
+  border-radius: 14px;
+}
+.auth-box label { color: #fff; }
+.auth-box button, .button-link {
+  background: #26221d;
+  border: 1px solid #3a352c;
+  border-radius: 12px;
+  color: #f5f1e8;
+  font-weight: 800;
+}
+.auth-box button.primary { background: #d9261c; border-color: #d9261c; color: #fff; }
+.auth-ok { color: #9fd3a8; }
+.auth-error { color: #ff8a7a; }
+.vote-match {
+  background: #1e1b17;
+  border: 1px solid #3a352c;
+  border-radius: 14px;
+  padding: 14px;
+}
+.vote-banzuke { color: #fff; font-weight: 900; }
+.vote-btn {
+  background: #26221d;
+  border: 2px solid #3a352c;
+  border-radius: 12px;
+  color: #f5f1e8;
+  padding: 14px 8px;
+}
+.vote-btn:hover { border-color: #ff8a7a; }
+.vote-btn.selected { border-color: #d9261c; background: rgba(217,38,28,.16); }
+.vote-btn.selected .vote-name::after { color: #ff8a7a; }
+.vote-east { background: #d9261c; }
+.vote-west { background: #2e5a88; }
+.vote-name { color: #fff; font-weight: 900; }
+.vote-count { color: #ffb3ab; font-weight: 800; }
+.vote-vs { color: #b8ab98; }
+.vote-bar { background: #2e5a88; border-radius: 99px; }
+.vote-bar-east { background: #d9261c; }
+.vote-deadline { color: #ff8a7a; font-weight: 800; }
+.vote-note { color: #b8ab98; }
+
+/* 大会ページ周りは暗色、対戦表自体は明るいまま固定（読みやすさ優先） */
+.program-meta { color: #e8ded0; }
+.program-table {
+  background: #fff;
+  color: #222;
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho",
+    "YuMincho", "MS PMincho", "MS Mincho", serif;
+  border-radius: 4px;
+}
+.program-table th, .program-table td { border-color: #d8d8d8; }
+.program-table thead th { background: #f5f5f5; color: #222; }
+.program-table th.th-banzuke { background: #000; color: #fff; }
+.program-table th.th-east { background: var(--red); color: #fff; }
+.program-table th.th-west { background: #fff; color: #000; }
+.program-table .cell-district { color: #555; }
+.program-table .bull-name { color: #222; }
+.program-table .record-link { color: var(--link); }
+.program-table .match-time { color: var(--link); }
+.program-table .win-mark { color: var(--red); }
+.program-table .champion { color: var(--red); }
+.program-table .challenger { color: #1e88c7; }
+.program-table tfoot .notes-row td { color: #222; }
+.basho-table { background: #1e1b17; }
+.basho-table td { background: #1e1b17; border-color: #3a352c; color: #f5f1e8; }
+.basho-table a { color: #ffb3ab; }
+
+@media (max-width: 600px) {
+  .hero, .bull-hero { margin-left: -4px; margin-right: -4px; }
+  .hero { margin-top: -12px; }
+  .bull-hero { margin-top: 0; }
+  .hero-in { min-height: 300px; padding: 16px 16px 20px; }
+  .bull-hero-in { min-height: 210px; padding: 56px 16px 18px; }
+  .global-nav a.header-login { padding: 2px 9px; }
+}

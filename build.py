@@ -181,7 +181,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css8">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css9">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
@@ -240,42 +240,69 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
     latest = sorted(tournaments, key=pub_key, reverse=True)[:5]
     latest_items = []
     for t in latest:
-        excerpt = ""
-        prog = programs_by_date.get(t["date_key"])
-        if prog and prog.get("meta"):
-            excerpt = "<br>".join(esc(line) for line in prog["meta"])
-        elif t["date_key"]:
-            excerpt = esc(era_date(t["date_key"]))
+        dk = t["date_key"]
+        date_label = f"{dk[1]}/{dk[2]}" if dk else ""
+        kind = "結果" if t["kind"] == "結果" else "プログラム"
         latest_items.append(f"""
-<article class="latest-item">
-<h3><a href="{esc(internal_href(t))}">{esc(t['title'])}</a></h3>
-<p>{excerpt}</p>
-</article>""")
+<a class="dark-row" href="{esc(internal_href(t))}">
+<span class="dark-row-main">{esc(t['title'])}<small>{kind}</small></span>
+<span class="dark-row-date">{esc(date_label)}</span>
+</a>""")
 
-    # 闘牛大会日程：今後の大会（現行サイトと同じ 日付｜大会名 の表）
+    # 今後の大会（B案：次の大会をヒーローで大きく、日程は暗色カード行で）
     upcoming = [t for t in tournaments
                 if t["kind"] == "プログラム" and t["date_key"] and t["date_key"] >= today_key]
     upcoming.sort(key=lambda t: t["date_key"])
     if upcoming:
+        nxt = upcoming[0]
+        dk = nxt["date_key"]
+        weekday = "月火水木金土日"[datetime.date(*dk).weekday()]
+        prog = programs_by_date.get(dk)
+        meta_line = ""
+        if prog and prog.get("meta"):
+            # 「日 時：令和8年12月30日 午後1時00分対戦開始予定」→ 時刻部分だけ
+            meta_line = esc(re.sub(r"^日\s*時：.*?日\s*", "", prog["meta"][0]))
+        hero_html = f"""
+<section class="hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">NEXT TOURNAMENT</p>
+<h1 class="hero-title"><a href="{esc(internal_href(nxt))}">{esc(nxt['title'])}</a></h1>
+<p class="hero-when">{dk[1]}月{dk[2]}日（{weekday}）{('　' + meta_line) if meta_line else ''}</p>
+</div>
+</section>"""
         rows = "\n".join(
-            f'<tr><td class="schedule-date">{esc(era_date(t["date_key"]))}</td>'
-            f'<td><a href="{esc(internal_href(t))}">{esc(t["title"])}</a></td></tr>'
+            f'<a class="dark-row" href="{esc(internal_href(t))}">'
+            f'<span class="dark-row-main">{esc(t["title"])}</span>'
+            f'<span class="dark-row-date">{t["date_key"][1]}/{t["date_key"][2]}</span></a>'
             for t in upcoming)
         schedule_html = f"""
 <h2 class="section-title">闘牛大会日程</h2>
-<table class="schedule-table">
-<thead><tr><th>日付</th><th>大会名(プログラム)</th></tr></thead>
-<tbody>
-{rows}
-</tbody>
-</table>"""
+{rows}"""
     else:
+        hero_html = """
+<section class="hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">TOKNOSHIMA BULLFIGHTING</p>
+<h1 class="hero-title">徳之島闘牛サイト</h1>
+<p class="hero-when">対戦表・結果と、各牛の戦歴</p>
+</div>
+</section>"""
         schedule_html = ""
 
     body = f"""
+{hero_html}
+<nav class="menu-tiles" aria-label="主なページ">
+<a href="tournaments.html">対戦表</a>
+<a href="search.html">戦歴検索</a>
+<a href="vote.html">予想</a>
+<a href="rekidai.html">歴代王者</a>
+</nav>
+<a class="vote-cta" href="vote.html">勝敗予想に投票する</a>
+{schedule_html}
 <h2 class="section-title">最新記事</h2>
 {''.join(latest_items)}
-{schedule_html}
 <h2 class="section-title">闘牛場</h2>
 <div class="venues">
 <p><strong>徳之島なくさみ館</strong><br>住所：鹿児島県大島郡伊仙町大字目手久626</p>
@@ -284,7 +311,8 @@ def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by
 <p><strong>花徳闘牛場</strong><br>住所：鹿児島県大島郡徳之島町花徳3357-1</p>
 </div>
 """
-    (DIST / "index.html").write_text(page("トップ", body, active="index"), encoding="utf-8")
+    (DIST / "index.html").write_text(
+        page("トップ", body, active="index", body_class="top-page"), encoding="utf-8")
 
 
 def build_bull_pages(bulls, matches):
@@ -328,6 +356,25 @@ def build_bull_pages(bulls, matches):
         win_rate = f"{win / total * 100:.0f}%" if total else "—"
         winbar = (f'<div class="winbar"><div style="width:{win / total * 100:.1f}%"></div></div>'
                   if total else "")
+        # 直近の連勝／連敗（mine は新しい順）
+        streak_html = ""
+        if mine:
+            results = []
+            for m, side in mine:
+                if m["winner"] == "引き分け":
+                    results.append("分")
+                elif (m["winner"] == "A") == (side == "A"):
+                    results.append("勝")
+                else:
+                    results.append("敗")
+            streak = 0
+            for r in results:
+                if r == results[0] and r in ("勝", "敗"):
+                    streak += 1
+                else:
+                    break
+            if streak >= 2:
+                streak_html = f' ・ {streak}連{results[0]}中'
         if total:
             table_html = f"""
 <div class="table-wrap"><table class="senreki-table">
@@ -339,22 +386,30 @@ def build_bull_pages(bulls, matches):
         else:
             table_html = '<div class="empty">まだ試合記録がありません（デビュー前、または記録未掲載）。</div>'
         body = f"""
-<div class="profile">
-<h1>{esc(b['name'])}</h1>
+<section class="bull-hero">
+<div class="hero-shade"></div>
+<div class="bull-hero-in">
+<p class="hero-kicker">戦 歴</p>
+<h1 class="bull-hero-name">{esc(b['name'])}</h1>
+<p class="bull-hero-rec"><b>{win}勝</b> {lose}敗 {draw}分{streak_html} ・ 勝率{win_rate}</p>
 {former_html}
+</div>
+</section>
 <div class="record">
-  <div class="stat"><span class="num">{win}勝 {lose}敗 {draw}分</span><span class="label">通算戦績</span></div>
+  <div class="stat"><span class="num">{win}</span><span class="label">勝</span></div>
+  <div class="stat"><span class="num">{lose}</span><span class="label">敗</span></div>
   <div class="stat"><span class="num">{total}</span><span class="label">試合数</span></div>
   <div class="stat"><span class="num">{win_rate}</span><span class="label">勝率</span></div>
 </div>
 {winbar}
-</div>
-<h2>戦歴</h2>
+<h2 class="section-title">戦歴</h2>
 {table_html}
+<a class="vote-cta" href="../vote.html">次の大会を予想する</a>
 <p class="back-link"><a href="../search.html">← 戦歴検索に戻る</a></p>
 """
         (out / f"{b['id']}.html").write_text(
-            page(b["name"] + " の戦歴", body, depth=1, active="search", breadcrumb=["戦歴検索", b["name"]]), encoding="utf-8")
+            page(b["name"] + " の戦歴", body, depth=1, active="search", breadcrumb=["戦歴検索", b["name"]],
+                 body_class="bull-page"), encoding="utf-8")
 
 
 
