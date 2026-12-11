@@ -809,3 +809,57 @@ button.primary { background: #d9261c; border-radius: 12px; font-weight: 900; }
   .bull-hero-in { min-height: 210px; padding: 56px 16px 18px; }
   .global-nav a.header-login { padding: 2px 9px; }
 }
+
+/* ---------- 上部ナビ削除＋下部項目（2026-12-11 ゆぴ指定） ----------
+   一番上のナビは要らない。下の項目（フッターナビ）に
+   ホーム／対戦表／戦歴検索／予想ページ／歴代王者／ログインを置く。 */
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 0 0 14px;
+}
+.footer-nav a {
+  background: #26221d;
+  border: 1px solid #3a352c;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #f5f1e8;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.footer-nav a:hover, .footer-nav a.active { color: #ff8a7a; border-color: #d9261c; }
+.footer-nav a.footer-login {
+  background: #d9261c;
+  border-color: #d9261c;
+  color: #fff;
+}
+.footer-nav a.footer-login:hover { color: #fff; background: #b81f16; }
+
+/* ---------- 対戦表を少し透かす（2026-12-11 ゆぴ指定） ----------
+   真っ白だと暗色の背景から浮いて違和感があるため、白地を半透明にして
+   背景の写真／透かしと馴染ませる。文字は黒のまま十分なコントラストを保つ。 */
+.program-table { background: rgba(255, 255, 255, .88); }
+.program-table thead th { background: rgba(245, 245, 245, .88); }
+.program-table th.th-west { background: rgba(255, 255, 255, .88); }
+.program-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, .045); }
+.program-table tfoot .notes-row td { background: rgba(0, 0, 0, .06); }
+
+/* ---------- 歴代王者表（現行サイトの内容を移行） ---------- */
+.rekidai-table { font-size: .82rem; }
+.rekidai-table th, .rekidai-table td { padding: 6px 5px; }
+.rekidai-table .rekidai-no { text-align: center; white-space: nowrap; width: 7%; }
+.rekidai-table .rekidai-champ { font-weight: 900; color: #fff; width: 20%; }
+.rekidai-table .rekidai-time { text-align: center; white-space: nowrap; width: 12%; }
+.rekidai-table .rekidai-date { white-space: nowrap; width: 16%; }
+.rekidai-table .rekidai-note { color: #b8ab98; font-size: .78rem; }
+@media (max-width: 600px) {
+  .rekidai-table { font-size: .72rem; }
+  .rekidai-table th, .rekidai-table td { padding: 5px 3px; }
+  .rekidai-table .rekidai-date { white-space: normal; }
+  .rekidai-table .rekidai-note { font-size: .68rem; }
+  .footer-nav a { padding: 6px 11px; font-size: 12px; }
+}

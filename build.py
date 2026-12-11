@@ -151,16 +151,15 @@ def load_tournaments():
 
 
 # ---------------------------------------------------------------- HTML部品
-# ナビは現行サイトと同じ5項目。ログインはヘッダー右上に小さく置く
+# 上部ナビは削除（ゆぴ指定 2026-12-11：下に項目があるから要らない）。
+# 導線はページ下部のフッターナビ（ログイン／ログアウト含む）に置く。
 NAV = [
     ("index", "index.html", "ホーム"),
     ("tournaments", "tournaments.html", "対戦表"),
     ("search", "search.html", "戦歴検索"),
     ("vote", "vote.html", "予想ページ"),
-    ("rekidai", "rekidai.html", "徳之島闘牛歴代王者"),
+    ("rekidai", "rekidai.html", "歴代王者"),
 ]
-
-# ヘッダーは写真なしでナビ＋ログインだけ（ゆぴ指定）。透かし背景は style.css 側
 
 
 def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
@@ -181,22 +180,22 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css9">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css10">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
 <body{(" class=\"" + body_class + "\"") if body_class else ""}>
-<header>
-  <nav class="global-nav">
-    {nav}
-    <a id="nav-login" class="header-login" href="{prefix}login.html">ログイン</a>
-  </nav>
-</header>
 <main>
 {crumb_html}
 {body}
 </main>
-<footer><p>徳之島闘牛サイト</p></footer>
+<footer>
+  <nav class="footer-nav" aria-label="主なページ">
+    {nav}
+    <a id="nav-login" class="footer-login" href="{prefix}login.html">ログイン</a>
+  </nav>
+  <p>徳之島闘牛サイト</p>
+</footer>
 <script src="{prefix}assets/auth-nav.js"></script>
 </body>
 </html>
@@ -480,7 +479,8 @@ def tournament_screen_vars(title, meta_lines, rows, notes_count=0):
     title_lines = max(1, -(-len(title or "") // 20))
     meta_chars = sum(len(x or "") for x in meta_lines)
     meta_lines_est = max(1, -(-meta_chars // 32)) if meta_chars else 0
-    reserve = (34 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
+    # 上部ナビは削除済み（2026-12-11）なので、その分の高さは含めない
+    reserve = (8 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
                + 26 + notes_count * 22 + 34)
     return (f'style="--match-rows:{max(rows, 1)};'
             f'--screen-reserve:{reserve}px"')
@@ -1473,21 +1473,84 @@ def build_program_pages(programs, by_date, tournaments):
     return generated
 
 
+REKIDAI_CLASSES = [
+    ("zentoitirekidai", "徳之島全島一歴代王者"),
+    ("tyuryokyurekidai", "徳之島中量級歴代王者"),
+    ("keiryokyurekidai", "徳之島軽量級歴代王者"),
+    ("minirekidai", "徳之島ミニ軽量級歴代王者"),
+]
+
+
 def build_rekidai():
-    """徳之島闘牛歴代王者（ナビ項目）。階級別ページは現行サイトのものへリンクする。"""
-    body = """
+    """徳之島闘牛歴代王者。現行サイトの階級別4ページの内容を
+    data/rekidai/*.txt に移行し、新サイト内で表示する（ゆぴ指定：内容は同じで）。
+    データ形式：1行1試合「No|チャンピオン名|対戦相手|対戦タイム|日付|場所|備考」、
+    「# 」ページタイトル、「## 」見出し、「>」説明文、「!」末尾の注記。"""
+    links = "\n".join(
+        f'<a class="dark-row" href="{slug}.html">'
+        f'<span class="dark-row-main">{esc(title)}</span>'
+        f'<span class="dark-row-date">›</span></a>'
+        for slug, title in REKIDAI_CLASSES)
+    body = f"""
 <h1>徳之島闘牛歴代王者</h1>
-<p>歴代王者を階級別にまとめたページです。</p>
-<ul class="list">
-<li><a href="https://togyu.net/zentoitirekidai/">徳之島全島一歴代王者</a></li>
-<li><a href="https://togyu.net/tyuryokyurekidai/">徳之島中量級歴代王者</a></li>
-<li><a href="https://togyu.net/keiryokyurekidai/">徳之島軽量級歴代王者</a></li>
-<li><a href="https://togyu.net/minirekidai/">徳之島ミニ軽量級歴代王者</a></li>
-</ul>
+<p class="lead">歴代王者を階級別にまとめたページです。</p>
+{links}
 """
     (DIST / "rekidai.html").write_text(
         page("徳之島闘牛歴代王者", body, active="rekidai",
              breadcrumb=["徳之島闘牛歴代王者"]), encoding="utf-8")
+
+    for slug, title in REKIDAI_CLASSES:
+        lines = (DATA_DIR / "rekidai" / f"{slug}.txt").read_text(
+            encoding="utf-8").splitlines()
+        parts = [f"<h1>{esc(title)}</h1>"]
+        rows = []
+
+        def flush_table():
+            if not rows:
+                return
+            trs = []
+            for cells in rows:
+                no, champ, opp, time_, date, place, note = (cells + [""] * 7)[:7]
+                trs.append(
+                    f'<tr><td class="rekidai-no">{esc(no)}</td>'
+                    f'<td class="rekidai-champ">{esc(champ)}</td>'
+                    f'<td>{esc(opp)}</td><td class="rekidai-time">{esc(time_)}</td>'
+                    f'<td class="rekidai-date">{esc(date)}</td>'
+                    f'<td>{esc(place)}</td><td class="rekidai-note">{esc(note)}</td></tr>')
+            parts.append(
+                '<div class="table-wrap"><table class="rekidai-table"><thead><tr>'
+                '<th>No.</th><th>チャンピオン名</th><th>対戦相手</th>'
+                '<th>対戦タイム</th><th>日付</th><th>場所</th><th>備考</th>'
+                f'</tr></thead><tbody>{"".join(trs)}</tbody></table></div>')
+            rows.clear()
+
+        for line in lines:
+            line = line.rstrip("\n")
+            if not line.strip() or line.startswith("# "):
+                continue
+            if line.startswith("## "):
+                flush_table()
+                parts.append(f'<h2 class="section-title">{esc(line[3:].strip())}</h2>')
+            elif line.startswith(">"):
+                flush_table()
+                parts.append(f'<p class="lead">{esc(line[1:].strip())}</p>')
+            elif line.startswith("!"):
+                flush_table()
+                parts.append(f'<p class="note">{esc(line[1:].strip())}</p>')
+            elif "|" in line:
+                rows.append([c.strip() for c in line.split("|")])
+        flush_table()
+        # 他の階級への導線
+        others = "\n".join(
+            f'<a class="dark-row" href="{s}.html">'
+            f'<span class="dark-row-main">{esc(t)}</span>'
+            f'<span class="dark-row-date">›</span></a>'
+            for s, t in REKIDAI_CLASSES if s != slug)
+        parts.append(f'<h2 class="section-title">他の階級の歴代王者</h2>\n{others}')
+        (DIST / f"{slug}.html").write_text(
+            page(title, "\n".join(parts), active="rekidai",
+                 breadcrumb=["徳之島闘牛歴代王者", title]), encoding="utf-8")
 
 
 # ---------------------------------------------------------------- メイン
