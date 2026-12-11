@@ -176,7 +176,7 @@ footer {
 .filters button.active { background: #333; color: #fff; border-color: #333; font-weight: 700; }
 
 /* ---------- 表（スマホ幅に収める：固定レイアウト＋折り返し） ---------- */
-.table-wrap { margin: 12px 0; }
+.table-wrap { margin: 12px 0; max-width: 100%; overflow-x: hidden; }
 table {
   width: 100%; border-collapse: collapse; table-layout: fixed;
   font-size: .95rem; background: rgba(255, 255, 255, .75);
@@ -284,7 +284,10 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   font-size: .98rem;
   line-height: 1.9;
 }
-.program-table { font-size: 1rem; }
+.program-table { font-size: 1rem; width: 100%; max-width: 100%; table-layout: fixed; }
+/* nowrapの行が枠を越えて隣の列に食い込まないようにする（実測フィットが主、これは保険） */
+.program-table td { overflow: hidden; }
+.program-table tfoot .notes-row td { overflow: visible; overflow-wrap: anywhere; }
 .program-table th, .program-table td {
   text-align: center;
   vertical-align: middle;
@@ -301,7 +304,9 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table th.th-east { background: var(--red); color: #fff; }
 .program-table th.th-west { background: #fff; color: #000; }
 .program-table tbody tr:nth-child(even) { background: rgba(0, 0, 0, .035); }
-.program-table td.district {
+.program-table td.district { padding-left: 0; padding-right: 0; }
+.program-table .district-text {
+  display: block;
   font-size: calc(var(--district-size, 15px) * 1.08);
   white-space: nowrap;
   letter-spacing: -.03em;
@@ -315,6 +320,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 }
 .program-table .match-time {
   display: block;
+  white-space: nowrap;
   font-weight: 400;
   font-size: .88rem;
   color: var(--link);
@@ -335,6 +341,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 /* セル内の3行 */
 .program-table .prefix {
   display: block;
+  white-space: nowrap;
   font-size: .72rem;
   line-height: 1.4;
 }
@@ -356,13 +363,12 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   letter-spacing: -.05em;
   margin-top: 1px;
 }
-/* 戦績・牛主の行：収まる長さなら1行、下限サイズでも収まらない長い行だけ折り返す */
-.program-table .cell-sub.nowrap {
-  white-space: nowrap;
-  /* 文字の高さ（読みやすさ）は保ち、横方向だけ少し詰めて1行に収める */
-  transform: scaleX(.91);
-  transform-origin: center;
-}
+/* 戦績・牛主の行：fit-table.js が実測で1行に収める。
+   8px未満まで小さくしないと収まらない行だけ .fit-wrap で2行を許容する */
+.program-table .cell-sub.nowrap,
+.program-table .cell-sub.fit-nowrap { white-space: nowrap; }
+.program-table .fit-line.fit-wrap { white-space: normal; overflow-wrap: anywhere; }
+.program-table .fallback-time { display: block; white-space: nowrap; }
 .program-table .record-link { color: var(--link); text-decoration: underline; }
 .program-table .champion { color: var(--red); font-weight: 700; font-style: italic; }
 .program-table .challenger { color: #1e88c7; font-weight: 700; font-style: italic; }
@@ -373,23 +379,23 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   td:nth-child(1) { width: 8%; }
 .program-table:not(.result-program-table):not(.result-fallback-table)
   th:nth-child(2), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(2) { width: 34%; }
+  td:nth-child(2) { width: 34.5%; }
 .program-table:not(.result-program-table):not(.result-fallback-table)
   th:nth-child(3), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(3) { width: 16%; }
+  td:nth-child(3) { width: 15%; }
 .program-table:not(.result-program-table):not(.result-fallback-table)
   th:nth-child(4), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(4) { width: 34%; }
+  td:nth-child(4) { width: 34.5%; }
 .program-table:not(.result-program-table):not(.result-fallback-table)
   th:nth-child(5), .program-table:not(.result-program-table):not(.result-fallback-table)
   td:nth-child(5) { width: 8%; }
 /* 結果7列（○列入り） */
 .result-program-table th:nth-child(1), .result-program-table td:nth-child(1) { width: 8%; }
-.result-program-table th:nth-child(2), .result-program-table td:nth-child(2) { width: 31.5%; }
-.result-program-table th:nth-child(3), .result-program-table td:nth-child(3) { width: 3.5%; }
-.result-program-table th:nth-child(4), .result-program-table td:nth-child(4) { width: 14%; }
-.result-program-table th:nth-child(5), .result-program-table td:nth-child(5) { width: 3.5%; }
-.result-program-table th:nth-child(6), .result-program-table td:nth-child(6) { width: 31.5%; }
+.result-program-table th:nth-child(2), .result-program-table td:nth-child(2) { width: 32.5%; }
+.result-program-table th:nth-child(3), .result-program-table td:nth-child(3) { width: 3%; }
+.result-program-table th:nth-child(4), .result-program-table td:nth-child(4) { width: 13%; }
+.result-program-table th:nth-child(5), .result-program-table td:nth-child(5) { width: 3%; }
+.result-program-table th:nth-child(6), .result-program-table td:nth-child(6) { width: 32.5%; }
 .result-program-table th:nth-child(7), .result-program-table td:nth-child(7) { width: 8%; }
 /* 結果フォールバック3列 */
 .result-fallback-table th:nth-child(1), .result-fallback-table td:nth-child(1) { width: 38%; }
@@ -413,21 +419,21 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .header-banner { height: 78px; }
   .header-logo img { height: 42px; max-width: 64vw; }
   .global-nav a { font-size: .72rem; padding: 8px 0; }
-  main { padding: 12px 6px 36px; }
+  main { padding: 12px 4px 36px; }
   h1 { font-size: 1.08rem; }
   .program-meta { font-size: .9rem; }
   table { font-size: .85rem; }
   th, td { padding: 6px 4px; }
   .program-table th, .program-table td { padding: 9px 1px; }
   .program-table thead th { font-size: .85rem; padding: 6px 1px; }
-  .program-table td.district { font-size: var(--district-size, 14px); }
-  .program-table .banzuke-text { font-size: var(--banzuke-size, 14px); }
+  .program-table .district-text { font-size: calc(var(--district-size, 14px) * .94); }
+  .program-table .banzuke-text { font-size: calc(var(--banzuke-size, 14px) * .94); }
   .program-table .match-time { font-size: .8rem; }
-  .program-table td.win-mark { font-size: .8rem; }
+  .program-table td.win-mark { font-size: .8rem; padding-left: 0; padding-right: 0; }
   .program-table tfoot .notes-row td { font-size: .9rem; }
-  .program-table .bull-name { font-size: var(--bull-name-size, 17px); }
+  .program-table .bull-name { font-size: calc(var(--bull-name-size, 17px) * .94); }
   .program-table .prefix { font-size: .66rem; }
-  .program-table .cell-sub { font-size: var(--cell-sub-size, 10px); }
+  .program-table .cell-sub { font-size: calc(var(--cell-sub-size, 10px) * .94); }
   .schedule-table td.schedule-date { width: 9.5em; }
   .basho-table { font-size: .8rem; }
   .basho-table td { padding: 7px 8px; }
