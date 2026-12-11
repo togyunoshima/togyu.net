@@ -342,7 +342,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   display: block;
   font-size: calc(var(--bull-name-size, 18px) * 1.12);
   white-space: nowrap;
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: .01em;
   line-height: 1.35;
   color: var(--ink);
   text-decoration: none;
@@ -350,9 +351,17 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 .program-table a.bull-name:hover { color: var(--red); }
 .program-table .cell-sub {
   display: block;
-  font-size: .72rem;
+  font-size: calc(var(--cell-sub-size, 10.6px) * 1.18);
   line-height: 1.45;
+  letter-spacing: -.05em;
   margin-top: 1px;
+}
+/* 戦績・牛主の行：収まる長さなら1行、下限サイズでも収まらない長い行だけ折り返す */
+.program-table .cell-sub.nowrap {
+  white-space: nowrap;
+  /* 文字の高さ（読みやすさ）は保ち、横方向だけ少し詰めて1行に収める */
+  transform: scaleX(.91);
+  transform-origin: center;
 }
 .program-table .record-link { color: var(--link); text-decoration: underline; }
 .program-table .champion { color: var(--red); font-weight: 700; font-style: italic; }
@@ -361,27 +370,27 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 /* プログラム5列 */
 .program-table:not(.result-program-table):not(.result-fallback-table)
   th:nth-child(1), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(1) { width: 11%; }
+  td:nth-child(1) { width: 8%; }
 .program-table:not(.result-program-table):not(.result-fallback-table)
   th:nth-child(2), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(2) { width: 31%; }
+  td:nth-child(2) { width: 34%; }
 .program-table:not(.result-program-table):not(.result-fallback-table)
   th:nth-child(3), .program-table:not(.result-program-table):not(.result-fallback-table)
   td:nth-child(3) { width: 16%; }
 .program-table:not(.result-program-table):not(.result-fallback-table)
   th:nth-child(4), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(4) { width: 31%; }
+  td:nth-child(4) { width: 34%; }
 .program-table:not(.result-program-table):not(.result-fallback-table)
   th:nth-child(5), .program-table:not(.result-program-table):not(.result-fallback-table)
-  td:nth-child(5) { width: 11%; }
+  td:nth-child(5) { width: 8%; }
 /* 結果7列（○列入り） */
-.result-program-table th:nth-child(1), .result-program-table td:nth-child(1) { width: 10%; }
-.result-program-table th:nth-child(2), .result-program-table td:nth-child(2) { width: 28%; }
-.result-program-table th:nth-child(3), .result-program-table td:nth-child(3) { width: 4.5%; }
-.result-program-table th:nth-child(4), .result-program-table td:nth-child(4) { width: 15%; }
-.result-program-table th:nth-child(5), .result-program-table td:nth-child(5) { width: 4.5%; }
-.result-program-table th:nth-child(6), .result-program-table td:nth-child(6) { width: 28%; }
-.result-program-table th:nth-child(7), .result-program-table td:nth-child(7) { width: 10%; }
+.result-program-table th:nth-child(1), .result-program-table td:nth-child(1) { width: 8%; }
+.result-program-table th:nth-child(2), .result-program-table td:nth-child(2) { width: 31.5%; }
+.result-program-table th:nth-child(3), .result-program-table td:nth-child(3) { width: 3.5%; }
+.result-program-table th:nth-child(4), .result-program-table td:nth-child(4) { width: 14%; }
+.result-program-table th:nth-child(5), .result-program-table td:nth-child(5) { width: 3.5%; }
+.result-program-table th:nth-child(6), .result-program-table td:nth-child(6) { width: 31.5%; }
+.result-program-table th:nth-child(7), .result-program-table td:nth-child(7) { width: 8%; }
 /* 結果フォールバック3列 */
 .result-fallback-table th:nth-child(1), .result-fallback-table td:nth-child(1) { width: 38%; }
 .result-fallback-table th:nth-child(2), .result-fallback-table td:nth-child(2) { width: 24%; }
@@ -404,20 +413,21 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   .header-banner { height: 78px; }
   .header-logo img { height: 42px; max-width: 64vw; }
   .global-nav a { font-size: .72rem; padding: 8px 0; }
-  main { padding: 12px 8px 36px; }
+  main { padding: 12px 6px 36px; }
   h1 { font-size: 1.08rem; }
   .program-meta { font-size: .9rem; }
   table { font-size: .85rem; }
   th, td { padding: 6px 4px; }
-  .program-table th, .program-table td { padding: 9px 2px; }
+  .program-table th, .program-table td { padding: 9px 1px; }
   .program-table thead th { font-size: .85rem; padding: 6px 1px; }
   .program-table td.district { font-size: var(--district-size, 14px); }
   .program-table .banzuke-text { font-size: var(--banzuke-size, 14px); }
   .program-table .match-time { font-size: .8rem; }
-  .program-table td.win-mark { font-size: .9rem; }
+  .program-table td.win-mark { font-size: .8rem; }
   .program-table tfoot .notes-row td { font-size: .9rem; }
   .program-table .bull-name { font-size: var(--bull-name-size, 17px); }
-  .program-table .prefix, .program-table .cell-sub { font-size: .66rem; }
+  .program-table .prefix { font-size: .66rem; }
+  .program-table .cell-sub { font-size: var(--cell-sub-size, 10px); }
   .schedule-table td.schedule-date { width: 9.5em; }
   .basho-table { font-size: .8rem; }
   .basho-table td { padding: 7px 8px; }

@@ -483,11 +483,11 @@ def build_result_pages(matches, tournaments, programs_by_date):
                         time_html = f'<span class="match-time">{esc(m["time"])}</span>'
                 trs.append(
                     f'<tr>{district_cell(east["district"])}'
-                    f'<td class="side-cell">{render_program_cell(east, width_px=96)}</td>'
+                    f'<td class="side-cell">{render_program_cell(east, width_px=110)}</td>'
                     f'<td class="win-mark">{"○" if east_win else ""}</td>'
                     f'<td class="banzuke">{banzuke_html(pm["banzuke"])}{time_html}</td>'
                     f'<td class="win-mark">{"○" if west_win else ""}</td>'
-                    f'<td class="side-cell">{render_program_cell(west, width_px=96)}</td>'
+                    f'<td class="side-cell">{render_program_cell(west, width_px=110)}</td>'
                     f'{district_cell(west["district"])}</tr>')
             table_html = f"""
 <div class="table-wrap"><table class="program-table result-program-table">
@@ -516,10 +516,10 @@ def build_result_pages(matches, tournaments, programs_by_date):
                     draw = "（引き分け）" if m["winner"] == "引き分け" else ""
                     trs.append(
                         f'<tr><td class="side-cell">{a_mark}'
-                        f'<span class="bull-name" style="--bull-name-size:{_name_font_px(m["a_name"], 128)}px">{esc(m["a_name"])}</span></td>'
+                        f'<span class="bull-name" style="--bull-name-size:{_name_font_px(m["a_name"], 132, max_px=19.0, min_px=11.5)}px">{esc(m["a_name"])}</span></td>'
                         f'<td class="banzuke">{esc(m["time"])}{draw}</td>'
                         f'<td class="side-cell">{b_mark}'
-                        f'<span class="bull-name" style="--bull-name-size:{_name_font_px(m["b_name"], 128)}px">{esc(m["b_name"])}</span></td></tr>')
+                        f'<span class="bull-name" style="--bull-name-size:{_name_font_px(m["b_name"], 132, max_px=19.0, min_px=11.5)}px">{esc(m["b_name"])}</span></td></tr>')
                 heading = f"<h2>{esc(place)}</h2>" if len(by_place) > 1 and place else ""
                 sections.append(f"""
 {heading}
@@ -927,7 +927,7 @@ def _name_font_px(name, width_px, max_px=18.0, min_px=11.0):
     return round(max(min_px, min(max_px, width_px / _text_units(name))), 1)
 
 
-def render_program_cell(cell, width_px=104):
+def render_program_cell(cell, width_px=121):
     """現行サイトと同じ並び：前付け表記（小）／牛名（大・太字）／戦績・牛主（小）の3行、中央揃え。"""
     lines = []
     name = cell["name"]
@@ -956,13 +956,15 @@ def render_program_cell(cell, width_px=104):
         lines.append(f'<span class="prefix">{_color_prefix(prefix)}</span>')
     if name:
         # 牛名自体にはリンクを貼らない（現行サイト通り）
-        size = _name_font_px(name, width_px)
+        size = _name_font_px(name, width_px, max_px=19.0, min_px=11.5)
         lines.append(
             f'<span class="bull-name" style="--bull-name-size:{size}px">{esc(name)}</span>')
     sub = []
+    sub_plain = []
     # 戦歴へのリンクは戦績表記に貼る。戦績が無ければ元名部分に貼る
     record = re.sub(r"^【|】$", "", (cell["record"] or "").strip())
     if record:
+        sub_plain.append(record)
         if cell["bull_id"]:
             sub.append(
                 f'<a class="record-link" href="../bulls/{esc(cell["bull_id"])}.html">'
@@ -972,9 +974,11 @@ def render_program_cell(cell, width_px=104):
     debut_text = "デビュー戦" if cell["debut"] else ""
     celebration = cell.get("celebration")
     if debut_text or celebration:
-        sub.append('<span class="debut">'
-                   + esc(" ".join(x for x in (debut_text, celebration) if x)) + "</span>")
+        debut_plain = " ".join(x for x in (debut_text, celebration) if x)
+        sub_plain.append(debut_plain)
+        sub.append('<span class="debut">' + esc(debut_plain) + "</span>")
     if cell["former"]:
+        sub_plain.append(cell["former"])
         if not record and cell["bull_id"]:
             sub.append(
                 f'<a class="former-name record-link" href="../bulls/{esc(cell["bull_id"])}.html">'
@@ -982,16 +986,28 @@ def render_program_cell(cell, width_px=104):
         else:
             sub.append(f'<span class="former-name">{esc(cell["former"])}</span>')
     if cell["note"] and not celebration:
+        sub_plain.append(cell["note"])
         sub.append(f'<span class="cell-note">{esc(cell["note"])}</span>')
     if cell["owner"]:
+        sub_plain.append(cell["owner"])
         sub.append(f'<span class="owner">{esc(cell["owner"])}</span>')
     if sub:
-        lines.append('<span class="cell-sub">' + "".join(sub) + "</span>")
+        # 戦績・牛主の行もスマホ幅で1行に収める。長さに応じて縮小するが、
+        # 可読性の下限（約0.54rem=8.6px）でも収まらない長い行は
+        # 無理に小さくせず2行折り返しを許容する（例：突撃 ヤッチャうよ）。
+        # letter-spacing -.05em と横方向の詰め（scaleX .91）分を差し引いて見積もる。
+        plain = "".join(sub_plain)
+        needed_px = width_px / (_text_units(plain) * 0.865)
+        sub_size = round(max(8.6, min(10.6, needed_px)), 1)
+        nowrap = " nowrap" if needed_px >= 8.6 else ""
+        lines.append(
+            f'<span class="cell-sub{nowrap}" '
+            f'style="--cell-sub-size:{sub_size}px">' + "".join(sub) + "</span>")
     return "".join(lines)
 
 
 def district_cell(district):
-    size = _name_font_px(district or "", 34, max_px=15.0, min_px=10.5)
+    size = _name_font_px(district or "", 27, max_px=15.0, min_px=9.0)
     return (f'<td class="district" style="--district-size:{size}px">'
             f'{esc(district)}</td>')
 
@@ -1002,7 +1018,7 @@ def banzuke_html(banzuke):
     parts = [p for p in (banzuke or "").split(" ") if p]
     if not parts:
         return ""
-    size = _name_font_px(max(parts, key=_text_units), 44, max_px=15.0, min_px=10.0)
+    size = _name_font_px(max(parts, key=_text_units), 52, max_px=15.0, min_px=8.8)
     inner = "<br>".join(esc(p) for p in parts)
     return f'<span class="banzuke-text" style="--banzuke-size:{size}px">{inner}</span>'
 
