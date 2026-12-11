@@ -181,7 +181,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class=""):
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261211-css5">
+<link rel="stylesheet" href="{prefix}style.css?v=20261211-css6">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
 </head>
@@ -442,7 +442,7 @@ def time_line_html(time_text, east_win, west_win, col_vw, max_px=13.5,
     wrap = " wrap-ok" if units > wrap_units else ""
     # ○スロット2つ分（各1.15em）を幅予算に含める
     style = _vw_font_style(min(units, wrap_units) + 2.3, col_vw, max_px,
-                           height_frac=0.19)
+                           height_frac=0.17)
     left = '<span class="win-mark">○</span>' if east_win else ""
     right = '<span class="win-mark">○</span>' if west_win else ""
     text = esc(time_text) if time_text else "&nbsp;"
@@ -516,8 +516,11 @@ def build_result_pages(matches, tournaments, programs_by_date):
                     f'<tr>{side_td(east, col_vw=COL_VW_RESULT_SIDE, side="east")}'
                     f'<td class="banzuke">{banzuke_html(pm["banzuke"], COL_VW_BANZUKE_RESULT, has_time=bool(time_html))}{time_html}</td>'
                     f'{side_td(west, col_vw=COL_VW_RESULT_SIDE, side="west")}</tr>')
+            # 画面予算はプログラムページと同一条件で計算する（ベースは
+            # プログラムの形。結果との違いは対戦タイム＋○だけにするため、
+            # タイトル末尾の「(結果)」で文字サイズがズレないようにする）
             screen_vars = tournament_screen_vars(
-                title, prog["meta"], len(trs), len(prog["notes"]))
+                prog["title"], prog["meta"], len(trs), len(prog["notes"]))
             table_html = f"""
 <div class="table-wrap tournament-table-wrap" {screen_vars}><table class="program-table result-program-table">
 <thead><tr><th class="th-east">東方</th><th class="th-banzuke">番付</th><th class="th-west">西方</th></tr></thead>
@@ -541,16 +544,18 @@ def build_result_pages(matches, tournaments, programs_by_date):
                 trs = []
                 for m in ms:
                     draw = "（引き分け）" if m["winner"] == "引き分け" else ""
+                    # 牛名・タイムのサイズ係数はプログラム／結果（対戦表形式）
+                    # と同じにする（ベースはプログラムの形）
                     a_style = _vw_font_style(
                         _text_units(m["a_name"]), COL_VW_FALLBACK_SIDE, 20,
-                        height_frac=0.38)
+                        height_frac=0.29)
                     b_style = _vw_font_style(
                         _text_units(m["b_name"]), COL_VW_FALLBACK_SIDE, 20,
-                        height_frac=0.38)
+                        height_frac=0.29)
                     time_text = f'{m["time"]}{draw}'
                     time_html = time_line_html(
                         time_text, m["winner"] == "A", m["winner"] == "B",
-                        COL_VW_FALLBACK_TIME, max_px=14, wrap_units=8)
+                        COL_VW_FALLBACK_TIME, max_px=13.5, wrap_units=8)
                     trs.append(
                         f'<tr><td class="side-cell">'
                         f'<span class="bull-name" style="{a_style}">{esc(m["a_name"])}</span></td>'
@@ -1089,14 +1094,14 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
             eff_units += _text_units(daime) * 0.72 + 0.3
         if birth and birth_pos == "head":
             parts.append(small(birth))
-            eff_units += _text_units(birth) * 0.62 + 0.3
+            eff_units += _text_units(birth) * 0.72 + 0.3
         if birth and birth_pos == "middle" and " " in name:
             first, rest = name.split(" ", 1)
             parts.append(esc(first))
             parts.append(small(birth))
             parts.append(esc(rest))
             eff_units += (_text_units(first) + _text_units(rest)
-                          + _text_units(birth) * 0.62 + 0.6)
+                          + _text_units(birth) * 0.72 + 0.6)
         elif name:
             parts.append(esc(name))
             eff_units += _text_units(name)
@@ -1174,11 +1179,9 @@ def banzuke_html(banzuke, col_vw=COL_VW_BANZUKE_PROGRAM, has_time=False):
         return ""
     units = max(_text_units(p) for p in parts)
     wrap = " wrap-ok" if units > 5.2 else ""
-    # 1画面表示：番付の行数と対戦タイムの有無で高さ上限を変える
-    if has_time:
-        frac = {1: 0.28, 2: 0.22}.get(len(parts), 0.15)
-    else:
-        frac = {1: 0.34, 2: 0.27}.get(len(parts), 0.20)
+    # 番付の文字サイズはプログラム／結果で同一にする（ベースは
+    # プログラムの形。結果との違いは対戦タイム＋○だけ。ゆぴ指定）
+    frac = {1: 0.34, 2: 0.27}.get(len(parts), 0.20)
     style = _vw_font_style(min(units, 5.2), col_vw, 16, height_frac=frac)
     inner = "".join(
         f'<span class="banzuke-part">{esc(p)}</span>' for p in parts)

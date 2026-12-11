@@ -299,7 +299,8 @@ button:disabled { opacity: .45; cursor: not-allowed; }
   letter-spacing: .08em;
 }
 .program-table .cell-district-east { text-align: left; }
-.program-table .cell-district-west { text-align: right; }
+/* letter-spacing 分だけ右端から浮くので相殺し、地区を右端にぴったり寄せる */
+.program-table .cell-district-west { text-align: right; margin-right: -.08em; }
 /* 前付け表記の行：現行サイト通り牛名の上の独立行に中央揃え。
    文字サイズは牛名の約2/3（上限13.5px、チャンピオン／チャレンジャーは14.5px） */
 .program-table .cell-prefix {
