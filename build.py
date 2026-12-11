@@ -197,7 +197,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css18">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css19">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -543,8 +543,12 @@ def tournament_screen_vars(title, meta_lines, rows, notes_count=0):
     # 日時・場所・主催・入場料は1項目1行で綺麗に改行する（ゆぴ指定）
     meta_lines_est = sum(max(1, -(-len(x or "") // 30)) for x in meta_lines)
     # 項目（メニュータイル）は基本上に置く（ゆぴ指定）ので高さに含める
-    reserve = (8 + 38 + 94 + 14 + title_lines * 24 + 12 + meta_lines_est * 17
-               + 26 + notes_count * 22 + 34)
+    # 実寸見積もり：上余白8＋項目タイル約40＋タイトル23/行＋公開日15
+    # ＋日時等21/行＋表見出し26＋備考22/行＋余白16。
+    # 以前は94px等の余分な加算で見積もりが過大になり、対戦表の文字が
+    # 全部小さくなっていた（ゆぴ指摘 2026-12-12）ため実寸に合わせた
+    reserve = (8 + 40 + title_lines * 23 + 15 + meta_lines_est * 21
+               + 26 + notes_count * 22 + 16)
     return (f'style="--match-rows:{max(rows, 1)};'
             f'--screen-reserve:{reserve}px"')
 
@@ -666,10 +670,10 @@ def build_result_pages(matches, tournaments, programs_by_date):
                     # と同じにする（ベースはプログラムの形）
                     a_style = _vw_font_style(
                         _text_units(m["a_name"]), COL_VW_FALLBACK_SIDE, 20,
-                        height_frac=0.29)
+                        height_frac=0.32)
                     b_style = _vw_font_style(
                         _text_units(m["b_name"]), COL_VW_FALLBACK_SIDE, 20,
-                        height_frac=0.29)
+                        height_frac=0.32)
                     time_text = f'{m["time"]}{draw}'
                     time_html = time_line_html(
                         time_text, m["winner"] == "A", m["winner"] == "B",
@@ -1507,7 +1511,7 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
         # 地区は両端に寄せる（東=左寄せ、西=右寄せ。ゆぴ指定 2026-12-11）。
         # 前付けとは同じ行に混ぜず、地区だけの小さい行にする
         style = _vw_font_style(_text_units(district) * 1.08, col_vw, 10,
-                               height_frac=0.11)
+                               height_frac=0.16)
         lines.append(
             f'<span class="cell-district cell-district-{side}" '
             f'style="{style}">{esc(district)}</span>')
@@ -1519,7 +1523,7 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
         max_px = 13 if ("チャンピオン" in prefix or
                         "チャレンジャー" in prefix) else 12.5
         style = _vw_font_style(min(units, 13), col_vw, max_px,
-                               height_frac=0.17)
+                               height_frac=0.20)
         lines.append(
             f'<span class="cell-prefix{wrap}" style="{style}">'
             f'{_color_prefix(prefix)}</span>')
@@ -1573,7 +1577,7 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
                             eff_units += _text_units(seg)
             eff_units += 0.35 * max(len(ntokens) - 1, 0)
         style = _vw_font_style(max(eff_units, 1.0), col_vw, 20,
-                               height_frac=0.29)
+                               height_frac=0.32)
         lines.append(
             f'<span class="bull-name" style="{style}">'
             f'{" ".join(parts)}</span>')
@@ -1635,7 +1639,7 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
         # 改行する前提で一番長い単位が収まるサイズにする（上限11px）
         one_line_limit = (col_vw * 3.75) / 7.0
         denom = total_units if total_units <= one_line_limit else longest_units
-        style = _vw_font_style(denom, col_vw, 11, height_frac=0.15)
+        style = _vw_font_style(denom, col_vw, 11, height_frac=0.18)
         inner = "".join(
             f'<span class="sub-chunk">{html}</span>' for html, _ in chunks)
         lines.append(f'<span class="cell-sub" style="{style}">{inner}</span>')
