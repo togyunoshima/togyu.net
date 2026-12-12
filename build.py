@@ -186,7 +186,8 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
                  ("search", "search.html", "戦歴検索"),
                  ("vote", "vote.html", "予想ページ"),
                  ("rekidai", "rekidai.html", "歴代王者")]
-        # 有料会員だけ項目タイルに「有料会員」を追加（auth-nav.js が出し分ける）
+        # 有料会員だけ項目タイルに「有料コンテンツ」を追加（auth-nav.js が出し分ける）
+        # ゆぴ訂正 2026-12-12：「有料会員」ではなくAI予想等の有料コンテンツの別タブ
         paid_tile_cls = "js-paid-tile active" if active == "paid" else "js-paid-tile"
         paid_tile_current = ' aria-current="page"' if active == "paid" else ""
         menu_html = ('<nav class="menu-tiles page-menu" aria-label="主なページ">'
@@ -196,7 +197,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
                          f'{label}</a>'
                          for key, href, label in tiles)
                      + f'<a class="{paid_tile_cls}"{paid_tile_current}'
-                     + f' href="{prefix}paid-plan.html" hidden>有料会員</a>'
+                     + f' href="{prefix}paid-plan.html" hidden>有料コンテンツ</a>'
                      + '</nav>')
     # ログインと有料会員は項目タイルから外し、まとめて別の行に置く
     # （ゆぴ指定 2026-12-12：項目がちょっと多い）
@@ -232,7 +233,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css41">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css42">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -662,7 +663,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <a href="search.html">戦歴検索</a>
 <a href="vote.html">予想ページ</a>
 <a href="rekidai.html">歴代王者</a>
-<a class="js-paid-tile" href="paid-plan.html" hidden>有料会員</a>
+<a class="js-paid-tile" href="paid-plan.html" hidden>有料コンテンツ</a>
 </nav>
 <nav class="account-links" aria-label="会員メニュー">
 <a class="account-login js-login-link" href="login.html" data-login-href="login.html" data-mypage-href="mypage.html">ログイン</a>
@@ -2939,10 +2940,10 @@ def _paid_trial_links(exclude="", plain=False):
         ("choushi-graph.html", "調子グラフ"),
         ("taikai-simulation.html", "大会シミュレーション"),
         ("aishou-data.html", "相性データ"),
-        ("paid-plan.html", "有料会員案内"),
+        ("paid-plan.html", "有料コンテンツ"),
     ]
     if plain:
-        # 有料会員案内の下部リンクは「○○を見る」の「を見る」を付けず項目名だけ
+        # 有料コンテンツ（paid-plan）の下部リンクは「○○を見る」の「を見る」を付けず項目名だけ
         # （ゆぴ指定 2026-12-12）。サイズは .paid-hub-links で揃える。
         return ('<div class="hm-card-links paid-hub-links">'
                 + "".join(f'<a class="hm-card-link" href="{href}">{label}</a>'
@@ -3822,78 +3823,43 @@ var AISHOU = {data_json};
 
 
 def build_paid_plan():
-    """有料会員案内ページ（paid-plan.html）。月額400円・最初の1ヶ月無料。
-    「広告なし」は比較表の記載のみで、説明セクションは置かない
-    （2026-12-12 ゆぴ指定）。"""
+    """有料コンテンツの入口ページ（paid-plan.html、URL維持）。
+    ゆぴ訂正 2026-12-12：有料会員だけ項目タイルに出る「有料コンテンツ」
+    タブの行き先。AI予想等の7項目を短い1行説明付きのコンパクトな
+    リストにし、項目名がそのままリンク（「○○を見る」は付けない）。
+    「広告なし」は一覧の中の1行記載のみ。料金は月額400円・最初の
+    1ヶ月無料（色は現行のまま1行）。未会員・無料会員向けの登録誘導も置く。
+    """
     features = [
-        ("AI予想", "ai-yosou.html",
-         "年末年始4大会・全34試合の勝率％と根拠を表示します。"
-         "過去の試合で検証した的中率の実績も正直に公開します。"),
-        ("ELOランキング", "elo-ranking.html",
-         "戦歴データ750試合から計算した、全牛の強さの順位です。"
-         "牛名や元名で絞り込んで探せます。"),
-        ("もし対戦させたら", "moshi-taisen.html",
-         "気になる2頭を選ぶと、AIが勝率を出します。"
-         "過去の直接対戦があれば、その結果も表示します。"),
-        ("対戦カード詳細比較", "taisen-hikaku.html",
-         "対戦する2頭の通算成績、連勝、レーティング、対戦タイムの傾向、"
-         "計量などを並べて比べられます。"),
-        ("調子グラフ", "choushi-graph.html",
-         "牛を選ぶと、試合ごとのレーティングの上がり下がりが"
-         "グラフで見られます。"),
-        ("大会シミュレーション", "taikai-simulation.html",
-         "優勝旗争奪戦の勝敗確率を出し、1万回シミュレーションして"
-         "チャンピオンとチャレンジャーの勝敗予想を確認できます。"),
-        ("相性データ", "aishou-data.html",
-         "牛を選ぶと、過去に対戦した相手ごとの勝敗を"
-         "まとめて見られます。"),
+        ("AI予想", "ai-yosou.html", "勝率％と根拠、的中率の実績"),
+        ("ELOランキング", "elo-ranking.html", "戦歴から計算した全牛の強さの順位"),
+        ("もし対戦させたら", "moshi-taisen.html", "気になる2頭を選んで勝率を出す"),
+        ("対戦カード詳細比較", "taisen-hikaku.html", "対戦する2頭の成績や傾向を並べて比較"),
+        ("調子グラフ", "choushi-graph.html", "試合ごとのレーティングの上がり下がり"),
+        ("大会シミュレーション", "taikai-simulation.html", "優勝旗争奪戦の勝敗確率"),
+        ("相性データ", "aishou-data.html", "過去に対戦した相手ごとの勝敗"),
     ]
-    feature_cards = "".join(f"""
-<article class="paid-feature">
-<h3>{esc(title)}</h3>
-<p>{esc(desc)}</p>
-<a class="hm-card-link" href="{esc(href)}">内容を見る</a>
-</article>""" for title, href, desc in features)
-
+    rows = "".join(
+        f'<a class="paid-content-row" href="{esc(href)}">'
+        f'<strong>{esc(title)}</strong><span>{esc(desc)}</span>'
+        f'<span class="paid-content-arrow" aria-hidden="true">›</span></a>'
+        for title, href, desc in features)
     body = f"""
-<section class="hero hm-hero">
-<div class="hero-shade"></div>
-<div class="hero-in">
-<p class="hero-kicker">PAID MEMBERSHIP</p>
-<h1 class="hero-title">有料会員案内</h1>
-<p class="hero-when">AI予想やデータ比較を、もっと深く楽しむために</p>
-</div>
-</section>
+<h1>有料コンテンツ</h1>
 <div class="ai-accuracy">
 <strong>料金について</strong>
 <p class="paid-price-line"><strong>月額400円</strong>で、<strong>最初の1ヶ月は無料</strong>で使えます。</p>
-<p>対戦表・結果・戦歴の閲覧は今まで通り無料です。勝敗予想の投票は無料会員でできます。有料会員では、下のデータ系の内容が見られるようになる想定です。</p>
+<p>対戦表・結果・戦歴の閲覧は無料です。勝敗予想の投票は無料会員でできます。</p>
 </div>
-<h2 class="section-title">有料会員の内容</h2>
-<div class="paid-features">{feature_cards}</div>
-<h2 class="section-title">無料会員と有料会員の違い</h2>
-<div class="cmp-table-wrap"><table class="cmp-table paid-table">
-<thead><tr><th scope="col">内容</th><th scope="col">無料</th><th scope="col">有料会員</th></tr></thead>
-<tbody>
-<tr><th scope="row">対戦表・結果・戦歴の閲覧</th><td>○</td><td>○</td></tr>
-<tr><th scope="row">勝敗予想の投票</th><td>○（無料会員登録が必要）</td><td>○</td></tr>
-<tr><th scope="row">AI予想</th><td>―</td><td>○</td></tr>
-<tr><th scope="row">ELOランキング</th><td>―</td><td>○</td></tr>
-<tr><th scope="row">もし対戦させたら</th><td>―</td><td>○</td></tr>
-<tr><th scope="row">対戦カード詳細比較</th><td>―</td><td>○</td></tr>
-<tr><th scope="row">調子グラフ</th><td>―</td><td>○</td></tr>
-<tr><th scope="row">大会シミュレーション</th><td>―</td><td>○</td></tr>
-<tr><th scope="row">相性データ</th><td>―</td><td>○</td></tr>
-<tr><th scope="row">広告</th><td>表示される場合があります</td><td>広告なし</td></tr>
-</tbody>
-</table></div>
-{_paid_trial_links("paid-plan.html", plain=True)}
+<div class="paid-content-list">{rows}
+<div class="paid-content-row paid-content-static"><strong>広告なし</strong><span>有料会員は広告が表示されません</span></div>
+</div>
+<p class="paid-cta-wrap"><a class="hm-card-link paid-cta" href="member.html">有料会員に登録する（最初の1ヶ月無料）</a></p>
 """
     (DIST / "paid-plan.html").write_text(
-        page("有料会員案内", body, active="paid",
-             breadcrumb=["有料会員案内"], body_class="ai-page"),
+        page("有料コンテンツ", body, active="paid",
+             breadcrumb=["有料コンテンツ"], body_class="ai-page"),
         encoding="utf-8")
-
 
 def build_member_pages():
     """会員登録（member.html）とマイページ（mypage.html）。

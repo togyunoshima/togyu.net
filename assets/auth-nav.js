@@ -2,7 +2,7 @@
 // 未会員: 「ログイン」→ login.html ／「会員登録」→ member.html
 // 無料会員: 「マイページ」→ mypage.html ／「有料会員にアップグレード」→ member.html#upgrade
 // 有料会員: 「マイページ」→ mypage.html ／「有料会員（利用中）」→ mypage.html
-//           ＋項目タイルに「有料会員」（paid-plan.html）を追加表示する
+//           ＋項目タイルに「有料コンテンツ」（paid-plan.html）を追加表示する
 (function () {
   var loginLinks = Array.prototype.slice.call(
     document.querySelectorAll(".js-login-link"));
