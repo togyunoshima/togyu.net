@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
+<title>大会シミュレーション（試作） | 徳之島闘牛サイト</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="image.png">
+<link rel="stylesheet" href="style.css?v=20261212-css32">
+<script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js"></script>
+</head>
+<body class="ai-page">
+<!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
+     固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
+<button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
+<main>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a></nav>
+<nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 大会シミュレーション（試作）</nav>
+
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">TOURNAMENT SIMULATION</p>
+<h1 class="hero-title">大会シミュレーション（試作）</h1>
+<p class="hero-when">年末年始4大会・優勝旗争奪戦5試合の優勝確率</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<div class="ai-accuracy">
+<strong>計算方法</strong>
+<p>優勝旗争奪戦は各1試合で優勝が決まるため、優勝確率はその試合の勝率です。勝率は戦歴データ750試合から計算したレーティングで出し、計量があるタイトルマッチだけ体重差も少し加味しています（AI予想と同じ計算です）。</p>
+<p>過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。確率が高い牛でも負けることはあります。あくまで参考程度に見てください。</p>
+<p>※引き分けは計算に入れておらず、勝敗が決まる前提の確率です。</p>
+<p>※この数字は、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。</p>
+</div>
+<h2 class="section-title">優勝旗争奪戦の優勝確率</h2>
+
+<article class="ai-card">
+<p class="ai-banzuke">1月1日（金）　軽量級 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-fav">
+<strong class="ai-name"><a href="bulls/717.html">突撃☆ヤッチャ</a></strong>
+<span class="ai-record">8勝1敗1分・レーティング1598</span>
+<span class="ai-pct">58.2<small>%</small></span>
+<span class="sim-count" id="sim-count-0-east"></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side">
+<strong class="ai-name"><a href="bulls/3542.html">鷹 OZAN 山</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1534</span>
+<span class="ai-pct">41.8<small>%</small></span>
+<span class="sim-count" id="sim-count-0-west"></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="優勝確率 東方58.2% 西方41.8%">
+<span class="ai-bar-east" style="width:58.2%"></span>
+</div>
+<p class="ai-verdict">優勝候補：突撃☆ヤッチャ</p>
+<ul class="ai-reasons"><li>計量は突撃☆ヤッチャ787kg、鷹 OZAN 山794kg。体重差も少し加味しています。</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-01#vote-m-20270101-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">1月1日（金）　成人杯 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-fav">
+<strong class="ai-name"><a href="bulls/6971.html">竜捷</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1532</span>
+<span class="ai-pct">52.3<small>%</small></span>
+<span class="sim-count" id="sim-count-1-east"></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side">
+<strong class="ai-name"><a href="bulls/6444.html">しぃじゃ白タビ茉也號</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1516</span>
+<span class="ai-pct">47.7<small>%</small></span>
+<span class="sim-count" id="sim-count-1-west"></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="優勝確率 東方52.3% 西方47.7%">
+<span class="ai-bar-east" style="width:52.3%"></span>
+</div>
+<p class="ai-verdict">優勝候補：竜捷</p>
+<ul class="ai-reasons"><li>計量データがないため、レーティングだけで計算しています。</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-06#vote-m-20270101-06">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">1月2日（土）　中量級 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-fav">
+<strong class="ai-name"><a href="bulls/791.html">秀吉大宝</a></strong>
+<span class="ai-record">12勝0敗0分・レーティング1661</span>
+<span class="ai-pct">66.9<small>%</small></span>
+<span class="sim-count" id="sim-count-2-east"></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side">
+<strong class="ai-name"><a href="bulls/4277.html">56赤棟蛇</a></strong>
+<span class="ai-record">3勝0敗0分・レーティング1546</span>
+<span class="ai-pct">33.1<small>%</small></span>
+<span class="sim-count" id="sim-count-2-west"></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="優勝確率 東方66.9% 西方33.1%">
+<span class="ai-bar-east" style="width:66.9%"></span>
+</div>
+<p class="ai-verdict">優勝候補：秀吉大宝</p>
+<ul class="ai-reasons"><li>計量は秀吉大宝884kg、56赤棟蛇877kg。体重差も少し加味しています。</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-01#vote-m-20270102-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">1月3日（日）　全島一 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-fav">
+<strong class="ai-name"><a href="bulls/4213.html">琴龍王</a></strong>
+<span class="ai-record">4勝0敗0分・レーティング1563</span>
+<span class="ai-pct">50.3<small>%</small></span>
+<span class="sim-count" id="sim-count-3-east"></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side">
+<strong class="ai-name"><a href="bulls/7469.html">まさみ号</a></strong>
+<span class="ai-record">4勝0敗0分・レーティング1560</span>
+<span class="ai-pct">49.7<small>%</small></span>
+<span class="sim-count" id="sim-count-3-west"></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="優勝確率 東方50.3% 西方49.7%">
+<span class="ai-bar-east" style="width:50.3%"></span>
+</div>
+<p class="ai-verdict">優勝候補：琴龍王</p>
+<ul class="ai-reasons"><li>計量データがないため、レーティングだけで計算しています。</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-01#vote-m-20270103-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">1月3日（日）　ミニ軽量級 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-fav">
+<strong class="ai-name"><a href="bulls/1409.html">TYSON</a></strong>
+<span class="ai-record">6勝2敗0分・レーティング1566</span>
+<span class="ai-pct">51.2<small>%</small></span>
+<span class="sim-count" id="sim-count-4-east"></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side">
+<strong class="ai-name"><a href="bulls/2977.html">平成16・17年生 千寿</a></strong>
+<span class="ai-record">5勝1敗0分・レーティング1561</span>
+<span class="ai-pct">48.8<small>%</small></span>
+<span class="sim-count" id="sim-count-4-west"></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="優勝確率 東方51.2% 西方48.8%">
+<span class="ai-bar-east" style="width:51.2%"></span>
+</div>
+<p class="ai-verdict">優勝候補：TYSON</p>
+<ul class="ai-reasons"><li>計量はTYSON679kg、平成16・17年生 千寿676kg。体重差も少し加味しています。</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-05#vote-m-20270103-05">自分の予想を投票する</a>
+</div>
+</article>
+<h2 class="section-title">1万回シミュレーション</h2>
+<div class="ai-accuracy">
+<strong>何度も大会をやり直したら</strong>
+<p>上の優勝確率を使って、優勝旗争奪戦5試合を1万回くり返しシミュレーションします。各カードの下に「1万回中○回優勝」と出ます。回すたびに数字は少し変わります。</p>
+</div>
+<button type="button" class="sim-run" id="sim-run">もう一度1万回シミュレーションする</button>
+<p class="sim-status" id="sim-status" aria-live="polite"></p>
+<h2 class="section-title">全体の見通し</h2>
+<div class="graph-stats sim-stats">
+<div><span>本命が全部勝つ確率</span><strong>5.2%</strong></div>
+<div><span>番狂わせが1つ以上</span><strong>94.8%</strong></div>
+<div><span>番狂わせが2つ以上</span><strong>73.4%</strong></div>
+<div><span>番狂わせの見込み数</span><strong>2.21試合</strong></div>
+</div>
+<div class="ai-accuracy">
+<strong>年末年始34試合全体では</strong>
+<p>全34試合の勝率を合計すると、本命（勝率が高い方）が勝つ見込みは約18.5試合、番狂わせは約15.5試合です。各試合が互いに影響しない前提で計算しています。戦歴データがない牛は基準値1500で計算しているため、その試合の確率は特に不確かです。</p>
+</div>
+<p class="ai-note">※予想は的中を保証するものではありません。</p>
+<div class="hm-card-links"><a class="hm-card-link" href="ai-yosou.html">AI予想（試作）を見る</a><a class="hm-card-link" href="elo-ranking.html">ELOランキング（試作）を見る</a><a class="hm-card-link" href="moshi-taisen.html">もし対戦させたら（試作）を見る</a><a class="hm-card-link" href="taisen-hikaku.html">対戦カード詳細比較（試作）を見る</a><a class="hm-card-link" href="choushi-graph.html">調子グラフ（試作）を見る</a><a class="hm-card-link" href="aishou-data.html">相性データ（試作）を見る</a><a class="hm-card-link" href="paid-plan.html">有料会員案内（試作）を見る</a></div>
+<script>
+var SIM = [{"east": "突撃☆ヤッチャ", "west": "鷹 OZAN 山", "p": 0.5816607691571594}, {"east": "竜捷", "west": "しぃじゃ白タビ茉也號", "p": 0.5229543672538596}, {"east": "秀吉大宝", "west": "56赤棟蛇", "p": 0.6688779049239482}, {"east": "琴龍王", "west": "まさみ号", "p": 0.5032150977915069}, {"east": "TYSON", "west": "平成16・17年生 千寿", "p": 0.511851131910542}];
+(function () {
+  var status = document.getElementById("sim-status");
+  function run() {
+    var counts = SIM.map(function () { return [0, 0]; });
+    var upsets = 0;
+    for (var n = 0; n < 10000; n++) {
+      SIM.forEach(function (m, i) {
+        var eastWin = Math.random() < m.p;
+        counts[i][eastWin ? 0 : 1]++;
+        var favEast = m.p >= 0.5;
+        if (eastWin !== favEast) upsets++;
+      });
+    }
+    counts.forEach(function (c, i) {
+      document.getElementById("sim-count-" + i + "-east").textContent =
+        "1万回中" + c[0].toLocaleString("ja-JP") + "回優勝";
+      document.getElementById("sim-count-" + i + "-west").textContent =
+        "1万回中" + c[1].toLocaleString("ja-JP") + "回優勝";
+    });
+    status.textContent = "シミュレーション完了：番狂わせは1大会あたり平均"
+      + (upsets / 10000).toFixed(2) + "試合でした。";
+  }
+  document.getElementById("sim-run").addEventListener("click", run);
+  run();
+})();
+</script>
+
+</main>
+<footer>
+  <nav class="footer-nav" aria-label="主なページ">
+    <a href="index.html">ホーム</a>
+    <a href="programitiran/">対戦表</a>
+    <a href="search.html">戦歴検索</a>
+    <a href="vote.html">予想ページ</a>
+    <a href="rekidai.html">歴代王者</a>
+    <a id="nav-login" class="footer-login" href="login.html">ログイン</a>
+  </nav>
+  <p><a href="privacy-policy/">プライバシーポリシー</a></p>
+  <p>徳之島闘牛サイト</p>
+</footer>
+<script src="assets/auth-nav.js"></script>
+<script src="assets/theme.js"></script>
+</body>
+</html>
