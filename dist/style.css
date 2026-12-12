@@ -2776,7 +2776,3 @@ html[data-theme="light"] .bull-accuracy {
 .senreki-table td.time,
 .senreki-table td.date,
 .senreki-table td:nth-child(6) { font-size: 1.15em; }
-
-/* ---------- 2026-12-12 もし対戦させたら 元名表示（css51） ---------- */
-.ai-former { display: block; margin-top: 2px; color: #b8ab98; font-size: 12px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
-html[data-theme="light"] .ai-former { color: #777; }

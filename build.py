@@ -262,7 +262,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css51">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css52">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -3105,7 +3105,6 @@ var MOSHI = {data_json};
         return '<button type="button" class="moshi-item" data-id="' + b.i + '"'
           + (other ? " disabled" : "") + ">"
           + "<strong>" + esc(b.n) + "</strong>"
-          + (b.f ? '<small class="moshi-former">' + esc(b.f) + "</small>" : "")
           + "<small>レーティング" + b.r + "・" + record(b)
           + (other ? "・もう一方で選択中" : "") + "</small></button>";
       }}).join("");
@@ -3152,7 +3151,6 @@ var MOSHI = {data_json};
       return '<div class="ai-side' + (pct > 50 ? " ai-fav" : "") + '">'
         + '<strong class="ai-name"><a href="bulls/' + x.i + '.html">'
         + esc(x.n) + "</a></strong>"
-        + (x.f ? '<span class="ai-former">' + esc(x.f) + "</span>" : "")
         + '<span class="ai-record">' + record(x) + "・レーティング" + x.r
         + "</span>"
         + '<span class="ai-pct">' + pct + "<small>%</small></span></div>";
