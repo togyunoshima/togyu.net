@@ -1,0 +1,17 @@
+# togyu.net Supabase 設定（Edge Functions 用）
+# CLI でデプロイする場合に使う。ダッシュボードから作る場合は
+# stripe-webhook の「JWT 検証」を OFF にすること（下の設定と同じ意味）。
+project_id = "togyu-net"
+
+# Stripe Webhook は Supabase の JWT を持たないため JWT 検証を切る。
+# 本物かどうかは関数内で Stripe の署名検証（STRIPE_WEBHOOK_SECRET）で確認する。
+[functions.stripe-webhook]
+verify_jwt = false
+
+# create-checkout-session / create-portal-session はログイン中ユーザー専用のため
+# JWT 検証あり。GitHub連携でデプロイされるよう明示的に宣言する。
+[functions.create-checkout-session]
+verify_jwt = true
+
+[functions.create-portal-session]
+verify_jwt = true
