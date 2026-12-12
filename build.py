@@ -254,7 +254,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css47">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css48">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -772,6 +772,93 @@ def _upcoming_vote_entries(bulls):
     return entries
 
 
+
+def _vote_match_class(banzuke):
+    """番付から階級を判定する（的中率の階級別集計用）。
+    タイトルマッチ以外は判定できないので「その他」にまとめる。"""
+    b = banzuke or ""
+    for klass in ("ミニ軽量級", "軽量級", "中量級", "全島一", "成人杯"):
+        if klass in b:
+            return klass
+    return "その他"
+
+
+def build_vote_meta(bulls, matches):
+    """的中率表示用の試合メタデータを dist/assets/vote-meta.js に生成する。
+
+    対象は data/upcoming.json（開催予定）と data/vote_archive.json
+    （終わった大会）の全試合。match_key ごとに東・西の牛ID、番付、
+    階級、勝者（east/west/draw/未確定はnull）を持つ。
+    勝者は、upcoming/archive の各試合に "winner": "east"|"west"|"draw"
+    が明示されていればそれを優先し、無ければ戦歴データ（matches）から
+    日付＋牛ID（無ければ名前）の組で照合する。つまり結果が戦歴に
+    入って再ビルドされれば、的中率へ自動で反映される。
+    将来の大会も upcoming.json に追加して再ビルドすれば同じ仕組みで増える。"""
+    data = json.loads((DATA_DIR / "upcoming.json").read_text(encoding="utf-8"))
+    archive_path = DATA_DIR / "vote_archive.json"
+    archive = (json.loads(archive_path.read_text(encoding="utf-8"))
+               if archive_path.exists() else {"tournaments": []})
+    bull_index = _bull_name_index(bulls)
+    by_date = {}
+    for m in matches:
+        if m["date_key"]:
+            by_date.setdefault(m["date_key"], []).append(m)
+
+    def winner_of(t, m, east_id, west_id):
+        explicit = m.get("winner")
+        if explicit in ("east", "west", "draw"):
+            return explicit
+        y, mo, d = (int(x) for x in t["date"].split("-"))
+        east, west = _norm_name(m["east"]), _norm_name(m["west"])
+        for r in by_date.get((y, mo, d), []):
+            ids_match = (east_id and west_id and r["a_id"] and r["b_id"]
+                         and {str(east_id), str(west_id)}
+                         == {str(r["a_id"]), str(r["b_id"])})
+            names_match = ({_norm_name(r["a_name"]), _norm_name(r["b_name"])}
+                           == {east, west})
+            if not (ids_match or names_match):
+                continue
+            if r["winner"] == "引き分け":
+                return "draw"
+            east_is_a = (east_id and str(east_id) == str(r["a_id"])) or \
+                east == _norm_name(r["a_name"])
+            east_won = (r["winner"] == "A") == bool(east_is_a)
+            return "east" if east_won else "west"
+        return None
+
+    entries = []
+    tournaments = sorted(
+        list(data.get("tournaments", []))
+        + list(archive.get("tournaments", [])),
+        key=lambda t: t["date"])
+    for t in tournaments:
+        y, mo, d = (int(x) for x in t["date"].split("-"))
+        for m in t.get("matches", []):
+            east_id = _resolve_vote_name(bull_index, m.get("east", ""))
+            west_id = _resolve_vote_name(bull_index, m.get("west", ""))
+            entries.append({
+                "match_key": m["match_key"],
+                "date": t["date"],
+                "date_label": f"{mo}月{d}日",
+                "tournament": t.get("title", ""),
+                "banzuke": m.get("banzuke", ""),
+                "klass": _vote_match_class(m.get("banzuke", "")),
+                "east": m.get("east", ""),
+                "west": m.get("west", ""),
+                "east_id": str(east_id) if east_id else None,
+                "west_id": str(west_id) if west_id else None,
+                "winner": winner_of(t, m, east_id, west_id),
+            })
+    out = DIST / "assets" / "vote-meta.js"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        "/* 的中率表示用の試合メタデータ（build.py が生成。手で編集しない） */\n"
+        "window.TOGYU_VOTE_META = "
+        + json.dumps({"matches": entries}, ensure_ascii=False) + ";\n",
+        encoding="utf-8")
+    return entries
+
+
 def build_bull_pages(bulls, matches):
     out = DIST / "bulls"
     out.mkdir(parents=True, exist_ok=True)
@@ -869,6 +956,7 @@ def build_bull_pages(bulls, matches):
   <div class="stat"><span class="num">{win_rate}</span><span class="label">勝率</span></div>
 </div>
 {winbar}
+<div class="bull-accuracy" data-bull-accuracy data-bull-id="{esc(b['id'])}" data-bull-name="{esc(b['name'])}" hidden></div>
 <h2 class="section-title">戦歴</h2>
 {table_html}
 {vote_cta}
@@ -876,7 +964,9 @@ def build_bull_pages(bulls, matches):
 """
         (out / f"{b['id']}.html").write_text(
             page(b["name"] + " の戦歴", body, depth=1, active="search", breadcrumb=["戦歴検索", b["name"]],
-                 body_class="bull-page"), encoding="utf-8")
+                 body_class="bull-page",
+                 extra_scripts=["vote-meta.js", "prediction-accuracy.js"]),
+            encoding="utf-8")
 
 
 
@@ -993,6 +1083,42 @@ def time_line_html(time_text, east_win, west_win, col_vw, max_px=13.5,
             f'<span class="win-slot">{right}</span></span>')
 
 
+
+def tournament_nav_html(date_key, kind, dates, titles=None):
+    """プログラム／結果ページ下部の前後移動ナビ。
+    同じ種類（プログラム同士・結果同士）で日付順に前後の大会へ進める。
+    中央は対戦表・結果の一覧へのリンク。最初・最後の大会では片側だけ出す。
+    対応する結果／プログラムへのリンクは場所表（basho_table_html）に
+    既にあるため、ここでは重複させない。"""
+    ordered = sorted(set(dates))
+    if date_key not in ordered:
+        return ('<p class="back-link"><a href="../programitiran/">'
+                '← 対戦表・結果の一覧に戻る</a></p>')
+    idx = ordered.index(date_key)
+    href = program_href if kind == "program" else result_href
+    titles = titles or {}
+
+    def side(dk, label, cls):
+        if dk is None:
+            return f'<span class="tournament-nav-side {cls} is-empty"></span>'
+        title = titles.get(dk, "")
+        title_html = (f'<small>{esc(title)}</small>' if title else "")
+        return (f'<a class="tournament-nav-side {cls}" '
+                f'href="{href(dk, depth=1)}">'
+                f'<span>{label}</span>'
+                f'<strong>{esc(jp_date(dk))}</strong>{title_html}</a>')
+
+    prev_dk = ordered[idx - 1] if idx > 0 else None
+    next_dk = ordered[idx + 1] if idx + 1 < len(ordered) else None
+    return (
+        '<nav class="tournament-nav" aria-label="前後の大会">'
+        + side(prev_dk, "← 前の大会", "is-prev")
+        + '<a class="tournament-nav-list" href="../programitiran/">'
+          '対戦表・結果の一覧に戻る</a>'
+        + side(next_dk, "次の大会 →", "is-next")
+        + '</nav>')
+
+
 def build_result_pages(matches, tournaments, programs_by_date):
     """結果個別ページを <YYYYMMDD>result/index.html に生成する（現行サイトと同じURL・構成）。
     プログラムデータがある大会はB案の対戦表形式（東方｜番付｜西方の3列、地区は牛名の上に小さく、
@@ -1088,11 +1214,11 @@ def build_result_pages(matches, tournaments, programs_by_date):
                     # 牛名・タイムのサイズ係数はプログラム／結果（対戦表形式）
                     # と同じにする（ベースはプログラムの形）
                     a_style = _vw_font_style(
-                        _text_units(m["a_name"]), COL_VW_FALLBACK_SIDE, 20,
-                        height_frac=0.32)
+                        _text_units(m["a_name"]), COL_VW_FALLBACK_SIDE, 21.5,
+                        height_frac=0.345)
                     b_style = _vw_font_style(
-                        _text_units(m["b_name"]), COL_VW_FALLBACK_SIDE, 20,
-                        height_frac=0.32)
+                        _text_units(m["b_name"]), COL_VW_FALLBACK_SIDE, 21.5,
+                        height_frac=0.345)
                     time_text = f'{m["time"]}{draw}'
                     time_html = time_line_html(
                         time_text, m["winner"] == "A", m["winner"] == "B",
@@ -1117,13 +1243,21 @@ def build_result_pages(matches, tournaments, programs_by_date):
             table_html = "".join(sections)
 
         basho_html = basho_table_html(date_key, tournaments, programs_by_date, by_date, current_kind="result")
+        nav_titles = {}
+        for dk in by_date:
+            t_info = info_by_date.get(dk)
+            t_prog = programs_by_date.get(dk)
+            nav_titles[dk] = (t_info["title"] if t_info else
+                              (t_prog["title"] if t_prog else ""))
+        nav_html = tournament_nav_html(date_key, "result", by_date.keys(),
+                                       nav_titles)
         body = f"""
 <h1>{esc(title)}</h1>
 {pub_html}
 {meta_html}
 {table_html}
 {basho_html}
-<p class="back-link"><a href="../programitiran/">← 対戦表・結果の一覧に戻る</a></p>
+{nav_html}
 """
         out = DIST / f"{slug(date_key)}result"
         out.mkdir(parents=True, exist_ok=True)
@@ -2104,8 +2238,11 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
                             parts.append(esc(seg))
                             eff_units += _text_units(seg)
             eff_units += 0.35 * max(len(ntokens) - 1, 0)
-        style = _vw_font_style(max(eff_units, 1.0), col_vw, 20,
-                               height_frac=0.32)
+        # 牛名は気持ち大きく（ゆぴ指定 2026-12-12）。横幅のvw係数は
+        # 変えないので長い牛名がはみ出すことはなく、上限pxと
+        # 高さ予算の係数だけを少し上げる
+        style = _vw_font_style(max(eff_units, 1.0), col_vw, 21.5,
+                               height_frac=0.345)
         lines.append(
             f'<span class="bull-name" style="{style}">'
             f'{" ".join(parts)}</span>')
@@ -2221,6 +2358,14 @@ def build_program_pages(programs, by_date, tournaments):
     published_by_date = {t["date_key"]: t["published"] for t in tournaments
                          if t["kind"] == "プログラム" and t["date_key"]}
     generated = set()
+    nav_dates = []
+    nav_titles = {}
+    for p in programs:
+        if p.get("error") or not p["matches"]:
+            continue
+        dk = (int(p["date"][:4]), int(p["date"][4:6]), int(p["date"][6:8]))
+        nav_dates.append(dk)
+        nav_titles[dk] = p.get("title", "")
     for p in programs:
         if p.get("error") or not p["matches"]:
             continue
@@ -2259,7 +2404,7 @@ def build_program_pages(programs, by_date, tournaments):
 {notes_html}
 </table></div>
 {basho_html}
-<p class="back-link"><a href="../programitiran/">← 対戦表・結果の一覧に戻る</a></p>
+{tournament_nav_html(date_key, "program", nav_dates, nav_titles)}
 """
         out = DIST / f"{p['date']}program"
         out.mkdir(parents=True, exist_ok=True)
@@ -4152,6 +4297,7 @@ def build_member_pages():
 <button type="button" class="hm-card-link" data-billing-portal hidden>お支払い・解約の管理</button>
 </div>
 <p class="ai-note" data-billing-status hidden></p>
+<section class="prediction-accuracy" data-prediction-accuracy hidden></section>
 <p><button type="button" data-mypage-logout>ログアウト</button></p>
 </div>
 """ + rank_js
@@ -4159,7 +4305,8 @@ def build_member_pages():
         page("マイページ", mypage_body, active="mypage",
              breadcrumb=["マイページ"], body_class="ai-page",
              extra_head_scripts=["billing-config.js"],
-             extra_scripts=["billing.js"]),
+             extra_scripts=["billing.js", "vote-meta.js",
+                            "prediction-accuracy.js"]),
         encoding="utf-8")
 
 
@@ -4389,6 +4536,7 @@ def main():
         if prog.get("date") and len(prog["date"]) == 8:
             dk = (int(prog["date"][:4]), int(prog["date"][4:6]), int(prog["date"][6:8]))
             programs_by_date[dk] = prog
+    build_vote_meta(bulls, matches)
     by_date = build_result_pages(matches, tournaments, programs_by_date)
     program_dates = build_program_pages(programs, by_date, tournaments)
     # 本体ホームはホーム強化モックアップ構成（ゆぴ確認・反映指示 2026-12-12）。
