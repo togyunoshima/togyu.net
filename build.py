@@ -2817,7 +2817,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 <div class="hero-in">
 <p class="hero-kicker">AI PREDICTION</p>
 <h1 class="hero-title">AI予想</h1>
-<p class="hero-when">年末年始4大会・全{total}試合の勝率と根拠</p>
+<p class="hero-when">全{total}試合の勝率と根拠</p>
 </div>
 </section>
 <div class="ai-accuracy">
@@ -3724,7 +3724,7 @@ var GRAPH = {data_json};
 def build_taikai_simulation(bulls, matches, programs_by_date=None):
     """大会シミュレーションの試作ページ（taikai-simulation.html）。
     優勝旗争奪戦について、ELO勝率（計量がある
-    試合は体重差の小さい補正込み、AI予想と同じ計算）から勝敗確率を出し、
+    試合は体重差の小さい補正込み、算出方法はAI予想と同様）から勝敗確率を出し、
     ブラウザ上で1万回シミュレーションできる形にする（2026-12-12）。
     優勝旗争奪戦は各1試合で決まるため、勝敗確率＝その試合の勝率。
     引き分けは計算に入れず、勝敗が決まる前提であることを明記する。"""
@@ -3865,7 +3865,7 @@ def build_taikai_simulation(bulls, matches, programs_by_date=None):
 </section>
 <div class="ai-accuracy">
 <strong>計算方法</strong>
-<p>優勝旗争奪戦は、チャンピオンとチャレンジャーが1試合で勝ち負けを決める一戦です。そのため勝敗確率は、その試合でどちらが勝つかの確率です。勝率は戦歴データ750試合から計算したレーティングで出し、計量があるタイトルマッチだけ体重差も少し加味しています（AI予想と同じ計算です）。</p>
+<p>勝率は戦歴データ750試合から計算したレーティングをもとに算出しています。計量があるタイトルマッチでは、体重差も加味しています。算出方法はAI予想と同様です。</p>
 <p>過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。確率が高い牛でも負けることはあります。あくまで参考程度に見てください。</p>
 <p>※引き分けは計算に入れておらず、勝敗が決まる前提の確率です。</p>
 <p>{PAID_DATA_NOTE}</p>
@@ -3981,7 +3981,6 @@ def build_aishou_data(bulls, matches):
 <div class="ai-accuracy">
 <strong>相性データの見方</strong>
 <p>選んだ牛が過去に対戦した相手ごとに、勝ち・負け・引き分けをまとめています。相手のレーティングと通算成績は、対戦した当時ではなく現在の値です。</p>
-<p>多くの相手とは1回だけの対戦です。1試合の結果だけで「得意」「苦手」とは言えないので、戦歴を振り返る材料として見てください。</p>
 <p>{PAID_DATA_NOTE}</p>
 </div>
 {_picker_html("aishou", "牛を選ぶ")}
