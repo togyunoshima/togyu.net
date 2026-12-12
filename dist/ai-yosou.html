@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
+<title>AI予想（試作） | 徳之島闘牛サイト</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="image.png">
+<link rel="stylesheet" href="style.css?v=20261212-css27">
+<script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js"></script>
+</head>
+<body class="ai-page">
+<!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
+     固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
+<button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
+<main>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a></nav>
+<nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; AI予想（試作）</nav>
+
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">AI PREDICTION</p>
+<h1 class="hero-title">AI予想（試作）</h1>
+<p class="hero-when">年末年始4大会・全34試合の勝率と根拠</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<div class="ai-accuracy">
+<strong>AI予想の的中率の実績</strong>
+<p>過去の試合で検証した結果、両牛に戦歴がある255試合で的中率62%、2026年は124試合中72試合的中（58%）でした。闘牛は番狂わせも多いので、あくまで予想の材料として見てください。</p>
+<p>勝率は戦歴データ750試合から計算したレーティングで出しています。計量があるタイトルマッチだけ、体重差も少し加味しています。連勝・タイプ・会場適性などは根拠表示に使っています。</p>
+</div>
+
+<h2 class="section-title">12月30日（水）昭和42.43年生還暦記念大抽選会付闘牛大会</h2>
+
+<article class="ai-card">
+<p class="ai-banzuke">結びの大一番</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/6261.html">龍弦福力</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1531</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/8386.html">BIG(勝)大神</a></strong>
+<span class="ai-record">2勝1敗0分・レーティング1515</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：龍弦福力 有利</p>
+<ul class="ai-reasons"><li>レーティングは龍弦福力1531（2勝0敗0分）、BIG(勝)大神1515（2勝1敗0分）</li><li>BIG(勝)大神は過去に強い相手と戦ってきた（対戦相手の平均レーティング1515）</li><li>龍弦福力は勝ち試合の平均0分50秒の速攻型</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-01#vote-m-20261230-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">大関</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name"><a href="bulls/5060.html">健宝</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1532</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/1036.html">森組竜芯☆煌輝</a></strong>
+<span class="ai-record">3勝1敗1分・レーティング1531</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+<ul class="ai-reasons"><li>レーティングは健宝1532（2勝0敗0分）、森組竜芯☆煌輝1531（3勝1敗1分）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-02#vote-m-20261230-02">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">大型特別</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/8380.html">与那国大力</a></strong>
+<span class="ai-record">5勝1敗0分・レーティング1554</span>
+<span class="ai-pct">58<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/1034.html">二代目 友心花形</a></strong>
+<span class="ai-record">1勝1敗1分・レーティング1501</span>
+<span class="ai-pct">42<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方58% 西方42%">
+<span class="ai-bar-east" style="width:58%"></span>
+</div>
+<p class="ai-verdict">AI予想：与那国大力 有利</p>
+<ul class="ai-reasons"><li>レーティングは与那国大力1554（5勝1敗0分）、二代目 友心花形1501（1勝1敗1分）</li><li>二代目 友心花形は過去に強い相手と戦ってきた（対戦相手の平均レーティング1520）</li><li>与那国大力は勝ち試合の平均2分39秒の速攻型</li><li>なくさみ館など屋内では与那国大力が5勝1敗と好相性</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-03#vote-m-20261230-03">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">スペシャルマッチ</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name"><a href="bulls/5498.html">海(絆)心天叢雲剣</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1516</span>
+<span class="ai-pct">41<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west ai-fav">
+<strong class="ai-name"><a href="bulls/8373.html">神三郎</a></strong>
+<span class="ai-record">7勝1敗0分・レーティング1580</span>
+<span class="ai-pct">59<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方41% 西方59%">
+<span class="ai-bar-east" style="width:41%"></span>
+</div>
+<p class="ai-verdict">AI予想：神三郎 有利</p>
+<ul class="ai-reasons"><li>レーティングは海(絆)心天叢雲剣1516（1勝0敗0分）、神三郎1580（7勝1敗0分）</li><li>神三郎は10分超の長期戦で2勝1敗と粘りに定評</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-04#vote-m-20261230-04">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">特別</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/5775.html">闘神煌希</a></strong>
+<span class="ai-record">5勝1敗0分・レーティング1557</span>
+<span class="ai-pct">56<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/3979.html">彊寅花姫</a></strong>
+<span class="ai-record">2勝1敗0分・レーティング1517</span>
+<span class="ai-pct">44<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方56% 西方44%">
+<span class="ai-bar-east" style="width:56%"></span>
+</div>
+<p class="ai-verdict">AI予想：闘神煌希 有利</p>
+<ul class="ai-reasons"><li>レーティングは闘神煌希1557（5勝1敗0分）、彊寅花姫1517（2勝1敗0分）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-05#vote-m-20261230-05">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">若手特別</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/7674.html">強慎皇</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1517</span>
+<span class="ai-pct">53<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name">HOPE KIZAMI</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">47<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方53% 西方47%">
+<span class="ai-bar-east" style="width:53%"></span>
+</div>
+<p class="ai-verdict">AI予想：強慎皇 有利</p>
+<ul class="ai-reasons"><li>レーティングは強慎皇1517（1勝0敗0分）、HOPE KIZAMIは戦歴データなし</li><li>HOPE KIZAMIは戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-06#vote-m-20261230-06">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">特別</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name"><a href="bulls/2986.html">進撃 赤荒嵐</a></strong>
+<span class="ai-record">2勝1敗0分・レーティング1517</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/3535.html">陽莉號</a></strong>
+<span class="ai-record">2勝1敗0分・レーティング1514</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+<ul class="ai-reasons"><li>レーティングは進撃 赤荒嵐1517（2勝1敗0分）、陽莉號1514（2勝1敗0分）</li><li>陽莉號は勝ち試合の平均1分40秒の速攻型</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-07#vote-m-20261230-07">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">封切特別</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/8068.html">珀銀</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1516</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name">靁 Raihou 宝</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：珀銀 有利</p>
+<ul class="ai-reasons"><li>レーティングは珀銀1516（1勝0敗0分）、靁 Raihou 宝は戦歴データなし</li><li>靁 Raihou 宝は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-08#vote-m-20261230-08">自分の予想を投票する</a>
+</div>
+</article>
+<h2 class="section-title">1月1日（金）第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</h2>
+
+<article class="ai-card">
+<p class="ai-banzuke">軽量級 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/717.html">突撃☆ヤッチャ</a></strong>
+<span class="ai-record">8勝1敗1分・レーティング1598</span>
+<span class="ai-pct">58<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/3542.html">鷹 OZAN 山</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1534</span>
+<span class="ai-pct">42<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方58% 西方42%">
+<span class="ai-bar-east" style="width:58%"></span>
+</div>
+<p class="ai-verdict">AI予想：突撃☆ヤッチャ 有利</p>
+<ul class="ai-reasons"><li>計量では突撃☆ヤッチャ787kg、鷹 OZAN 山794kg。体重差7kgで鷹 OZAN 山がやや有利（過去のタイトルマッチでは重い方が21戦中15勝）</li><li>レーティングは突撃☆ヤッチャ1598（8勝1敗1分）、鷹 OZAN 山1534（2勝0敗0分）</li><li>突撃☆ヤッチャは勝ち試合の平均12分36秒の持久型</li><li>突撃☆ヤッチャは10分超の長期戦で6勝1敗と粘りに定評</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-01#vote-m-20270101-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">県対抗</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name"><a href="bulls/8076.html">大翔王</a></strong>
+<span class="ai-record">0勝1敗0分・レーティング1485</span>
+<span class="ai-pct">46<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west ai-fav">
+<strong class="ai-name"><a href="bulls/8367.html">大来真ジョリー</a></strong>
+<span class="ai-record">4勝3敗0分・レーティング1512</span>
+<span class="ai-pct">54<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方46% 西方54%">
+<span class="ai-bar-east" style="width:46%"></span>
+</div>
+<p class="ai-verdict">AI予想：大来真ジョリー 有利</p>
+<ul class="ai-reasons"><li>レーティングは大翔王1485（0勝1敗0分）、大来真ジョリー1512（4勝3敗0分）</li><li>大来真ジョリーは過去に強い相手と戦ってきた（対戦相手の平均レーティング1547）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-02#vote-m-20270101-02">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">関脇</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/6198.html">18･19年生 勝鬨</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1534</span>
+<span class="ai-pct">55<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name">成人記念ライト</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">45<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方55% 西方45%">
+<span class="ai-bar-east" style="width:55%"></span>
+</div>
+<p class="ai-verdict">AI予想：18･19年生 勝鬨 有利</p>
+<ul class="ai-reasons"><li>レーティングは18･19年生 勝鬨1534（2勝0敗0分）、成人記念ライトは戦歴データなし</li><li>18･19年生 勝鬨は勝ち試合の平均1分58秒の速攻型</li><li>成人記念ライトは戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-03#vote-m-20270101-03">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">小結</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/4152.html">凜道</a></strong>
+<span class="ai-record">3勝0敗0分・レーティング1547</span>
+<span class="ai-pct">51<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/8435.html">寿覇</a></strong>
+<span class="ai-record">4勝1敗0分・レーティング1544</span>
+<span class="ai-pct">49<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方51% 西方49%">
+<span class="ai-bar-east" style="width:51%"></span>
+</div>
+<p class="ai-verdict">AI予想：凜道 有利</p>
+<ul class="ai-reasons"><li>凜道は3連勝中（通算3勝0敗0分）</li><li>レーティングは凜道1547（3勝0敗0分）、寿覇1544（4勝1敗0分）</li><li>寿覇は勝ち試合の平均2分06秒の速攻型</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-04#vote-m-20270101-04">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">指名特番</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/5224.html">突撃白嵐</a></strong>
+<span class="ai-record">10勝2敗0分・レーティング1613</span>
+<span class="ai-pct">66<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name">友心トガイ</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">34<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方66% 西方34%">
+<span class="ai-bar-east" style="width:66%"></span>
+</div>
+<p class="ai-verdict">AI予想：突撃白嵐 有利</p>
+<ul class="ai-reasons"><li>突撃白嵐は6連勝中（通算10勝2敗0分）</li><li>レーティングは突撃白嵐1613（10勝2敗0分）、友心トガイは戦歴データなし</li><li>突撃白嵐は10分超の長期戦で2勝0敗と粘りに定評</li><li>友心トガイは戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-05#vote-m-20270101-05">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">成人杯 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/6971.html">竜捷</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1532</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/6444.html">しぃじゃ白タビ茉也號</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1516</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：竜捷 有利</p>
+<ul class="ai-reasons"><li>レーティングは竜捷1532（2勝0敗0分）、しぃじゃ白タビ茉也號1516（1勝0敗0分）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-06#vote-m-20270101-06">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">花形</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name">天海地</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">58<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/3533.html">輝赤</a></strong>
+<span class="ai-record">0勝4敗0分・レーティング1443</span>
+<span class="ai-pct">42<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方58% 西方42%">
+<span class="ai-bar-east" style="width:58%"></span>
+</div>
+<p class="ai-verdict">AI予想：天海地 有利</p>
+<ul class="ai-reasons"><li>レーティングは天海地は戦歴データなし、輝赤1443（0勝4敗0分）</li><li>天海地は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-07#vote-m-20270101-07">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">特番</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name"><a href="bulls/3884.html">だだ吉☆二世</a></strong>
+<span class="ai-record">2勝1敗0分・レーティング1515</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/8045.html">荒天真優葉</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1516</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+<ul class="ai-reasons"><li>レーティングはだだ吉☆二世1515（2勝1敗0分）、荒天真優葉1516（1勝0敗0分）</li><li>だだ吉☆二世は勝ち試合の平均13分35秒の持久型</li><li>だだ吉☆二世は10分超の長期戦で2勝1敗と粘りに定評</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-08#vote-m-20270101-08">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">2027年開幕 大型ドリームマッチ</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name"><a href="bulls/6614.html">牛若琉輝丸</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1517</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/7809.html">(遊)焰バンビ</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1516</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+<ul class="ai-reasons"><li>レーティングは牛若琉輝丸1517（1勝0敗0分）、(遊)焰バンビ1516（1勝0敗0分）</li><li>牛若琉輝丸は過去に強い相手と戦ってきた（対戦相手の平均レーティング1511）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-09#vote-m-20270101-09">自分の予想を投票する</a>
+</div>
+</article>
+<h2 class="section-title">1月2日（土）第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</h2>
+
+<article class="ai-card">
+<p class="ai-banzuke">中量級 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/791.html">秀吉大宝</a></strong>
+<span class="ai-record">12勝0敗0分・レーティング1661</span>
+<span class="ai-pct">67<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/4277.html">56赤棟蛇</a></strong>
+<span class="ai-record">3勝0敗0分・レーティング1546</span>
+<span class="ai-pct">33<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方67% 西方33%">
+<span class="ai-bar-east" style="width:67%"></span>
+</div>
+<p class="ai-verdict">AI予想：秀吉大宝 有利</p>
+<ul class="ai-reasons"><li>計量では秀吉大宝884kg、56赤棟蛇877kg。体重差7kgで秀吉大宝がやや有利（過去のタイトルマッチでは重い方が21戦中15勝）</li><li>秀吉大宝は12連勝中（通算12勝0敗0分）</li><li>56赤棟蛇は3連勝中（通算3勝0敗0分）</li><li>レーティングは秀吉大宝1661（12勝0敗0分）、56赤棟蛇1546（3勝0敗0分）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-01#vote-m-20270102-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/799.html">林山いとこ会 はる次郎</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1533</span>
+<span class="ai-pct">54<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/6141.html">彩剣トガイ</a></strong>
+<span class="ai-record">1勝1敗0分・レーティング1501</span>
+<span class="ai-pct">46<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方54% 西方46%">
+<span class="ai-bar-east" style="width:54%"></span>
+</div>
+<p class="ai-verdict">AI予想：林山いとこ会 はる次郎 有利</p>
+<ul class="ai-reasons"><li>レーティングは林山いとこ会 はる次郎1533（2勝0敗0分）、彩剣トガイ1501（1勝1敗0分）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-02#vote-m-20270102-02">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name">楓佳トガイ彪雅</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/8066.html">レオ☆キング</a></strong>
+<span class="ai-record">0勝1敗0分・レーティング1484</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：楓佳トガイ彪雅 有利</p>
+<ul class="ai-reasons"><li>レーティングは楓佳トガイ彪雅は戦歴データなし、レオ☆キング1484（0勝1敗0分）</li><li>楓佳トガイ彪雅は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-03#vote-m-20270102-03">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/1243.html">猛者</a></strong>
+<span class="ai-record">8勝2敗0分・レーティング1584</span>
+<span class="ai-pct">60<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/6960.html">力拳心鉄</a></strong>
+<span class="ai-record">1勝0敗1分・レーティング1516</span>
+<span class="ai-pct">40<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方60% 西方40%">
+<span class="ai-bar-east" style="width:60%"></span>
+</div>
+<p class="ai-verdict">AI予想：猛者 有利</p>
+<ul class="ai-reasons"><li>レーティングは猛者1584（8勝2敗0分）、力拳心鉄1516（1勝0敗1分）</li><li>猛者は過去に強い相手と戦ってきた（対戦相手の平均レーティング1527）</li><li>猛者は10分超の長期戦で2勝0敗と粘りに定評</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-04#vote-m-20270102-04">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/6135.html">平成3.4年 心凰</a></strong>
+<span class="ai-record">2勝1敗0分・レーティング1517</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name">かずゆきホワイトドラゴン</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：平成3.4年 心凰 有利</p>
+<ul class="ai-reasons"><li>レーティングは平成3.4年 心凰1517（2勝1敗0分）、かずゆきホワイトドラゴンは戦歴データなし</li><li>かずゆきホワイトドラゴンは戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-05#vote-m-20270102-05">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name">心四兄弟</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name">北天バンビ</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+<ul class="ai-reasons"><li>心四兄弟は戦歴データがないため、基準値1500で計算（未知数）</li><li>北天バンビは戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-06#vote-m-20270102-06">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name">戦闘白虎</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name">昇力号</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+<ul class="ai-reasons"><li>戦闘白虎は戦歴データがないため、基準値1500で計算（未知数）</li><li>昇力号は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-07#vote-m-20270102-07">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">封切り特別</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/990.html">ぎのわんニーズ</a></strong>
+<span class="ai-record">6勝0敗0分・レーティング1588</span>
+<span class="ai-pct">58<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/4220.html">晃竜トガイ</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1535</span>
+<span class="ai-pct">42<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方58% 西方42%">
+<span class="ai-bar-east" style="width:58%"></span>
+</div>
+<p class="ai-verdict">AI予想：ぎのわんニーズ 有利</p>
+<ul class="ai-reasons"><li>ぎのわんニーズは6連勝中（通算6勝0敗0分）</li><li>レーティングはぎのわんニーズ1588（6勝0敗0分）、晃竜トガイ1535（2勝0敗0分）</li><li>ぎのわんニーズは10分超の長期戦で2勝0敗と粘りに定評</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-08#vote-m-20270102-08">自分の予想を投票する</a>
+</div>
+</article>
+<h2 class="section-title">1月3日（日）第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</h2>
+
+<article class="ai-card">
+<p class="ai-banzuke">全島一 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name"><a href="bulls/4213.html">琴龍王</a></strong>
+<span class="ai-record">4勝0敗0分・レーティング1563</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/7469.html">まさみ号</a></strong>
+<span class="ai-record">4勝0敗0分・レーティング1560</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+<ul class="ai-reasons"><li>琴龍王は4連勝中（通算4勝0敗0分）</li><li>まさみ号は4連勝中（通算4勝0敗0分）</li><li>レーティングは琴龍王1563（4勝0敗0分）、まさみ号1560（4勝0敗0分）</li><li>琴龍王は勝ち試合の平均1分34秒の速攻型</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-01#vote-m-20270103-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">大関</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/3550.html">大勝同志会 RYOMA</a></strong>
+<span class="ai-record">4勝1敗0分・レーティング1543</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/4048.html">大心ニーズ</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1531</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：大勝同志会 RYOMA 有利</p>
+<ul class="ai-reasons"><li>レーティングは大勝同志会 RYOMA1543（4勝1敗0分）、大心ニーズ1531（2勝0敗0分）</li><li>大勝同志会 RYOMAは勝ち試合の平均0分40秒の速攻型</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-02#vote-m-20270103-02">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">関脇</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/7807.html">瑛宝</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1515</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/3012.html">重田建設號</a></strong>
+<span class="ai-record">1勝1敗0分・レーティング1499</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：瑛宝 有利</p>
+<ul class="ai-reasons"><li>レーティングは瑛宝1515（1勝0敗0分）、重田建設號1499（1勝1敗0分）</li><li>重田建設號は過去に強い相手と戦ってきた（対戦相手の平均レーティング1509）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-03#vote-m-20270103-03">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">小結</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/1026.html">GOLD☆萌愛</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1515</span>
+<span class="ai-pct">54<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/2711.html">旭天砲</a></strong>
+<span class="ai-record">2勝3敗0分・レーティング1485</span>
+<span class="ai-pct">46<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方54% 西方46%">
+<span class="ai-bar-east" style="width:54%"></span>
+</div>
+<p class="ai-verdict">AI予想：GOLD☆萌愛 有利</p>
+<ul class="ai-reasons"><li>レーティングはGOLD☆萌愛1515（1勝0敗0分）、旭天砲1485（2勝3敗0分）</li><li>旭天砲は過去に強い相手と戦ってきた（対戦相手の平均レーティング1516）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-04#vote-m-20270103-04">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">ミニ軽量級 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/1409.html">TYSON</a></strong>
+<span class="ai-record">6勝2敗0分・レーティング1566</span>
+<span class="ai-pct">51<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/2977.html">平成16・17年生 千寿</a></strong>
+<span class="ai-record">5勝1敗0分・レーティング1561</span>
+<span class="ai-pct">49<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方51% 西方49%">
+<span class="ai-bar-east" style="width:51%"></span>
+</div>
+<p class="ai-verdict">AI予想：TYSON 有利</p>
+<ul class="ai-reasons"><li>計量ではTYSON679kg、平成16・17年生 千寿676kg。体重差3kgでTYSONがやや有利（過去のタイトルマッチでは重い方が21戦中15勝）</li><li>TYSONは3連勝中（通算6勝2敗0分）</li><li>平成16・17年生 千寿は4連勝中（通算5勝1敗0分）</li><li>レーティングはTYSON1566（6勝2敗0分）、平成16・17年生 千寿1561（5勝1敗0分）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-05#vote-m-20270103-05">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">特別</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/7801.html">ゆかり雷電</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1516</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name">闘天山</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：ゆかり雷電 有利</p>
+<ul class="ai-reasons"><li>レーティングはゆかり雷電1516（1勝0敗0分）、闘天山は戦歴データなし</li><li>闘天山は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-06#vote-m-20270103-06">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">若手特別</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/6930.html">二代目 流星美龍</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1516</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name">黒砲</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：二代目 流星美龍 有利</p>
+<ul class="ai-reasons"><li>レーティングは二代目 流星美龍1516（1勝0敗0分）、黒砲は戦歴データなし</li><li>黒砲は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-07#vote-m-20270103-07">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">花形</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+<strong class="ai-name"><a href="bulls/8072.html">それいけ!!真平</a></strong>
+<span class="ai-record">1勝0敗0分・レーティング1516</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/7485.html">小 くゎりき 力</a></strong>
+<span class="ai-record">4勝3敗0分・レーティング1519</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+<ul class="ai-reasons"><li>レーティングはそれいけ!!真平1516（1勝0敗0分）、小 くゎりき 力1519（4勝3敗0分）</li><li>小 くゎりき 力は過去に強い相手と戦ってきた（対戦相手の平均レーティング1510）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-08#vote-m-20270103-08">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">封切 スペシャルマッチ</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<strong class="ai-name"><a href="bulls/6796.html">シンバル會 赤鷲</a></strong>
+<span class="ai-record">11勝1敗0分・レーティング1624</span>
+<span class="ai-pct">63<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<strong class="ai-name"><a href="bulls/4737.html">大麒麟</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1531</span>
+<span class="ai-pct">37<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方63% 西方37%">
+<span class="ai-bar-east" style="width:63%"></span>
+</div>
+<p class="ai-verdict">AI予想：シンバル會 赤鷲 有利</p>
+<ul class="ai-reasons"><li>レーティングはシンバル會 赤鷲1624（11勝1敗0分）、大麒麟1531（2勝0敗0分）</li><li>シンバル會 赤鷲は10分超の長期戦で2勝1敗と粘りに定評</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-09#vote-m-20270103-09">自分の予想を投票する</a>
+</div>
+</article>
+<p class="ai-note">※戦歴データがない牛は基準値1500で計算しています。予想は的中を保証するものではありません。</p>
+
+</main>
+<footer>
+  <nav class="footer-nav" aria-label="主なページ">
+    <a href="index.html">ホーム</a>
+    <a href="programitiran/">対戦表</a>
+    <a href="search.html">戦歴検索</a>
+    <a href="vote.html">予想ページ</a>
+    <a href="rekidai.html">歴代王者</a>
+    <a id="nav-login" class="footer-login" href="login.html">ログイン</a>
+  </nav>
+  <p><a href="privacy-policy/">プライバシーポリシー</a></p>
+  <p>徳之島闘牛サイト</p>
+</footer>
+<script src="assets/auth-nav.js"></script>
+<script src="assets/theme.js"></script>
+</body>
+</html>

@@ -199,7 +199,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css26">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css27">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -2230,6 +2230,303 @@ def build_rekidai(program_dates=()):
                  breadcrumb=["徳之島闘牛歴代王者", title]), encoding="utf-8")
 
 
+# ---------------------------------------------------------------- AI予想（試作）
+AI_INDOOR_VENUES = {"なくさみ館", "石川多目的ドーム", "わいど〜む あまぎ"}
+
+
+def _time_secs(s):
+    m = re.match(r"^(\d+)分(\d+)秒$", (s or "").strip())
+    return int(m.group(1)) * 60 + int(m.group(2)) if m else None
+
+
+def _fmt_secs(sec):
+    return f"{int(sec) // 60}分{int(sec) % 60:02d}秒"
+
+
+def build_ai_yosou(bulls, matches, programs_by_date):
+    """AI予想の試作ページ（ai-yosou.html）。有料会員向け機能の試作で、
+    メニューには入れず直接URLで見てもらう形（2026-12-12）。
+    勝率％はELO（初期1500、K=32、750試合）で計算し、計量がある
+    タイトルマッチだけ体重差の小さい補正（ELO差＋体重差×1）を入れる。
+    会場適性・タイプ・長期戦等の知識材料は、バックテストで的中率が
+    上がらなかったため数字には入れず、根拠表示にだけ使う
+    （elo-backtest/knowledge-report.md）。「平成○○年生」は牛主の年
+    なので年齢には使わない。"""
+    bull_by_id = {b["id"]: b for b in bulls}
+    bull_index = _bull_name_index(bulls)
+
+    # ELO計算（同日の試合はその日の開始時点のレーティングで予測・更新。
+    # バックテストと同じ方式）
+    rating = defaultdict(lambda: 1500.0)
+    hist = defaultdict(list)  # id -> [(date_key, 結果, 相手ID, 秒, 場所, 相手名)]
+    ordered = sorted([m for m in matches if m["date_key"]],
+                     key=lambda m: (m["date_key"], m["place"]))
+    i = 0
+    while i < len(ordered):
+        j = i
+        while j < len(ordered) and ordered[j]["date_key"] == ordered[i]["date_key"]:
+            j += 1
+        pending = []
+        for m in ordered[i:j]:
+            ka = ("id:" + m["a_id"]) if m["a_id"] else ("name:" + m["a_name"])
+            kb = ("id:" + m["b_id"]) if m["b_id"] else ("name:" + m["b_name"])
+            ra, rb = rating[ka], rating[kb]
+            pa = 1 / (1 + 10 ** (-(ra - rb) / 400))
+            pending.append((m, ka, kb, ra, rb, pa))
+        for m, ka, kb, ra, rb, pa in pending:
+            score = 1.0 if m["winner"] == "A" else 0.5
+            rating[ka] = ra + 32 * (score - pa)
+            rating[kb] = rb + 32 * ((1 - score) - (1 - pa))
+            sec = _time_secs(m["time"])
+            for side, opp in (("a", "b"), ("b", "a")):
+                bid = m[f"{side}_id"]
+                if bid not in bull_by_id:
+                    continue
+                if m["winner"] == "引き分け":
+                    result = "分"
+                elif (m["winner"] == "A") == (side == "a"):
+                    result = "勝"
+                else:
+                    result = "敗"
+                hist[bid].append((m["date_key"], result, m[f"{opp}_id"],
+                                  sec, m["place"], m[f"{opp}_name"], m["time"]))
+        i = j
+    for rows in hist.values():
+        rows.sort(key=lambda x: x[0])
+
+    def stats(bid):
+        rows = hist.get(bid, []) if bid else []
+        wins = sum(1 for r in rows if r[1] == "勝")
+        losses = sum(1 for r in rows if r[1] == "敗")
+        draws = sum(1 for r in rows if r[1] == "分")
+        streak = 0
+        for r in reversed(rows):
+            if r[1] == "勝":
+                streak += 1
+            else:
+                break
+        win_times = [r[3] for r in rows if r[1] == "勝" and r[3]]
+        avg_win_t = sum(win_times) / len(win_times) if len(win_times) >= 2 else None
+        long_rows = [r for r in rows if r[3] and r[3] >= 600]
+        indoor_rows = [r for r in rows if r[4] in AI_INDOOR_VENUES]
+        opp_ratings = [rating["id:" + r[2]] for r in rows if r[2]]
+        return {
+            "n": len(rows), "wins": wins, "losses": losses, "draws": draws,
+            "streak": streak, "avg_win_t": avg_win_t,
+            "long_w": sum(1 for r in long_rows if r[1] == "勝"),
+            "long_l": sum(1 for r in long_rows if r[1] == "敗"),
+            "indoor_w": sum(1 for r in indoor_rows if r[1] == "勝"),
+            "indoor_l": sum(1 for r in indoor_rows if r[1] == "敗"),
+            "indoor_n": len(indoor_rows),
+            "opp_avg": (sum(opp_ratings) / len(opp_ratings)
+                        if opp_ratings else None),
+            "rating": rating["id:" + bid] if bid else 1500.0,
+        }
+
+    def type_label(st):
+        if st["avg_win_t"] is None:
+            return ""
+        if st["avg_win_t"] <= 180:
+            return "速攻型"
+        if st["avg_win_t"] >= 600:
+            return "持久型"
+        return ""
+
+    weighin = {}
+    weighin_path = DATA_DIR / "weighin.json"
+    if weighin_path.exists():
+        weighin = json.loads(weighin_path.read_text(encoding="utf-8")).get("matches", {})
+
+    upcoming_path = DATA_DIR / "upcoming.json"
+    tournaments = []
+    if upcoming_path.exists():
+        tournaments = sorted(
+            json.loads(upcoming_path.read_text(encoding="utf-8")).get("tournaments", []),
+            key=lambda t: t["date"])
+
+    sections = []
+    total = 0
+    for t in tournaments:
+        y, mo, d = (int(x) for x in t["date"].split("-"))
+        dk = (y, mo, d)
+        weekday = "月火水木金土日"[datetime.date(*dk).weekday()]
+        prog = programs_by_date.get(dk) or {}
+        venue = ""
+        for line in prog.get("meta", []):
+            if "場" in line and "所" in line:
+                venue = re.sub(r"^場\s*所：", "", line).strip()
+        cards = []
+        for m in t.get("matches", []):
+            total += 1
+            sides = {}
+            for side in ("east", "west"):
+                name = m.get(side, "")
+                bid = _resolve_vote_name(bull_index, name)
+                if bid not in bull_by_id:
+                    bid = ""
+                sides[side] = {"name": name, "bid": bid, "st": stats(bid)}
+            east, west = sides["east"], sides["west"]
+            elo_diff = east["st"]["rating"] - west["st"]["rating"]
+            wi = weighin.get(m["match_key"])
+            weight_diff = (wi["east_kg"] - wi["west_kg"]) if wi else 0
+            # 計量がある試合だけ体重差の小さい補正（検証済み範囲）
+            adj_diff = elo_diff + weight_diff * 1.0
+            p_east = 1 / (1 + 10 ** (-adj_diff / 400))
+            pct_east = round(p_east * 100)
+            pct_west = 100 - pct_east
+            if pct_east > pct_west:
+                verdict = f"AI予想：{east['name']} 有利"
+            elif pct_west > pct_east:
+                verdict = f"AI予想：{west['name']} 有利"
+            else:
+                verdict = "AI予想：五分五分"
+
+            reasons = []
+            # 計量（タイトルマッチのみ）
+            if wi:
+                heavier = (east if weight_diff > 0 else west)["name"]
+                reasons.append(
+                    f"計量では{east['name']}{wi['east_kg']}kg、"
+                    f"{west['name']}{wi['west_kg']}kg。"
+                    f"体重差{abs(weight_diff)}kgで{heavier}がやや有利"
+                    f"（過去のタイトルマッチでは重い方が21戦中15勝）")
+            # 再戦の相性
+            if east["bid"] and west["bid"]:
+                past = [r for r in hist.get(east["bid"], [])
+                        if r[2] == west["bid"]]
+                if past:
+                    ew = sum(1 for r in past if r[1] == "勝")
+                    ww = sum(1 for r in past if r[1] == "敗")
+                    last = past[-1]
+                    last_winner = (east["name"] if last[1] == "勝"
+                                   else west["name"] if last[1] == "敗" else "引き分け")
+                    reasons.append(
+                        f"過去の対戦は{len(past)}回で{east['name']}{ew}勝・"
+                        f"{west['name']}{ww}勝。前回は{last_winner}"
+                        + (f"が{last[6]}で勝利" if last[1] != "分" and last[6] else ""))
+            # 連勝
+            for s in (east, west):
+                if s["st"]["streak"] >= 3:
+                    reasons.append(
+                        f"{s['name']}は{s['st']['streak']}連勝中"
+                        f"（通算{s['st']['wins']}勝{s['st']['losses']}敗"
+                        f"{s['st']['draws']}分）")
+            # レーティング・通算成績
+            if east["st"]["n"] or west["st"]["n"]:
+                def rating_text(s):
+                    if not s["st"]["n"]:
+                        return f"{s['name']}は戦歴データなし"
+                    return (f"{s['name']}{s['st']['rating']:.0f}"
+                            f"（{s['st']['wins']}勝{s['st']['losses']}敗"
+                            f"{s['st']['draws']}分）")
+                reasons.append(
+                    f"レーティングは{rating_text(east)}、{rating_text(west)}")
+            # 相手の強さ
+            ea, wa = east["st"]["opp_avg"], west["st"]["opp_avg"]
+            if ea and wa and abs(ea - wa) >= 25:
+                stronger = east if ea > wa else west
+                reasons.append(
+                    f"{stronger['name']}は過去に強い相手と戦ってきた"
+                    f"（対戦相手の平均レーティング{max(ea, wa):.0f}）")
+            # タイプ相性
+            et, wt = type_label(east["st"]), type_label(west["st"])
+            if et and wt and et != wt:
+                reasons.append(
+                    f"{east['name']}は勝ち試合の平均"
+                    f"{_fmt_secs(east['st']['avg_win_t'])}の{et}、"
+                    f"{west['name']}は平均"
+                    f"{_fmt_secs(west['st']['avg_win_t'])}の{wt}。"
+                    f"速攻を受け止めて持久戦に持ち込めるかが鍵")
+            elif et or wt:
+                s, label = (east, et) if et else (west, wt)
+                reasons.append(
+                    f"{s['name']}は勝ち試合の平均"
+                    f"{_fmt_secs(s['st']['avg_win_t'])}の{label}")
+            # 長期戦
+            for s in (east, west):
+                if s["st"]["long_w"] >= 2 and s["st"]["long_w"] > s["st"]["long_l"]:
+                    reasons.append(
+                        f"{s['name']}は10分超の長期戦で"
+                        f"{s['st']['long_w']}勝{s['st']['long_l']}敗と粘りに定評")
+                    break
+            # 会場適性（屋内開催で、屋内成績に差がある場合だけ）
+            if venue in AI_INDOOR_VENUES:
+                for s, other in ((east, west), (west, east)):
+                    st, ot = s["st"], other["st"]
+                    if (st["indoor_n"] >= 3 and st["indoor_w"] > st["indoor_l"]
+                            and ot["indoor_n"] >= 3
+                            and ot["indoor_w"] <= ot["indoor_l"]):
+                        reasons.append(
+                            f"{venue}など屋内では{s['name']}が"
+                            f"{st['indoor_w']}勝{st['indoor_l']}敗と好相性")
+                        break
+            # 戦歴データなし
+            for s in (east, west):
+                if not s["st"]["n"]:
+                    reasons.append(
+                        f"{s['name']}は戦歴データがないため、"
+                        f"基準値1500で計算（未知数）")
+            reasons = reasons[:4]
+            if not reasons:
+                reasons = ["両牛ともデータが少なく、互角の予想"]
+
+            side_html = []
+            for side, pct in (("east", pct_east), ("west", pct_west)):
+                s = sides[side]
+                name_html = (f'<a href="bulls/{esc(s["bid"])}.html">{esc(s["name"])}</a>'
+                             if s["bid"] else esc(s["name"]))
+                record = (f"{s['st']['wins']}勝{s['st']['losses']}敗"
+                          f"{s['st']['draws']}分" if s["st"]["n"] else "戦歴データなし")
+                fav = " ai-fav" if pct > 50 else ""
+                side_html.append(f"""
+<div class="ai-side ai-{side}{fav}">
+<strong class="ai-name">{name_html}</strong>
+<span class="ai-record">{esc(record)}・レーティング{s['st']['rating']:.0f}</span>
+<span class="ai-pct">{pct}<small>%</small></span>
+</div>""")
+            reason_items = "".join(f"<li>{esc(r)}</li>" for r in reasons)
+            cards.append(f"""
+<article class="ai-card">
+<p class="ai-banzuke">{esc(m.get('banzuke') or '対戦')}</p>
+<div class="ai-grid">{side_html[0]}<span class="ai-vs">VS</span>{side_html[1]}</div>
+<div class="ai-bar" role="img" aria-label="勝率 東方{pct_east}% 西方{pct_west}%">
+<span class="ai-bar-east" style="width:{pct_east}%"></span>
+</div>
+<p class="ai-verdict">{esc(verdict)}</p>
+<ul class="ai-reasons">{reason_items}</ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="{esc(program_href(dk))}">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match={esc(m['match_key'])}#vote-m-{esc(m['match_key'])}">自分の予想を投票する</a>
+</div>
+</article>""")
+        sections.append(f"""
+<h2 class="section-title">{mo}月{d}日（{weekday}）{esc(t['title'])}</h2>
+{''.join(cards)}""")
+
+    body = f"""
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">AI PREDICTION</p>
+<h1 class="hero-title">AI予想（試作）</h1>
+<p class="hero-when">年末年始4大会・全{total}試合の勝率と根拠</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<div class="ai-accuracy">
+<strong>AI予想の的中率の実績</strong>
+<p>過去の試合で検証した結果、両牛に戦歴がある255試合で的中率62%、2026年は124試合中72試合的中（58%）でした。闘牛は番狂わせも多いので、あくまで予想の材料として見てください。</p>
+<p>勝率は戦歴データ750試合から計算したレーティングで出しています。計量があるタイトルマッチだけ、体重差も少し加味しています。連勝・タイプ・会場適性などは根拠表示に使っています。</p>
+</div>
+{''.join(sections)}
+<p class="ai-note">※戦歴データがない牛は基準値1500で計算しています。予想は的中を保証するものではありません。</p>
+"""
+    (DIST / "ai-yosou.html").write_text(
+        page("AI予想（試作）", body, active="",
+             breadcrumb=["AI予想（試作）"], body_class="ai-page"),
+        encoding="utf-8")
+
+
 def build_privacy():
     """プライバシーポリシー。現行サイト https://togyu.net/privacy-policy/ から
     移行（広告に関する記述は、ゆぴ指定で今は書かない）。URLも現行と同じ形。"""
@@ -2309,6 +2606,7 @@ def main():
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
     build_vote_login(matches, bulls, programs_by_date)
+    build_ai_yosou(bulls, matches, programs_by_date)
     build_rekidai(program_dates)
     build_privacy()
 

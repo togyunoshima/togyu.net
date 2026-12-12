@@ -1904,3 +1904,56 @@ html[data-theme="light"] .hm-vote-go { color: #d9261c; }
 html[data-theme="light"] .hm-rank-no { background: #f0e7da; color: #222; }
 html[data-theme="light"] .hm-rank-row:first-of-type .hm-rank-no { background: #d9261c; color: #fff; }
 html[data-theme="light"] .hm-streak-badge { background: rgba(217, 38, 28, .12); color: #c0392b; }
+
+/* ---------- AI予想 試作ページ専用（css27、ai-yosou.html のみ） ---------- */
+.ai-note { margin: 12px 0; color: #b8ab98; font-size: 13px; font-weight: 700; text-align: center; overflow-wrap: anywhere; }
+.ai-accuracy {
+  background: linear-gradient(160deg, rgba(38, 34, 29, .96), rgba(30, 27, 23, .88));
+  border: 1px solid #3a352c; border-radius: 14px; padding: 14px; margin-bottom: 6px;
+}
+.ai-accuracy strong { display: block; color: #ffb3ab; font-size: 15px; font-weight: 900; margin-bottom: 6px; }
+.ai-accuracy p { margin: 0 0 8px; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+.ai-accuracy p:last-child { margin-bottom: 0; }
+.ai-card {
+  background: linear-gradient(160deg, rgba(38, 34, 29, .96), rgba(30, 27, 23, .88));
+  border: 1px solid #3a352c; border-radius: 14px;
+  padding: 14px; margin-bottom: 10px; overflow: hidden;
+}
+.ai-banzuke {
+  margin: 0 0 10px; text-align: center; color: #ffb3ab;
+  font-size: 13px; font-weight: 900; letter-spacing: .14em; overflow-wrap: anywhere;
+}
+.ai-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 8px; }
+.ai-side { min-width: 0; text-align: center; }
+.ai-name { display: block; font-size: clamp(16px, 4.8vw, 23px); font-weight: 900; line-height: 1.35; overflow-wrap: anywhere; }
+.ai-name a { color: #fff; text-decoration: none; }
+.ai-name a:hover { color: #ffb3ab; }
+.ai-record { display: block; margin-top: 2px; color: #b8ab98; font-size: 12px; font-weight: 700; line-height: 1.5; overflow-wrap: anywhere; }
+.ai-pct { display: block; margin-top: 4px; font-size: clamp(26px, 8vw, 38px); font-weight: 900; line-height: 1.1; color: #b8ab98; }
+.ai-pct small { font-size: .5em; }
+.ai-fav .ai-pct { color: #ff8a7a; }
+.ai-vs {
+  display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+  background: #d9261c; color: #fff; font-size: 15px; font-weight: 900; letter-spacing: .04em;
+}
+.ai-bar { height: 10px; margin-top: 12px; border-radius: 999px; background: #3a5a8c; overflow: hidden; }
+.ai-bar-east { display: block; height: 100%; background: #d9261c; border-radius: 999px 0 0 999px; }
+.ai-verdict { margin: 10px 0 6px; text-align: center; font-size: 16px; font-weight: 900; overflow-wrap: anywhere; }
+.ai-reasons { margin: 0; padding-left: 1.2em; font-size: 13px; line-height: 1.75; }
+.ai-reasons li { overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .ai-vs { width: 36px; height: 36px; font-size: 13px; }
+}
+html[data-theme="light"] .ai-note { color: #777; }
+html[data-theme="light"] .ai-accuracy,
+html[data-theme="light"] .ai-card {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .94), rgba(250, 244, 233, .88));
+  border-color: #e3d8c8;
+}
+html[data-theme="light"] .ai-accuracy strong,
+html[data-theme="light"] .ai-banzuke { color: #c0392b; }
+html[data-theme="light"] .ai-record { color: #777; }
+html[data-theme="light"] .ai-name a { color: #222; }
+html[data-theme="light"] .ai-name a:hover { color: #d9261c; }
+html[data-theme="light"] .ai-pct { color: #999; }
+html[data-theme="light"] .ai-fav .ai-pct { color: #d9261c; }
