@@ -199,7 +199,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}favicon.svg">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css25">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css26">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -493,11 +493,31 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
                     cell = pm.get(side_key) or {}
                     name = cell.get("name") or cell.get("head") or ""
                     bid = cell.get("bull_id") or ""
+                    # 個別例外を対戦表と同じく効かせる（例：「靁 Raihou 宝」は
+                    # 全体が牛名で、末尾の「宝」だけの別牛へはリンクしない。
+                    # ゆぴ確認 2026-12-12）
+                    head_full = cell.get("head") or ""
+                    for table in (CELL_DISPLAY_OVERRIDES,
+                                  CELL_DISPLAY_OVERRIDES_BY_HEAD):
+                        for (d, sd, hp), val in table.items():
+                            if d == slug(dk) and sd == side_key \
+                                    and head_full.startswith(hp):
+                                if "name" in val:
+                                    name = val["name"]
+                                if val.get("no_record_link"):
+                                    bid = ""
                     name_html = (f'<a href="bulls/{esc(bid)}.html">{esc(name)}</a>'
                                  if bid in bull_by_id else esc(name))
                     district = cell.get("district") or pm.get(
                         f"{side_key}_district") or ""
                     record = cell.get("record") or ""
+                    # デビュー戦は元データ（プログラム）に記載がある牛だけ
+                    # 文字で出す。記載が無ければ何も書かない
+                    # （戦歴ページが無いだけでは付けない。ゆぴ指定 2026-12-12）
+                    debut_label = cell.get("debut_label") or ""
+                    if debut_label and debut_label not in record:
+                        record = (f"{debut_label}・{record}" if record
+                                  else debut_label)
                     sides.append(f"""
 <div class="hm-vs-side hm-vs-{side_key}">
 <span class="hm-vs-district">{esc(district)}</span>
@@ -1307,7 +1327,7 @@ def build_tournaments(tournaments, by_date, program_dates):
         '</body></html>\n', encoding="utf-8")
 
 
-def build_vote_matches(matches=(), bulls=()):
+def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
     """data/upcoming.json（投票対象の大会・対戦）から投票カードHTMLを生成する。
     大会が変わったら upcoming.json を差し替えて再ビルドする。
     過去の予想結果も入れられるよう、終わった大会は data/vote_archive.json
@@ -1358,12 +1378,36 @@ def build_vote_matches(matches=(), bulls=()):
     # 各牛の戦歴ページへのリンク用（名前照合は対戦表と同じ仕組み）
     bull_index = _bull_name_index(bulls) if bulls else {}
 
-    def record_link(name):
+    def record_link(name, debut_label=""):
         bid = _resolve_vote_name(bull_index, name)
-        if not bid:
-            return '<span class="vote-record-link vote-record-none"></span>'
-        return (f'<a class="vote-record-link" href="bulls/{esc(bid)}.html">'
-                f'戦歴を見る ›</a>')
+        if bid:
+            return (f'<a class="vote-record-link" href="bulls/{esc(bid)}.html">'
+                    f'戦歴を見る ›</a>')
+        # デビュー戦は元データ（プログラム等）に記載がある牛だけ文字で出す。
+        # 記載が無ければ何も書かない（戦歴ページが無いだけでは付けない。
+        # ゆぴ指定 2026-12-12）。空欄でも左右の位置がずれないよう枠は残す
+        return ('<span class="vote-record-link vote-record-none">'
+                f'{esc(debut_label)}</span>')
+
+    def debut_label_of(t, match_idx, m, side):
+        # upcoming.json 側に明示があればそれを優先（将来の入力用）
+        label = m.get(f"{side}_debut_label") or (
+            "デビュー戦" if m.get(f"{side}_debut") else "")
+        if label:
+            return label
+        # プログラム元データの同じ大会・同じ試合・同じ側のセルを見る。
+        # 牛名が一致する場合だけ採用し、順番のずれで誤表示しない
+        prog = (programs_by_date or {}).get(
+            tuple(int(x) for x in t["date"].split("-")))
+        if not prog or match_idx >= len(prog.get("matches", [])):
+            return ""
+        cell = prog["matches"][match_idx].get(side) or {}
+        label = cell.get("debut_label") or ""
+        if not label:
+            return ""
+        vote_name = _norm_name(m.get(side) or "")
+        head = _norm_name(cell.get("head") or "")
+        return label if vote_name and vote_name in head else ""
 
     sections = []
     opt_upcoming, opt_past = [], []
@@ -1377,7 +1421,7 @@ def build_vote_matches(matches=(), bulls=()):
         dl_y, dl_mo, dl_d = (int(x) for x in dl_date.split("-"))
         dl_hh, dl_mm = (int(x) for x in dl_time[:5].split(":"))
         cards = []
-        for m in t["matches"]:
+        for match_idx, m in enumerate(t["matches"]):
             banzuke = esc(m["banzuke"]) if m.get("banzuke") else ""
             result_html = ""
             if past_flag:
@@ -1402,7 +1446,7 @@ def build_vote_matches(matches=(), bulls=()):
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
-  <div class="vote-record-links">{record_link(m['east'])}{record_link(m['west'])}</div>
+  <div class="vote-record-links">{record_link(m['east'], debut_label_of(t, match_idx, m, 'east'))}{record_link(m['west'], debut_label_of(t, match_idx, m, 'west'))}</div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
@@ -1461,9 +1505,10 @@ def build_vote_matches(matches=(), bulls=()):
     return select_html + "\n" + "\n".join(sections)
 
 
-def build_vote_login(matches=(), bulls=()):
+def build_vote_login(matches=(), bulls=(), programs_by_date=None):
     vote_body = read_template("vote_body.html").replace(
-        "<!-- VOTE_MATCHES -->", build_vote_matches(matches, bulls))
+        "<!-- VOTE_MATCHES -->",
+        build_vote_matches(matches, bulls, programs_by_date))
     (DIST / "vote.html").write_text(page("予想ページ", vote_body, active="vote", breadcrumb=["予想ページ"]), encoding="utf-8")
     login_body = read_template("login_body.html")
     (DIST / "login.html").write_text(page("ログイン", login_body, active="login", breadcrumb=["ログイン"]), encoding="utf-8")
@@ -1822,7 +1867,10 @@ CELL_DISPLAY_OVERRIDES = {
 ("20260503", "west", "ミニエルマッチョ"): {"former": "元 ミニハヤテ號"},
 ("20260607", "east", "小原闘神会"): {"prefix": "", "name": "小原闘神会 大輔"},
 ("20261230", "east", "進撃"): {"prefix": "", "name": "進撃 赤荒嵐"},
-("20261230", "west", "靁"): {"prefix": "", "name": "靁 Raihou 宝"},
+# 「靁 Raihou 宝」は全体が牛名（ゆぴ確認 2026-12-12）。末尾の「宝」だけで
+# 照合された既存の別牛（黒★宝）へ戦歴リンクを貼らない
+("20261230", "west", "靁"): {"prefix": "", "name": "靁 Raihou 宝",
+"no_record_link": True},
     ("20260101", "west", "祝成人 優愛"): {"prefix": "祝成人 優愛", "name": "3-3突撃白嵐"},
 # 勝鬨（6198）：現行サイトでは生年表記が牛名の上の行、牛名は下の行
 # （20270101は「平成18・19年生」／「勝 -KachiDoki- 鬨」、
@@ -2029,7 +2077,7 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     # 戦歴へのリンクは戦績表記に貼る。戦績が無ければ元名部分に貼る
     record = re.sub(r"^【|】$", "", (cell["record"] or "").strip())
     if record:
-        if cell["bull_id"]:
+        if cell["bull_id"] and not ov.get("no_record_link"):
             chunks.append((
                 f'<a class="record-link" href="../bulls/{esc(cell["bull_id"])}.html">'
                 f'{esc(record)}</a>', record))
@@ -2066,7 +2114,7 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     # （例：沖縄含む3勝1敗（牛主：大勝同志会）元 新垣ミィーズ）
     former_text = ov.get("former") or cell["former"]
     if former_text:
-        if not record and cell["bull_id"]:
+        if not record and cell["bull_id"] and not ov.get("no_record_link"):
             chunks.append((
                 f'<a class="former-name record-link" href="../bulls/{esc(cell["bull_id"])}.html">'
                 f'{esc(former_text)}</a>', former_text))
@@ -2353,7 +2401,7 @@ def main():
     build_bull_pages(bulls, matches)
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
-    build_vote_login(matches, bulls)
+    build_vote_login(matches, bulls, programs_by_date)
     build_rekidai(program_dates)
     build_privacy()
 
