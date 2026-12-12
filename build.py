@@ -1097,33 +1097,31 @@ def time_line_html(time_text, east_win, west_win, col_vw, max_px=13.5,
 
 
 
-def tournament_nav_html(date_key, kind, dates, titles=None):
+def tournament_nav_html(date_key, program_dates, titles=None):
     """プログラム／結果ページ下部の前後移動ナビ。
-    同じ種類（プログラム同士・結果同士）で日付順に前後の大会へ進める。
-    中央は対戦表・結果の一覧へのリンク。最初・最後の大会では片側だけ出す。
+    リンク先はあくまで対戦表（プログラム）ページ（ゆぴ指定 2026-12-12）。
+    プログラムが無い大会（結果のみ）はナビの対象から外し、現在の大会日付を
+    基準に直前・直後のプログラムページへリンクする。
+    中央は対戦表・結果の一覧へのリンク。最初・最後では無い側の枠を出さない。
     対応する結果／プログラムへのリンクは場所表（basho_table_html）に
     既にあるため、ここでは重複させない。"""
-    ordered = sorted(set(dates))
-    if date_key not in ordered:
-        return ('<p class="back-link"><a href="../programitiran/">'
-                '← 対戦表・結果の一覧に戻る</a></p>')
-    idx = ordered.index(date_key)
-    href = program_href if kind == "program" else result_href
+    ordered = sorted(set(program_dates))
     titles = titles or {}
 
     def side(dk, label, cls):
         if dk is None:
             # 最初・最後の大会では空の枠自体を出さない
             return ""
-        title = titles.get(dk, "")
+        # リンク先はプログラムなので「(結果)」等の表記は付けない
+        title = re.sub(r"\s*[(（]結果[)）]\s*$", "", titles.get(dk, ""))
         title_html = (f'<small>{esc(title)}</small>' if title else "")
         return (f'<a class="tournament-nav-side {cls}" '
-                f'href="{href(dk, depth=1)}">'
+                f'href="{program_href(dk, depth=1)}">'
                 f'<span>{label}</span>'
                 f'<strong>{esc(jp_date(dk))}</strong>{title_html}</a>')
 
-    prev_dk = ordered[idx - 1] if idx > 0 else None
-    next_dk = ordered[idx + 1] if idx + 1 < len(ordered) else None
+    prev_dk = max((dk for dk in ordered if dk < date_key), default=None)
+    next_dk = min((dk for dk in ordered if dk > date_key), default=None)
     return (
         '<nav class="tournament-nav" aria-label="前後の大会">'
         + side(prev_dk, "← 前の大会", "is-prev")
@@ -1146,6 +1144,11 @@ def build_result_pages(matches, tournaments, programs_by_date):
     for t in tournaments:
         if t["kind"] == "結果" and t["date_key"]:
             info_by_date[t["date_key"]] = t
+    # 前後ナビはプログラムページがある大会だけを対象にする
+    nav_dates = [dk for dk, prog in programs_by_date.items()
+                 if prog.get("matches") and not prog.get("error")]
+    nav_titles = {dk: programs_by_date[dk].get("title", "")
+                  for dk in nav_dates}
 
     for date_key, rows in by_date.items():
         prog = programs_by_date.get(date_key)
@@ -1257,14 +1260,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
             table_html = "".join(sections)
 
         basho_html = basho_table_html(date_key, tournaments, programs_by_date, by_date, current_kind="result")
-        nav_titles = {}
-        for dk in by_date:
-            t_info = info_by_date.get(dk)
-            t_prog = programs_by_date.get(dk)
-            nav_titles[dk] = (t_info["title"] if t_info else
-                              (t_prog["title"] if t_prog else ""))
-        nav_html = tournament_nav_html(date_key, "result", by_date.keys(),
-                                       nav_titles)
+        nav_html = tournament_nav_html(date_key, nav_dates, nav_titles)
         body = f"""
 <h1>{esc(title)}</h1>
 {pub_html}
@@ -2418,7 +2414,7 @@ def build_program_pages(programs, by_date, tournaments):
 {notes_html}
 </table></div>
 {basho_html}
-{tournament_nav_html(date_key, "program", nav_dates, nav_titles)}
+{tournament_nav_html(date_key, nav_dates, nav_titles)}
 """
         out = DIST / f"{p['date']}program"
         out.mkdir(parents=True, exist_ok=True)
