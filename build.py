@@ -254,7 +254,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css48">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css49">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -775,12 +775,17 @@ def _upcoming_vote_entries(bulls):
 
 def _vote_match_class(banzuke):
     """番付から階級を判定する（的中率の階級別集計用）。
-    タイトルマッチ以外は判定できないので「その他」にまとめる。"""
+    全島一・中量級・軽量級・ミニ軽量級のタイトルマッチ
+    （争奪戦・決定戦）だけをその階級とし、それ以外（成人杯や
+    通常の試合）は階級別集計に入れないため None を返す。
+    全体・大会ごとの集計はこの値によらず全試合を数える。"""
     b = banzuke or ""
-    for klass in ("ミニ軽量級", "軽量級", "中量級", "全島一", "成人杯"):
+    if "争奪戦" not in b and "決定戦" not in b:
+        return None
+    for klass in ("ミニ軽量級", "軽量級", "中量級", "全島一"):
         if klass in b:
             return klass
-    return "その他"
+    return None
 
 
 def build_vote_meta(bulls, matches):
@@ -1100,7 +1105,8 @@ def tournament_nav_html(date_key, kind, dates, titles=None):
 
     def side(dk, label, cls):
         if dk is None:
-            return f'<span class="tournament-nav-side {cls} is-empty"></span>'
+            # 最初・最後の大会では空の枠自体を出さない
+            return ""
         title = titles.get(dk, "")
         title_html = (f'<small>{esc(title)}</small>' if title else "")
         return (f'<a class="tournament-nav-side {cls}" '

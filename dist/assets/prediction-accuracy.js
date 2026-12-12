@@ -100,21 +100,27 @@
       box.appendChild(ul);
     }
 
-    var classOrder = ["全島一", "中量級", "軽量級", "ミニ軽量級", "成人杯", "その他"];
-    var byClass = groupRows(rows, function (m) { return m.klass || "その他"; });
+    /* 階級ごとは全島一・中量級・軽量級・ミニ軽量級の
+       タイトルマッチ（争奪戦・決定戦）だけ。klass はビルド時に
+       その判定で入り、それ以外は null になる。 */
+    var classOrder = ["全島一", "中量級", "軽量級", "ミニ軽量級"];
+    var titleRows = rows.filter(function (r) {
+      return classOrder.indexOf(r.meta.klass) !== -1;
+    });
+    var byClass = groupRows(titleRows, function (m) { return m.klass; });
     byClass.sort(function (a, b) {
       return classOrder.indexOf(a.label) - classOrder.indexOf(b.label);
     });
-    if (byClass.length > 1 || (byClass.length === 1 && byClass[0].label !== "その他")) {
+    if (byClass.length) {
       box.appendChild(el("h3", "accuracy-subtitle", "階級ごと"));
       var ul2 = el("ul", "accuracy-list");
       byClass.forEach(function (g) {
         ul2.appendChild(statLine(g.label, summarize(g.rows)));
       });
       box.appendChild(ul2);
+      box.appendChild(el("p", "accuracy-note",
+        "階級ごとはタイトルマッチ（争奪戦・決定戦）のみで集計しています。"));
     }
-    box.appendChild(el("p", "accuracy-note",
-      "階級は番付から判定しています（タイトルマッチ以外は「その他」）。"));
     box.hidden = false;
   }
 

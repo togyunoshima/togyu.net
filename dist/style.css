@@ -2746,3 +2746,15 @@ html[data-theme="light"] .accuracy-row { border-top-color: #eee3d2; }
 html[data-theme="light"] .bull-accuracy {
   background: #fff; border-color: #e3d8c8;
 }
+
+/* ---------- 2026-12-12 前後ナビ空枠なし（css49） ---------- */
+/* 最初・最後の大会では無い側の枠を出さない。ある側が元の列位置に
+   留まるよう列を固定し、一覧リンクがずれないようにする */
+.tournament-nav-side.is-prev { grid-column: 1; }
+.tournament-nav-list { grid-column: 2; }
+.tournament-nav-side.is-next { grid-column: 3; }
+@media (max-width: 480px) {
+  .tournament-nav-side.is-prev { grid-column: 1; }
+  .tournament-nav-side.is-next { grid-column: 2; }
+  .tournament-nav-list { grid-column: 1 / -1; }
+}
