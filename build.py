@@ -211,6 +211,13 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
             f'href="{prefix}member.html" data-member-href="{prefix}member.html" '
             f'data-mypage-href="{prefix}mypage.html">会員登録</a>'
             '</nav>')
+    # ホーム以外のページにもヘッダー写真（ホームのヒーローと同じ写真）。
+    # 項目タイルが上すぎて押しづらいため（ゆぴ指定 2026-12-12）。
+    # ホームは menu=False で自前のヒーローがあるので二重にならない。
+    header_photo_html = ""
+    if menu:
+        header_photo_html = ('<div class="site-header-photo" aria-hidden="true">'
+                             '<div class="hero-shade"></div></div>')
     crumb_html = ""
     if breadcrumb:
         items = [f'<a href="{prefix}index.html">ホーム</a>'] + [esc(c) for c in breadcrumb]
@@ -225,7 +232,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css39">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css40">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -235,6 +242,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
      固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
 <button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
 <main>
+{header_photo_html}
 {menu_html}
 {account_html}
 {crumb_html}
@@ -916,7 +924,8 @@ def tournament_screen_vars(title, meta_lines, rows, notes_count=0):
     # ＋日時等21/行＋表見出し26＋備考22/行＋余白16。
     # 以前は94px等の余分な加算で見積もりが過大になり、対戦表の文字が
     # 全部小さくなっていた（ゆぴ指摘 2026-12-12）ため実寸に合わせた
-    reserve = (8 + 40 + title_lines * 23 + 15 + meta_lines_est * 21
+    # ヘッダー写真は対戦表ページでは細く（56px）して1画面表示を守る
+    reserve = (8 + 56 + 40 + title_lines * 23 + 15 + meta_lines_est * 21
                + 26 + notes_count * 22 + 16)
     return (f'style="--match-rows:{max(rows, 1)};'
             f'--screen-reserve:{reserve}px"')
@@ -2921,7 +2930,7 @@ var MOSHI = {data_json};
         encoding="utf-8")
 
 
-def _paid_trial_links(exclude=""):
+def _paid_trial_links(exclude="", plain=False):
     links = [
         ("ai-yosou.html", "AI予想"),
         ("elo-ranking.html", "ELOランキング"),
@@ -2932,6 +2941,13 @@ def _paid_trial_links(exclude=""):
         ("aishou-data.html", "相性データ"),
         ("paid-plan.html", "有料会員案内"),
     ]
+    if plain:
+        # 有料会員案内の下部リンクは「○○を見る」の「を見る」を付けず項目名だけ
+        # （ゆぴ指定 2026-12-12）。サイズは .paid-hub-links で揃える。
+        return ('<div class="hm-card-links paid-hub-links">'
+                + "".join(f'<a class="hm-card-link" href="{href}">{label}</a>'
+                          for href, label in links if href != exclude)
+                + "</div>")
     return ('<div class="hm-card-links">'
             + "".join(f'<a class="hm-card-link" href="{href}">{label}を見る</a>'
                       for href, label in links if href != exclude)
@@ -3149,7 +3165,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
 <div class="hero-in">
 <p class="hero-kicker">MATCH COMPARISON</p>
 <h1 class="hero-title">対戦カード詳細比較</h1>
-<p class="hero-when">年末年始4大会・全{total}試合の2頭を並べて比べられます</p>
+<p class="hero-when">大会の対戦カードを、2頭並べて比べられます</p>
 </div>
 </section>
 <div class="ai-accuracy">
@@ -3160,7 +3176,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
 <div class="cmp-picker">
 <label for="cmp-select">大会を選ぶ</label>
 <select id="cmp-select">
-<option value="all">すべての大会（全{total}試合）</option>
+<option value="all">すべての大会</option>
 {''.join(options)}
 </select>
 </div>
@@ -3848,7 +3864,6 @@ def build_paid_plan():
 <p class="hero-when">AI予想やデータ比較を、もっと深く楽しむために</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。申込・決済は現在準備中です。</p>
 <div class="ai-accuracy">
 <strong>料金について</strong>
 <p class="paid-price-line"><strong>月額400円</strong>で、<strong>最初の1ヶ月は無料</strong>で使えます。</p>
@@ -3872,7 +3887,7 @@ def build_paid_plan():
 <tr><th scope="row">広告</th><td>表示される場合があります</td><td>広告なし</td></tr>
 </tbody>
 </table></div>
-{_paid_trial_links("paid-plan.html")}
+{_paid_trial_links("paid-plan.html", plain=True)}
 """
     (DIST / "paid-plan.html").write_text(
         page("有料会員案内", body, active="paid",
@@ -3981,12 +3996,12 @@ def build_member_pages():
 <h3>有料会員 <span class="badge badge-soon" data-paid-badge hidden>利用中</span></h3>
 <p><strong>月額400円</strong>（最初の1ヶ月は無料）</p>
 <p>AI予想、ELOランキング、もし対戦させたら、対戦カード詳細比較、調子グラフ、大会シミュレーション、相性データ、広告なし。</p>
-<a class="hm-card-link" href="paid-plan.html">有料会員の内容を見る</a>
-<p><button type="button" class="member-upgrade-btn" data-paid-btn disabled>最初の1ヶ月無料で始める（申込準備中）</button></p>
+<a class="hm-card-link member-plan-link" href="paid-plan.html">有料会員の内容を見る</a>
+<p class="member-start-wrap"><button type="button" class="member-upgrade-btn" data-paid-btn disabled>最初の1ヶ月無料で始める（申込準備中）</button></p>
 <p class="ai-note" data-billing-status hidden></p>
 </article>
 </div>
-<p class="ai-note" data-billing-note>※有料会員の申込・決済は現在準備中です。申込開始まで、まずは無料会員で予想投票をお楽しみください。</p>
+<p class="ai-note" data-billing-note hidden>※申込画面ではクレジットカードの登録が必要です。最初の30日間は無料で、無料期間中に解約すれば請求は発生しません。解約はマイページからいつでも行えます。</p>
 """ + rank_js
     (DIST / "member.html").write_text(
         page("会員登録", member_body, active="member",

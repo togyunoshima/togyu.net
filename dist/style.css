@@ -2439,3 +2439,57 @@ html[data-theme="light"] .paid-teaser-cta-note { color: #555; }
 .menu-tiles:has(.js-paid-tile:not([hidden])) a {
   font-size: 12px; padding: 11px 1px; letter-spacing: -.02em;
 }
+
+/* ---------- 2026-12-12 ゆぴ修正6件（css40） ---------- */
+/* 6) ホーム以外のページのヘッダー写真（ホームのヒーローと同じ写真）。
+   項目タイルを押しやすい位置まで下げる。ホームは自前ヒーローのみ。 */
+.site-header-photo {
+  position: relative;
+  height: 128px;
+  margin: -14px -14px 0;
+  background: url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    center 38% / cover no-repeat #26221d;
+  overflow: hidden;
+}
+.site-header-photo .hero-shade {
+  background: linear-gradient(180deg, rgba(0,0,0,.35),
+    rgba(0,0,0,.05) 45%, rgba(20,18,16,.88));
+}
+html[data-theme="light"] .site-header-photo .hero-shade {
+  background: linear-gradient(180deg, rgba(0,0,0,.25),
+    rgba(0,0,0,.02) 45%, rgba(250,244,233,.92));
+}
+@media (max-width: 600px) {
+  .site-header-photo { height: 112px; margin: -12px -4px 0; }
+  /* 対戦表（プログラム・結果）は1画面表示が最優先なので写真を細くし、
+     その分は生成時の --screen-reserve に加算済み（表の文字を自動で詰める） */
+  body.tournament-page .site-header-photo { height: 56px; margin-top: -8px; }
+}
+/* チラ見せ判定中でもヘッダー写真はぼかさない */
+html.paid-teaser-pending main > .site-header-photo { filter: none; }
+
+/* 2) 有料会員案内の下部リンク：項目名だけを揃えたタイルで */
+.paid-hub-links {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;
+}
+.paid-hub-links .hm-card-link {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 46px; padding: 8px 6px; border-radius: 14px;
+  font-size: 13.5px; line-height: 1.35; box-sizing: border-box;
+}
+
+/* 4) 会員登録ページ：内容リンクと申込ボタンが被らないよう block 化して余白を取る */
+.member-plan-link {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; margin-top: 10px; box-sizing: border-box;
+}
+.member-start-wrap { margin: 10px 0 0 !important; }
+.member-start-wrap .member-upgrade-btn { min-height: 44px; box-sizing: border-box; }
+
+/* 3) 有料会員タイルは有料コンテンツへの入口として目立たせる */
+.menu-tiles a.js-paid-tile { border-color: #d9261c; color: #ff8a7a; }
+.menu-tiles a.js-paid-tile:hover { background: #d9261c; color: #fff; }
+.menu-tiles a.js-paid-tile.active { background: #d9261c; color: #fff; }
+html[data-theme="light"] .menu-tiles a.js-paid-tile { color: #c0392b; }
+html[data-theme="light"] .menu-tiles a.js-paid-tile:hover,
+html[data-theme="light"] .menu-tiles a.js-paid-tile.active { color: #fff; }
