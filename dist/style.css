@@ -2331,3 +2331,28 @@ html[data-theme="light"] .aishou-name a:hover { color: #d9261c; }
 html[data-theme="light"] .aishou-badge-win { color: #c0392b; }
 html[data-theme="light"] .aishou-badge-lose { color: #2f62a8; }
 html[data-theme="light"] .aishou-badge-even { color: #6e5a44; }
+
+/* ---------- 2026-12-12 ログイン＋有料会員を別行に（css33） ---------- */
+/* 項目タイルは5つに戻し、ログインと有料会員は下の行にまとめる（ゆぴ指定） */
+.page-menu { display: flex; }
+.account-links {
+  display: flex; gap: 8px; padding: 8px 0 4px;
+}
+.account-links a {
+  flex: 1 1 0; min-width: 0; text-align: center;
+  padding: 8px 2px; border-radius: 999px;
+  font-size: 13px; font-weight: 800; text-decoration: none;
+  white-space: nowrap;
+}
+.account-login {
+  background: #1d4ed8; border: 1px solid #1d4ed8; color: #fff;
+}
+.account-login:hover { background: #1e40af; color: #fff; }
+.account-paid {
+  background: transparent; border: 1px solid #d9261c; color: #ff8a7a;
+}
+.account-paid:hover { background: #d9261c; color: #fff; }
+.account-links a.active { background: #d9261c; border-color: #d9261c; color: #fff; }
+html[data-theme="light"] .account-paid { color: #c0392b; }
+html[data-theme="light"] .account-paid:hover,
+html[data-theme="light"] .account-links a.active { color: #fff; }
