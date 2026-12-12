@@ -143,7 +143,7 @@
         loadProfile(user.id).then(function (profile) {
           if (profile.plan === "paid") {
             clearInterval(timer);
-            setStatus("有料会員になりました。ありがとうございます！");
+            setStatus("有料会員になりました。");
             setTimeout(function () {
               window.location.replace(window.location.pathname);
             }, 800);

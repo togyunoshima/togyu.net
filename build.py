@@ -162,8 +162,17 @@ NAV = [
 ]
 
 
-def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=True):
+def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=True,
+         extra_head_scripts=None, extra_scripts=None):
     prefix = "../" * depth
+    # 追加スクリプト（assets/ 配下のファイル名）。有料ページのゲートや
+    # 会員ページの決済ボタンなど、特定ページだけに読み込ませるもの。
+    head_scripts_html = "".join(
+        f'<script src="{prefix}assets/{name}"></script>\n'
+        for name in (extra_head_scripts or []))
+    extra_scripts_html = "".join(
+        f'<script src="{prefix}assets/{name}"></script>\n'
+        for name in (extra_scripts or []))
     nav = "\n    ".join(
         f'<a href="{prefix}{href}"'
         f'{" class=\"active\"" if key == active else ""}>{label}</a>'
@@ -176,8 +185,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
                  ("tournaments", "programitiran/", "対戦表"),
                  ("search", "search.html", "戦歴検索"),
                  ("vote", "vote.html", "予想ページ"),
-                 ("rekidai", "rekidai.html", "歴代王者"),
-                 ("login", "login.html", "ログイン")]
+                 ("rekidai", "rekidai.html", "歴代王者")]
         menu_html = ('<nav class="menu-tiles page-menu" aria-label="主なページ">'
                      + "".join(
                          f'<a href="{prefix}{href}"'
@@ -185,6 +193,19 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
                          f'{label}</a>'
                          for key, href, label in tiles)
                      + '</nav>')
+    # ログインと有料会員は項目タイルから外し、まとめて別の行に置く
+    # （ゆぴ指定 2026-12-12：項目がちょっと多い）
+    account_html = ""
+    if menu:
+        account_html = (
+            '<nav class="account-links" aria-label="会員メニュー">'
+            f'<a class="account-login js-login-link{" active" if active in ("login", "mypage") else ""}" '
+            f'href="{prefix}login.html" data-login-href="{prefix}login.html" '
+            f'data-mypage-href="{prefix}mypage.html">ログイン</a>'
+            f'<a class="account-paid js-member-link{" active" if active in ("paid", "member") else ""}" '
+            f'href="{prefix}member.html" data-member-href="{prefix}member.html" '
+            f'data-mypage-href="{prefix}mypage.html">会員登録</a>'
+            '</nav>')
     crumb_html = ""
     if breadcrumb:
         items = [f'<a href="{prefix}index.html">ホーム</a>'] + [esc(c) for c in breadcrumb]
@@ -199,31 +220,31 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css30">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css38">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
-</head>
+{head_scripts_html}</head>
 <body{(" class=\"" + body_class + "\"") if body_class else ""}>
 <!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
      固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
 <button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
 <main>
 {menu_html}
+{account_html}
 {crumb_html}
 {body}
 </main>
 <footer>
   <nav class="footer-nav" aria-label="主なページ">
     {nav}
-    <a id="nav-login" class="footer-login{" active" if active == "login" else ""}" href="{prefix}login.html">ログイン</a>
   </nav>
-  <p><a href="{prefix}privacy-policy/">プライバシーポリシー</a></p>
+  <p><a href="{prefix}privacy-policy/">プライバシーポリシー</a>　<a href="{prefix}tokushoho/">特定商取引法に基づく表記</a></p>
   <p>徳之島闘牛サイト</p>
 </footer>
 <script src="{prefix}assets/auth-nav.js"></script>
 <script src="{prefix}assets/theme.js"></script>
-</body>
+{extra_scripts_html}</body>
 </html>
 """
 
@@ -628,6 +649,10 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <a href="search.html">戦歴検索</a>
 <a href="vote.html">予想ページ</a>
 <a href="rekidai.html">歴代王者</a>
+</nav>
+<nav class="account-links" aria-label="会員メニュー">
+<a class="account-login js-login-link" href="login.html" data-login-href="login.html" data-mypage-href="mypage.html">ログイン</a>
+<a class="account-paid js-member-link" href="member.html" data-member-href="member.html" data-mypage-href="mypage.html">会員登録</a>
 </nav>
 <h2 class="section-title">最新記事</h2>
 {''.join(latest_items)}
@@ -2230,7 +2255,7 @@ def build_rekidai(program_dates=()):
                  breadcrumb=["徳之島闘牛歴代王者", title]), encoding="utf-8")
 
 
-# ---------------------------------------------------------------- AI予想（試作）
+# ---------------------------------------------------------------- AI予想
 AI_INDOOR_VENUES = {"なくさみ館", "石川多目的ドーム", "わいど〜む あまぎ"}
 
 
@@ -2508,11 +2533,11 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 <div class="hero-shade"></div>
 <div class="hero-in">
 <p class="hero-kicker">AI PREDICTION</p>
-<h1 class="hero-title">AI予想（試作）</h1>
+<h1 class="hero-title">AI予想</h1>
 <p class="hero-when">年末年始4大会・全{total}試合の勝率と根拠</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>AI予想の的中率の実績</strong>
 <p>過去の試合で検証した結果、両牛に戦歴がある255試合で的中率62%、2026年は124試合中72試合的中（58%）でした。闘牛は番狂わせも多いので、あくまで予想の材料として見てください。</p>
@@ -2523,8 +2548,9 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 <p class="ai-note">※戦歴データがない牛は基準値1500で計算しています。予想は的中を保証するものではありません。</p>
 """
     (DIST / "ai-yosou.html").write_text(
-        page("AI予想（試作）", body, active="",
-             breadcrumb=["AI予想（試作）"], body_class="ai-page"),
+        page("AI予想", body, active="paid",
+             breadcrumb=["AI予想"], body_class="ai-page",
+             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
         encoding="utf-8")
 
 
@@ -2537,6 +2563,9 @@ def _elo_entries(bulls, matches):
     bull_by_id = {b["id"]: b for b in bulls}
     rating = defaultdict(lambda: 1500.0)
     hist = defaultdict(list)  # id -> [(date_key, 結果, 相手ID, 秒, 場所, 相手名, タイム)]
+    # 調子グラフ用：試合後のレーティング推移
+    # id -> [(date_key, 結果, 相手ID, 相手名, タイム, 場所, 試合後レーティング)]
+    rating_hist = defaultdict(list)
     ordered = sorted([m for m in matches if m["date_key"]],
                      key=lambda m: (m["date_key"], m["place"]))
     i = 0
@@ -2568,6 +2597,10 @@ def _elo_entries(bulls, matches):
                     result = "敗"
                 hist[bid].append((m["date_key"], result, m[f"{opp}_id"],
                                   sec, m["place"], m[f"{opp}_name"], m["time"]))
+                rating_hist[bid].append(
+                    (m["date_key"], result, m[f"{opp}_id"],
+                     m[f"{opp}_name"], m["time"], m["place"],
+                     rating["id:" + bid]))
         i = j
 
     entries = []
@@ -2597,7 +2630,8 @@ def _elo_entries(bulls, matches):
             "draws": sum(1 for r in rows if r[1] == "分"),
             "streak": streak,
             "win_rate": (wins / (wins + losses) * 100) if wins + losses else None,
-            "recent": "".join(r[1] for r in rows[-5:]),
+            # 直近3試合の調子（2026-12-12ゆぴ指示）
+            "recent": "".join(r[1] for r in rows[-3:]),
             "avg_win_t": (sum(win_times) / len(win_times)
                           if len(win_times) >= 2 else None),
             "avg_t": (sum(all_times) / len(all_times) if all_times else None),
@@ -2610,6 +2644,8 @@ def _elo_entries(bulls, matches):
             "opp_avg": (sum(opp_ratings) / len(opp_ratings)
                         if opp_ratings else None),
             "hist": rows,
+            "rating_hist": sorted(rating_hist.get(b["id"], []),
+                                  key=lambda x: x[0]),
         })
     entries.sort(key=lambda e: (-e["rating"], -e["wins"], -e["n"], e["name"]))
 
@@ -2623,7 +2659,7 @@ def _elo_entries(bulls, matches):
 def build_elo_ranking(bulls, matches):
     """ELOランキングの試作ページ（elo-ranking.html）。有料会員向け
     機能の試作で、メニューには入れず直接URLで見てもらう形
-    （2026-12-12）。試合数が少ない牛は参考値であることを明記する。"""
+    （2026-12-12）。"""
     entries, _ = _elo_entries(bulls, matches)
     no_data = len(bulls) - len(entries)
 
@@ -2631,12 +2667,11 @@ def build_elo_ranking(bulls, matches):
     for rank, e in enumerate(entries, 1):
         streak = (f'<span class="elo-streak">{e["streak"]}連勝中</span>'
                   if e["streak"] >= 3 else "")
-        ref = "・参考値" if e["n"] < 3 else ""
         search_text = esc(e["name"] + " " + " ".join(e["former"]))
         rows.append(f"""
 <a class="elo-row" href="bulls/{esc(e['id'])}.html" data-search="{search_text}">
 <span class="elo-rank">{rank}</span>
-<span class="elo-main"><strong>{esc(e['name'])}</strong><small>{e['wins']}勝{e['losses']}敗{e['draws']}分・{e['n']}試合{ref}</small></span>
+<span class="elo-main"><strong>{esc(e['name'])}</strong><small>{e['wins']}勝{e['losses']}敗{e['draws']}分・{e['n']}試合</small></span>
 {streak}
 <span class="elo-rating">{e['rating']:.0f}</span>
 </a>""")
@@ -2646,15 +2681,15 @@ def build_elo_ranking(bulls, matches):
 <div class="hero-shade"></div>
 <div class="hero-in">
 <p class="hero-kicker">ELO RANKING</p>
-<h1 class="hero-title">ELOランキング（試作）</h1>
+<h1 class="hero-title">ELOランキング</h1>
 <p class="hero-when">戦歴データ750試合から計算した強さの順位</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>レーティングの見方</strong>
 <p>全ての牛が1500からスタートし、勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がる計算です。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度の順位として見てください。</p>
-<p>試合数が少ない牛（3試合未満）はレーティングが動きやすいため「参考値」と表示しています。戦歴データがない牛{no_data}頭は対象外です。名前を押すと戦歴が見られます。</p>
+<p>戦歴データがない牛{no_data}頭は対象外です。名前を押すと戦歴が見られます。</p>
 <p>※このランキングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さと順位がずれる場合があります。</p>
 </div>
 <div class="elo-search">
@@ -2664,12 +2699,7 @@ def build_elo_ranking(bulls, matches):
 <div id="elo-list">{''.join(rows)}
 </div>
 <p class="ai-note">※レーティングは戦歴データの更新に合わせて変わります。</p>
-<div class="hm-card-links">
-<a class="hm-card-link" href="ai-yosou.html">AI予想（試作）を見る</a>
-<a class="hm-card-link" href="moshi-taisen.html">もし対戦させたら（試作）</a>
-<a class="hm-card-link" href="taisen-hikaku.html">対戦カード詳細比較（試作）</a>
-<a class="hm-card-link" href="paid-plan.html">有料会員案内（試作）</a>
-</div>
+{_paid_trial_links("elo-ranking.html")}
 <script>
 (function () {{
   var input = document.getElementById("elo-search");
@@ -2690,8 +2720,9 @@ def build_elo_ranking(bulls, matches):
 </script>
 """
     (DIST / "elo-ranking.html").write_text(
-        page("ELOランキング（試作）", body, active="",
-             breadcrumb=["ELOランキング（試作）"], body_class="ai-page"),
+        page("ELOランキング", body, active="paid",
+             breadcrumb=["ELOランキング"], body_class="ai-page",
+             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
         encoding="utf-8")
 
 
@@ -2718,15 +2749,15 @@ def build_moshi_taisen(bulls, matches):
 <div class="hero-shade"></div>
 <div class="hero-in">
 <p class="hero-kicker">WHAT IF</p>
-<h1 class="hero-title">もし対戦させたら（試作）</h1>
+<h1 class="hero-title">もし対戦させたら</h1>
 <p class="hero-when">気になる2頭を選ぶと、AIが勝率を出します</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>勝率の見方</strong>
 <p>戦歴データ750試合から計算したレーティングで勝率を出しています。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度に楽しんでください。</p>
-<p>※この勝率は、2頭が同じ階級だった場合を仮定し、現在把握できている戦歴などを加味して出した参考値です。実際には階級が違う組み合わせでも数字は出ますが、例えば1トン級の牛と700kg級の牛のように体重が大きく違う場合は、そのまま実際の勝敗を表すものではありません。</p>
+<p>※この勝率は、2頭が同じ階級だった場合を仮定し、現在把握できている戦歴などを加味して出した数字です。実際には階級が違う組み合わせでも数字は出ますが、例えば1トン級の牛と700kg級の牛のように体重が大きく違う場合は、そのまま実際の勝敗を表すものではありません。</p>
 </div>
 <div class="moshi-pickers">
 <div class="moshi-picker">
@@ -2742,13 +2773,8 @@ def build_moshi_taisen(bulls, matches):
 </div>
 </div>
 <div id="moshi-result"></div>
-<p class="ai-note">※試合数が少ない牛はレーティングが動きやすいため、勝率は参考値です。予想は的中を保証するものではありません。</p>
-<div class="hm-card-links">
-<a class="hm-card-link" href="elo-ranking.html">ELOランキング（試作）を見る</a>
-<a class="hm-card-link" href="ai-yosou.html">AI予想（試作）を見る</a>
-<a class="hm-card-link" href="taisen-hikaku.html">対戦カード詳細比較（試作）</a>
-<a class="hm-card-link" href="paid-plan.html">有料会員案内（試作）</a>
-</div>
+<p class="ai-note">※予想は的中を保証するものではありません。</p>
+{_paid_trial_links("moshi-taisen.html")}
 <script>
 var MOSHI = {data_json};
 (function () {{
@@ -2825,12 +2851,6 @@ var MOSHI = {data_json};
     }} else {{
       reasons.push("過去の直接対戦はありません");
     }}
-    [a, b].forEach(function (x) {{
-      if (x.g < 3) {{
-        reasons.push(x.n + "は試合数が" + x.g
-          + "試合と少ないため、勝率は参考値です");
-      }}
-    }});
     function sideHtml(x, pct) {{
       return '<div class="ai-side' + (pct > 50 ? " ai-fav" : "") + '">'
         + '<strong class="ai-name"><a href="bulls/' + x.i + '.html">'
@@ -2890,18 +2910,22 @@ var MOSHI = {data_json};
 </script>
 """
     (DIST / "moshi-taisen.html").write_text(
-        page("もし対戦させたら（試作）", body, active="",
-             breadcrumb=["もし対戦させたら（試作）"], body_class="ai-page"),
+        page("もし対戦させたら", body, active="paid",
+             breadcrumb=["もし対戦させたら"], body_class="ai-page",
+             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
         encoding="utf-8")
 
 
 def _paid_trial_links(exclude=""):
     links = [
-        ("ai-yosou.html", "AI予想（試作）"),
-        ("elo-ranking.html", "ELOランキング（試作）"),
-        ("moshi-taisen.html", "もし対戦させたら（試作）"),
-        ("taisen-hikaku.html", "対戦カード詳細比較（試作）"),
-        ("paid-plan.html", "有料会員案内（試作）"),
+        ("ai-yosou.html", "AI予想"),
+        ("elo-ranking.html", "ELOランキング"),
+        ("moshi-taisen.html", "もし対戦させたら"),
+        ("taisen-hikaku.html", "対戦カード詳細比較"),
+        ("choushi-graph.html", "調子グラフ"),
+        ("taikai-simulation.html", "大会シミュレーション"),
+        ("aishou-data.html", "相性データ"),
+        ("paid-plan.html", "有料会員案内"),
     ]
     return ('<div class="hm-card-links">'
             + "".join(f'<a class="hm-card-link" href="{href}">{label}を見る</a>'
@@ -2955,23 +2979,24 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
             return "戦歴データなし" if kind == "record" else "―"
         if kind == "record":
             return (f"{e['wins']}勝{e['losses']}敗{e['draws']}分"
-                    f"（{e['n']}試合）")
+                    f"（{e['n']}戦）")
         if kind == "win_rate":
             return (f"{e['win_rate']:.0f}%"
                     if e["win_rate"] is not None else "データなし")
         if kind == "rating":
-            ref = "・参考値" if e["n"] < 3 else ""
-            return f"{e['rating']:.0f}{ref}"
+            return f"{e['rating']:.0f}"
         if kind == "recent":
-            # 直近の調子のみ。勝ち○・負け✕・引き分け△（古い順→新しい順）
+            # 直近3試合のみ。勝ち○・負け✕・引き分け△（古い順→新しい順）
             marks = {"勝": "○", "敗": "✕", "分": "△"}
             return "".join(marks.get(r, r) for r in e["recent"]) or "データなし"
         if kind == "avg_win_t":
             if e["avg_win_t"] is None:
                 return "データなし"
-            return f"平均{_fmt_secs(e['avg_win_t'])}{type_label(e)}"
+            # 項目名に「平均タイム」とあるので、値の「平均」は省いて
+            # 1行に収める（2026-12-12）。
+            return f"{_fmt_secs(e['avg_win_t'])}{type_label(e)}"
         if kind == "avg_t":
-            return (f"平均{_fmt_secs(e['avg_t'])}"
+            return (f"{_fmt_secs(e['avg_t'])}"
                     if e["avg_t"] is not None else "データなし")
         if kind == "long":
             if e["long_w"] + e["long_l"] == 0:
@@ -3016,7 +3041,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
         ("通算成績", "record"),
         ("勝率", "win_rate"),
         ("レーティング", "rating"),
-        ("直近の調子", "recent"),
+        ("直近3試合", "recent"),
         ("勝ち試合の<br>平均タイム", "avg_win_t"),
         ("全試合の<br>平均タイム", "avg_t"),
         ("10分超の長期戦", "long"),
@@ -3118,15 +3143,15 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
 <div class="hero-shade"></div>
 <div class="hero-in">
 <p class="hero-kicker">MATCH COMPARISON</p>
-<h1 class="hero-title">対戦カード詳細比較（試作）</h1>
+<h1 class="hero-title">対戦カード詳細比較</h1>
 <p class="hero-when">年末年始4大会・全{total}試合の2頭を並べて比べられます</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>比較の見方</strong>
-<p>通算成績、勝率、レーティング、直近の調子（○が勝ち、✕が負け、△が引き分け）、対戦タイムの傾向、長期戦と最長対戦タイム、対戦相手の強さ、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
-<p>※この比較は、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。試合数が少ない牛のレーティングは参考値です。</p>
+<p>通算成績、勝率、レーティング、直近3試合の調子（○が勝ち、✕が負け、△が引き分け）、対戦タイムの傾向、長期戦と最長対戦タイム、対戦相手の強さ、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
+<p>※この比較は、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。</p>
 </div>
 <div class="cmp-picker">
 <label for="cmp-select">大会を選ぶ</label>
@@ -3153,10 +3178,620 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
 </script>
 """
     (DIST / "taisen-hikaku.html").write_text(
-        page("対戦カード詳細比較（試作）", body, active="",
-             breadcrumb=["対戦カード詳細比較（試作）"],
-             body_class="ai-page"),
+        page("対戦カード詳細比較", body, active="paid",
+             breadcrumb=["対戦カード詳細比較"],
+             body_class="ai-page",
+             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
         encoding="utf-8")
+
+
+PAID_DATA_NOTE = (
+    "※この数字は、あくまで現在把握できている戦歴のみで判断しています。"
+    "沖縄など島外での試合や、移籍前後などで確認できていない戦歴は"
+    "含まれていないため、実際の強さとずれる場合があります。")
+
+
+def _picker_html(prefix, label):
+    return f"""
+<div class="moshi-picker trial-picker">
+<label for="{prefix}-input">{label}</label>
+<input type="search" id="{prefix}-input" placeholder="牛名で検索（元名でもOK）" autocomplete="off">
+<div class="moshi-list" id="{prefix}-list" hidden></div>
+</div>"""
+
+
+def _picker_js(prefix, data_var, on_select):
+    """1頭選ぶ検索ピッカーのJS（moshi-taisenと同じ操作感）。
+    on_select は選択IDを受け取るJS関数名。"""
+    return f"""
+  var pickerInput = document.getElementById("{prefix}-input");
+  var pickerList = document.getElementById("{prefix}-list");
+  function norm(s) {{ return (s || "").replace(/[\\s　]+/g, ""); }}
+  function esc(s) {{
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {{
+      return {{"&": "&amp;", "<": "&lt;", ">": "&gt;",
+               '"': "&quot;", "'": "&#39;"}}[c];
+    }});
+  }}
+  function record(b) {{ return b.w + "勝" + b.l + "敗" + b.d + "分"; }}
+  function renderPickerList() {{
+    var q = norm(pickerInput.value);
+    var hits = {data_var}.bulls.filter(function (b) {{
+      return !q || norm(b.n + " " + b.f).indexOf(q) !== -1;
+    }}).slice(0, 30);
+    pickerList.innerHTML = hits.length ? hits.map(function (b) {{
+      return '<button type="button" class="moshi-item" data-id="' + b.i + '">'
+        + "<strong>" + esc(b.n) + "</strong>"
+        + "<small>レーティング" + b.r + "・" + record(b) + "</small></button>";
+    }}).join("") : '<p class="moshi-none">見つかりませんでした</p>';
+    pickerList.hidden = false;
+  }}
+  pickerInput.addEventListener("focus", function () {{
+    pickerInput.select(); renderPickerList();
+  }});
+  pickerInput.addEventListener("input", renderPickerList);
+  pickerList.addEventListener("click", function (ev) {{
+    var btn = ev.target.closest(".moshi-item");
+    if (!btn) return;
+    pickerList.hidden = true;
+    {on_select}(btn.getAttribute("data-id"));
+  }});
+  document.addEventListener("click", function (ev) {{
+    if (!ev.target.closest(".trial-picker")) pickerList.hidden = true;
+  }});
+"""
+
+
+def build_choushi_graph(bulls, matches):
+    """調子グラフの試作ページ（choushi-graph.html）。牛を選ぶと、
+    試合ごとのELOレーティング推移を自前のSVGで表示する（外部CDNなし）。
+    戦歴ページには手を入れず、独立した試作ページにする（2026-12-12）。"""
+    entries, _pairs = _elo_entries(bulls, matches)
+    data = {"bulls": [{
+        "i": e["id"], "n": e["name"], "f": " ".join(e["former"]),
+        "r": round(e["rating"]), "w": e["wins"], "l": e["losses"],
+        "d": e["draws"], "g": e["n"], "s": e["streak"],
+        "recent": e["recent"],
+        "pts": [[jp_date(r[0]), r[1], r[3], r[2], r[4], r[5],
+                 round(r[6])] for r in e["rating_hist"]],
+    } for e in entries]}
+    data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+    body = f"""
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">FORM GRAPH</p>
+<h1 class="hero-title">調子グラフ</h1>
+<p class="hero-when">牛を選ぶと、レーティングの上がり下がりが見られます</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
+<div class="ai-accuracy">
+<strong>グラフの見方</strong>
+<p>全ての牛が1500からスタートし、試合ごとに勝てば上がり、負ければ下がります。強い相手に勝つほど大きく上がる計算です。横軸は試合の順番で、試合と試合の間隔は期間の長さを表していません。点を押すと、その試合の相手や結果が出ます。</p>
+<p>過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。レーティングは参考程度の強さの目安として見てください。</p>
+<p>{PAID_DATA_NOTE}</p>
+</div>
+{_picker_html("graph", "牛を選ぶ")}
+<div id="graph-result"></div>
+<p class="ai-note">※戦歴データがない牛は表示できません。</p>
+{_paid_trial_links("choushi-graph.html")}
+<script>
+var GRAPH = {data_json};
+(function () {{
+  var byId = {{}};
+  GRAPH.bulls.forEach(function (b) {{ byId[b.i] = b; }});
+  var result = document.getElementById("graph-result");
+  var current = null;
+  var selected = -1;
+{_picker_js("graph", "GRAPH", "selectBull")}
+  function marks(s) {{
+    return s.split("").map(function (c) {{
+      return c === "勝" ? "○" : c === "敗" ? "✕" : "△";
+    }}).join("");
+  }}
+  function detailHtml(b, idx) {{
+    if (idx < 0) {{
+      return "<strong>開始時点</strong><span>レーティング1500からスタート</span>";
+    }}
+    var p = b.pts[idx];
+    var prev = idx === 0 ? 1500 : b.pts[idx - 1][6];
+    var diff = p[6] - prev;
+    var diffText = (diff > 0 ? "+" : "") + diff;
+    var opp = p[3]
+      ? '<a href="bulls/' + p[3] + '.html">' + esc(p[2]) + "</a>"
+      : esc(p[2]);
+    return "<strong>" + esc(p[0]) + "　"
+      + (p[1] === "勝" ? "勝ち" : p[1] === "敗" ? "負け" : "引き分け")
+      + "</strong>"
+      + "<span>相手：" + opp
+      + (p[4] ? "・" + esc(p[4]) : "")
+      + (p[5] ? "・" + esc(p[5]) : "") + "</span>"
+      + "<span>試合後のレーティング " + p[6] + "（" + diffText + "）</span>";
+  }}
+  function svgHtml(b) {{
+    var pts = [1500].concat(b.pts.map(function (p) {{ return p[6]; }}));
+    var lo = Math.min.apply(null, pts), hi = Math.max.apply(null, pts);
+    lo = Math.floor((lo - 30) / 50) * 50;
+    hi = Math.ceil((hi + 30) / 50) * 50;
+    if (hi - lo < 100) {{ hi += 50; lo -= 50; }}
+    var W = 640, H = 340, L = 52, R = 18, T = 18, B = 40;
+    function x(i) {{
+      return pts.length === 1 ? (L + W - R) / 2
+        : L + (W - L - R) * i / (pts.length - 1);
+    }}
+    function y(v) {{ return T + (H - T - B) * (hi - v) / (hi - lo); }}
+    var step = hi - lo > 400 ? 100 : 50;
+    var out = '<svg class="graph-svg" viewBox="0 0 ' + W + " " + H + '"'
+      + ' role="img" aria-label="' + esc(b.n) + 'のレーティング推移グラフ">';
+    for (var v = lo; v <= hi; v += step) {{
+      out += '<line class="graph-grid" x1="' + L + '" x2="' + (W - R)
+        + '" y1="' + y(v) + '" y2="' + y(v) + '"/>'
+        + '<text class="graph-axis" x="' + (L - 8) + '" y="' + (y(v) + 4)
+        + '" text-anchor="end">' + v + "</text>";
+    }}
+    if (lo < 1500 && hi > 1500) {{
+      out += '<line class="graph-base" x1="' + L + '" x2="' + (W - R)
+        + '" y1="' + y(1500) + '" y2="' + y(1500) + '"/>';
+    }}
+    out += '<polyline class="graph-line" points="'
+      + pts.map(function (v, i) {{ return x(i) + "," + y(v); }}).join(" ")
+      + '"/>';
+    pts.forEach(function (v, i) {{
+      var cls = i === 0 ? "graph-dot-start"
+        : b.pts[i - 1][1] === "勝" ? "graph-dot-win"
+        : b.pts[i - 1][1] === "敗" ? "graph-dot-lose" : "graph-dot-draw";
+      if (i - 1 === selected) cls += " graph-dot-selected";
+      out += '<circle class="graph-hit" data-idx="' + (i - 1) + '" cx="'
+        + x(i) + '" cy="' + y(v) + '" r="17"/>'
+        + '<circle class="graph-dot ' + cls + '" cx="' + x(i) + '" cy="'
+        + y(v) + '" r="' + (i - 1 === selected ? 8 : 6) + '"/>';
+    }});
+    var first = b.pts.length ? b.pts[0][0] : "";
+    var last = b.pts.length ? b.pts[b.pts.length - 1][0] : "";
+    out += '<text class="graph-axis" x="' + L + '" y="' + (H - 12) + '">'
+      + esc(first) + "</text>"
+      + '<text class="graph-axis" x="' + (W - R) + '" y="' + (H - 12)
+      + '" text-anchor="end">' + esc(last) + "</text></svg>";
+    return out;
+  }}
+  function render() {{
+    var b = current;
+    var ratings = b.pts.map(function (p) {{ return p[6]; }});
+    var hi = Math.max.apply(null, [1500].concat(ratings));
+    var lo = Math.min.apply(null, [1500].concat(ratings));
+    var rows = b.pts.map(function (p, i) {{
+      var prev = i === 0 ? 1500 : b.pts[i - 1][6];
+      var diff = p[6] - prev;
+      return '<button type="button" class="graph-row'
+        + (i === selected ? " is-selected" : "") + '" data-idx="' + i + '">'
+        + '<span class="graph-row-no">' + (i + 1) + "</span>"
+        + '<span class="graph-row-main"><strong>' + esc(p[2]) + "に"
+        + (p[1] === "勝" ? "勝ち" : p[1] === "敗" ? "負け" : "引き分け")
+        + "</strong>"
+        + "<small>" + esc(p[0]) + (p[4] ? "・" + esc(p[4]) : "")
+        + "</small></span>"
+        + '<span class="graph-row-rating">' + p[6]
+        + "<small>" + (diff > 0 ? "+" : "") + diff + "</small></span></button>";
+    }}).reverse().join("");
+    result.innerHTML =
+      '<article class="ai-card graph-card">'
+      + '<p class="ai-banzuke">レーティング推移</p>'
+      + '<h2 class="graph-name"><a href="bulls/' + b.i + '.html">'
+      + esc(b.n) + "</a></h2>"
+      + '<p class="graph-sub">' + record(b) + "・" + b.g + "試合"
+      + (b.s >= 3 ? "・" + b.s + "連勝中" : "") + "</p>"
+      + '<div class="graph-stats">'
+      + '<div><span>現在</span><strong>' + b.r + "</strong></div>"
+      + '<div><span>最高</span><strong>' + hi + "</strong></div>"
+      + '<div><span>最低</span><strong>' + lo + "</strong></div>"
+      + '<div><span>直近3試合</span><strong>' + marks(b.recent)
+      + "</strong></div></div>"
+      + svgHtml(b)
+      + '<p class="graph-legend"><span class="graph-key graph-key-win"></span>勝ち'
+      + '<span class="graph-key graph-key-lose"></span>負け'
+      + '<span class="graph-key graph-key-draw"></span>引き分け'
+      + '<span class="graph-key graph-key-start"></span>開始（1500）</p>'
+      + '<div class="graph-detail">' + detailHtml(b, selected) + "</div>"
+      + '<div class="graph-rows">' + rows + "</div>"
+      + "</article>";
+    result.querySelectorAll("[data-idx]").forEach(function (el) {{
+      el.addEventListener("click", function () {{
+        selected = parseInt(el.getAttribute("data-idx"), 10);
+        render();
+      }});
+    }});
+  }}
+  function selectBull(id) {{
+    current = byId[id];
+    selected = current.pts.length - 1;
+    pickerInput.value = current.n;
+    render();
+  }}
+  selectBull(GRAPH.bulls[0].i);
+}})();
+</script>
+"""
+    (DIST / "choushi-graph.html").write_text(
+        page("調子グラフ", body, active="paid",
+             breadcrumb=["調子グラフ"], body_class="ai-page",
+             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+        encoding="utf-8")
+
+
+def build_taikai_simulation(bulls, matches):
+    """大会シミュレーションの試作ページ（taikai-simulation.html）。
+    年末年始4大会の優勝旗争奪戦5試合について、ELO勝率（計量がある
+    試合は体重差の小さい補正込み、AI予想と同じ計算）から勝敗確率を出し、
+    ブラウザ上で1万回シミュレーションできる形にする（2026-12-12）。
+    優勝旗争奪戦は各1試合で決まるため、勝敗確率＝その試合の勝率。
+    引き分けは計算に入れず、勝敗が決まる前提であることを明記する。"""
+    entries, _pairs = _elo_entries(bulls, matches)
+    entry_by_id = {e["id"]: e for e in entries}
+    bull_by_id = {b["id"]: b for b in bulls}
+    bull_index = _bull_name_index(bulls)
+
+    weighin = {}
+    weighin_path = DATA_DIR / "weighin.json"
+    if weighin_path.exists():
+        weighin = json.loads(
+            weighin_path.read_text(encoding="utf-8")).get("matches", {})
+    tournaments = []
+    upcoming_path = DATA_DIR / "upcoming.json"
+    if upcoming_path.exists():
+        tournaments = sorted(
+            json.loads(upcoming_path.read_text(encoding="utf-8"))
+            .get("tournaments", []),
+            key=lambda t: t["date"])
+
+    def side(name):
+        bid = _resolve_vote_name(bull_index, name)
+        if bid not in bull_by_id:
+            bid = ""
+        e = entry_by_id.get(bid) if bid else None
+        return {"name": name, "bid": bid, "entry": e,
+                "rating": e["rating"] if e else 1500.0}
+
+    def win_prob(m):
+        east, west = side(m.get("east", "")), side(m.get("west", ""))
+        wi = weighin.get(m["match_key"])
+        weight_diff = (wi["east_kg"] - wi["west_kg"]) if wi else 0
+        adj = east["rating"] - west["rating"] + weight_diff * 1.0
+        return east, west, wi, 1 / (1 + 10 ** (-adj / 400))
+
+    title_matches = []
+    total_matches = 0
+    fav_expected = 0.0
+    for t in tournaments:
+        y, mo, d = (int(x) for x in t["date"].split("-"))
+        dk = (y, mo, d)
+        weekday = "月火水木金土日"[datetime.date(*dk).weekday()]
+        for m in t.get("matches", []):
+            total_matches += 1
+            east, west, wi, p_east = win_prob(m)
+            fav_expected += max(p_east, 1 - p_east)
+            if "優勝旗争奪戦" in (m.get("banzuke") or ""):
+                title_matches.append({
+                    "date": f"{mo}月{d}日（{weekday}）", "dk": dk,
+                    "banzuke": m["banzuke"], "east": east, "west": west,
+                    "wi": wi, "p_east": p_east,
+                    "match_key": m["match_key"],
+                })
+
+    # 本命（勝率が高い方）が負ける「番狂わせ」の確率を全通りで計算
+    upset_probs = [min(tm["p_east"], 1 - tm["p_east"])
+                   for tm in title_matches]
+    dist = [1.0]
+    for q in upset_probs:
+        nxt = [0.0] * (len(dist) + 1)
+        for k, prob in enumerate(dist):
+            nxt[k] += prob * (1 - q)
+            nxt[k + 1] += prob * q
+        dist = nxt
+    all_fav = dist[0] if dist else 0.0
+    at_least_one = 1 - all_fav
+    at_least_two = 1 - dist[0] - (dist[1] if len(dist) > 1 else 0.0)
+    expected_upsets = sum(upset_probs)
+
+    cards = []
+    for idx, tm in enumerate(title_matches):
+        pct_east = tm["p_east"] * 100
+        pct_west = 100 - pct_east
+
+        def side_html(s, pct):
+            name_html = (f'<a href="bulls/{esc(s["bid"])}.html">'
+                         f'{esc(s["name"])}</a>' if s["bid"]
+                         else esc(s["name"]))
+            e = s["entry"]
+            record = (f"{e['wins']}勝{e['losses']}敗{e['draws']}分"
+                      if e else "戦歴データなし")
+            fav = " ai-fav" if pct > 50 else ""
+            return f"""
+<div class="ai-side{fav}">
+<strong class="ai-name">{name_html}</strong>
+<span class="ai-record">{esc(record)}・レーティング{s['rating']:.0f}</span>
+<span class="ai-pct">{pct:.1f}<small>%</small></span>
+<span class="sim-count" id="sim-count-{idx}-{'east' if s is tm['east'] else 'west'}"></span>
+</div>"""
+
+        wi = tm["wi"]
+        if wi:
+            basis = (f"計量は{tm['east']['name']}{wi['east_kg']}kg、"
+                     f"{tm['west']['name']}{wi['west_kg']}kg。"
+                     "体重差も少し加味しています。")
+        else:
+            basis = "計量データがないため、レーティングだけで計算しています。"
+        fav_name = (tm["east"] if pct_east >= pct_west
+                    else tm["west"])["name"]
+        cards.append(f"""
+<article class="ai-card">
+<p class="ai-banzuke">{esc(tm['date'])}　{esc(tm['banzuke'])}</p>
+<div class="ai-grid">{side_html(tm['east'], pct_east)}<span class="ai-vs">VS</span>{side_html(tm['west'], pct_west)}</div>
+<div class="ai-bar" role="img" aria-label="勝敗確率 東方{pct_east:.1f}% 西方{pct_west:.1f}%">
+<span class="ai-bar-east" style="width:{pct_east:.1f}%"></span>
+</div>
+<p class="ai-verdict">勝敗予想：{esc(fav_name)}が勝ちそう</p>
+<ul class="ai-reasons"><li>{esc(basis)}</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="{esc(program_href(tm['dk']))}">プログラムを見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match={esc(tm['match_key'])}#vote-m-{esc(tm['match_key'])}">自分の予想を投票する</a>
+</div>
+</article>""")
+
+    sim_data = [{"east": tm["east"]["name"], "west": tm["west"]["name"],
+                 "p": tm["p_east"]} for tm in title_matches]
+    sim_json = json.dumps(sim_data, ensure_ascii=False).replace("</", "<\\/")
+
+    body = f"""
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">TOURNAMENT SIMULATION</p>
+<h1 class="hero-title">大会シミュレーション</h1>
+<p class="hero-when">年末年始4大会・優勝旗争奪戦{len(title_matches)}試合の勝敗確率</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
+<div class="ai-accuracy">
+<strong>計算方法</strong>
+<p>優勝旗争奪戦は、チャンピオンとチャレンジャーが1試合で勝ち負けを決める一戦です。そのため勝敗確率は、その試合でどちらが勝つかの確率です。勝率は戦歴データ750試合から計算したレーティングで出し、計量があるタイトルマッチだけ体重差も少し加味しています（AI予想と同じ計算です）。</p>
+<p>過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。確率が高い牛でも負けることはあります。あくまで参考程度に見てください。</p>
+<p>※引き分けは計算に入れておらず、勝敗が決まる前提の確率です。</p>
+<p>{PAID_DATA_NOTE}</p>
+</div>
+<h2 class="section-title">優勝旗争奪戦の勝敗確率</h2>
+{''.join(cards)}
+<h2 class="section-title">1万回シミュレーション</h2>
+<div class="ai-accuracy">
+<strong>何度も大会をやり直したら</strong>
+<p>上の勝敗確率を使って、優勝旗争奪戦{len(title_matches)}試合を1万回くり返しシミュレーションします。各カードの下に「1万回中○回勝ち」と出ます。回すたびに数字は少し変わります。</p>
+</div>
+<button type="button" class="sim-run" id="sim-run">もう一度1万回シミュレーションする</button>
+<p class="sim-status" id="sim-status" aria-live="polite"></p>
+<h2 class="section-title">全体の見通し</h2>
+<div class="graph-stats sim-stats">
+<div><span>勝率が高い方が全部勝つ確率</span><strong>{all_fav * 100:.1f}%</strong></div>
+<div><span>勝率が低い方が勝つ試合が1つ以上</span><strong>{at_least_one * 100:.1f}%</strong></div>
+<div><span>勝率が低い方が勝つ試合が2つ以上</span><strong>{at_least_two * 100:.1f}%</strong></div>
+<div><span>勝率が低い方が勝つ見込み数</span><strong>{expected_upsets:.2f}試合</strong></div>
+</div>
+<div class="ai-accuracy">
+<strong>年末年始{total_matches}試合全体では</strong>
+<p>全{total_matches}試合の勝率を合計すると、勝率が高い方が勝つ見込みは約{fav_expected:.1f}試合、勝率が低い方が勝つ見込みは約{total_matches - fav_expected:.1f}試合です。各試合が互いに影響しない前提で計算しています。戦歴データがない牛は基準値1500で計算しているため、その試合の確率は特に不確かです。</p>
+</div>
+<p class="ai-note">※予想は的中を保証するものではありません。</p>
+{_paid_trial_links("taikai-simulation.html")}
+<script>
+var SIM = {sim_json};
+(function () {{
+  var status = document.getElementById("sim-status");
+  function run() {{
+    var counts = SIM.map(function () {{ return [0, 0]; }});
+    var upsets = 0;
+    for (var n = 0; n < 10000; n++) {{
+      SIM.forEach(function (m, i) {{
+        var eastWin = Math.random() < m.p;
+        counts[i][eastWin ? 0 : 1]++;
+        var favEast = m.p >= 0.5;
+        if (eastWin !== favEast) upsets++;
+      }});
+    }}
+    counts.forEach(function (c, i) {{
+      document.getElementById("sim-count-" + i + "-east").textContent =
+        "1万回中" + c[0].toLocaleString("ja-JP") + "回勝ち";
+      document.getElementById("sim-count-" + i + "-west").textContent =
+        "1万回中" + c[1].toLocaleString("ja-JP") + "回勝ち";
+    }});
+    status.textContent = "シミュレーション完了：勝率が低い方が勝つ試合は、優勝旗争奪戦5試合あたり平均"
+      + (upsets / 10000).toFixed(2) + "試合でした。";
+  }}
+  document.getElementById("sim-run").addEventListener("click", run);
+  run();
+}})();
+</script>
+"""
+    (DIST / "taikai-simulation.html").write_text(
+        page("大会シミュレーション", body, active="paid",
+             breadcrumb=["大会シミュレーション"],
+             body_class="ai-page",
+             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+        encoding="utf-8")
+
+
+def build_aishou_data(bulls, matches):
+    """相性データの試作ページ（aishou-data.html）。牛を選ぶと、過去に
+    対戦した相手ごとの勝敗をまとめて表示する（2026-12-12）。
+    多くの相手とは1回だけの対戦なので、「得意・苦手」と断定しない
+    表示にする。相手のレーティングは現在の値であることを明記する。"""
+    entries, _pairs = _elo_entries(bulls, matches)
+    entry_by_id = {e["id"]: e for e in entries}
+    bull_by_id = {b["id"]: b for b in bulls}
+
+    data_bulls = []
+    for e in entries:
+        opps = {}
+        for r in e["hist"]:
+            date_key, result, opp_id, _sec, place, opp_name, time = r
+            key = ("id:" + opp_id) if opp_id in bull_by_id else "name:" + opp_name
+            opp_entry = entry_by_id.get(opp_id) if opp_id else None
+            display_name = (bull_by_id[opp_id]["name"]
+                            if opp_id in bull_by_id else opp_name)
+            o = opps.setdefault(key, {
+                "i": opp_id if opp_id in bull_by_id else "",
+                "n": display_name,
+                "r": round(opp_entry["rating"]) if opp_entry else None,
+                "rec": (f"{opp_entry['wins']}勝{opp_entry['losses']}敗"
+                        f"{opp_entry['draws']}分" if opp_entry else ""),
+                "w": 0, "l": 0, "d": 0, "ms": [],
+            })
+            o[{"勝": "w", "敗": "l"}.get(result, "d")] += 1
+            o["ms"].append([jp_date(date_key), result, time, place])
+        opp_list = sorted(
+            opps.values(),
+            key=lambda o: (-(o["w"] + o["l"] + o["d"]), o["n"]))
+        data_bulls.append({
+            "i": e["id"], "n": e["name"], "f": " ".join(e["former"]),
+            "r": round(e["rating"]), "w": e["wins"], "l": e["losses"],
+            "d": e["draws"], "g": e["n"], "s": e["streak"],
+            "opps": opp_list,
+        })
+    data_json = json.dumps({"bulls": data_bulls},
+                           ensure_ascii=False).replace("</", "<\\/")
+
+    body = f"""
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">HEAD TO HEAD</p>
+<h1 class="hero-title">相性データ</h1>
+<p class="hero-when">牛を選ぶと、過去の対戦相手との勝敗がまとめて見られます</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
+<div class="ai-accuracy">
+<strong>相性データの見方</strong>
+<p>選んだ牛が過去に対戦した相手ごとに、勝ち・負け・引き分けをまとめています。相手のレーティングと通算成績は、対戦した当時ではなく現在の値です。</p>
+<p>多くの相手とは1回だけの対戦です。1試合の結果だけで「得意」「苦手」とは言えないので、戦歴を振り返る材料として見てください。</p>
+<p>{PAID_DATA_NOTE}</p>
+</div>
+{_picker_html("aishou", "牛を選ぶ")}
+<div id="aishou-result"></div>
+<p class="ai-note">※戦歴データがない牛は表示できません。相手の名前を押すと、その牛の戦歴が見られます。</p>
+{_paid_trial_links("aishou-data.html")}
+<script>
+var AISHOU = {data_json};
+(function () {{
+  var byId = {{}};
+  AISHOU.bulls.forEach(function (b) {{ byId[b.i] = b; }});
+  var result = document.getElementById("aishou-result");
+  var current = null;
+  var filter = "all";
+{_picker_js("aishou", "AISHOU", "selectBull")}
+  function category(o) {{
+    if (o.w > o.l) return "win";
+    if (o.l > o.w) return "lose";
+    return "even";
+  }}
+  function badge(o) {{
+    var c = category(o);
+    return c === "win" ? "勝ち" : c === "lose" ? "負け" : "引き分け";
+  }}
+  function summary(b) {{
+    var win = 0, lose = 0, even = 0;
+    var strongW = 0, strongL = 0, strongD = 0;
+    var weakW = 0, weakL = 0, weakD = 0;
+    b.opps.forEach(function (o) {{
+      var c = category(o);
+      if (c === "win") win++; else if (c === "lose") lose++; else even++;
+      if (o.r === null) return;
+      if (o.r > b.r) {{ strongW += o.w; strongL += o.l; strongD += o.d; }}
+      else if (o.r < b.r) {{ weakW += o.w; weakL += o.l; weakD += o.d; }}
+    }});
+    return {{ win: win, lose: lose, even: even,
+      strong: strongW + "勝" + strongL + "敗" + strongD + "分",
+      weak: weakW + "勝" + weakL + "敗" + weakD + "分" }};
+  }}
+  function render() {{
+    var b = current;
+    var s = summary(b);
+    var filters = [["all", "すべての相手（" + b.opps.length + "頭）"],
+      ["win", "勝ち（" + s.win + "頭）"],
+      ["lose", "負け（" + s.lose + "頭）"],
+      ["even", "引き分け（" + s.even + "頭）"]];
+    var shown = b.opps.filter(function (o) {{
+      return filter === "all" || category(o) === filter;
+    }});
+    var rows = shown.map(function (o) {{
+      var name = o.i
+        ? '<a href="bulls/' + o.i + '.html">' + esc(o.n) + "</a>"
+        : esc(o.n);
+      var meta = o.r === null
+        ? "現在のレーティング：データなし"
+        : "現在のレーティング" + o.r + "・通算" + o.rec;
+      var ms = o.ms.map(function (m) {{
+        return "<li>" + esc(m[0]) + "　"
+          + (m[1] === "勝" ? "勝ち" : m[1] === "敗" ? "負け" : "引き分け")
+          + (m[2] ? "・" + esc(m[2]) : "")
+          + (m[3] ? "・" + esc(m[3]) : "") + "</li>";
+      }}).join("");
+      return '<article class="aishou-row">'
+        + '<div class="aishou-head"><strong class="aishou-name">' + name
+        + '</strong><span class="aishou-badge aishou-badge-' + category(o)
+        + '">' + badge(o) + "</span></div>"
+        + '<p class="aishou-record">' + o.w + "勝" + o.l + "敗" + o.d
+        + "分（" + (o.w + o.l + o.d) + "回対戦）</p>"
+        + '<p class="aishou-meta">' + esc(meta) + "</p>"
+        + '<ul class="aishou-matches">' + ms + "</ul></article>";
+    }}).join("");
+    result.innerHTML =
+      '<article class="ai-card graph-card">'
+      + '<p class="ai-banzuke">過去の対戦相手との勝敗</p>'
+      + '<h2 class="graph-name"><a href="bulls/' + b.i + '.html">'
+      + esc(b.n) + "</a></h2>"
+      + '<p class="graph-sub">通算' + record(b) + "・レーティング" + b.r
+      + (b.s >= 3 ? "・" + b.s + "連勝中" : "") + "</p>"
+      + '<div class="graph-stats aishou-stats">'
+      + '<div><span>対戦した相手</span><strong>' + b.opps.length
+      + "頭</strong></div>"
+      + '<div><span>勝ちの相手</span><strong>' + s.win + "頭</strong></div>"
+      + '<div><span>負けの相手</span><strong>' + s.lose + "頭</strong></div>"
+      + '<div><span>引き分け</span><strong>' + s.even + "頭</strong></div>"
+      + "</div>"
+      + '<p class="aishou-note">現在のレーティングが自分より高い相手とは'
+      + s.strong + "、低い相手とは" + s.weak
+      + "です（相手のレーティングは現在の値で計算）。</p>"
+      + '<div class="aishou-filters" role="group" aria-label="相手の絞り込み">'
+      + filters.map(function (f) {{
+          return '<button type="button" class="aishou-filter'
+            + (filter === f[0] ? " is-active" : "")
+            + '" data-filter="' + f[0] + '">' + esc(f[1]) + "</button>";
+        }}).join("") + "</div>"
+      + (rows || '<p class="aishou-empty">この条件の相手はいません。</p>')
+      + "</article>";
+    result.querySelectorAll("[data-filter]").forEach(function (btn) {{
+      btn.addEventListener("click", function () {{
+        filter = btn.getAttribute("data-filter");
+        render();
+      }});
+    }});
+  }}
+  function selectBull(id) {{
+    current = byId[id];
+    filter = "all";
+    pickerInput.value = current.n;
+    render();
+  }}
+  selectBull(AISHOU.bulls[0].i);
+}})();
+</script>
+"""
+    (DIST / "aishou-data.html").write_text(
+        page("相性データ", body, active="paid",
+             breadcrumb=["相性データ"], body_class="ai-page",
+             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+        encoding="utf-8")
+
 
 
 def build_paid_plan():
@@ -3177,15 +3812,24 @@ def build_paid_plan():
         ("対戦カード詳細比較", "taisen-hikaku.html",
          "対戦する2頭の通算成績、連勝、レーティング、対戦タイムの傾向、"
          "計量などを並べて比べられます。"),
+        ("調子グラフ", "choushi-graph.html",
+         "牛を選ぶと、試合ごとのレーティングの上がり下がりが"
+         "グラフで見られます。"),
+        ("大会シミュレーション", "taikai-simulation.html",
+         "優勝旗争奪戦の勝敗確率を出し、1万回シミュレーションして"
+         "チャンピオンとチャレンジャーの勝敗予想を確認できます。"),
+        ("相性データ", "aishou-data.html",
+         "牛を選ぶと、過去に対戦した相手ごとの勝敗を"
+         "まとめて見られます。"),
         ("広告なし", "#ad-demo",
          "有料会員には広告を表示しません。"
-         "下の試作で、表示の違いを切り替えて確認できます。"),
+         "下の切り替えで、表示の違いを確認できます。"),
     ]
     feature_cards = "".join(f"""
 <article class="paid-feature">
 <h3>{esc(title)}</h3>
 <p>{esc(desc)}</p>
-<a class="hm-card-link" href="{esc(href)}">試作を見る</a>
+<a class="hm-card-link" href="{esc(href)}">内容を見る</a>
 </article>""" for title, href, desc in features)
 
     body = f"""
@@ -3193,17 +3837,17 @@ def build_paid_plan():
 <div class="hero-shade"></div>
 <div class="hero-in">
 <p class="hero-kicker">PAID MEMBERSHIP</p>
-<h1 class="hero-title">有料会員案内（試作）</h1>
+<h1 class="hero-title">有料会員案内</h1>
 <p class="hero-when">AI予想やデータ比較を、もっと深く楽しむために</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。決済や会員判定もまだ実装していません。</p>
+<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。申込・決済は現在準備中です。</p>
 <div class="ai-accuracy">
 <strong>料金について</strong>
-<p>料金はまだ検討中です。試作では仮に<strong>月額400円案</strong>として表示しています。300円と500円の二段階案も含め、内容に合わせて決める予定です。</p>
+<p><strong>月額400円</strong>で、<strong>最初の1ヶ月は無料</strong>で使えます。</p>
 <p>対戦表・結果・戦歴の閲覧は今まで通り無料です。勝敗予想の投票は無料会員でできます。有料会員では、下のデータ系の内容が見られるようになる想定です。</p>
 </div>
-<h2 class="section-title">有料会員の内容（試作）</h2>
+<h2 class="section-title">有料会員の内容</h2>
 <div class="paid-features">{feature_cards}</div>
 <h2 class="section-title">無料会員と有料会員の違い</h2>
 <div class="cmp-table-wrap"><table class="cmp-table paid-table">
@@ -3215,15 +3859,18 @@ def build_paid_plan():
 <tr><th scope="row">ELOランキング</th><td>―</td><td>○</td></tr>
 <tr><th scope="row">もし対戦させたら</th><td>―</td><td>○</td></tr>
 <tr><th scope="row">対戦カード詳細比較</th><td>―</td><td>○</td></tr>
+<tr><th scope="row">調子グラフ</th><td>―</td><td>○</td></tr>
+<tr><th scope="row">大会シミュレーション</th><td>―</td><td>○</td></tr>
+<tr><th scope="row">相性データ</th><td>―</td><td>○</td></tr>
 <tr><th scope="row">広告</th><td>表示される場合があります</td><td>広告なし</td></tr>
 </tbody>
 </table></div>
-<h2 class="section-title" id="ad-demo">広告なしの試作</h2>
+<h2 class="section-title" id="ad-demo">広告なしの表示例</h2>
 <div class="ai-accuracy">
 <strong>表示の切り替えを試せます</strong>
-<p>現在サイトに広告は入っていません。将来広告を入れる場合に、有料会員には表示しない仕組みの試作です。下のボタンで、無料表示と有料会員表示を切り替えて確認できます。実際の会員判定はまだ行っていません。</p>
+<p>現在サイトに広告は入っていません。将来広告を入れる場合に、有料会員には表示しない場合の表示例です。下のボタンで、無料表示と有料会員表示を切り替えて確認できます。実際の会員判定はまだ行っていません。</p>
 </div>
-<div class="paid-toggle" role="group" aria-label="広告表示の試作切り替え">
+<div class="paid-toggle" role="group" aria-label="広告表示の切り替え">
 <button type="button" class="paid-toggle-btn is-active" id="paid-demo-free" aria-pressed="true">無料表示</button>
 <button type="button" class="paid-toggle-btn" id="paid-demo-paid" aria-pressed="false">有料会員表示</button>
 </div>
@@ -3244,7 +3891,7 @@ def build_paid_plan():
 <small>有料会員表示に切り替えると消えます</small>
 </div>
 </div>
-<p class="ai-note">※この試作では、ボタンを押しても実際の会員状態は変わりません。</p>
+<p class="ai-note">※この表示例では、ボタンを押しても実際の会員状態は変わりません。</p>
 {_paid_trial_links("paid-plan.html")}
 <script>
 (function () {{
@@ -3269,9 +3916,200 @@ def build_paid_plan():
 </script>
 """
     (DIST / "paid-plan.html").write_text(
-        page("有料会員案内（試作）", body, active="",
-             breadcrumb=["有料会員案内（試作）"], body_class="ai-page"),
+        page("有料会員案内", body, active="paid",
+             breadcrumb=["有料会員案内"], body_class="ai-page"),
         encoding="utf-8")
+
+
+def build_member_pages():
+    """会員登録（member.html）とマイページ（mypage.html）。
+    会員ランクは未会員／無料会員／有料会員（ゆぴ案 2026-12-12）。
+    ランクはログイン状態と profiles.plan（free/paid）で判定する。
+    有料会員の申込・決済は Stripe（assets/billing.js）。ただし
+    assets/billing-config.js のフラグが false の間は「申込準備中」の
+    表示のままにし、バックエンド設定が終わってから有効化する。"""
+    rank_js = """
+<script>
+(function () {
+  var sb = window.togyuSupabase;
+  function setRank(user, plan) {
+    var rank = !user ? "未会員" : (plan === "paid" ? "有料会員" : "無料会員");
+    document.querySelectorAll("[data-member-rank]").forEach(function (el) {
+      el.textContent = rank;
+    });
+    document.querySelectorAll("[data-rank-note]").forEach(function (el) {
+      if (!user) {
+        el.textContent = "無料会員と有料会員、どちらか選んで登録できます。";
+      } else if (plan === "paid") {
+        el.textContent = "有料会員を利用中です。";
+      } else {
+        el.innerHTML = "無料会員を利用中です。有料会員へのアップグレードは" +
+          '<a href="member.html#upgrade">こちら</a>から';
+      }
+    });
+    var freeBtn = document.querySelector("[data-free-btn]");
+    var paidBtn = document.querySelector("[data-paid-btn]");
+    var freeBadge = document.querySelector("[data-free-badge]");
+    var paidBadge = document.querySelector("[data-paid-badge]");
+    if (user && plan !== "paid") {
+      if (freeBtn) { freeBtn.textContent = "無料会員を利用中"; freeBtn.removeAttribute("href"); }
+      if (freeBadge) freeBadge.hidden = false;
+      if (paidBtn) paidBtn.textContent = window.TOGYU_BILLING_ENABLED
+        ? "最初の1ヶ月無料で始める" : "最初の1ヶ月無料で始める（申込準備中）";
+    }
+    if (user && plan === "paid") {
+      if (paidBtn) paidBtn.textContent = "有料会員を利用中";
+      if (paidBadge) paidBadge.hidden = false;
+      if (freeBtn) {
+        freeBtn.textContent = window.TOGYU_BILLING_ENABLED
+          ? "無料会員に戻すにはマイページから解約" : "無料会員に戻す（準備中）";
+        freeBtn.removeAttribute("href");
+      }
+    }
+    var guest = document.querySelector("[data-mypage-guest]");
+    var mine = document.querySelector("[data-mypage-mine]");
+    if (guest && mine) {
+      guest.hidden = !!user;
+      mine.hidden = !user;
+      if (user) {
+        var email = document.querySelector("[data-mypage-email]");
+        if (email) email.textContent = user.email;
+        var since = document.querySelector("[data-mypage-since]");
+        if (since && user.created_at) {
+          var d = new Date(user.created_at);
+          since.textContent = d.getFullYear() + "年" + (d.getMonth() + 1) +
+            "月" + d.getDate() + "日";
+        }
+      }
+    }
+  }
+  function load() {
+    if (!sb) { setRank(null, null); return; }
+    sb.auth.getSession().then(function (res) {
+      var user = res.data.session ? res.data.session.user : null;
+      if (!user) { setRank(null, null); return; }
+      sb.from("profiles").select("plan").eq("id", user.id).single()
+        .then(function (r) {
+          setRank(user, r.data ? r.data.plan : "free");
+        }, function () { setRank(user, "free"); });
+    });
+  }
+  var logout = document.querySelector("[data-mypage-logout]");
+  if (logout && sb) {
+    logout.addEventListener("click", function () {
+      sb.auth.signOut().then(function () { window.location.reload(); });
+    });
+  }
+  load();
+  if (sb) sb.auth.onAuthStateChange(function () { load(); });
+})();
+</script>
+"""
+    member_body = """
+<h1>会員登録</h1>
+<div class="ai-accuracy member-rank-box">
+<strong>現在の会員ランク：<span data-member-rank>確認中…</span></strong>
+<p data-rank-note>無料会員と有料会員、どちらか選んで登録できます。</p>
+</div>
+<div class="paid-features">
+<article class="paid-feature">
+<h3>無料会員 <span class="badge badge-soon" data-free-badge hidden>利用中</span></h3>
+<p><strong>月額0円</strong></p>
+<p>対戦表・結果・戦歴の閲覧に加えて、勝敗予想の投票（一人一票）ができます。</p>
+<a class="hm-card-link" data-free-btn href="login.html">無料会員に登録する</a>
+</article>
+<article class="paid-feature" id="upgrade">
+<h3>有料会員 <span class="badge badge-soon" data-paid-badge hidden>利用中</span></h3>
+<p><strong>月額400円</strong>（最初の1ヶ月は無料）</p>
+<p>AI予想、ELOランキング、もし対戦させたら、対戦カード詳細比較、調子グラフ、大会シミュレーション、相性データ、広告なし。</p>
+<a class="hm-card-link" href="paid-plan.html">有料会員の内容を見る</a>
+<p><button type="button" class="member-upgrade-btn" data-paid-btn disabled>最初の1ヶ月無料で始める（申込準備中）</button></p>
+<p class="ai-note" data-billing-status hidden></p>
+</article>
+</div>
+<p class="ai-note" data-billing-note>※有料会員の申込・決済は現在準備中です。申込開始まで、まずは無料会員で予想投票をお楽しみください。</p>
+""" + rank_js
+    (DIST / "member.html").write_text(
+        page("会員登録", member_body, active="member",
+             breadcrumb=["会員登録"], body_class="ai-page",
+             extra_head_scripts=["billing-config.js"],
+             extra_scripts=["billing.js"]),
+        encoding="utf-8")
+
+    mypage_body = """
+<h1>マイページ</h1>
+<div class="auth-box" data-mypage-guest>
+<p>マイページを見るにはログインしてください。</p>
+<p><a class="button-link" href="login.html">ログイン／会員登録へ</a></p>
+</div>
+<div class="auth-box" data-mypage-mine hidden>
+<p><span class="badge badge-soon">ログイン中</span></p>
+<dl class="mypage-info">
+<dt>メールアドレス</dt><dd data-mypage-email></dd>
+<dt>会員ランク</dt><dd data-member-rank>確認中…</dd>
+<dt>登録日</dt><dd data-mypage-since></dd>
+</dl>
+<p data-rank-note></p>
+<div class="hm-card-links mypage-links">
+<a class="hm-card-link hm-card-vote" href="vote.html">予想・投票へ</a>
+<a class="hm-card-link" href="member.html">会員プランの確認・変更</a>
+<a class="hm-card-link" href="paid-plan.html">有料会員の内容</a>
+<button type="button" class="hm-card-link" data-billing-portal hidden>お支払い・解約の管理</button>
+</div>
+<p class="ai-note" data-billing-status hidden></p>
+<p><button type="button" data-mypage-logout>ログアウト</button></p>
+</div>
+""" + rank_js
+    (DIST / "mypage.html").write_text(
+        page("マイページ", mypage_body, active="mypage",
+             breadcrumb=["マイページ"], body_class="ai-page",
+             extra_head_scripts=["billing-config.js"],
+             extra_scripts=["billing.js"]),
+        encoding="utf-8")
+
+
+def build_tokushoho():
+    """特定商取引法に基づく表記（B案：請求があれば遅滞なく開示）。
+    ゆぴ決定 2026-12-12。開示請求はフォームから自動送信する方式を予定し、
+    実名・住所・電話番号はサイトやリポジトリには載せず、サーバー側の
+    秘密設定にのみ保存する。問い合わせメールは未決定のため準備中表示。"""
+    rows = [
+        ("販売業者", "徳之島闘牛サイト運営者"),
+        ("所在地・電話番号",
+         "請求があれば、表示事項を記載した電子メールを遅滞なく提供します。"
+         "下の開示請求フォームからご請求ください。"),
+        ("問い合わせ先", "開示請求フォーム（準備中）"),
+        ("販売価格", "有料会員 月額400円（税込）。最初の1ヶ月（30日間）は無料です。"),
+        ("商品代金以外の必要料金", "インターネット接続料金等は利用者の負担となります。"),
+        ("支払方法", "クレジットカード（Stripe）"),
+        ("支払時期",
+         "申込後30日間は無料です。無料期間終了後は、毎月の更新日に自動で決済されます。"),
+        ("提供時期", "申込完了後ただちに利用できます。"),
+        ("継続契約・解約",
+         "解約手続きをするまで毎月自動更新されます。解約はマイページからいつでも行え、"
+         "次回更新日までに手続きすれば次回以降の請求は発生しません。"
+         "無料期間中に解約した場合、請求は発生しません。"),
+        ("返金",
+         "デジタルコンテンツの性質上、決済後の返金は行いません。"
+         "月の途中で解約した場合の日割り返金も行いません"
+         "（解約後も次回更新日までは利用できます）。"),
+    ]
+    body = "<h1>特定商取引法に基づく表記</h1>" + "".join(
+        f'<h2 class="section-title">{esc(k)}</h2><p class="lead">{esc(v)}</p>'
+        for k, v in rows) + """
+<h2 class="section-title">開示請求フォーム</h2>
+<p class="lead">所在地・電話番号等の表示事項は、メールアドレスを入力して請求いただくと、電子メールで遅滞なく提供します。</p>
+<form class="auth-box" id="tokushoho-form">
+<p><label for="tokushoho-email">メールアドレス</label><br>
+<input type="email" id="tokushoho-email" autocomplete="email" placeholder="example@example.com"></p>
+<p><button type="submit" class="primary" disabled>表示事項の開示を請求する（準備中）</button></p>
+</form>
+"""
+    out = DIST / "tokushoho"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(
+        page("特定商取引法に基づく表記", body, depth=1,
+             breadcrumb=["特定商取引法に基づく表記"]), encoding="utf-8")
 
 
 def build_privacy():
@@ -3357,8 +4195,13 @@ def main():
     build_elo_ranking(bulls, matches)
     build_moshi_taisen(bulls, matches)
     build_taisen_hikaku(bulls, matches, programs_by_date)
+    build_choushi_graph(bulls, matches)
+    build_taikai_simulation(bulls, matches)
+    build_aishou_data(bulls, matches)
     build_paid_plan()
+    build_member_pages()
     build_rekidai(program_dates)
+    build_tokushoho()
     build_privacy()
 
     print(f"bulls: {len(bulls)} / matches: {len(matches)} / tournaments: {len(tournaments)}"

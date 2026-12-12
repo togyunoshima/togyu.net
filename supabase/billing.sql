@@ -47,3 +47,8 @@ grant update (display_name) on public.profiles to authenticated;
 
 -- select は今まで通り（RLS で自分の行だけ見える）
 grant select on public.profiles to authenticated;
+
+-- Edge Function（service role）が profiles / stripe_events を読み書きできるようにする。
+-- 新しいAPIキー方式では service_role へのテーブル権限が自動で付かない場合がある。
+grant select, insert, update on public.profiles to service_role;
+grant select, insert, update, delete on public.stripe_events to service_role;

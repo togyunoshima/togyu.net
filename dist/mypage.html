@@ -8,7 +8,7 @@
 <title>マイページ | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="image.png">
-<link rel="stylesheet" href="style.css?v=20261212-css37">
+<link rel="stylesheet" href="style.css?v=20261212-css38">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
@@ -36,7 +36,7 @@
 <dt>登録日</dt><dd data-mypage-since></dd>
 </dl>
 <p data-rank-note></p>
-<div class="hm-card-links">
+<div class="hm-card-links mypage-links">
 <a class="hm-card-link hm-card-vote" href="vote.html">予想・投票へ</a>
 <a class="hm-card-link" href="member.html">会員プランの確認・変更</a>
 <a class="hm-card-link" href="paid-plan.html">有料会員の内容</a>
@@ -58,7 +58,7 @@
       if (!user) {
         el.textContent = "無料会員と有料会員、どちらか選んで登録できます。";
       } else if (plan === "paid") {
-        el.textContent = "有料会員を利用中です。ありがとうございます。";
+        el.textContent = "有料会員を利用中です。";
       } else {
         el.innerHTML = "無料会員を利用中です。有料会員へのアップグレードは" +
           '<a href="member.html#upgrade">こちら</a>から';

@@ -2375,3 +2375,11 @@ html[data-theme="light"] .account-links a.account-login:hover { color: #fff; }
 
 /* ---------- 2026-12-12 利用中バッジのhidden修正（css36） ---------- */
 [hidden] { display: none !important; }
+
+/* ---------- 2026-12-12 マイページボタンの形統一（css38） ---------- */
+.mypage-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mypage-links .hm-card-link {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 52px; padding: 10px 8px; border-radius: 14px;
+  font-size: 14px; line-height: 1.35; box-sizing: border-box;
+}
