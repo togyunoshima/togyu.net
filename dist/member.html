@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
+<title>会員登録 | 徳之島闘牛サイト</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="image.png">
+<link rel="stylesheet" href="style.css?v=20261212-css34">
+<script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js"></script>
+</head>
+<body class="ai-page">
+<!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
+     固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
+<button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
+<main>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a></nav>
+<nav class="account-links" aria-label="会員メニュー"><a class="account-login js-login-link" href="login.html" data-login-href="login.html" data-mypage-href="mypage.html">ログイン</a><a class="account-paid js-member-link active" href="member.html" data-member-href="member.html" data-mypage-href="mypage.html">会員登録</a></nav>
+<nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 会員登録</nav>
+
+<h1>会員登録</h1>
+<div class="ai-accuracy member-rank-box">
+<strong>現在の会員ランク：<span data-member-rank>確認中…</span></strong>
+<p data-rank-note>無料会員と有料会員、どちらか選んで登録できます。</p>
+</div>
+<div class="paid-features">
+<article class="paid-feature">
+<h3>無料会員 <span class="badge badge-soon" data-free-badge hidden>利用中</span></h3>
+<p><strong>月額0円</strong></p>
+<p>対戦表・結果・戦歴の閲覧に加えて、勝敗予想の投票（一人一票）ができます。</p>
+<a class="hm-card-link" data-free-btn href="login.html">無料会員に登録する</a>
+</article>
+<article class="paid-feature" id="upgrade">
+<h3>有料会員 <span class="badge badge-soon" data-paid-badge hidden>利用中</span></h3>
+<p><strong>料金は検討中</strong>（試作では仮に月額400円案）</p>
+<p>AI予想、ELOランキング、もし対戦させたら、対戦カード詳細比較、調子グラフ、大会シミュレーション、相性データ、広告なし。</p>
+<a class="hm-card-link" href="paid-plan.html">有料会員の内容（試作）を見る</a>
+<p><button type="button" class="member-upgrade-btn" data-paid-btn disabled>有料会員に登録する（準備中）</button></p>
+</article>
+</div>
+<p class="ai-note">※有料会員の申込・決済はまだ準備中です。料金と内容が決まり次第、ここから申し込めるようにします。まずは無料会員で予想投票をお楽しみください。</p>
+
+<script>
+(function () {
+  var sb = window.togyuSupabase;
+  function setRank(user, plan) {
+    var rank = !user ? "未会員" : (plan === "paid" ? "有料会員" : "無料会員");
+    document.querySelectorAll("[data-member-rank]").forEach(function (el) {
+      el.textContent = rank;
+    });
+    document.querySelectorAll("[data-rank-note]").forEach(function (el) {
+      el.textContent = !user
+        ? "無料会員と有料会員、どちらか選んで登録できます。"
+        : (plan === "paid"
+          ? "有料会員を利用中です。ありがとうございます。"
+          : "無料会員を利用中です。有料会員へのアップグレードはこちらから。");
+    });
+    var freeBtn = document.querySelector("[data-free-btn]");
+    var paidBtn = document.querySelector("[data-paid-btn]");
+    var freeBadge = document.querySelector("[data-free-badge]");
+    var paidBadge = document.querySelector("[data-paid-badge]");
+    if (user && plan !== "paid") {
+      if (freeBtn) { freeBtn.textContent = "無料会員を利用中"; freeBtn.removeAttribute("href"); }
+      if (freeBadge) freeBadge.hidden = false;
+      if (paidBtn) paidBtn.textContent = "有料会員にアップグレード（準備中）";
+    }
+    if (user && plan === "paid") {
+      if (paidBtn) paidBtn.textContent = "有料会員を利用中";
+      if (paidBadge) paidBadge.hidden = false;
+      if (freeBtn) { freeBtn.textContent = "無料会員に戻す（準備中）"; freeBtn.removeAttribute("href"); }
+    }
+    var guest = document.querySelector("[data-mypage-guest]");
+    var mine = document.querySelector("[data-mypage-mine]");
+    if (guest && mine) {
+      guest.hidden = !!user;
+      mine.hidden = !user;
+      if (user) {
+        var email = document.querySelector("[data-mypage-email]");
+        if (email) email.textContent = user.email;
+        var since = document.querySelector("[data-mypage-since]");
+        if (since && user.created_at) {
+          var d = new Date(user.created_at);
+          since.textContent = d.getFullYear() + "年" + (d.getMonth() + 1) +
+            "月" + d.getDate() + "日";
+        }
+      }
+    }
+  }
+  function load() {
+    if (!sb) { setRank(null, null); return; }
+    sb.auth.getSession().then(function (res) {
+      var user = res.data.session ? res.data.session.user : null;
+      if (!user) { setRank(null, null); return; }
+      sb.from("profiles").select("plan").eq("id", user.id).single()
+        .then(function (r) {
+          setRank(user, r.data ? r.data.plan : "free");
+        }, function () { setRank(user, "free"); });
+    });
+  }
+  var logout = document.querySelector("[data-mypage-logout]");
+  if (logout && sb) {
+    logout.addEventListener("click", function () {
+      sb.auth.signOut().then(function () { window.location.reload(); });
+    });
+  }
+  load();
+  if (sb) sb.auth.onAuthStateChange(function () { load(); });
+})();
+</script>
+
+</main>
+<footer>
+  <nav class="footer-nav" aria-label="主なページ">
+    <a href="index.html">ホーム</a>
+    <a href="programitiran/">対戦表</a>
+    <a href="search.html">戦歴検索</a>
+    <a href="vote.html">予想ページ</a>
+    <a href="rekidai.html">歴代王者</a>
+  </nav>
+  <p><a href="privacy-policy/">プライバシーポリシー</a></p>
+  <p>徳之島闘牛サイト</p>
+</footer>
+<script src="assets/auth-nav.js"></script>
+<script src="assets/theme.js"></script>
+</body>
+</html>

@@ -2356,3 +2356,15 @@ html[data-theme="light"] .aishou-badge-even { color: #6e5a44; }
 html[data-theme="light"] .account-paid { color: #c0392b; }
 html[data-theme="light"] .account-paid:hover,
 html[data-theme="light"] .account-links a.active { color: #fff; }
+
+/* ---------- 2026-12-12 会員登録・マイページ（css34） ---------- */
+.member-rank-box { margin-bottom: 14px; }
+.member-upgrade-btn {
+  width: 100%; padding: 10px; border-radius: 999px;
+  border: 1px solid #55483a; background: transparent;
+  color: #b8ab98; font-size: 13px; font-weight: 800; cursor: not-allowed;
+}
+.mypage-info { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 12px 0; }
+.mypage-info dt { font-weight: 800; color: #ffb3ab; }
+.mypage-info dd { margin: 0; overflow-wrap: anywhere; }
+html[data-theme="light"] .mypage-info dt { color: #c0392b; }
