@@ -199,7 +199,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css29">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css30">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -2601,6 +2601,7 @@ def _elo_entries(bulls, matches):
             "avg_win_t": (sum(win_times) / len(win_times)
                           if len(win_times) >= 2 else None),
             "avg_t": (sum(all_times) / len(all_times) if all_times else None),
+            "max_t": (max(all_times) if all_times else None),
             "long_w": sum(1 for r in long_rows if r[1] == "勝"),
             "long_l": sum(1 for r in long_rows if r[1] == "敗"),
             "indoor_w": sum(1 for r in indoor_rows if r[1] == "勝"),
@@ -2961,11 +2962,10 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
         if kind == "rating":
             ref = "・参考値" if e["n"] < 3 else ""
             return f"{e['rating']:.0f}{ref}"
-        if kind == "streak":
-            streak = (f"{e['streak']}連勝中" if e["streak"] >= 3
-                      else "連勝なし" if e["streak"] == 0
-                      else f"{e['streak']}連勝中")
-            return f"{streak}／直近{e['recent']}"
+        if kind == "recent":
+            # 直近の調子のみ。勝ち○・負け✕・引き分け△（古い順→新しい順）
+            marks = {"勝": "○", "敗": "✕", "分": "△"}
+            return "".join(marks.get(r, r) for r in e["recent"]) or "データなし"
         if kind == "avg_win_t":
             if e["avg_win_t"] is None:
                 return "データなし"
@@ -2977,10 +2977,9 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
             if e["long_w"] + e["long_l"] == 0:
                 return "10分超の試合なし"
             return f"{e['long_w']}勝{e['long_l']}敗"
-        if kind == "indoor":
-            if e["indoor_n"] == 0:
-                return "屋内での試合なし"
-            return f"{e['indoor_w']}勝{e['indoor_l']}敗"
+        if kind == "max_t":
+            return (_fmt_secs(e["max_t"])
+                    if e["max_t"] is not None else "データなし")
         if kind == "opp_avg":
             return (f"{e['opp_avg']:.0f}"
                     if e["opp_avg"] is not None else "データなし")
@@ -2992,7 +2991,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
         if not east or not west:
             return ""
         key = {"win_rate": "win_rate", "rating": "rating",
-               "streak": "streak", "opp_avg": "opp_avg"}.get(kind)
+               "opp_avg": "opp_avg"}.get(kind)
         if key:
             a, b = east[key], west[key]
             if a is None or b is None or a == b:
@@ -3003,7 +3002,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
             if a is None or b is None or a == b:
                 return ""
             return "east" if a < b else "west"
-        if kind in ("long", "indoor"):
+        if kind == "long":
             a = east[kind + "_w"] - east[kind + "_l"]
             b = west[kind + "_w"] - west[kind + "_l"]
             if a == b:
@@ -3011,16 +3010,18 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
             return "east" if a > b else "west"
         return ""
 
+    # 項目名の改行はゆぴ指定の位置だけ（2026-12-12）。ほかは
+    # CSS（.cmp-card .cmp-table tbody th の nowrap）で改行させない。
     rows_spec = [
         ("通算成績", "record"),
         ("勝率", "win_rate"),
         ("レーティング", "rating"),
-        ("連勝・直近の調子", "streak"),
-        ("勝ち試合の平均タイム", "avg_win_t"),
-        ("全試合の平均タイム", "avg_t"),
+        ("直近の調子", "recent"),
+        ("勝ち試合の<br>平均タイム", "avg_win_t"),
+        ("全試合の<br>平均タイム", "avg_t"),
         ("10分超の長期戦", "long"),
-        ("屋内での成績", "indoor"),
-        ("対戦相手の平均レーティング", "opp_avg"),
+        ("最長対戦タイム", "max_t"),
+        ("対戦相手の<br>平均レーティング", "opp_avg"),
     ]
 
     options = []
@@ -3050,7 +3051,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
             for label, kind in rows_spec:
                 win = better(east, west, kind)
                 trs.append(
-                    f'<tr><th scope="row">{esc(label)}</th>'
+                    f'<tr><th scope="row">{label}</th>'
                     f'<td class="{"cmp-better" if win == "east" else ""}">'
                     f'{esc(fmt(east, kind))}</td>'
                     f'<td class="{"cmp-better" if win == "west" else ""}">'
@@ -3124,7 +3125,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
 <p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
 <div class="ai-accuracy">
 <strong>比較の見方</strong>
-<p>通算成績、勝率、レーティング、連勝・直近の調子、対戦タイムの傾向、長期戦や屋内での成績、対戦相手の強さ、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
+<p>通算成績、勝率、レーティング、直近の調子（○が勝ち、✕が負け、△が引き分け）、対戦タイムの傾向、長期戦と最長対戦タイム、対戦相手の強さ、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
 <p>※この比較は、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。試合数が少ない牛のレーティングは参考値です。</p>
 </div>
 <div class="cmp-picker">
