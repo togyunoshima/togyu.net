@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
+<title>対戦カード詳細比較（試作） | 徳之島闘牛サイト</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="image.png">
+<link rel="stylesheet" href="style.css?v=20261212-css29">
+<script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js"></script>
+</head>
+<body class="ai-page">
+<!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
+     固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
+<button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
+<main>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a href="login.html">ログイン</a></nav>
+<nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 対戦カード詳細比較（試作）</nav>
+
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">MATCH COMPARISON</p>
+<h1 class="hero-title">対戦カード詳細比較（試作）</h1>
+<p class="hero-when">年末年始4大会・全34試合の2頭を並べて比べられます</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<div class="ai-accuracy">
+<strong>比較の見方</strong>
+<p>通算成績、勝率、レーティング、連勝・直近の調子、対戦タイムの傾向、長期戦や屋内での成績、対戦相手の強さ、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
+<p>※この比較は、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。試合数が少ない牛のレーティングは参考値です。</p>
+</div>
+<div class="cmp-picker">
+<label for="cmp-select">大会を選ぶ</label>
+<select id="cmp-select">
+<option value="all">すべての大会（全34試合）</option>
+<option value="cmp-t-0">12月30日（水）昭和42.43年生還暦記念大抽選会付闘牛大会</option><option value="cmp-t-1">1月1日（金）第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</option><option value="cmp-t-2">1月2日（土）第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</option><option value="cmp-t-3">1月3日（日）第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</option>
+</select>
+</div>
+
+<section class="cmp-section" id="cmp-t-0">
+<h2 class="section-title">12月30日（水）昭和42.43年生還暦記念大抽選会付闘牛大会</h2>
+
+<article class="ai-card cmp-card" id="cmp-20261230-01">
+<p class="ai-banzuke">結びの大一番</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/6261.html">龍弦福力</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/8386.html">BIG(勝)大神</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">2勝0敗0分（2試合）</td><td class="">2勝1敗0分（3試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">100%</td><td class="">67%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1531・参考値</td><td class="">1515</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">2連勝中／直近勝勝</td><td class="">連勝なし／直近勝勝敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="cmp-better">平均0分50秒（速攻型）</td><td class="">平均7分35秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均0分50秒</td><td class="">平均24分40秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">10分超の試合なし</td><td class="">0勝1敗</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">2勝0敗</td><td class="">2勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1484</td><td class="cmp-better">1515</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-01#vote-m-20261230-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20261230-02">
+<p class="ai-banzuke">大関</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/5060.html">健宝</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/1036.html">森組竜芯☆煌輝</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">2勝0敗0分（2試合）</td><td class="">3勝1敗1分（5試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">100%</td><td class="">75%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1532・参考値</td><td class="">1531</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">2連勝中／直近勝勝</td><td class="">2連勝中／直近分勝敗勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均7分40秒</td><td class="cmp-better">平均4分41秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均7分40秒</td><td class="">平均9分30秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">1勝0敗</td><td class="">0勝1敗</td></tr><tr><th scope="row">屋内での成績</th><td class="">2勝0敗</td><td class="">3勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1488</td><td class="cmp-better">1503</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-02#vote-m-20261230-02">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20261230-03">
+<p class="ai-banzuke">大型特別</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/8380.html">与那国大力</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/1034.html">二代目 友心花形</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">5勝1敗0分（6試合）</td><td class="">1勝1敗1分（3試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">83%</td><td class="">50%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1554</td><td class="">1501</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">連勝なし／直近勝勝勝勝敗</td><td class="">連勝なし／直近分勝敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均2分39秒（速攻型）</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均3分16秒</td><td class="">平均6分00秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">5勝1敗</td><td class="">1勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1456</td><td class="cmp-better">1520</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-03#vote-m-20261230-03">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20261230-04">
+<p class="ai-banzuke">スペシャルマッチ</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/5498.html">海(絆)心天叢雲剣</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/8373.html">神三郎</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">1勝0敗0分（1試合）</td><td class="">7勝1敗0分（8試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">100%</td><td class="">88%</td></tr><tr><th scope="row">レーティング</th><td class="">1516・参考値</td><td class="cmp-better">1580</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝</td><td class="cmp-better">2連勝中／直近勝勝敗勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">平均7分31秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均0分20秒</td><td class="">平均8分45秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="cmp-better">2勝1敗</td></tr><tr><th scope="row">屋内での成績</th><td class="">1勝0敗</td><td class="cmp-better">7勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1484</td><td class="">データなし</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-04#vote-m-20261230-04">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20261230-05">
+<p class="ai-banzuke">特別</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/5775.html">闘神煌希</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/3979.html">彊寅花姫</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">5勝1敗0分（6試合）</td><td class="">2勝1敗0分（3試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">83%</td><td class="">67%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1557</td><td class="">1517</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝勝勝敗勝</td><td class="cmp-better">2連勝中／直近敗勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="cmp-better">平均4分21秒</td><td class="">平均8分36秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均3分45秒</td><td class="">平均8分12秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">1勝0敗</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">5勝1敗</td><td class="">2勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1502</td><td class="">1483</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-05#vote-m-20261230-05">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20261230-06">
+<p class="ai-banzuke">若手特別</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/7674.html">強慎皇</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">HOPE KIZAMI</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">1勝0敗0分（1試合）</td><td class="">戦歴データなし</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">―</td></tr><tr><th scope="row">レーティング</th><td class="">1517・参考値</td><td class="">―</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝</td><td class="">―</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">―</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均15分01秒</td><td class="">―</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">1勝0敗</td><td class="">―</td></tr><tr><th scope="row">屋内での成績</th><td class="">1勝0敗</td><td class="">―</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1513</td><td class="">―</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-06#vote-m-20261230-06">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20261230-07">
+<p class="ai-banzuke">特別</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/2986.html">進撃 赤荒嵐</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/3535.html">陽莉號</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">2勝1敗0分（3試合）</td><td class="">2勝1敗0分（3試合）</td></tr><tr><th scope="row">勝率</th><td class="">67%</td><td class="">67%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1517</td><td class="">1514</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">2連勝中／直近敗勝勝</td><td class="">連勝なし／直近勝勝敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均6分00秒</td><td class="cmp-better">平均1分40秒（速攻型）</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均7分37秒</td><td class="">平均2分14秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">0勝1敗</td><td class="cmp-better">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">2勝1敗</td><td class="">1勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1493</td><td class="">1488</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-07#vote-m-20261230-07">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20261230-08">
+<p class="ai-banzuke">封切特別</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/8068.html">珀銀</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">靁 Raihou 宝</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">1勝0敗0分（1試合）</td><td class="">戦歴データなし</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">―</td></tr><tr><th scope="row">レーティング</th><td class="">1516・参考値</td><td class="">―</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝</td><td class="">―</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">―</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均6分20秒</td><td class="">―</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">―</td></tr><tr><th scope="row">屋内での成績</th><td class="">1勝0敗</td><td class="">―</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1484</td><td class="">―</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20261230program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20261230-08#vote-m-20261230-08">自分の予想を投票する</a>
+</div>
+</article>
+</section>
+<section class="cmp-section" id="cmp-t-1">
+<h2 class="section-title">1月1日（金）第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</h2>
+
+<article class="ai-card cmp-card" id="cmp-20270101-01">
+<p class="ai-banzuke">軽量級 優勝旗争奪戦</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/717.html">突撃☆ヤッチャ</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/3542.html">鷹 OZAN 山</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">8勝1敗1分（10試合）</td><td class="">2勝0敗0分（2試合）</td></tr><tr><th scope="row">勝率</th><td class="">89%</td><td class="cmp-better">100%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1598</td><td class="">1534・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近分勝勝敗勝</td><td class="cmp-better">2連勝中／直近勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均12分36秒（持久型）</td><td class="cmp-better">平均8分33秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均13分35秒</td><td class="">平均8分33秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">6勝1敗</td><td class="">1勝0敗</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">8勝1敗</td><td class="">2勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1532</td><td class="">1515</td></tr><tr><th scope="row">計量（軽量級）</th><td class="">787kg</td><td class="cmp-better">794kg</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-01#vote-m-20270101-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270101-02">
+<p class="ai-banzuke">県対抗</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/8076.html">大翔王</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/8367.html">大来真ジョリー</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">0勝1敗0分（1試合）</td><td class="">4勝3敗0分（7試合）</td></tr><tr><th scope="row">勝率</th><td class="">0%</td><td class="cmp-better">57%</td></tr><tr><th scope="row">レーティング</th><td class="">1485・参考値</td><td class="cmp-better">1512</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">連勝なし／直近敗</td><td class="">連勝なし／直近勝勝敗勝敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">平均5分54秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均0分26秒</td><td class="">平均9分36秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">10分超の試合なし</td><td class="">1勝2敗</td></tr><tr><th scope="row">屋内での成績</th><td class="">0勝1敗</td><td class="cmp-better">4勝3敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1514</td><td class="cmp-better">1547</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-02#vote-m-20270101-02">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270101-03">
+<p class="ai-banzuke">関脇</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/6198.html">18･19年生 勝鬨</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">成人記念ライト</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">2勝0敗0分（2試合）</td><td class="">戦歴データなし</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">―</td></tr><tr><th scope="row">レーティング</th><td class="">1534・参考値</td><td class="">―</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">2連勝中／直近勝勝</td><td class="">―</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均1分58秒（速攻型）</td><td class="">―</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均1分58秒</td><td class="">―</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">―</td></tr><tr><th scope="row">屋内での成績</th><td class="">2勝0敗</td><td class="">―</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1514</td><td class="">―</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-03#vote-m-20270101-03">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270101-04">
+<p class="ai-banzuke">小結</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/4152.html">凜道</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/8435.html">寿覇</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">3勝0敗0分（3試合）</td><td class="">4勝1敗0分（5試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">100%</td><td class="">80%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1547</td><td class="">1544</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">3連勝中／直近勝勝勝</td><td class="">連勝なし／直近勝勝勝勝敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均4分20秒</td><td class="cmp-better">平均2分06秒（速攻型）</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均4分20秒</td><td class="">平均2分09秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="">3勝0敗</td><td class="">4勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1508</td><td class="cmp-better">1530</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-04#vote-m-20270101-04">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270101-05">
+<p class="ai-banzuke">指名特番</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/5224.html">突撃白嵐</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">友心トガイ</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">10勝2敗0分（12試合）</td><td class="">戦歴データなし</td></tr><tr><th scope="row">勝率</th><td class="">83%</td><td class="">―</td></tr><tr><th scope="row">レーティング</th><td class="">1613</td><td class="">―</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">6連勝中／直近勝勝勝勝勝</td><td class="">―</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均6分45秒</td><td class="">―</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均6分16秒</td><td class="">―</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">2勝0敗</td><td class="">―</td></tr><tr><th scope="row">屋内での成績</th><td class="">9勝2敗</td><td class="">―</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1520</td><td class="">―</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-05#vote-m-20270101-05">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270101-06">
+<p class="ai-banzuke">成人杯 優勝旗争奪戦</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/6971.html">竜捷</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/6444.html">しぃじゃ白タビ茉也號</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">2勝0敗0分（2試合）</td><td class="">1勝0敗0分（1試合）</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">100%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1532・参考値</td><td class="">1516・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">2連勝中／直近勝勝</td><td class="">1連勝中／直近勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均2分43秒</td><td class="">平均13分25秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="cmp-better">1勝0敗</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">2勝0敗</td><td class="">1勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1492</td><td class="">1484</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-06#vote-m-20270101-06">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270101-07">
+<p class="ai-banzuke">花形</p>
+<div class="cmp-names">
+<strong class="ai-name">天海地</strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/3533.html">輝赤</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">戦歴データなし</td><td class="">0勝4敗0分（4試合）</td></tr><tr><th scope="row">勝率</th><td class="">―</td><td class="">0%</td></tr><tr><th scope="row">レーティング</th><td class="">―</td><td class="">1443</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">―</td><td class="">連勝なし／直近敗敗敗敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">―</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">―</td><td class="">平均7分41秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">―</td><td class="">0勝1敗</td></tr><tr><th scope="row">屋内での成績</th><td class="">―</td><td class="">0勝4敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">―</td><td class="">1537</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-07#vote-m-20270101-07">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270101-08">
+<p class="ai-banzuke">特番</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/3884.html">だだ吉☆二世</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/8045.html">荒天真優葉</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">2勝1敗0分（3試合）</td><td class="">1勝0敗0分（1試合）</td></tr><tr><th scope="row">勝率</th><td class="">67%</td><td class="cmp-better">100%</td></tr><tr><th scope="row">レーティング</th><td class="">1515</td><td class="cmp-better">1516・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝敗勝</td><td class="">1連勝中／直近勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均13分35秒（持久型）</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均22分11秒</td><td class="">平均2分34秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">2勝1敗</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="">2勝1敗</td><td class="">1勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1486</td><td class="">1485</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-08#vote-m-20270101-08">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270101-09">
+<p class="ai-banzuke">2027年開幕 大型ドリームマッチ</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/6614.html">牛若琉輝丸</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/7809.html">(遊)焰バンビ</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">1勝0敗0分（1試合）</td><td class="">1勝0敗0分（1試合）</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">100%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1517・参考値</td><td class="">1516・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝</td><td class="">1連勝中／直近勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均0分45秒</td><td class="">データなし</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="">1勝0敗</td><td class="">1勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1511</td><td class="">1484</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270101program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270101-09#vote-m-20270101-09">自分の予想を投票する</a>
+</div>
+</article>
+</section>
+<section class="cmp-section" id="cmp-t-2">
+<h2 class="section-title">1月2日（土）第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</h2>
+
+<article class="ai-card cmp-card" id="cmp-20270102-01">
+<p class="ai-banzuke">中量級 優勝旗争奪戦</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/791.html">秀吉大宝</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/4277.html">56赤棟蛇</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">12勝0敗0分（12試合）</td><td class="">3勝0敗0分（3試合）</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">100%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1661</td><td class="">1546</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">12連勝中／直近勝勝勝勝勝</td><td class="">3連勝中／直近勝勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="cmp-better">平均3分51秒</td><td class="">平均5分21秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均3分51秒</td><td class="">平均5分21秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">11勝0敗</td><td class="">3勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1516</td><td class="">1480</td></tr><tr><th scope="row">計量（中量級）</th><td class="cmp-better">884kg</td><td class="">877kg</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-01#vote-m-20270102-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270102-02">
+<p class="ai-banzuke">VS</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/799.html">林山いとこ会 はる次郎</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/6141.html">彩剣トガイ</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">2勝0敗0分（2試合）</td><td class="">1勝1敗0分（2試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">100%</td><td class="">50%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1533・参考値</td><td class="">1501・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">2連勝中／直近勝勝</td><td class="">1連勝中／直近敗勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均9分46秒</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均9分46秒</td><td class="">平均0分47秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">1勝0敗</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">2勝0敗</td><td class="">1勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1499</td><td class="cmp-better">1507</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-02#vote-m-20270102-02">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270102-03">
+<p class="ai-banzuke">VS</p>
+<div class="cmp-names">
+<strong class="ai-name">楓佳トガイ彪雅</strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/8066.html">レオ☆キング</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">戦歴データなし</td><td class="">0勝1敗0分（1試合）</td></tr><tr><th scope="row">勝率</th><td class="">―</td><td class="">0%</td></tr><tr><th scope="row">レーティング</th><td class="">―</td><td class="">1484・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">―</td><td class="">連勝なし／直近敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">―</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">―</td><td class="">平均0分26秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">―</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="">―</td><td class="">0勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">―</td><td class="">1516</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-03#vote-m-20270102-03">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270102-04">
+<p class="ai-banzuke">VS</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/1243.html">猛者</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/6960.html">力拳心鉄</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">8勝2敗0分（10試合）</td><td class="">1勝0敗1分（2試合）</td></tr><tr><th scope="row">勝率</th><td class="">80%</td><td class="cmp-better">100%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1584</td><td class="">1516・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝勝勝敗勝</td><td class="">1連勝中／直近分勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均5分33秒</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均5分05秒</td><td class="">平均24分09秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">2勝0敗</td><td class="">1勝0敗</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">5勝2敗</td><td class="">1勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1527</td><td class="">1492</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-04#vote-m-20270102-04">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270102-05">
+<p class="ai-banzuke">VS</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/6135.html">平成3.4年 心凰</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">かずゆきホワイトドラゴン</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">2勝1敗0分（3試合）</td><td class="">戦歴データなし</td></tr><tr><th scope="row">勝率</th><td class="">67%</td><td class="">―</td></tr><tr><th scope="row">レーティング</th><td class="">1517</td><td class="">―</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">2連勝中／直近敗勝勝</td><td class="">―</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均9分29秒</td><td class="">―</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均9分29秒</td><td class="">―</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">1勝0敗</td><td class="">―</td></tr><tr><th scope="row">屋内での成績</th><td class="">2勝1敗</td><td class="">―</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1506</td><td class="">―</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-05#vote-m-20270102-05">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270102-06">
+<p class="ai-banzuke">VS</p>
+<div class="cmp-names">
+<strong class="ai-name">心四兄弟</strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">北天バンビ</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">戦歴データなし</td><td class="">戦歴データなし</td></tr><tr><th scope="row">勝率</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">レーティング</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">屋内での成績</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">―</td><td class="">―</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-06#vote-m-20270102-06">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270102-07">
+<p class="ai-banzuke">VS</p>
+<div class="cmp-names">
+<strong class="ai-name">戦闘白虎</strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">昇力号</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">戦歴データなし</td><td class="">戦歴データなし</td></tr><tr><th scope="row">勝率</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">レーティング</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">屋内での成績</th><td class="">―</td><td class="">―</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">―</td><td class="">―</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-07#vote-m-20270102-07">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270102-08">
+<p class="ai-banzuke">封切り特別</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/990.html">ぎのわんニーズ</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/4220.html">晃竜トガイ</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">6勝0敗0分（6試合）</td><td class="">2勝0敗0分（2試合）</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">100%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1588</td><td class="">1535・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">6連勝中／直近勝勝勝勝勝</td><td class="">2連勝中／直近勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="cmp-better">平均5分45秒</td><td class="">平均5分57秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均5分45秒</td><td class="">平均5分57秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">2勝0敗</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">6勝0敗</td><td class="">2勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1488</td><td class="cmp-better">1499</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-08#vote-m-20270102-08">自分の予想を投票する</a>
+</div>
+</article>
+</section>
+<section class="cmp-section" id="cmp-t-3">
+<h2 class="section-title">1月3日（日）第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</h2>
+
+<article class="ai-card cmp-card" id="cmp-20270103-01">
+<p class="ai-banzuke">全島一 優勝旗争奪戦</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/4213.html">琴龍王</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/7469.html">まさみ号</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">4勝0敗0分（4試合）</td><td class="">4勝0敗0分（4試合）</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">100%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1563</td><td class="">1560</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">4連勝中／直近勝勝勝勝</td><td class="">4連勝中／直近勝勝勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均1分34秒（速攻型）</td><td class="cmp-better">平均0分52秒（速攻型）</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均1分34秒</td><td class="">平均0分52秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="">4勝0敗</td><td class="">4勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1505</td><td class="">1492</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-01#vote-m-20270103-01">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270103-02">
+<p class="ai-banzuke">大関</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/3550.html">大勝同志会 RYOMA</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/4048.html">大心ニーズ</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">4勝1敗0分（5試合）</td><td class="">2勝0敗0分（2試合）</td></tr><tr><th scope="row">勝率</th><td class="">80%</td><td class="cmp-better">100%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1543</td><td class="">1531・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">2連勝中／直近勝勝敗勝勝</td><td class="">2連勝中／直近勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均0分40秒（速攻型）</td><td class="cmp-better">平均0分35秒（速攻型）</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均2分24秒</td><td class="">平均0分35秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">4勝1敗</td><td class="">2勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1478</td><td class="cmp-better">1493</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-02#vote-m-20270103-02">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270103-03">
+<p class="ai-banzuke">関脇</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/7807.html">瑛宝</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/3012.html">重田建設號</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">1勝0敗0分（1試合）</td><td class="">1勝1敗0分（2試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">100%</td><td class="">50%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1515・参考値</td><td class="">1499・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">1連勝中／直近勝</td><td class="">連勝なし／直近勝敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均0分32秒</td><td class="">平均3分04秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">1勝0敗</td><td class="">1勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1470</td><td class="cmp-better">1509</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-03#vote-m-20270103-03">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270103-04">
+<p class="ai-banzuke">小結</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/1026.html">GOLD☆萌愛</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/2711.html">旭天砲</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">1勝0敗0分（1試合）</td><td class="">2勝3敗0分（5試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">100%</td><td class="">40%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1515・参考値</td><td class="">1485</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">1連勝中／直近勝</td><td class="">連勝なし／直近勝敗勝敗敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">平均4分19秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均4分15秒</td><td class="">平均3分51秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">10分超の試合なし</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">1勝0敗</td><td class="">2勝3敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1469</td><td class="cmp-better">1516</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-04#vote-m-20270103-04">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270103-05">
+<p class="ai-banzuke">ミニ軽量級 優勝旗争奪戦</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/1409.html">TYSON</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/2977.html">平成16・17年生 千寿</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">6勝2敗0分（8試合）</td><td class="">5勝1敗0分（6試合）</td></tr><tr><th scope="row">勝率</th><td class="">75%</td><td class="cmp-better">83%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1566</td><td class="">1561</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">3連勝中／直近敗敗勝勝勝</td><td class="cmp-better">4連勝中／直近敗勝勝勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="cmp-better">平均6分46秒</td><td class="">平均7分35秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均7分44秒</td><td class="">平均11分21秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">1勝1敗</td><td class="">1勝1敗</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">6勝2敗</td><td class="">3勝1敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1548</td><td class="">1531</td></tr><tr><th scope="row">計量（ミニ軽量級）</th><td class="cmp-better">679kg</td><td class="">676kg</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-05#vote-m-20270103-05">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270103-06">
+<p class="ai-banzuke">特別</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/7801.html">ゆかり雷電</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">闘天山</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">1勝0敗0分（1試合）</td><td class="">戦歴データなし</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">―</td></tr><tr><th scope="row">レーティング</th><td class="">1516・参考値</td><td class="">―</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝</td><td class="">―</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">―</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均0分10秒</td><td class="">―</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">―</td></tr><tr><th scope="row">屋内での成績</th><td class="">1勝0敗</td><td class="">―</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1484</td><td class="">―</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-06#vote-m-20270103-06">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270103-07">
+<p class="ai-banzuke">若手特別</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/6930.html">二代目 流星美龍</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">黒砲</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">1勝0敗0分（1試合）</td><td class="">戦歴データなし</td></tr><tr><th scope="row">勝率</th><td class="">100%</td><td class="">―</td></tr><tr><th scope="row">レーティング</th><td class="">1516・参考値</td><td class="">―</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝</td><td class="">―</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">―</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">データなし</td><td class="">―</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">10分超の試合なし</td><td class="">―</td></tr><tr><th scope="row">屋内での成績</th><td class="">1勝0敗</td><td class="">―</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1484</td><td class="">―</td></tr></tbody>
+</table></div>
+<p class="cmp-past">戦歴データがない牛がいるため、過去の直接対戦は確認できません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-07#vote-m-20270103-07">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270103-08">
+<p class="ai-banzuke">花形</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/8072.html">それいけ!!真平</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/7485.html">小 くゎりき 力</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">1勝0敗0分（1試合）</td><td class="">4勝3敗0分（7試合）</td></tr><tr><th scope="row">勝率</th><td class="cmp-better">100%</td><td class="">57%</td></tr><tr><th scope="row">レーティング</th><td class="">1516・参考値</td><td class="cmp-better">1519</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="cmp-better">1連勝中／直近勝</td><td class="">連勝なし／直近勝勝勝勝敗</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">データなし</td><td class="">平均8分46秒</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均0分32秒</td><td class="">平均12分13秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="cmp-better">10分超の試合なし</td><td class="">1勝2敗</td></tr><tr><th scope="row">屋内での成績</th><td class="">1勝0敗</td><td class="cmp-better">4勝2敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="">1484</td><td class="cmp-better">1510</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-08#vote-m-20270103-08">自分の予想を投票する</a>
+</div>
+</article>
+<article class="ai-card cmp-card" id="cmp-20270103-09">
+<p class="ai-banzuke">封切 スペシャルマッチ</p>
+<div class="cmp-names">
+<strong class="ai-name"><a href="bulls/6796.html">シンバル會 赤鷲</a></strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name"><a href="bulls/4737.html">大麒麟</a></strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody><tr><th scope="row">通算成績</th><td class="">11勝1敗0分（12試合）</td><td class="">2勝0敗0分（2試合）</td></tr><tr><th scope="row">勝率</th><td class="">92%</td><td class="cmp-better">100%</td></tr><tr><th scope="row">レーティング</th><td class="cmp-better">1624</td><td class="">1531・参考値</td></tr><tr><th scope="row">連勝・直近の調子</th><td class="">1連勝中／直近勝勝勝敗勝</td><td class="cmp-better">2連勝中／直近勝勝</td></tr><tr><th scope="row">勝ち試合の平均タイム</th><td class="">平均6分19秒</td><td class="">データなし</td></tr><tr><th scope="row">全試合の平均タイム</th><td class="">平均6分45秒</td><td class="">平均15分39秒</td></tr><tr><th scope="row">10分超の長期戦</th><td class="">2勝1敗</td><td class="">1勝0敗</td></tr><tr><th scope="row">屋内での成績</th><td class="cmp-better">8勝1敗</td><td class="">1勝0敗</td></tr><tr><th scope="row">対戦相手の平均レーティング</th><td class="cmp-better">1500</td><td class="">1484</td></tr></tbody>
+</table></div>
+<p class="cmp-past">過去の直接対戦はありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270103program/">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-09#vote-m-20270103-09">自分の予想を投票する</a>
+</div>
+</article>
+</section>
+<p class="ai-note">※戦歴データがない牛は「戦歴データなし」と表示しています。比較は勝敗を保証するものではありません。</p>
+<div class="hm-card-links"><a class="hm-card-link" href="ai-yosou.html">AI予想（試作）を見る</a><a class="hm-card-link" href="elo-ranking.html">ELOランキング（試作）を見る</a><a class="hm-card-link" href="moshi-taisen.html">もし対戦させたら（試作）を見る</a><a class="hm-card-link" href="paid-plan.html">有料会員案内（試作）を見る</a></div>
+<script>
+(function () {
+  var select = document.getElementById("cmp-select");
+  var sections = Array.prototype.slice.call(
+    document.querySelectorAll(".cmp-section"));
+  select.addEventListener("change", function () {
+    sections.forEach(function (sec) {
+      sec.hidden = select.value !== "all" && sec.id !== select.value;
+    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+})();
+</script>
+
+</main>
+<footer>
+  <nav class="footer-nav" aria-label="主なページ">
+    <a href="index.html">ホーム</a>
+    <a href="programitiran/">対戦表</a>
+    <a href="search.html">戦歴検索</a>
+    <a href="vote.html">予想ページ</a>
+    <a href="rekidai.html">歴代王者</a>
+    <a id="nav-login" class="footer-login" href="login.html">ログイン</a>
+  </nav>
+  <p><a href="privacy-policy/">プライバシーポリシー</a></p>
+  <p>徳之島闘牛サイト</p>
+</footer>
+<script src="assets/auth-nav.js"></script>
+<script src="assets/theme.js"></script>
+</body>
+</html>
