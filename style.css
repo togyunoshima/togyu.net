@@ -2052,3 +2052,90 @@ html[data-theme="light"] .moshi-item { border-bottom-color: #eee3d2; color: #222
 html[data-theme="light"] .moshi-item:hover:not(:disabled) { background: rgba(217, 38, 28, .08); }
 html[data-theme="light"] .moshi-item small { color: #777; }
 html[data-theme="light"] .moshi-none { color: #777; }
+
+/* ---------- 対戦カード詳細比較／有料会員案内 試作ページ専用（css29） ---------- */
+.cmp-picker { margin: 14px 0 6px; }
+.cmp-picker label {
+  display: block; margin: 0 2px 6px; color: #ffb3ab;
+  font-size: 13px; font-weight: 900; letter-spacing: .1em;
+}
+.cmp-picker select {
+  width: 100%; box-sizing: border-box; padding: 11px 14px;
+  border-radius: 12px; border: 1px solid #55483a;
+  background: rgba(20, 18, 16, .55); color: #f5f1e8;
+  font-size: 16px; font-weight: 700; overflow-wrap: anywhere;
+}
+.cmp-names {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center; gap: 8px; text-align: center; margin-bottom: 12px;
+}
+.cmp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.cmp-table {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+  font-size: 13px; line-height: 1.55;
+}
+.cmp-table th, .cmp-table td {
+  padding: 7px 6px; border-bottom: 1px solid #332d26;
+  overflow-wrap: anywhere; vertical-align: middle;
+}
+.cmp-table thead th { color: #ffb3ab; font-weight: 900; text-align: center; }
+.cmp-table tbody th {
+  width: 34%; color: #b8ab98; font-weight: 800; text-align: left;
+}
+.cmp-table tbody td { width: 33%; text-align: center; font-weight: 700; }
+.cmp-table td.cmp-better { color: #ff8a7a; font-weight: 900; }
+.cmp-past { margin: 10px 0 0; font-size: 13px; line-height: 1.75; overflow-wrap: anywhere; }
+.paid-features { display: grid; gap: 10px; margin-bottom: 6px; }
+.paid-feature {
+  background: linear-gradient(160deg, rgba(38, 34, 29, .96), rgba(30, 27, 23, .88));
+  border: 1px solid #3a352c; border-radius: 14px; padding: 14px;
+}
+.paid-feature h3 { margin: 0 0 6px; color: #ffb3ab; font-size: 17px; font-weight: 900; overflow-wrap: anywhere; }
+.paid-feature p { margin: 0 0 4px; font-size: 13px; line-height: 1.75; overflow-wrap: anywhere; }
+.paid-table tbody td { font-weight: 800; }
+.paid-toggle { display: flex; gap: 8px; margin: 14px 0 10px; }
+.paid-toggle-btn {
+  flex: 1 1 0; min-width: 0; padding: 11px 8px;
+  border-radius: 999px; border: 1px solid #55483a;
+  background: rgba(20, 18, 16, .55); color: #f5f1e8;
+  font-size: 15px; font-weight: 900; cursor: pointer; overflow-wrap: anywhere;
+}
+.paid-toggle-btn.is-active { background: #d9261c; border-color: #d9261c; color: #fff; }
+.paid-demo-status { margin: 0 0 10px; color: #ffb3ab; font-size: 13px; font-weight: 900; text-align: center; overflow-wrap: anywhere; }
+.ad-slot {
+  border: 2px dashed #55483a; border-radius: 14px;
+  padding: 18px 14px; margin-bottom: 10px; text-align: center;
+  background: rgba(20, 18, 16, .45); color: #b8ab98;
+}
+.ad-slot[hidden] { display: none; }
+.ad-slot-label {
+  display: inline-block; padding: 2px 10px; margin-bottom: 8px;
+  border: 1px solid #55483a; border-radius: 999px;
+  font-size: 11px; font-weight: 900; letter-spacing: .14em;
+}
+.ad-slot strong { display: block; font-size: 17px; font-weight: 900; overflow-wrap: anywhere; }
+.ad-slot small { display: block; margin-top: 4px; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.paid-demo-text { margin: 0; font-size: 13px; line-height: 1.75; overflow-wrap: anywhere; }
+html[data-theme="light"] .cmp-picker label { color: #c0392b; }
+html[data-theme="light"] .cmp-picker select {
+  background: rgba(255, 255, 255, .9); border-color: #d8cbb8; color: #222;
+}
+html[data-theme="light"] .cmp-table th,
+html[data-theme="light"] .cmp-table td { border-bottom-color: #eee3d2; }
+html[data-theme="light"] .cmp-table thead th { color: #c0392b; }
+html[data-theme="light"] .cmp-table tbody th { color: #777; }
+html[data-theme="light"] .cmp-table td.cmp-better { color: #d9261c; }
+html[data-theme="light"] .paid-feature {
+  background: linear-gradient(160deg, rgba(255, 255, 255, .94), rgba(250, 244, 233, .88));
+  border-color: #e3d8c8;
+}
+html[data-theme="light"] .paid-feature h3 { color: #c0392b; }
+html[data-theme="light"] .paid-toggle-btn {
+  background: rgba(255, 255, 255, .8); border-color: #d8cbb8; color: #222;
+}
+html[data-theme="light"] .paid-toggle-btn.is-active { background: #d9261c; border-color: #d9261c; color: #fff; }
+html[data-theme="light"] .paid-demo-status { color: #c0392b; }
+html[data-theme="light"] .ad-slot {
+  border-color: #d8cbb8; background: rgba(255, 255, 255, .65); color: #777;
+}
+html[data-theme="light"] .ad-slot-label { border-color: #d8cbb8; }

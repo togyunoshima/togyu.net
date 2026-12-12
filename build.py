@@ -199,7 +199,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css28">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css29">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -2536,7 +2536,7 @@ def _elo_entries(bulls, matches):
     pairs は両牛とも戦歴ページがある直接対戦の記録。"""
     bull_by_id = {b["id"]: b for b in bulls}
     rating = defaultdict(lambda: 1500.0)
-    hist = defaultdict(list)  # id -> [(date_key, 結果, 相手ID)]
+    hist = defaultdict(list)  # id -> [(date_key, 結果, 相手ID, 秒, 場所, 相手名, タイム)]
     ordered = sorted([m for m in matches if m["date_key"]],
                      key=lambda m: (m["date_key"], m["place"]))
     i = 0
@@ -2555,6 +2555,7 @@ def _elo_entries(bulls, matches):
             score = 1.0 if m["winner"] == "A" else 0.5
             rating[ka] = ra + 32 * (score - pa)
             rating[kb] = rb + 32 * ((1 - score) - (1 - pa))
+            sec = _time_secs(m["time"])
             for side, opp in (("a", "b"), ("b", "a")):
                 bid = m[f"{side}_id"]
                 if bid not in bull_by_id:
@@ -2565,7 +2566,8 @@ def _elo_entries(bulls, matches):
                     result = "勝"
                 else:
                     result = "敗"
-                hist[bid].append((m["date_key"], result, m[f"{opp}_id"]))
+                hist[bid].append((m["date_key"], result, m[f"{opp}_id"],
+                                  sec, m["place"], m[f"{opp}_name"], m["time"]))
         i = j
 
     entries = []
@@ -2579,14 +2581,34 @@ def _elo_entries(bulls, matches):
                 streak += 1
             else:
                 break
+        wins = sum(1 for r in rows if r[1] == "勝")
+        losses = sum(1 for r in rows if r[1] == "敗")
+        win_times = [r[3] for r in rows if r[1] == "勝" and r[3]]
+        all_times = [r[3] for r in rows if r[3]]
+        long_rows = [r for r in rows if r[3] and r[3] >= 600]
+        indoor_rows = [r for r in rows if r[4] in AI_INDOOR_VENUES]
+        opp_ratings = [rating["id:" + r[2]] for r in rows if r[2]]
         entries.append({
             "id": b["id"], "name": b["name"], "former": b["former"],
             "rating": rating["id:" + b["id"]],
             "n": len(rows),
-            "wins": sum(1 for r in rows if r[1] == "勝"),
-            "losses": sum(1 for r in rows if r[1] == "敗"),
+            "wins": wins,
+            "losses": losses,
             "draws": sum(1 for r in rows if r[1] == "分"),
             "streak": streak,
+            "win_rate": (wins / (wins + losses) * 100) if wins + losses else None,
+            "recent": "".join(r[1] for r in rows[-5:]),
+            "avg_win_t": (sum(win_times) / len(win_times)
+                          if len(win_times) >= 2 else None),
+            "avg_t": (sum(all_times) / len(all_times) if all_times else None),
+            "long_w": sum(1 for r in long_rows if r[1] == "勝"),
+            "long_l": sum(1 for r in long_rows if r[1] == "敗"),
+            "indoor_w": sum(1 for r in indoor_rows if r[1] == "勝"),
+            "indoor_l": sum(1 for r in indoor_rows if r[1] == "敗"),
+            "indoor_n": len(indoor_rows),
+            "opp_avg": (sum(opp_ratings) / len(opp_ratings)
+                        if opp_ratings else None),
+            "hist": rows,
         })
     entries.sort(key=lambda e: (-e["rating"], -e["wins"], -e["n"], e["name"]))
 
@@ -2644,6 +2666,8 @@ def build_elo_ranking(bulls, matches):
 <div class="hm-card-links">
 <a class="hm-card-link" href="ai-yosou.html">AI予想（試作）を見る</a>
 <a class="hm-card-link" href="moshi-taisen.html">もし対戦させたら（試作）</a>
+<a class="hm-card-link" href="taisen-hikaku.html">対戦カード詳細比較（試作）</a>
+<a class="hm-card-link" href="paid-plan.html">有料会員案内（試作）</a>
 </div>
 <script>
 (function () {{
@@ -2721,6 +2745,8 @@ def build_moshi_taisen(bulls, matches):
 <div class="hm-card-links">
 <a class="hm-card-link" href="elo-ranking.html">ELOランキング（試作）を見る</a>
 <a class="hm-card-link" href="ai-yosou.html">AI予想（試作）を見る</a>
+<a class="hm-card-link" href="taisen-hikaku.html">対戦カード詳細比較（試作）</a>
+<a class="hm-card-link" href="paid-plan.html">有料会員案内（試作）</a>
 </div>
 <script>
 var MOSHI = {data_json};
@@ -2868,6 +2894,385 @@ var MOSHI = {data_json};
         encoding="utf-8")
 
 
+def _paid_trial_links(exclude=""):
+    links = [
+        ("ai-yosou.html", "AI予想（試作）"),
+        ("elo-ranking.html", "ELOランキング（試作）"),
+        ("moshi-taisen.html", "もし対戦させたら（試作）"),
+        ("taisen-hikaku.html", "対戦カード詳細比較（試作）"),
+        ("paid-plan.html", "有料会員案内（試作）"),
+    ]
+    return ('<div class="hm-card-links">'
+            + "".join(f'<a class="hm-card-link" href="{href}">{label}を見る</a>'
+                      for href, label in links if href != exclude)
+            + "</div>")
+
+
+def build_taisen_hikaku(bulls, matches, programs_by_date):
+    """対戦カード詳細比較の試作ページ（taisen-hikaku.html）。
+    年末年始4大会34試合について、2頭の通算成績・連勝・レーティング・
+    対戦タイム傾向・過去の直接対戦・計量（ある試合のみ）を並べる。
+    有料会員向け機能の試作で、メニューには入れず直接URLで見てもらう形
+    （2026-12-12）。「平成○○年生」は牛主の年なので年齢には使わない。
+    データに無い項目は「データなし」とし、推測で埋めない。"""
+    entries, _pairs = _elo_entries(bulls, matches)
+    entry_by_id = {e["id"]: e for e in entries}
+    bull_by_id = {b["id"]: b for b in bulls}
+    bull_index = _bull_name_index(bulls)
+
+    weighin = {}
+    weighin_path = DATA_DIR / "weighin.json"
+    if weighin_path.exists():
+        weighin = json.loads(
+            weighin_path.read_text(encoding="utf-8")).get("matches", {})
+
+    tournaments = []
+    upcoming_path = DATA_DIR / "upcoming.json"
+    if upcoming_path.exists():
+        tournaments = sorted(
+            json.loads(upcoming_path.read_text(encoding="utf-8"))
+            .get("tournaments", []),
+            key=lambda t: t["date"])
+
+    def type_label(e):
+        if not e or e["avg_win_t"] is None:
+            return ""
+        if e["avg_win_t"] <= 180:
+            return "（速攻型）"
+        if e["avg_win_t"] >= 600:
+            return "（持久型）"
+        return ""
+
+    def side_entry(name):
+        bid = _resolve_vote_name(bull_index, name)
+        if bid not in bull_by_id:
+            bid = ""
+        return bid, entry_by_id.get(bid) if bid else None
+
+    def fmt(e, kind):
+        if not e:
+            return "戦歴データなし" if kind == "record" else "―"
+        if kind == "record":
+            return (f"{e['wins']}勝{e['losses']}敗{e['draws']}分"
+                    f"（{e['n']}試合）")
+        if kind == "win_rate":
+            return (f"{e['win_rate']:.0f}%"
+                    if e["win_rate"] is not None else "データなし")
+        if kind == "rating":
+            ref = "・参考値" if e["n"] < 3 else ""
+            return f"{e['rating']:.0f}{ref}"
+        if kind == "streak":
+            streak = (f"{e['streak']}連勝中" if e["streak"] >= 3
+                      else "連勝なし" if e["streak"] == 0
+                      else f"{e['streak']}連勝中")
+            return f"{streak}／直近{e['recent']}"
+        if kind == "avg_win_t":
+            if e["avg_win_t"] is None:
+                return "データなし"
+            return f"平均{_fmt_secs(e['avg_win_t'])}{type_label(e)}"
+        if kind == "avg_t":
+            return (f"平均{_fmt_secs(e['avg_t'])}"
+                    if e["avg_t"] is not None else "データなし")
+        if kind == "long":
+            if e["long_w"] + e["long_l"] == 0:
+                return "10分超の試合なし"
+            return f"{e['long_w']}勝{e['long_l']}敗"
+        if kind == "indoor":
+            if e["indoor_n"] == 0:
+                return "屋内での試合なし"
+            return f"{e['indoor_w']}勝{e['indoor_l']}敗"
+        if kind == "opp_avg":
+            return (f"{e['opp_avg']:.0f}"
+                    if e["opp_avg"] is not None else "データなし")
+        return "データなし"
+
+    def better(east, west, kind):
+        """優位な側（'east'/'west'/''）を返す。表示の色付け用で、
+        数字が無い場合は付けない。"""
+        if not east or not west:
+            return ""
+        key = {"win_rate": "win_rate", "rating": "rating",
+               "streak": "streak", "opp_avg": "opp_avg"}.get(kind)
+        if key:
+            a, b = east[key], west[key]
+            if a is None or b is None or a == b:
+                return ""
+            return "east" if a > b else "west"
+        if kind == "avg_win_t":
+            a, b = east["avg_win_t"], west["avg_win_t"]
+            if a is None or b is None or a == b:
+                return ""
+            return "east" if a < b else "west"
+        if kind in ("long", "indoor"):
+            a = east[kind + "_w"] - east[kind + "_l"]
+            b = west[kind + "_w"] - west[kind + "_l"]
+            if a == b:
+                return ""
+            return "east" if a > b else "west"
+        return ""
+
+    rows_spec = [
+        ("通算成績", "record"),
+        ("勝率", "win_rate"),
+        ("レーティング", "rating"),
+        ("連勝・直近の調子", "streak"),
+        ("勝ち試合の平均タイム", "avg_win_t"),
+        ("全試合の平均タイム", "avg_t"),
+        ("10分超の長期戦", "long"),
+        ("屋内での成績", "indoor"),
+        ("対戦相手の平均レーティング", "opp_avg"),
+    ]
+
+    options = []
+    sections = []
+    total = 0
+    for idx, t in enumerate(tournaments):
+        y, mo, d = (int(x) for x in t["date"].split("-"))
+        dk = (y, mo, d)
+        weekday = "月火水木金土日"[datetime.date(*dk).weekday()]
+        options.append(
+            f'<option value="cmp-t-{idx}">{mo}月{d}日（{weekday}）'
+            f'{esc(t["title"])}</option>')
+        cards = []
+        for m in t.get("matches", []):
+            total += 1
+            east_id, east = side_entry(m.get("east", ""))
+            west_id, west = side_entry(m.get("west", ""))
+            wi = weighin.get(m["match_key"])
+
+            def name_html(name, bid):
+                if bid:
+                    return (f'<a href="bulls/{esc(bid)}.html">'
+                            f'{esc(name)}</a>')
+                return esc(name)
+
+            trs = []
+            for label, kind in rows_spec:
+                win = better(east, west, kind)
+                trs.append(
+                    f'<tr><th scope="row">{esc(label)}</th>'
+                    f'<td class="{"cmp-better" if win == "east" else ""}">'
+                    f'{esc(fmt(east, kind))}</td>'
+                    f'<td class="{"cmp-better" if win == "west" else ""}">'
+                    f'{esc(fmt(west, kind))}</td></tr>')
+            if wi:
+                weight_win = ("east" if wi["east_kg"] > wi["west_kg"]
+                              else "west" if wi["west_kg"] > wi["east_kg"]
+                              else "")
+                trs.append(
+                    f'<tr><th scope="row">計量（{esc(wi.get("class", ""))}）</th>'
+                    f'<td class="{"cmp-better" if weight_win == "east" else ""}">'
+                    f'{wi["east_kg"]}kg</td>'
+                    f'<td class="{"cmp-better" if weight_win == "west" else ""}">'
+                    f'{wi["west_kg"]}kg</td></tr>')
+
+            # 過去の直接対戦
+            past_text = "過去の直接対戦はありません。"
+            if east_id and west_id and east:
+                past = [r for r in east["hist"] if r[2] == west_id]
+                if past:
+                    ew = sum(1 for r in past if r[1] == "勝")
+                    ww = sum(1 for r in past if r[1] == "敗")
+                    last = past[-1]
+                    last_winner = (m["east"] if last[1] == "勝"
+                                   else m["west"] if last[1] == "敗"
+                                   else "引き分け")
+                    past_text = (
+                        f"過去の対戦は{len(past)}回で{m['east']}{ew}勝・"
+                        f"{m['west']}{ww}勝。前回（{jp_date(last[0])}）は"
+                        f"{last_winner}"
+                        + (f"が{last[6]}で勝利"
+                           if last[1] != "分" and last[6] else ""))
+            elif not east or not west:
+                past_text = ("戦歴データがない牛がいるため、"
+                             "過去の直接対戦は確認できません。")
+
+            cards.append(f"""
+<article class="ai-card cmp-card" id="cmp-{esc(m['match_key'])}">
+<p class="ai-banzuke">{esc(m.get('banzuke') or '対戦')}</p>
+<div class="cmp-names">
+<strong class="ai-name">{name_html(m.get('east', ''), east_id)}</strong>
+<span class="ai-vs">VS</span>
+<strong class="ai-name">{name_html(m.get('west', ''), west_id)}</strong>
+</div>
+<div class="cmp-table-wrap"><table class="cmp-table">
+<thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
+<tbody>{''.join(trs)}</tbody>
+</table></div>
+<p class="cmp-past">{esc(past_text)}</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="{esc(program_href(dk))}">プログラムを見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a>
+<a class="hm-card-link hm-card-vote" href="vote.html?match={esc(m['match_key'])}#vote-m-{esc(m['match_key'])}">自分の予想を投票する</a>
+</div>
+</article>""")
+        sections.append(f"""
+<section class="cmp-section" id="cmp-t-{idx}">
+<h2 class="section-title">{mo}月{d}日（{weekday}）{esc(t['title'])}</h2>
+{''.join(cards)}
+</section>""")
+
+    body = f"""
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">MATCH COMPARISON</p>
+<h1 class="hero-title">対戦カード詳細比較（試作）</h1>
+<p class="hero-when">年末年始4大会・全{total}試合の2頭を並べて比べられます</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<div class="ai-accuracy">
+<strong>比較の見方</strong>
+<p>通算成績、勝率、レーティング、連勝・直近の調子、対戦タイムの傾向、長期戦や屋内での成績、対戦相手の強さ、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
+<p>※この比較は、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。試合数が少ない牛のレーティングは参考値です。</p>
+</div>
+<div class="cmp-picker">
+<label for="cmp-select">大会を選ぶ</label>
+<select id="cmp-select">
+<option value="all">すべての大会（全{total}試合）</option>
+{''.join(options)}
+</select>
+</div>
+{''.join(sections)}
+<p class="ai-note">※戦歴データがない牛は「戦歴データなし」と表示しています。比較は勝敗を保証するものではありません。</p>
+{_paid_trial_links("taisen-hikaku.html")}
+<script>
+(function () {{
+  var select = document.getElementById("cmp-select");
+  var sections = Array.prototype.slice.call(
+    document.querySelectorAll(".cmp-section"));
+  select.addEventListener("change", function () {{
+    sections.forEach(function (sec) {{
+      sec.hidden = select.value !== "all" && sec.id !== select.value;
+    }});
+    window.scrollTo({{ top: 0, behavior: "smooth" }});
+  }});
+}})();
+</script>
+"""
+    (DIST / "taisen-hikaku.html").write_text(
+        page("対戦カード詳細比較（試作）", body, active="",
+             breadcrumb=["対戦カード詳細比較（試作）"],
+             body_class="ai-page"),
+        encoding="utf-8")
+
+
+def build_paid_plan():
+    """有料会員案内の試作ページ（paid-plan.html）。内容の紹介と、
+    「広告なし」の試作（広告枠ダミーの表示切替）をまとめる。
+    実際の決済・会員判定はまだ実装しない。料金は未決定のため
+    400円案を「仮」として明記する（2026-12-12）。"""
+    features = [
+        ("AI予想", "ai-yosou.html",
+         "年末年始4大会・全34試合の勝率％と根拠を表示します。"
+         "過去の試合で検証した的中率の実績も正直に公開します。"),
+        ("ELOランキング", "elo-ranking.html",
+         "戦歴データ750試合から計算した、全牛の強さの順位です。"
+         "牛名や元名で絞り込んで探せます。"),
+        ("もし対戦させたら", "moshi-taisen.html",
+         "気になる2頭を選ぶと、AIが勝率を出します。"
+         "過去の直接対戦があれば、その結果も表示します。"),
+        ("対戦カード詳細比較", "taisen-hikaku.html",
+         "対戦する2頭の通算成績、連勝、レーティング、対戦タイムの傾向、"
+         "計量などを並べて比べられます。"),
+        ("広告なし", "#ad-demo",
+         "有料会員には広告を表示しません。"
+         "下の試作で、表示の違いを切り替えて確認できます。"),
+    ]
+    feature_cards = "".join(f"""
+<article class="paid-feature">
+<h3>{esc(title)}</h3>
+<p>{esc(desc)}</p>
+<a class="hm-card-link" href="{esc(href)}">試作を見る</a>
+</article>""" for title, href, desc in features)
+
+    body = f"""
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">PAID MEMBERSHIP</p>
+<h1 class="hero-title">有料会員案内（試作）</h1>
+<p class="hero-when">AI予想やデータ比較を、もっと深く楽しむために</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。決済や会員判定もまだ実装していません。</p>
+<div class="ai-accuracy">
+<strong>料金について</strong>
+<p>料金はまだ検討中です。試作では仮に<strong>月額400円案</strong>として表示しています。300円と500円の二段階案も含め、内容に合わせて決める予定です。</p>
+<p>対戦表・結果・戦歴の閲覧は今まで通り無料です。勝敗予想の投票は無料会員でできます。有料会員では、下のデータ系の内容が見られるようになる想定です。</p>
+</div>
+<h2 class="section-title">有料会員の内容（試作）</h2>
+<div class="paid-features">{feature_cards}</div>
+<h2 class="section-title">無料会員と有料会員の違い</h2>
+<div class="cmp-table-wrap"><table class="cmp-table paid-table">
+<thead><tr><th scope="col">内容</th><th scope="col">無料</th><th scope="col">有料会員</th></tr></thead>
+<tbody>
+<tr><th scope="row">対戦表・結果・戦歴の閲覧</th><td>○</td><td>○</td></tr>
+<tr><th scope="row">勝敗予想の投票</th><td>○（無料会員登録が必要）</td><td>○</td></tr>
+<tr><th scope="row">AI予想</th><td>―</td><td>○</td></tr>
+<tr><th scope="row">ELOランキング</th><td>―</td><td>○</td></tr>
+<tr><th scope="row">もし対戦させたら</th><td>―</td><td>○</td></tr>
+<tr><th scope="row">対戦カード詳細比較</th><td>―</td><td>○</td></tr>
+<tr><th scope="row">広告</th><td>表示される場合があります</td><td>広告なし</td></tr>
+</tbody>
+</table></div>
+<h2 class="section-title" id="ad-demo">広告なしの試作</h2>
+<div class="ai-accuracy">
+<strong>表示の切り替えを試せます</strong>
+<p>現在サイトに広告は入っていません。将来広告を入れる場合に、有料会員には表示しない仕組みの試作です。下のボタンで、無料表示と有料会員表示を切り替えて確認できます。実際の会員判定はまだ行っていません。</p>
+</div>
+<div class="paid-toggle" role="group" aria-label="広告表示の試作切り替え">
+<button type="button" class="paid-toggle-btn is-active" id="paid-demo-free" aria-pressed="true">無料表示</button>
+<button type="button" class="paid-toggle-btn" id="paid-demo-paid" aria-pressed="false">有料会員表示</button>
+</div>
+<div class="paid-demo" id="paid-demo">
+<p class="paid-demo-status" id="paid-demo-status">無料表示：広告枠が表示されています（ダミー）</p>
+<div class="ad-slot" data-ad-slot>
+<span class="ad-slot-label">広告</span>
+<strong>広告枠（ダミー）</strong>
+<small>将来、ここに広告が入る想定です</small>
+</div>
+<article class="ai-card">
+<p class="ai-banzuke">コンテンツの例</p>
+<p class="paid-demo-text">対戦表や戦歴などの本文は、無料でも有料会員でも同じように見られます。有料会員では、この前後の広告枠が表示されなくなります。</p>
+</article>
+<div class="ad-slot" data-ad-slot>
+<span class="ad-slot-label">広告</span>
+<strong>広告枠（ダミー）</strong>
+<small>有料会員表示に切り替えると消えます</small>
+</div>
+</div>
+<p class="ai-note">※この試作では、ボタンを押しても実際の会員状態は変わりません。</p>
+{_paid_trial_links("paid-plan.html")}
+<script>
+(function () {{
+  var freeBtn = document.getElementById("paid-demo-free");
+  var paidBtn = document.getElementById("paid-demo-paid");
+  var status = document.getElementById("paid-demo-status");
+  var slots = Array.prototype.slice.call(
+    document.querySelectorAll("[data-ad-slot]"));
+  function setPaid(isPaid) {{
+    slots.forEach(function (slot) {{ slot.hidden = isPaid; }});
+    freeBtn.classList.toggle("is-active", !isPaid);
+    paidBtn.classList.toggle("is-active", isPaid);
+    freeBtn.setAttribute("aria-pressed", String(!isPaid));
+    paidBtn.setAttribute("aria-pressed", String(isPaid));
+    status.textContent = isPaid
+      ? "有料会員表示：広告枠は表示されていません"
+      : "無料表示：広告枠が表示されています（ダミー）";
+  }}
+  freeBtn.addEventListener("click", function () {{ setPaid(false); }});
+  paidBtn.addEventListener("click", function () {{ setPaid(true); }});
+}})();
+</script>
+"""
+    (DIST / "paid-plan.html").write_text(
+        page("有料会員案内（試作）", body, active="",
+             breadcrumb=["有料会員案内（試作）"], body_class="ai-page"),
+        encoding="utf-8")
+
+
 def build_privacy():
     """プライバシーポリシー。現行サイト https://togyu.net/privacy-policy/ から
     移行（広告に関する記述は、ゆぴ指定で今は書かない）。URLも現行と同じ形。"""
@@ -2950,6 +3355,8 @@ def main():
     build_ai_yosou(bulls, matches, programs_by_date)
     build_elo_ranking(bulls, matches)
     build_moshi_taisen(bulls, matches)
+    build_taisen_hikaku(bulls, matches, programs_by_date)
+    build_paid_plan()
     build_rekidai(program_dates)
     build_privacy()
 
