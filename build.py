@@ -254,7 +254,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css44">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css45">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -274,7 +274,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
   <nav class="footer-nav" aria-label="主なページ">
     {nav}
   </nav>
-  <p><a href="{prefix}privacy-policy/">プライバシーポリシー</a>　<a href="{prefix}tokushoho/">特定商取引法に基づく表記</a></p>
+  <p><a href="{prefix}terms/">利用規約</a>　<a href="{prefix}privacy-policy/">プライバシーポリシー</a>　<a href="{prefix}tokushoho/">特定商取引法に基づく表記</a></p>
   <p>徳之島闘牛サイト</p>
 </footer>
 <script src="{prefix}assets/auth-nav.js"></script>
@@ -4073,13 +4073,14 @@ def build_tokushoho():
     """特定商取引法に基づく表記（B案：請求があれば遅滞なく開示）。
     ゆぴ決定 2026-12-12。開示請求はフォームから自動送信する方式を予定し、
     実名・住所・電話番号はサイトやリポジトリには載せず、サーバー側の
-    秘密設定にのみ保存する。問い合わせメールは未決定のため準備中表示。"""
+    秘密設定（Supabase Secrets）にのみ保存し、Edge Function
+    send-tokushoho-disclosure が開示メールを自動送信する。"""
     rows = [
         ("販売業者", "徳之島闘牛サイト運営者"),
         ("所在地・電話番号",
          "請求があれば、表示事項を記載した電子メールを遅滞なく提供します。"
          "下の開示請求フォームからご請求ください。"),
-        ("問い合わせ先", "開示請求フォーム（準備中）"),
+        ("問い合わせ先", "下の開示請求フォームからご請求ください。"),
         ("販売価格", "有料会員 月額400円（税込）。最初の1ヶ月（30日間）は無料です。"),
         ("商品代金以外の必要料金", "インターネット接続料金等は利用者の負担となります。"),
         ("支払方法", "クレジットカード（Stripe）"),
@@ -4102,15 +4103,107 @@ def build_tokushoho():
 <p class="lead">所在地・電話番号等の表示事項は、メールアドレスを入力して請求いただくと、電子メールで遅滞なく提供します。</p>
 <form class="auth-box" id="tokushoho-form">
 <p><label for="tokushoho-email">メールアドレス</label><br>
-<input type="email" id="tokushoho-email" autocomplete="email" placeholder="example@example.com"></p>
-<p><button type="submit" class="primary" disabled>表示事項の開示を請求する（準備中）</button></p>
+<input type="email" id="tokushoho-email" autocomplete="email" required placeholder="example@example.com"></p>
+<p class="tokushoho-honeypot" aria-hidden="true"><label>ウェブサイト<input type="text" id="tokushoho-website" tabindex="-1" autocomplete="off"></label></p>
+<p><button type="submit" class="primary" id="tokushoho-submit">表示事項の開示を請求する</button></p>
+<p class="auth-message" id="tokushoho-status" aria-live="polite" hidden></p>
 </form>
 """
     out = DIST / "tokushoho"
     out.mkdir(parents=True, exist_ok=True)
     (out / "index.html").write_text(
         page("特定商取引法に基づく表記", body, depth=1,
-             breadcrumb=["特定商取引法に基づく表記"]), encoding="utf-8")
+             breadcrumb=["特定商取引法に基づく表記"],
+             extra_scripts=["tokushoho.js"]), encoding="utf-8")
+
+
+def build_terms():
+    """利用規約。有料会員の料金・解約・返金は特商法ページの表記と一致させる。
+    運営者の実名・住所・電話番号はここにも書かない（開示請求方式）。"""
+    sections = [
+        ("第1条（適用）",
+         "本規約は、徳之島闘牛サイト（togyu.net。以下「当サイト」）が提供する"
+         "サービスの利用条件を定めるものです。当サイトを利用する方（以下「利用者」）は、"
+         "本規約に同意したものとみなします。"),
+        ("第2条（サービス内容）",
+         "当サイトは、徳之島闘牛大会の対戦表・結果・各牛の戦歴等の情報提供、"
+         "勝敗予想の投票、および有料会員向けのデータコンテンツ"
+         "（AI予想、ELOランキング、もし対戦させたら、対戦カード詳細比較、"
+         "調子グラフ、大会シミュレーション、相性データ等）を提供します。"
+         "対戦表・結果・戦歴等の閲覧は、会員登録なしで自由に行えます。"),
+        ("第3条（会員登録）",
+         "勝敗予想の投票と有料コンテンツの利用には会員登録が必要です。"
+         "会員には無料会員と有料会員があります。登録の際は、正確なメールアドレスを"
+         "入力してください。登録情報に変更があった場合は、速やかに更新してください。"
+         "運営者は、虚偽の情報による登録や本規約に違反する登録を、"
+         "拒否または取り消すことがあります。"),
+        ("第4条（有料会員）",
+         "有料会員の料金は月額400円（税込）です。申込後最初の1ヶ月（30日間）は"
+         "無料で利用でき、無料期間中もクレジットカードの登録が必要です。"
+         "無料期間の終了後は、解約手続きをするまで毎月自動更新され、"
+         "毎月の更新日に登録されたクレジットカードへ自動で決済されます。"
+         "決済はStripeを通じて行われ、当サイトがカード情報を保持することはありません。"),
+        ("第4条の2（解約・返金）",
+         "解約はマイページからいつでも行えます。解約した場合、契約は現在の"
+         "請求期間の終了時に終了し、それまでは有料コンテンツを利用できます。"
+         "次回更新日までに解約すれば、次回以降の請求は発生しません。"
+         "無料期間中に解約した場合、請求は発生しません。"
+         "デジタルコンテンツの性質上、決済後の返金および月の途中で解約した場合の"
+         "日割り返金は行いません。決済が確認できない場合、運営者は有料コンテンツの"
+         "提供を停止することがあります。"),
+        ("第5条（勝敗予想の投票）",
+         "投票はログインした会員のみ、一人一票まで行えます。投票の締切は"
+         "各大会日の対戦開始時間とし、締切までは投票の変更・取り消しができます。"
+         "締切前は、支持率は投票済みの方にのみ表示し、投票数は表示しません。"
+         "締切後は、支持率と投票数をすべての方に公開します。"
+         "投票は娯楽・参考のためのものであり、金銭の授受を伴うものではありません。"),
+        ("第6条（有料コンテンツ・AI予想について）",
+         "AI予想、ELOランキング、大会シミュレーション等の有料コンテンツは、"
+         "過去の戦歴等のデータに基づく参考情報です。的中や正確性を保証するものでは"
+         "ありません。掲載される勝率・確率等は、把握できている戦歴の範囲で"
+         "計算したもので、未確認の戦歴は含まれていません。"
+         "これらの情報を利用した判断は、利用者自身の責任で行ってください。"),
+        ("第7条（禁止事項）",
+         "利用者は、以下の行為を行ってはなりません。"
+         "（1）不正な投票、複数アカウントの作成等、投票結果を操作する行為、"
+         "（2）アカウントの貸与・譲渡・共有、"
+         "（3）当サイトのコンテンツ（戦歴データ、AI予想等の有料コンテンツを含む）の"
+         "無断転載・再配布・販売、"
+         "（4）当サイトの運営を妨害する行為、不正アクセス、"
+         "（5）法令または公序良俗に反する行為、"
+         "（6）その他、運営者が不適切と判断する行為。"
+         "違反が確認された場合、運営者は事前の通知なくアカウントの停止・削除等の"
+         "措置を行うことがあります。"),
+        ("第8条（アカウントの管理）",
+         "利用者は、自己の責任でアカウントとパスワードを管理してください。"
+         "アカウントの不正使用により生じた損害について、運営者は責任を負いません。"),
+        ("第9条（サービスの変更・停止）",
+         "運営者は、事前の通知なく、当サイトの内容の変更、追加、停止または終了を"
+         "行うことがあります。システムの保守、障害、その他やむを得ない事由により、"
+         "サービスを一時的に停止することがあります。"),
+        ("第10条（免責）",
+         "当サイトに掲載する対戦表・結果・戦歴等の情報は、正確な掲載に努めますが、"
+         "その完全性・正確性を保証するものではありません。大会の日程・対戦カード等は"
+         "変更されることがあります。当サイトの利用により利用者に生じた損害について、"
+         "運営者の故意または重過失による場合を除き、運営者は責任を負いません。"),
+        ("第11条（規約の変更）",
+         "運営者は、必要に応じて本規約を変更することがあります。変更後の規約は、"
+         "当サイトに掲載した時点から効力を生じます。変更後に当サイトを利用した"
+         "場合、利用者は変更後の規約に同意したものとみなします。"),
+        ("第12条（準拠法・管轄）",
+         "本規約は日本法に準拠します。当サイトに関して紛争が生じた場合、"
+         "運営者の所在地を管轄する裁判所を第一審の専属的合意管轄裁判所とします。"),
+    ]
+    body = "<h1>利用規約</h1>" + "".join(
+        f'<h2 class="section-title">{esc(k)}</h2><p class="lead">{esc(v)}</p>'
+        for k, v in sections) + """
+<p class="lead">制定日：2026年12月12日</p>
+"""
+    out = DIST / "terms"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(
+        page("利用規約", body, depth=1,
+             breadcrumb=["利用規約"]), encoding="utf-8")
 
 
 def build_privacy():
@@ -4127,6 +4220,21 @@ def build_privacy():
 <p class="lead">当ブログへのコメントを残す際に、IP アドレスを収集しています。</p>
 <p class="lead">これはブログの標準機能としてサポートされている機能で、スパムや荒らしへの対応以外にこのIPアドレスを使用することはありません。</p>
 <p class="lead">なお、全てのコメントは管理人が事前にその内容を確認し、承認した上での掲載となります。あらかじめご了承ください。</p>
+<h2 class="section-title">会員登録・認証について</h2>
+<p class="lead">当サイトの会員登録の際、メールアドレスを取得します。取得したメールアドレスは、会員認証、勝敗予想の投票、有料会員の管理、および必要な連絡のために利用します。パスワードは認証基盤側で安全に管理され、運営者が平文で保持することはありません。</p>
+<p class="lead">会員登録の確認メールやパスワード再設定メール等の認証メールは、メール送信サービス「Resend」を通じて送信されます。</p>
+<h2 class="section-title">決済について</h2>
+<p class="lead">有料会員の決済は、決済サービス「Stripe」を通じて処理されます。クレジットカード情報はStripeが管理し、当サイトがカード情報を取得・保持することはありません。当サイトでは、契約状態の管理に必要な範囲で、Stripeの顧客IDや契約状況等の情報を保持します。</p>
+<h2 class="section-title">投票データについて</h2>
+<p class="lead">勝敗予想の投票内容は、アカウントに紐づけて保持します。投票結果の公開は、締切前は支持率を投票済みの方にのみ表示し、締切後に支持率と投票数を公開する形で行い、個人が特定される形で公開することはありません。</p>
+<h2 class="section-title">開示請求フォームについて</h2>
+<p class="lead">特定商取引法に基づく表示事項の開示請求フォームで入力いただいたメールアドレスは、開示事項を記載したメールの送信と、不正利用防止のための送信回数の記録にのみ利用します。</p>
+<h2 class="section-title">第三者提供・委託について</h2>
+<p class="lead">取得した個人情報は、法令に基づく場合を除き、本人の同意なく第三者に提供することはありません。ただし、サービス運営に必要な範囲で、会員認証・データベース（Supabase）、サイト公開（GitHub Pages）、認証メール送信（Resend）、決済（Stripe）等の外部サービスを利用しており、これらのサービスに必要な情報が送信されることがあります。</p>
+<h2 class="section-title">個人情報の開示・訂正・削除について</h2>
+<p class="lead">本人からの個人情報の開示・訂正・削除等の請求があった場合は、本人確認のうえ、合理的な範囲で速やかに対応します。</p>
+<h2 class="section-title">広告について</h2>
+<p class="lead">現在、広告配信のために個人情報を利用することはありません。将来、広告を導入する場合は、本ポリシーを改定してお知らせします。</p>
 """
     out = DIST / "privacy-policy"
     out.mkdir(parents=True, exist_ok=True)
@@ -4203,6 +4311,7 @@ def main():
     build_member_pages()
     build_rekidai(program_dates)
     build_tokushoho()
+    build_terms()
     build_privacy()
 
     print(f"bulls: {len(bulls)} / matches: {len(matches)} / tournaments: {len(tournaments)}"

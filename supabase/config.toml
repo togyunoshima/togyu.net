@@ -15,3 +15,8 @@ verify_jwt = true
 
 [functions.create-portal-session]
 verify_jwt = true
+
+# 特商法の開示請求は未ログインでもできる必要があるため JWT 検証を切る。
+# 悪用対策は関数内の honeypot とレート制限で行う。
+[functions.send-tokushoho-disclosure]
+verify_jwt = false

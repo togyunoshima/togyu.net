@@ -2604,3 +2604,15 @@ html[data-theme="light"] a.vote-cta:hover { color: #fff; }
 .rekidai-table .rekidai-date,
 .rekidai-table .rekidai-place { white-space: nowrap; }
 .rekidai-table .rekidai-note { min-width: 150px; }
+
+/* ---------- 2026-12-12 特商法開示フォーム・利用規約（css45） ---------- */
+/* honeypot（ボット対策の見えない欄）。画面・読み上げの両方から隠す */
+.tokushoho-honeypot {
+  position: absolute; left: -9999px; width: 1px; height: 1px;
+  overflow: hidden; margin: 0;
+}
+#tokushoho-form { position: relative; }
+#tokushoho-form input[type="email"] { width: 100%; box-sizing: border-box; }
+#tokushoho-form button:disabled { opacity: .6; cursor: wait; }
+html[data-theme="light"] .auth-ok { color: #2e6b2e; }
+footer p a { white-space: nowrap; }
