@@ -8,7 +8,7 @@
 <title>ログイン | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="image.png">
-<link rel="stylesheet" href="style.css?v=20261212-css34">
+<link rel="stylesheet" href="style.css?v=20261212-css35">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
@@ -138,8 +138,8 @@
       if (res.error) {
         showMessage("ログインできませんでした：" + res.error.message, true);
       } else {
-        showMessage("ログインしました。", false);
-        render(res.data.user);
+        showMessage("ログインしました。マイページへ移動します。", false);
+        window.location.href = "mypage.html";
       }
     });
   });
@@ -160,8 +160,8 @@
       if (res.error) {
         showMessage("登録できませんでした：" + res.error.message, true);
       } else if (res.data.session) {
-        showMessage("登録が完了し、ログインしました。", false);
-        render(res.data.user);
+        showMessage("登録が完了し、ログインしました。マイページへ移動します。", false);
+        window.location.href = "mypage.html";
       } else {
         showMessage(
           "確認メールを送りました。メール内のリンクを開いて登録を完了してから、ログインしてください。",

@@ -2368,3 +2368,7 @@ html[data-theme="light"] .account-links a.active { color: #fff; }
 .mypage-info dt { font-weight: 800; color: #ffb3ab; }
 .mypage-info dd { margin: 0; overflow-wrap: anywhere; }
 html[data-theme="light"] .mypage-info dt { color: #c0392b; }
+
+/* ---------- 2026-12-12 通常モードのログイン文字色（css35） ---------- */
+html[data-theme="light"] .account-links a.account-login { color: #fff; }
+html[data-theme="light"] .account-links a.account-login:hover { color: #fff; }
