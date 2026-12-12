@@ -2646,14 +2646,18 @@ html[data-theme="light"] .hm-external-link span { color: #c41812; }
   .hm-external-links { grid-template-columns: 1fr; }
 }
 
-/* チャンピオン=赤／チャレンジャー=青（注目の対戦・予想ページでも） */
-.hm-vs-title, .vote-title-label {
+/* チャンピオン=赤／チャレンジャー=青（注目の対戦・予想・AI予想・詳細比較・シミュレーションでも） */
+.hm-vs-title, .vote-title-label, .ai-title-label {
   display: block; font-size: 13px; font-weight: 700; font-style: italic;
   line-height: 1.3;
 }
-.hm-vs-title.champion, .vote-title-label.champion { color: #ff6b5e; }
-.hm-vs-title.challenger, .vote-title-label.challenger { color: #4db3e8; }
+.hm-vs-title.champion, .vote-title-label.champion,
+.ai-title-label.champion { color: #ff6b5e; }
+.hm-vs-title.challenger, .vote-title-label.challenger,
+.ai-title-label.challenger { color: #4db3e8; }
 html[data-theme="light"] .hm-vs-title.champion,
-html[data-theme="light"] .vote-title-label.champion { color: #c41812; }
+html[data-theme="light"] .vote-title-label.champion,
+html[data-theme="light"] .ai-title-label.champion { color: #c41812; }
 html[data-theme="light"] .hm-vs-title.challenger,
-html[data-theme="light"] .vote-title-label.challenger { color: #1668a8; }
+html[data-theme="light"] .vote-title-label.challenger,
+html[data-theme="light"] .ai-title-label.challenger { color: #1668a8; }

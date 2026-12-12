@@ -254,7 +254,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css46">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css47">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -1385,20 +1385,9 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
         return label if vote_name and vote_name in head else ""
 
     def title_label_of(t, match_idx, m, side):
-        # チャンピオン／チャレンジャーはプログラム側の前付けから取る
-        # （load_programs の補完を含む）。牛名が一致する場合だけ採用する
-        prog = (programs_by_date or {}).get(
-            tuple(int(x) for x in t["date"].split("-")))
-        if not prog or match_idx >= len(prog.get("matches", [])):
-            return ""
-        cell = prog["matches"][match_idx].get(side) or {}
-        label = next((w for w in ("チャンピオン", "チャレンジャー")
-                      if w in (cell.get("prefix") or "").split()), "")
-        if not label:
-            return ""
-        vote_name = _norm_name(m.get(side) or "")
-        head = _norm_name(cell.get("head") or "")
-        return label if vote_name and vote_name in head else ""
+        # チャンピオン／チャレンジャーは共通判定（program_title_label）
+        dk = tuple(int(x) for x in t["date"].split("-"))
+        return program_title_label(programs_by_date, dk, match_idx, m, side)
 
     sections = []
     opt_upcoming, opt_past = [], []
@@ -1554,6 +1543,33 @@ def _norm_name(s):
     s = re.sub(r"(?<=[^\x00-\x7f])[-a-z]+(?=[^\x00-\x7f])", "", s)
     s = re.sub(r"[\s　☆★・･\-~〜「」『』:：/／&＆.．,、!！?？❤︎♥♡]", "", s)
     return s
+
+
+def program_title_label(programs_by_date, dk, match_idx, match, side):
+    """チャンピオン／チャレンジャー表記をプログラム側の前付けから取る
+    （load_programs の補完を含む）。判定をここに一本化し、予想・AI予想・
+    詳細比較・シミュレーションで食い違わせない。牛名が一致する場合だけ
+    採用し、順番のずれで誤表示しない。成人杯優勝旗争奪戦・優勝旗決定戦は
+    前付け自体が無いので付かない。"""
+    prog = (programs_by_date or {}).get(dk)
+    if not prog or match_idx >= len(prog.get("matches", [])):
+        return ""
+    cell = prog["matches"][match_idx].get(side) or {}
+    label = next((w for w in ("チャンピオン", "チャレンジャー")
+                  if w in (cell.get("prefix") or "").split()), "")
+    if not label:
+        return ""
+    name = _norm_name(match.get(side) or "")
+    head = _norm_name(cell.get("head") or "")
+    return label if name and name in head else ""
+
+
+def title_label_span(label, cls="ai-title-label"):
+    """チャンピオン（赤）／チャレンジャー（青）の肩書き表示。無ければ空。"""
+    if not label:
+        return ""
+    return (f'<span class="{cls} {title_label_class(label)}">'
+            f'{esc(label)}</span>')
 
 
 def _bull_name_index(bulls):
@@ -1754,22 +1770,23 @@ def load_programs(bulls):
                 cell["_date"] = p["date"]
                 cell["_side"] = side
                 match_program_cell(cell, index)
-                # ゆぴ指定（2026-12-12）：令和9年1月3日ミニ軽量級と同様に、
-                # 軽量級・中量級・全島一の優勝旗争奪戦にも牛名の上に
-                # チャンピオン／チャレンジャーを付ける。現チャンピオンは
-                # 歴代王者データで確認（軽量級=突撃☆ヤッチャ、
-                # 中量級=秀吉大宝、全島一=琴龍王。いずれも東方）。
+                # ゆぴ指定（2026-12-12）：ミニ軽量級・軽量級・中量級・
+                # 全島一の優勝旗争奪戦は、過去大会も含め牛名の上に
+                # チャンピオン（東方・左）／チャレンジャー（西方・右）を
+                # 付ける。過去34試合は歴代王者データと照合し、東方が
+                # その時点のチャンピオンと全て一致することを確認済み。
+                # 番付の「優勝機」は現行サイト側の表記ゆれとして対象に含める。
                 # 成人杯優勝旗争奪戦・優勝旗決定戦には付けない。
-                title_labels = {
-                    ("20270101", "軽量級 優勝旗争奪戦"):
-                        {"east": "チャンピオン", "west": "チャレンジャー"},
-                    ("20270102", "中量級 優勝旗争奪戦"):
-                        {"east": "チャンピオン", "west": "チャレンジャー"},
-                    ("20270103", "全島一 優勝旗争奪戦"):
-                        {"east": "チャンピオン", "west": "チャレンジャー"},
-                }
-                label = title_labels.get(
-                    (p.get("date"), m.get("banzuke")), {}).get(side)
+                banzuke = (m.get("banzuke") or "").replace(" ", "")
+                is_title_match = (
+                    "争奪戦" in banzuke
+                    and "成人杯" not in banzuke
+                    and "決定戦" not in banzuke
+                    and any(cls in banzuke for cls in
+                            ("ミニ軽量級", "軽量級", "中量級", "全島一")))
+                label = ({"east": "チャンピオン",
+                          "west": "チャレンジャー"}.get(side)
+                         if is_title_match else None)
                 if label and label not in (cell.get("prefix") or "").split():
                     cell["prefix"] = (label + " " +
                                       (cell.get("prefix") or "")).strip()
@@ -2484,7 +2501,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
             if "場" in line and "所" in line:
                 venue = re.sub(r"^場\s*所：", "", line).strip()
         cards = []
-        for m in t.get("matches", []):
+        for match_idx, m in enumerate(t.get("matches", [])):
             total += 1
             sides = {}
             for side in ("east", "west"):
@@ -2492,7 +2509,10 @@ def build_ai_yosou(bulls, matches, programs_by_date):
                 bid = _resolve_vote_name(bull_index, name)
                 if bid not in bull_by_id:
                     bid = ""
-                sides[side] = {"name": name, "bid": bid, "st": stats(bid)}
+                sides[side] = {
+                    "name": name, "bid": bid, "st": stats(bid),
+                    "title": program_title_label(
+                        programs_by_date, dk, match_idx, m, side)}
             east, west = sides["east"], sides["west"]
             elo_diff = east["st"]["rating"] - west["st"]["rating"]
             wi = weighin.get(m["match_key"])
@@ -2608,6 +2628,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
                 fav = " ai-fav" if pct > 50 else ""
                 side_html.append(f"""
 <div class="ai-side ai-{side}{fav}">
+{title_label_span(s["title"])}
 <strong class="ai-name">{name_html}</strong>
 <span class="ai-record">{esc(record)}・レーティング{s['st']['rating']:.0f}</span>
 <span class="ai-pct">{pct}<small>%</small></span>
@@ -3167,10 +3188,14 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
             f'<option value="cmp-t-{idx}">{mo}月{d}日（{weekday}）'
             f'{esc(t["title"])}</option>')
         cards = []
-        for m in t.get("matches", []):
+        for match_idx, m in enumerate(t.get("matches", [])):
             total += 1
             east_id, east = side_entry(m.get("east", ""))
             west_id, west = side_entry(m.get("west", ""))
+            east_title = program_title_label(
+                programs_by_date, dk, match_idx, m, "east")
+            west_title = program_title_label(
+                programs_by_date, dk, match_idx, m, "west")
             wi = weighin.get(m["match_key"])
 
             def name_html(name, bid):
@@ -3224,9 +3249,9 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
 <article class="ai-card cmp-card" id="cmp-{esc(m['match_key'])}">
 <p class="ai-banzuke">{esc(m.get('banzuke') or '対戦')}</p>
 <div class="cmp-names">
-<strong class="ai-name">{name_html(m.get('east', ''), east_id)}</strong>
+<div class="cmp-name-side">{title_label_span(east_title)}<strong class="ai-name">{name_html(m.get('east', ''), east_id)}</strong></div>
 <span class="ai-vs">VS</span>
-<strong class="ai-name">{name_html(m.get('west', ''), west_id)}</strong>
+<div class="cmp-name-side">{title_label_span(west_title)}<strong class="ai-name">{name_html(m.get('west', ''), west_id)}</strong></div>
 </div>
 <div class="cmp-table-wrap"><table class="cmp-table">
 <thead><tr><th scope="col">項目</th><th scope="col">東方</th><th scope="col">西方</th></tr></thead>
@@ -3535,7 +3560,7 @@ var GRAPH = {data_json};
         encoding="utf-8")
 
 
-def build_taikai_simulation(bulls, matches):
+def build_taikai_simulation(bulls, matches, programs_by_date=None):
     """大会シミュレーションの試作ページ（taikai-simulation.html）。
     優勝旗争奪戦について、ELO勝率（計量がある
     試合は体重差の小さい補正込み、AI予想と同じ計算）から勝敗確率を出し、
@@ -3592,6 +3617,10 @@ def build_taikai_simulation(bulls, matches):
                     "banzuke": m["banzuke"], "east": east, "west": west,
                     "wi": wi, "p_east": p_east,
                     "match_key": m["match_key"], "pos": pos,
+                    "east_title": program_title_label(
+                        programs_by_date, dk, pos, m, "east"),
+                    "west_title": program_title_label(
+                        programs_by_date, dk, pos, m, "west"),
                 })
 
     # 試合が始まる順に並べる（ゆぴ指定 2026-12-12）。
@@ -3619,7 +3648,7 @@ def build_taikai_simulation(bulls, matches):
         pct_east = tm["p_east"] * 100
         pct_west = 100 - pct_east
 
-        def side_html(s, pct):
+        def side_html(s, pct, title=""):
             name_html = (f'<a href="bulls/{esc(s["bid"])}.html">'
                          f'{esc(s["name"])}</a>' if s["bid"]
                          else esc(s["name"]))
@@ -3629,6 +3658,7 @@ def build_taikai_simulation(bulls, matches):
             fav = " ai-fav" if pct > 50 else ""
             return f"""
 <div class="ai-side{fav}">
+{title_label_span(title)}
 <strong class="ai-name">{name_html}</strong>
 <span class="ai-record">{esc(record)}・レーティング{s['rating']:.0f}</span>
 <span class="ai-pct">{pct:.1f}<small>%</small></span>
@@ -3647,7 +3677,7 @@ def build_taikai_simulation(bulls, matches):
         cards.append(f"""
 <article class="ai-card">
 <p class="ai-banzuke">{esc(tm['date'])}　{esc(tm['banzuke'])}</p>
-<div class="ai-grid">{side_html(tm['east'], pct_east)}<span class="ai-vs">VS</span>{side_html(tm['west'], pct_west)}</div>
+<div class="ai-grid">{side_html(tm['east'], pct_east, tm['east_title'])}<span class="ai-vs">VS</span>{side_html(tm['west'], pct_west, tm['west_title'])}</div>
 <div class="ai-bar" role="img" aria-label="勝敗確率 東方{pct_east:.1f}% 西方{pct_west:.1f}%">
 <span class="ai-bar-east" style="width:{pct_east:.1f}%"></span>
 </div>
@@ -4374,7 +4404,7 @@ def main():
     build_moshi_taisen(bulls, matches)
     build_taisen_hikaku(bulls, matches, programs_by_date)
     build_choushi_graph(bulls, matches)
-    build_taikai_simulation(bulls, matches)
+    build_taikai_simulation(bulls, matches, programs_by_date)
     build_aishou_data(bulls, matches)
     build_paid_plan()
     build_member_pages()
