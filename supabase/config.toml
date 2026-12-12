@@ -1,6 +1,6 @@
 # togyu.net Supabase 設定（Edge Functions 用）
-# CLI でデプロイする場合に使う。ダッシュボードから作る場合は
-# stripe-webhook の「JWT 検証」を OFF にすること（下の設定と同じ意味）。
+# Supabase の GitHub 連携（main ブランチへの push）でデプロイされる。
+# stripe-webhook の JWT 検証は下の設定で OFF になる。
 project_id = "togyu-net"
 
 # Stripe Webhook は Supabase の JWT を持たないため JWT 検証を切る。
