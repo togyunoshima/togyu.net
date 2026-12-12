@@ -33,7 +33,7 @@
 <div class="ai-accuracy">
 <strong>勝率の見方</strong>
 <p>戦歴データ750試合から計算したレーティングで勝率を出しています。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度に楽しんでください。</p>
-<p>※この勝率は、2頭が同じ階級だった場合を仮定し、現在把握できている戦歴などを加味して出した参考値です。実際には階級が違う組み合わせでも数字は出ますが、例えば1トン級の牛と700kg級の牛のように体重が大きく違う場合は、そのまま実際の勝敗を表すものではありません。</p>
+<p>※この勝率は、2頭が同じ階級だった場合を仮定し、現在把握できている戦歴などを加味して出した数字です。実際には階級が違う組み合わせでも数字は出ますが、例えば1トン級の牛と700kg級の牛のように体重が大きく違う場合は、そのまま実際の勝敗を表すものではありません。</p>
 </div>
 <div class="moshi-pickers">
 <div class="moshi-picker">
@@ -49,7 +49,7 @@
 </div>
 </div>
 <div id="moshi-result"></div>
-<p class="ai-note">※試合数が少ない牛はレーティングが動きやすいため、勝率は参考値です。予想は的中を保証するものではありません。</p>
+<p class="ai-note">※予想は的中を保証するものではありません。</p>
 <div class="hm-card-links">
 <a class="hm-card-link" href="elo-ranking.html">ELOランキング（試作）を見る</a>
 <a class="hm-card-link" href="ai-yosou.html">AI予想（試作）を見る</a>
@@ -132,12 +132,6 @@ var MOSHI = {"bulls": [{"i": "791", "n": "秀吉大宝", "f": "", "r": 1661, "w"
     } else {
       reasons.push("過去の直接対戦はありません");
     }
-    [a, b].forEach(function (x) {
-      if (x.g < 3) {
-        reasons.push(x.n + "は試合数が" + x.g
-          + "試合と少ないため、勝率は参考値です");
-      }
-    });
     function sideHtml(x, pct) {
       return '<div class="ai-side' + (pct > 50 ? " ai-fav" : "") + '">'
         + '<strong class="ai-name"><a href="bulls/' + x.i + '.html">'
