@@ -2758,3 +2758,21 @@ html[data-theme="light"] .bull-accuracy {
   .tournament-nav-side.is-next { grid-column: 2; }
   .tournament-nav-list { grid-column: 1 / -1; }
 }
+
+/* ---------- 2026-12-12 戦歴表の列順変更（css50） ---------- */
+/* No. → 対戦相手 → 勝敗 → 対戦タイム → 日付 → 場所。
+   日付・場所・対戦タイムは中央揃えで少し大きめ（従来通り）。
+   旧列順向けの nth-child 指定を新しい列位置に合わせて上書きする。 */
+.senreki-table th:nth-child(2) { text-align: left; }
+.senreki-table th:nth-child(3),
+.senreki-table th:nth-child(4),
+.senreki-table th:nth-child(5),
+.senreki-table th:nth-child(6),
+.senreki-table td:nth-child(3),
+.senreki-table td.time,
+.senreki-table td.date,
+.senreki-table td:nth-child(6) { text-align: center; }
+.senreki-table td:nth-child(3) { font-size: 1em; }
+.senreki-table td.time,
+.senreki-table td.date,
+.senreki-table td:nth-child(6) { font-size: 1.15em; }

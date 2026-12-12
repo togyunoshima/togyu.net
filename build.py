@@ -262,7 +262,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css49">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css50">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -905,9 +905,9 @@ def build_bull_pages(bulls, matches):
                 date_html = f'<a href="{result_href(m["date_key"], depth=1)}">{esc(m["date"])}</a>'
             trs.append(
                 f'<tr><td class="senreki-no">{no}</td>'
-                f'<td class="date">{date_html}</td><td>{esc(m["place"])}</td>'
                 f'<td>{opp}</td><td>{result_badge(result)}</td>'
-                f'<td class="time">{esc(m["time"])}</td></tr>'
+                f'<td class="time">{esc(m["time"])}</td>'
+                f'<td class="date">{date_html}</td><td>{esc(m["place"])}</td></tr>'
             )
         former_html = ""
         if b["former"]:
@@ -939,7 +939,7 @@ def build_bull_pages(bulls, matches):
         if total:
             table_html = f"""
 <div class="table-wrap"><table class="senreki-table">
-<thead><tr><th>No.</th><th>日時</th><th>場所</th><th>相手</th><th>勝敗</th><th>対戦タイム</th></tr></thead>
+<thead><tr><th>No.</th><th>対戦相手</th><th>勝敗</th><th>対戦タイム</th><th>日付</th><th>場所</th></tr></thead>
 <tbody>
 {chr(10).join(trs)}
 </tbody>
