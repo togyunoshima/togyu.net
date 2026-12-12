@@ -2493,3 +2493,10 @@ html.paid-teaser-pending main > .site-header-photo { filter: none; }
 html[data-theme="light"] .menu-tiles a.js-paid-tile { color: #c0392b; }
 html[data-theme="light"] .menu-tiles a.js-paid-tile:hover,
 html[data-theme="light"] .menu-tiles a.js-paid-tile.active { color: #fff; }
+
+/* ---------- 2026-12-12 投票カードの間を詰める（css41） ---------- */
+.vote-btn { padding: 10px 8px; gap: 1px; }
+.vote-voted { min-height: 0; line-height: 1.25; }
+.vote-sides:has(.vote-btn.selected) .vote-voted { min-height: 1.25em; }
+.vote-count { line-height: 1.25; }
+.vote-count:empty { display: none; }
