@@ -2547,6 +2547,24 @@ def _fmt_secs(sec):
     return f"{int(sec) // 60}分{int(sec) % 60:02d}秒"
 
 
+def _elo_update(ra, rb, score, pa, forfeit=False):
+    """ELOレーティング更新（初期1500、通常K=32）。
+
+    不戦勝（対戦タイム「不戦勝」）は、対戦していない勝ち側の上昇を
+    半分（K=16相当）にし、負け側の下降は通常（K=32相当）にする
+    （2026-12-12 ゆぴ決定）。score はA側のスコア（勝ち1.0／引き分け0.5。
+    データ上、勝者は常にA側）。戻り値は更新後の (ra, rb)。
+    """
+    ka = kb = 32
+    if forfeit:
+        if score > 0.5:
+            ka = 16
+        elif score < 0.5:
+            kb = 16
+    return (ra + ka * (score - pa),
+            rb + kb * ((1 - score) - (1 - pa)))
+
+
 def build_ai_yosou(bulls, matches, programs_by_date):
     """AI予想の試作ページ（ai-yosou.html）。有料会員向け機能の試作で、
     メニューには入れず直接URLで見てもらう形（2026-12-12）。
@@ -2579,8 +2597,8 @@ def build_ai_yosou(bulls, matches, programs_by_date):
             pending.append((m, ka, kb, ra, rb, pa))
         for m, ka, kb, ra, rb, pa in pending:
             score = 1.0 if m["winner"] == "A" else 0.5
-            rating[ka] = ra + 32 * (score - pa)
-            rating[kb] = rb + 32 * ((1 - score) - (1 - pa))
+            rating[ka], rating[kb] = _elo_update(
+                ra, rb, score, pa, forfeit=(m["time"] == "不戦勝"))
             sec = _time_secs(m["time"])
             for side, opp in (("a", "b"), ("b", "a")):
                 bid = m[f"{side}_id"]
@@ -2822,7 +2840,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 </section>
 <div class="ai-accuracy">
 <strong>AI予想の的中率の実績</strong>
-<p>過去の試合で検証した結果、両牛に戦歴がある255試合で的中率62%、2026年は124試合中72試合的中（58%）でした。闘牛は番狂わせも多いので、あくまで予想の材料として見てください。</p>
+<p>過去の試合で検証した結果、両牛に戦歴がある256試合で的中率62%、2026年は124試合中71試合的中（57%）でした。闘牛は番狂わせも多いので、あくまで予想の材料として見てください。</p>
 <p>勝率は戦歴データ750試合から計算したレーティングで出しています。計量があるタイトルマッチだけ、体重差も少し加味しています。連勝・タイプ・会場適性などは根拠表示に使っています。</p>
 <p>※レーティングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。</p>
 </div>
@@ -2864,8 +2882,8 @@ def _elo_entries(bulls, matches):
             pending.append((m, ka, kb, ra, rb, pa))
         for m, ka, kb, ra, rb, pa in pending:
             score = 1.0 if m["winner"] == "A" else 0.5
-            rating[ka] = ra + 32 * (score - pa)
-            rating[kb] = rb + 32 * ((1 - score) - (1 - pa))
+            rating[ka], rating[kb] = _elo_update(
+                ra, rb, score, pa, forfeit=(m["time"] == "不戦勝"))
             sec = _time_secs(m["time"])
             for side, opp in (("a", "b"), ("b", "a")):
                 bid = m[f"{side}_id"]
@@ -2971,7 +2989,7 @@ def build_elo_ranking(bulls, matches):
 </section>
 <div class="ai-accuracy">
 <strong>レーティングの見方</strong>
-<p>全ての牛が1500からスタートし、勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がる計算です。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度の順位として見てください。</p>
+<p>全ての牛が1500からスタートし、勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がる計算です。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある256試合で62%でした。あくまで参考程度の順位として見てください。</p>
 <p>{no_data_note}牛名を押すと、その牛の調子グラフが見られます。</p>
 <p>※このランキングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さと順位がずれる場合があります。</p>
 </div>
@@ -3038,7 +3056,7 @@ def build_moshi_taisen(bulls, matches):
 </section>
 <div class="ai-accuracy">
 <strong>勝率の見方</strong>
-<p>戦歴データ750試合から計算したレーティングで勝率を出しています。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度に楽しんでください。</p>
+<p>戦歴データ750試合から計算したレーティングで勝率を出しています。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある256試合で62%でした。あくまで参考程度に楽しんでください。</p>
 <p>※この勝率は、2頭が同じ階級だった場合を仮定し、現在把握できている戦歴などを加味して出した数字です。実際には階級が違う組み合わせでも数字は出ますが、例えば1トン級の牛と700kg級の牛のように体重が大きく違う場合は、そのまま実際の勝敗を表すものではありません。</p>
 </div>
 <div class="moshi-pickers">
@@ -3561,7 +3579,7 @@ def build_choushi_graph(bulls, matches):
 <div class="ai-accuracy">
 <strong>グラフの見方</strong>
 <p>全ての牛が1500からスタートし、試合ごとに勝てば上がり、負ければ下がります。強い相手に勝つほど大きく上がる計算です。横軸は試合の順番で、試合と試合の間隔は期間の長さを表していません。点を押すと、その試合の相手や結果が出ます。</p>
-<p>過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。レーティングは参考程度の強さの目安として見てください。</p>
+<p>過去の試合で検証したAI予想の的中率は、両牛に戦歴がある256試合で62%でした。レーティングは参考程度の強さの目安として見てください。</p>
 <p>{PAID_DATA_NOTE}</p>
 </div>
 {_picker_html("graph", "牛を選ぶ")}
@@ -3866,7 +3884,7 @@ def build_taikai_simulation(bulls, matches, programs_by_date=None):
 <div class="ai-accuracy">
 <strong>計算方法</strong>
 <p>勝率は戦歴データ750試合から計算したレーティングをもとに算出しています。計量があるタイトルマッチでは、体重差も加味しています。算出方法はAI予想と同様です。</p>
-<p>過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。確率が高い牛でも負けることはあります。あくまで参考程度に見てください。</p>
+<p>過去の試合で検証したAI予想の的中率は、両牛に戦歴がある256試合で62%でした。確率が高い牛でも負けることはあります。あくまで参考程度に見てください。</p>
 <p>※引き分けは計算に入れておらず、勝敗が決まる前提の確率です。</p>
 <p>{PAID_DATA_NOTE}</p>
 </div>
