@@ -199,7 +199,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css27">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css28">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -2527,6 +2527,344 @@ def build_ai_yosou(bulls, matches, programs_by_date):
         encoding="utf-8")
 
 
+def _elo_entries(bulls, matches):
+    """ELOレーティングと通算成績を牛ごとに集計する。
+    build_ai_yosou と同じ方式（初期1500、K=32、同日の試合はその日の
+    開始時点のレーティングで更新）。戻り値は (entries, pairs)。
+    entries は戦歴データがある牛だけをレーティング順に並べたもの、
+    pairs は両牛とも戦歴ページがある直接対戦の記録。"""
+    bull_by_id = {b["id"]: b for b in bulls}
+    rating = defaultdict(lambda: 1500.0)
+    hist = defaultdict(list)  # id -> [(date_key, 結果, 相手ID)]
+    ordered = sorted([m for m in matches if m["date_key"]],
+                     key=lambda m: (m["date_key"], m["place"]))
+    i = 0
+    while i < len(ordered):
+        j = i
+        while j < len(ordered) and ordered[j]["date_key"] == ordered[i]["date_key"]:
+            j += 1
+        pending = []
+        for m in ordered[i:j]:
+            ka = ("id:" + m["a_id"]) if m["a_id"] else ("name:" + m["a_name"])
+            kb = ("id:" + m["b_id"]) if m["b_id"] else ("name:" + m["b_name"])
+            ra, rb = rating[ka], rating[kb]
+            pa = 1 / (1 + 10 ** (-(ra - rb) / 400))
+            pending.append((m, ka, kb, ra, rb, pa))
+        for m, ka, kb, ra, rb, pa in pending:
+            score = 1.0 if m["winner"] == "A" else 0.5
+            rating[ka] = ra + 32 * (score - pa)
+            rating[kb] = rb + 32 * ((1 - score) - (1 - pa))
+            for side, opp in (("a", "b"), ("b", "a")):
+                bid = m[f"{side}_id"]
+                if bid not in bull_by_id:
+                    continue
+                if m["winner"] == "引き分け":
+                    result = "分"
+                elif (m["winner"] == "A") == (side == "a"):
+                    result = "勝"
+                else:
+                    result = "敗"
+                hist[bid].append((m["date_key"], result, m[f"{opp}_id"]))
+        i = j
+
+    entries = []
+    for b in bulls:
+        rows = sorted(hist.get(b["id"], []), key=lambda x: x[0])
+        if not rows:
+            continue
+        streak = 0
+        for r in reversed(rows):
+            if r[1] == "勝":
+                streak += 1
+            else:
+                break
+        entries.append({
+            "id": b["id"], "name": b["name"], "former": b["former"],
+            "rating": rating["id:" + b["id"]],
+            "n": len(rows),
+            "wins": sum(1 for r in rows if r[1] == "勝"),
+            "losses": sum(1 for r in rows if r[1] == "敗"),
+            "draws": sum(1 for r in rows if r[1] == "分"),
+            "streak": streak,
+        })
+    entries.sort(key=lambda e: (-e["rating"], -e["wins"], -e["n"], e["name"]))
+
+    pairs = [[m["a_id"], m["b_id"], m["winner"], jp_date(m["date_key"]),
+              m["time"]]
+             for m in ordered
+             if m["a_id"] in bull_by_id and m["b_id"] in bull_by_id]
+    return entries, pairs
+
+
+def build_elo_ranking(bulls, matches):
+    """ELOランキングの試作ページ（elo-ranking.html）。有料会員向け
+    機能の試作で、メニューには入れず直接URLで見てもらう形
+    （2026-12-12）。試合数が少ない牛は参考値であることを明記する。"""
+    entries, _ = _elo_entries(bulls, matches)
+    no_data = len(bulls) - len(entries)
+
+    rows = []
+    for rank, e in enumerate(entries, 1):
+        streak = (f'<span class="elo-streak">{e["streak"]}連勝中</span>'
+                  if e["streak"] >= 3 else "")
+        ref = "・参考値" if e["n"] < 3 else ""
+        search_text = esc(e["name"] + " " + " ".join(e["former"]))
+        rows.append(f"""
+<a class="elo-row" href="bulls/{esc(e['id'])}.html" data-search="{search_text}">
+<span class="elo-rank">{rank}</span>
+<span class="elo-main"><strong>{esc(e['name'])}</strong><small>{e['wins']}勝{e['losses']}敗{e['draws']}分・{e['n']}試合{ref}</small></span>
+{streak}
+<span class="elo-rating">{e['rating']:.0f}</span>
+</a>""")
+
+    body = f"""
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">ELO RANKING</p>
+<h1 class="hero-title">ELOランキング（試作）</h1>
+<p class="hero-when">戦歴データ750試合から計算した強さの順位</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<div class="ai-accuracy">
+<strong>レーティングの見方</strong>
+<p>全ての牛が1500からスタートし、勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がる計算です。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度の順位として見てください。</p>
+<p>試合数が少ない牛（3試合未満）はレーティングが動きやすいため「参考値」と表示しています。戦歴データがない牛{no_data}頭は対象外です。名前を押すと戦歴が見られます。</p>
+</div>
+<div class="elo-search">
+<input type="search" id="elo-search" placeholder="牛名で絞り込む（元名でもOK）" aria-label="牛名で絞り込む">
+<p class="elo-count" id="elo-count">全{len(entries)}頭</p>
+</div>
+<div id="elo-list">{''.join(rows)}
+</div>
+<p class="ai-note">※レーティングは戦歴データの更新に合わせて変わります。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="ai-yosou.html">AI予想（試作）を見る</a>
+<a class="hm-card-link" href="moshi-taisen.html">もし対戦させたら（試作）</a>
+</div>
+<script>
+(function () {{
+  var input = document.getElementById("elo-search");
+  var rows = Array.prototype.slice.call(document.querySelectorAll(".elo-row"));
+  var count = document.getElementById("elo-count");
+  function norm(s) {{ return (s || "").replace(/[\\s　]+/g, ""); }}
+  input.addEventListener("input", function () {{
+    var q = norm(input.value);
+    var shown = 0;
+    rows.forEach(function (row) {{
+      var hit = !q || norm(row.getAttribute("data-search")).indexOf(q) !== -1;
+      row.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    }});
+    count.textContent = q ? shown + "頭が見つかりました" : "全" + rows.length + "頭";
+  }});
+}})();
+</script>
+"""
+    (DIST / "elo-ranking.html").write_text(
+        page("ELOランキング（試作）", body, active="",
+             breadcrumb=["ELOランキング（試作）"], body_class="ai-page"),
+        encoding="utf-8")
+
+
+def build_moshi_taisen(bulls, matches):
+    """「もし対戦させたら」の試作ページ（moshi-taisen.html）。牛を2頭
+    選ぶとELOから勝率％と根拠が出る。有料会員向け機能の試作で、
+    メニューには入れず直接URLで見てもらう形（2026-12-12）。
+    データはページ内に埋め込み、静的サイトのまま動かす。"""
+    entries, pairs = _elo_entries(bulls, matches)
+    data = {
+        "bulls": [{
+            "i": e["id"], "n": e["name"],
+            "f": " ".join(e["former"]),
+            "r": round(e["rating"]),
+            "w": e["wins"], "l": e["losses"], "d": e["draws"],
+            "g": e["n"], "s": e["streak"],
+        } for e in entries],
+        "pairs": pairs,
+    }
+    data_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+
+    body = f"""
+<section class="hero hm-hero">
+<div class="hero-shade"></div>
+<div class="hero-in">
+<p class="hero-kicker">WHAT IF</p>
+<h1 class="hero-title">もし対戦させたら（試作）</h1>
+<p class="hero-when">気になる2頭を選ぶと、AIが勝率を出します</p>
+</div>
+</section>
+<p class="ai-note">※有料会員向け機能の試作ページです。まだ正式公開していません。</p>
+<div class="ai-accuracy">
+<strong>勝率の見方</strong>
+<p>戦歴データ750試合から計算したレーティングで勝率を出しています。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度に楽しんでください。</p>
+</div>
+<div class="moshi-pickers">
+<div class="moshi-picker">
+<label for="moshi-input-0">1頭目</label>
+<input type="search" id="moshi-input-0" placeholder="牛名で検索（元名でもOK）" autocomplete="off">
+<div class="moshi-list" id="moshi-list-0" hidden></div>
+</div>
+<button type="button" class="moshi-swap" id="moshi-swap" aria-label="左右を入れ替える">⇄ 入れ替え</button>
+<div class="moshi-picker">
+<label for="moshi-input-1">2頭目</label>
+<input type="search" id="moshi-input-1" placeholder="牛名で検索（元名でもOK）" autocomplete="off">
+<div class="moshi-list" id="moshi-list-1" hidden></div>
+</div>
+</div>
+<div id="moshi-result"></div>
+<p class="ai-note">※試合数が少ない牛はレーティングが動きやすいため、勝率は参考値です。予想は的中を保証するものではありません。</p>
+<div class="hm-card-links">
+<a class="hm-card-link" href="elo-ranking.html">ELOランキング（試作）を見る</a>
+<a class="hm-card-link" href="ai-yosou.html">AI予想（試作）を見る</a>
+</div>
+<script>
+var MOSHI = {data_json};
+(function () {{
+  var byId = {{}};
+  MOSHI.bulls.forEach(function (b) {{ byId[b.i] = b; }});
+  var sel = [MOSHI.bulls[0].i, MOSHI.bulls[1].i];
+  var inputs = [document.getElementById("moshi-input-0"),
+                document.getElementById("moshi-input-1")];
+  var lists = [document.getElementById("moshi-list-0"),
+               document.getElementById("moshi-list-1")];
+  var result = document.getElementById("moshi-result");
+
+  function norm(s) {{ return (s || "").replace(/[\\s　]+/g, ""); }}
+  function esc(s) {{
+    return String(s).replace(/[&<>"']/g, function (c) {{
+      return {{"&": "&amp;", "<": "&lt;", ">": "&gt;",
+               '"': "&quot;", "'": "&#39;"}}[c];
+    }});
+  }}
+  function record(b) {{ return b.w + "勝" + b.l + "敗" + b.d + "分"; }}
+
+  function renderList(side) {{
+    var q = norm(inputs[side].value);
+    var hits = MOSHI.bulls.filter(function (b) {{
+      return !q || norm(b.n + " " + b.f).indexOf(q) !== -1;
+    }}).slice(0, 30);
+    if (!hits.length) {{
+      lists[side].innerHTML = '<p class="moshi-none">見つかりませんでした</p>';
+    }} else {{
+      lists[side].innerHTML = hits.map(function (b) {{
+        var other = b.i === sel[1 - side];
+        return '<button type="button" class="moshi-item" data-id="' + b.i + '"'
+          + (other ? " disabled" : "") + ">"
+          + "<strong>" + esc(b.n) + "</strong>"
+          + "<small>レーティング" + b.r + "・" + record(b)
+          + (other ? "・もう一方で選択中" : "") + "</small></button>";
+      }}).join("");
+    }}
+    lists[side].hidden = false;
+  }}
+
+  function renderResult() {{
+    var a = byId[sel[0]], b = byId[sel[1]];
+    var p = 1 / (1 + Math.pow(10, -(a.r - b.r) / 400));
+    var pa = Math.round(p * 100), pb = 100 - pa;
+    var verdict = pa > pb ? a.n + " 有利"
+      : pb > pa ? b.n + " 有利" : "五分五分";
+    var reasons = [];
+    reasons.push("レーティングは" + a.n + a.r + "（" + record(a) + "）、"
+      + b.n + b.r + "（" + record(b) + "）");
+    [a, b].forEach(function (x) {{
+      if (x.s >= 3) reasons.push(x.n + "は" + x.s + "連勝中");
+    }});
+    var past = MOSHI.pairs.filter(function (m) {{
+      return (m[0] === a.i && m[1] === b.i)
+        || (m[0] === b.i && m[1] === a.i);
+    }});
+    if (past.length) {{
+      var aw = 0, bw = 0;
+      past.forEach(function (m) {{
+        if (m[2] === "引き分け") return;
+        var winnerId = m[2] === "A" ? m[0] : m[1];
+        if (winnerId === a.i) aw++; else bw++;
+      }});
+      var last = past[past.length - 1];
+      var lastText = "引き分け";
+      if (last[2] !== "引き分け") {{
+        var lastWinner = (last[2] === "A" ? last[0] : last[1]) === a.i
+          ? a.n : b.n;
+        lastText = lastWinner + (last[4] ? "が" + last[4] + "で勝利" : "が勝利");
+      }}
+      reasons.push("過去の対戦は" + past.length + "回で" + a.n + aw + "勝・"
+        + b.n + bw + "勝。前回（" + last[3] + "）は" + lastText);
+    }} else {{
+      reasons.push("過去の直接対戦はありません");
+    }}
+    [a, b].forEach(function (x) {{
+      if (x.g < 3) {{
+        reasons.push(x.n + "は試合数が" + x.g
+          + "試合と少ないため、勝率は参考値です");
+      }}
+    }});
+    function sideHtml(x, pct) {{
+      return '<div class="ai-side' + (pct > 50 ? " ai-fav" : "") + '">'
+        + '<strong class="ai-name"><a href="bulls/' + x.i + '.html">'
+        + esc(x.n) + "</a></strong>"
+        + '<span class="ai-record">' + record(x) + "・レーティング" + x.r
+        + "</span>"
+        + '<span class="ai-pct">' + pct + "<small>%</small></span></div>";
+    }}
+    result.innerHTML =
+      '<article class="ai-card">'
+      + '<p class="ai-banzuke">もし対戦させたら</p>'
+      + '<div class="ai-grid">' + sideHtml(a, pa)
+      + '<span class="ai-vs">VS</span>' + sideHtml(b, pb) + "</div>"
+      + '<div class="ai-bar" role="img" aria-label="勝率 '
+      + esc(a.n) + pa + "% " + esc(b.n) + pb + '%">'
+      + '<span class="ai-bar-east" style="width:' + pa + '%"></span></div>'
+      + '<p class="ai-verdict">AI予想：' + esc(verdict) + "</p>"
+      + '<ul class="ai-reasons">'
+      + reasons.map(function (r) {{ return "<li>" + esc(r) + "</li>"; }}).join("")
+      + "</ul></article>";
+  }}
+
+  function syncInputs() {{
+    inputs[0].value = byId[sel[0]].n;
+    inputs[1].value = byId[sel[1]].n;
+  }}
+
+  [0, 1].forEach(function (side) {{
+    inputs[side].addEventListener("focus", function () {{
+      inputs[side].select();
+      renderList(side);
+    }});
+    inputs[side].addEventListener("input", function () {{ renderList(side); }});
+    lists[side].addEventListener("click", function (ev) {{
+      var btn = ev.target.closest(".moshi-item");
+      if (!btn || btn.disabled) return;
+      sel[side] = btn.getAttribute("data-id");
+      lists[side].hidden = true;
+      syncInputs();
+      renderResult();
+    }});
+  }});
+  document.addEventListener("click", function (ev) {{
+    [0, 1].forEach(function (side) {{
+      if (!ev.target.closest(".moshi-picker")) lists[side].hidden = true;
+    }});
+  }});
+  document.getElementById("moshi-swap").addEventListener("click", function () {{
+    sel = [sel[1], sel[0]];
+    syncInputs();
+    renderResult();
+  }});
+
+  syncInputs();
+  renderResult();
+}})();
+</script>
+"""
+    (DIST / "moshi-taisen.html").write_text(
+        page("もし対戦させたら（試作）", body, active="",
+             breadcrumb=["もし対戦させたら（試作）"], body_class="ai-page"),
+        encoding="utf-8")
+
+
 def build_privacy():
     """プライバシーポリシー。現行サイト https://togyu.net/privacy-policy/ から
     移行（広告に関する記述は、ゆぴ指定で今は書かない）。URLも現行と同じ形。"""
@@ -2607,6 +2945,8 @@ def main():
     build_tournaments(tournaments, by_date, program_dates)
     build_vote_login(matches, bulls, programs_by_date)
     build_ai_yosou(bulls, matches, programs_by_date)
+    build_elo_ranking(bulls, matches)
+    build_moshi_taisen(bulls, matches)
     build_rekidai(program_dates)
     build_privacy()
 

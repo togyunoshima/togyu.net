@@ -1957,3 +1957,98 @@ html[data-theme="light"] .ai-name a { color: #222; }
 html[data-theme="light"] .ai-name a:hover { color: #d9261c; }
 html[data-theme="light"] .ai-pct { color: #999; }
 html[data-theme="light"] .ai-fav .ai-pct { color: #d9261c; }
+
+/* ---------- ELOランキング／もし対戦させたら 試作ページ専用（css28） ---------- */
+.elo-search { margin: 14px 0 10px; }
+.elo-search input, .moshi-picker input {
+  width: 100%; box-sizing: border-box; padding: 11px 14px;
+  border-radius: 999px; border: 1px solid #55483a;
+  background: rgba(20, 18, 16, .55); color: #f5f1e8;
+  font-size: 16px; font-weight: 700;
+}
+.elo-search input::placeholder, .moshi-picker input::placeholder { color: #b8ab98; }
+.elo-count { margin: 8px 2px 0; color: #b8ab98; font-size: 12px; font-weight: 700; }
+.elo-row {
+  display: flex; align-items: center; gap: 10px; min-width: 0;
+  background: #1e1b17; border: 1px solid #332d26; border-radius: 12px;
+  padding: 10px 12px; margin-bottom: 8px; color: #f5f1e8; text-decoration: none;
+}
+.elo-row:hover { color: #ffb3ab; border-color: #d9261c; }
+.elo-rank {
+  flex: 0 0 auto; display: grid; place-items: center;
+  min-width: 34px; height: 34px; padding: 0 4px; border-radius: 999px;
+  background: #332d26; color: #f5f1e8; font-weight: 900; font-size: 14px;
+}
+.elo-row:nth-child(1) .elo-rank { background: #d9261c; color: #fff; }
+.elo-row:nth-child(2) .elo-rank { background: #8c6a2f; color: #fff; }
+.elo-row:nth-child(3) .elo-rank { background: #6e5a44; color: #fff; }
+.elo-main { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.elo-main strong { display: block; line-height: 1.45; }
+.elo-main small { display: block; color: #b8ab98; font-size: 12px; line-height: 1.5; }
+.elo-streak {
+  flex: 0 0 auto; padding: 4px 9px; border-radius: 999px;
+  background: rgba(217, 38, 28, .18); color: #ff8a7a;
+  font-size: 12px; font-weight: 900; white-space: nowrap;
+}
+.elo-rating { flex: 0 0 auto; font-size: 20px; font-weight: 900; color: #ffb3ab; }
+.moshi-pickers { margin: 14px 0 12px; }
+.moshi-picker { position: relative; margin-bottom: 8px; }
+.moshi-picker label {
+  display: block; margin: 0 2px 6px; color: #ffb3ab;
+  font-size: 13px; font-weight: 900; letter-spacing: .1em;
+}
+.moshi-swap {
+  display: block; margin: 2px auto 10px; padding: 7px 16px;
+  border-radius: 999px; border: 1px solid #55483a;
+  background: rgba(20, 18, 16, .55); color: #f5f1e8;
+  font-size: 13px; font-weight: 800; cursor: pointer;
+}
+.moshi-swap:hover { color: #ffb3ab; border-color: #d9261c; }
+.moshi-list {
+  position: absolute; left: 0; right: 0; top: 100%; z-index: 20;
+  max-height: 300px; overflow-y: auto; margin-top: 6px;
+  background: #24201b; border: 1px solid #55483a; border-radius: 12px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+}
+.moshi-item {
+  display: block; width: 100%; box-sizing: border-box; text-align: left;
+  padding: 10px 14px; border: 0; border-bottom: 1px solid #332d26;
+  background: transparent; color: #f5f1e8; cursor: pointer;
+}
+.moshi-item:last-child { border-bottom: 0; }
+.moshi-item:hover:not(:disabled) { background: rgba(217, 38, 28, .14); }
+.moshi-item:disabled { opacity: .45; cursor: default; }
+.moshi-item strong { display: block; line-height: 1.45; overflow-wrap: anywhere; }
+.moshi-item small { display: block; color: #b8ab98; font-size: 12px; line-height: 1.5; }
+.moshi-none { margin: 0; padding: 12px 14px; color: #b8ab98; font-size: 13px; font-weight: 700; }
+html[data-theme="light"] .elo-search input,
+html[data-theme="light"] .moshi-picker input {
+  background: rgba(255, 255, 255, .9); border-color: #d8cbb8; color: #222;
+}
+html[data-theme="light"] .elo-search input::placeholder,
+html[data-theme="light"] .moshi-picker input::placeholder { color: #999; }
+html[data-theme="light"] .elo-count { color: #777; }
+html[data-theme="light"] .elo-row {
+  background: rgba(255, 255, 255, .88); border-color: #e3d8c8; color: #222;
+}
+html[data-theme="light"] .elo-row:hover { color: #d9261c; border-color: #d9261c; }
+html[data-theme="light"] .elo-rank { background: #f0e7da; color: #222; }
+html[data-theme="light"] .elo-row:nth-child(1) .elo-rank { background: #d9261c; color: #fff; }
+html[data-theme="light"] .elo-row:nth-child(2) .elo-rank { background: #8c6a2f; color: #fff; }
+html[data-theme="light"] .elo-row:nth-child(3) .elo-rank { background: #6e5a44; color: #fff; }
+html[data-theme="light"] .elo-main small { color: #777; }
+html[data-theme="light"] .elo-streak { background: rgba(217, 38, 28, .12); color: #c0392b; }
+html[data-theme="light"] .elo-rating { color: #d9261c; }
+html[data-theme="light"] .moshi-picker label { color: #c0392b; }
+html[data-theme="light"] .moshi-swap {
+  background: rgba(255, 255, 255, .8); border-color: #d8cbb8; color: #222;
+}
+html[data-theme="light"] .moshi-swap:hover { color: #d9261c; border-color: #d9261c; }
+html[data-theme="light"] .moshi-list {
+  background: #fffdf8; border-color: #d8cbb8;
+  box-shadow: 0 12px 30px rgba(60, 45, 20, .18);
+}
+html[data-theme="light"] .moshi-item { border-bottom-color: #eee3d2; color: #222; }
+html[data-theme="light"] .moshi-item:hover:not(:disabled) { background: rgba(217, 38, 28, .08); }
+html[data-theme="light"] .moshi-item small { color: #777; }
+html[data-theme="light"] .moshi-none { color: #777; }
