@@ -8,7 +8,7 @@
 <title>会員登録 | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="image.png">
-<link rel="stylesheet" href="style.css?v=20261212-css35">
+<link rel="stylesheet" href="style.css?v=20261212-css36">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
@@ -36,13 +36,13 @@
 </article>
 <article class="paid-feature" id="upgrade">
 <h3>有料会員 <span class="badge badge-soon" data-paid-badge hidden>利用中</span></h3>
-<p><strong>料金は検討中</strong>（試作では仮に月額400円案）</p>
+<p><strong>月額400円</strong>（最初の1ヶ月は無料）</p>
 <p>AI予想、ELOランキング、もし対戦させたら、対戦カード詳細比較、調子グラフ、大会シミュレーション、相性データ、広告なし。</p>
-<a class="hm-card-link" href="paid-plan.html">有料会員の内容（試作）を見る</a>
-<p><button type="button" class="member-upgrade-btn" data-paid-btn disabled>有料会員に登録する（準備中）</button></p>
+<a class="hm-card-link" href="paid-plan.html">有料会員の内容を見る</a>
+<p><button type="button" class="member-upgrade-btn" data-paid-btn disabled>最初の1ヶ月無料で始める（申込準備中）</button></p>
 </article>
 </div>
-<p class="ai-note">※有料会員の申込・決済はまだ準備中です。料金と内容が決まり次第、ここから申し込めるようにします。まずは無料会員で予想投票をお楽しみください。</p>
+<p class="ai-note">※有料会員の申込・決済は現在準備中です。申込開始まで、まずは無料会員で予想投票をお楽しみください。</p>
 
 <script>
 (function () {
@@ -69,7 +69,7 @@
     if (user && plan !== "paid") {
       if (freeBtn) { freeBtn.textContent = "無料会員を利用中"; freeBtn.removeAttribute("href"); }
       if (freeBadge) freeBadge.hidden = false;
-      if (paidBtn) paidBtn.textContent = "有料会員にアップグレード（準備中）";
+      if (paidBtn) paidBtn.textContent = "最初の1ヶ月無料で始める（申込準備中）";
     }
     if (user && plan === "paid") {
       if (paidBtn) paidBtn.textContent = "有料会員を利用中";

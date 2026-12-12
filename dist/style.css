@@ -2372,3 +2372,6 @@ html[data-theme="light"] .mypage-info dt { color: #c0392b; }
 /* ---------- 2026-12-12 通常モードのログイン文字色（css35） ---------- */
 html[data-theme="light"] .account-links a.account-login { color: #fff; }
 html[data-theme="light"] .account-links a.account-login:hover { color: #fff; }
+
+/* ---------- 2026-12-12 利用中バッジのhidden修正（css36） ---------- */
+[hidden] { display: none !important; }

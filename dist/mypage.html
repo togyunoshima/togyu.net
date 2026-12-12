@@ -8,7 +8,7 @@
 <title>マイページ | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="image.png">
-<link rel="stylesheet" href="style.css?v=20261212-css35">
+<link rel="stylesheet" href="style.css?v=20261212-css36">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
@@ -38,7 +38,7 @@
 <div class="hm-card-links">
 <a class="hm-card-link hm-card-vote" href="vote.html">予想・投票へ</a>
 <a class="hm-card-link" href="member.html">会員プランの確認・変更</a>
-<a class="hm-card-link" href="paid-plan.html">有料会員の内容（試作）</a>
+<a class="hm-card-link" href="paid-plan.html">有料会員の内容</a>
 </div>
 <p><button type="button" data-mypage-logout>ログアウト</button></p>
 </div>
@@ -68,7 +68,7 @@
     if (user && plan !== "paid") {
       if (freeBtn) { freeBtn.textContent = "無料会員を利用中"; freeBtn.removeAttribute("href"); }
       if (freeBadge) freeBadge.hidden = false;
-      if (paidBtn) paidBtn.textContent = "有料会員にアップグレード（準備中）";
+      if (paidBtn) paidBtn.textContent = "最初の1ヶ月無料で始める（申込準備中）";
     }
     if (user && plan === "paid") {
       if (paidBtn) paidBtn.textContent = "有料会員を利用中";
