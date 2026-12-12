@@ -2543,3 +2543,27 @@ html[data-theme="light"] .paid-content-row strong { color: #c0392b; }
 html[data-theme="light"] .paid-content-row span { color: #6e5a44; }
 html[data-theme="light"] .paid-content-row .paid-content-arrow { color: #c0392b; }
 html[data-theme="light"] .paid-cta { color: #fff; }
+
+/* ---------- 2026-12-12 有料項目タイル行＋投票余白最小化（css43） ---------- */
+/* 通常タイルの下に、有料会員だけ有料コンテンツの項目を2段目で並べる */
+.paid-menu-tiles {
+  flex-wrap: wrap; gap: 6px; padding: 6px 0 2px;
+}
+.paid-menu-tiles a {
+  flex: 1 1 22%; padding: 8px 2px;
+  font-size: 11.5px; line-height: 1.3;
+  border-color: #7a2a22; color: #ff8a7a;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.paid-menu-tiles a:hover { background: #d9261c; color: #fff; }
+.paid-menu-tiles a.active { background: #d9261c; border-color: #d9261c; color: #fff; }
+html[data-theme="light"] .paid-menu-tiles a { color: #c0392b; border-color: #e0a49c; }
+html[data-theme="light"] .paid-menu-tiles a:hover,
+html[data-theme="light"] .paid-menu-tiles a.active { color: #fff; }
+
+/* 予想ページ「✓ 投票中」まわりの余白をほぼ無くす（牛名→投票中→%） */
+.vote-btn { padding: 8px; gap: 0; }
+.vote-name { line-height: 1.15; }
+.vote-voted { line-height: 1.1; font-size: .8rem; }
+.vote-sides:has(.vote-btn.selected) .vote-voted { min-height: 1.1em; }
+.vote-count { line-height: 1.1; }
