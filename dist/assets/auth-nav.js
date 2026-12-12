@@ -2,12 +2,16 @@
 // 未会員: 「ログイン」→ login.html ／「会員登録」→ member.html
 // 無料会員: 「マイページ」→ mypage.html ／「有料会員にアップグレード」→ member.html#upgrade
 // 有料会員: 「マイページ」→ mypage.html ／「有料会員（利用中）」→ mypage.html
+//           ＋項目タイルに「有料会員」（paid-plan.html）を追加表示する
 (function () {
   var loginLinks = Array.prototype.slice.call(
     document.querySelectorAll(".js-login-link"));
   var memberLinks = Array.prototype.slice.call(
     document.querySelectorAll(".js-member-link"));
-  if ((!loginLinks.length && !memberLinks.length) || !window.togyuSupabase) return;
+  var paidTiles = Array.prototype.slice.call(
+    document.querySelectorAll(".js-paid-tile"));
+  if ((!loginLinks.length && !memberLinks.length && !paidTiles.length) ||
+      !window.togyuSupabase) return;
   var sb = window.togyuSupabase;
 
   function render(user, plan) {
@@ -21,6 +25,9 @@
         link.href = link.getAttribute("data-login-href") || "login.html";
         link.title = "";
       }
+    });
+    paidTiles.forEach(function (tile) {
+      tile.hidden = !(user && plan === "paid");
     });
     memberLinks.forEach(function (link) {
       var memberHref = link.getAttribute("data-member-href") || "member.html";

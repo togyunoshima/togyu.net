@@ -111,8 +111,8 @@
   function renderStatus() {
     if (currentUser) {
       statusEl.innerHTML = "";
-      statusEl.textContent = currentUser.email +
-        " でログイン中。牛名を押すと投票できます（締切までは変更・取り消しもできます）。";
+      statusEl.textContent =
+        "ログイン中です。牛名を押すと投票できます（締切までは変更・取り消しもできます）。";
       statusEl.className = "auth-message auth-ok";
     } else {
       statusEl.innerHTML =

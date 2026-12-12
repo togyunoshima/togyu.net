@@ -2383,3 +2383,59 @@ html[data-theme="light"] .account-links a.account-login:hover { color: #fff; }
   min-height: 52px; padding: 10px 8px; border-radius: 14px;
   font-size: 14px; line-height: 1.35; box-sizing: border-box;
 }
+
+/* ---------- 2026-12-12 ゆぴ修正8件（css39） ---------- */
+/* 1) 投票済み表示は牛名の下・%の上に1行で（高さは常時確保して左右を揃える） */
+.vote-voted {
+  min-height: 1.3em; line-height: 1.3;
+  font-size: .85rem; font-weight: 800; color: var(--red);
+  white-space: nowrap;
+}
+.vote-btn.selected .vote-name::after { content: none; }
+.vote-btn.selected .vote-voted::after { content: "✓ 投票中"; }
+.vote-btn.selected .vote-voted { color: #ff8a7a; }
+html[data-theme="light"] .vote-btn.selected .vote-voted { color: #d9261c; }
+
+/* 3) ELOランキングの牛名は調子グラフへのリンクだと分かる見た目に */
+.elo-row .elo-main strong { text-decoration: underline; text-underline-offset: 3px; }
+
+/* 5) paid-plan 料金文の strong は改行させず1行につなげる（色はそのまま） */
+.ai-accuracy p.paid-price-line strong { display: inline; margin-bottom: 0; }
+
+/* 7) 有料コンテンツのチラ見せ（ぼかし＋登録誘導） */
+html.paid-teaser-pending main > *:not(.menu-tiles):not(.account-links):not(.breadcrumb):not(.hero):not(.ai-accuracy):not(.paid-teaser-wrap) {
+  filter: blur(6px); pointer-events: none; user-select: none;
+}
+.paid-teaser-wrap { position: relative; margin-top: 6px; }
+.paid-teaser-blur {
+  filter: blur(6px); pointer-events: none; user-select: none;
+  max-height: 340px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 45%, transparent 96%);
+  mask-image: linear-gradient(#000 45%, transparent 96%);
+}
+.paid-teaser-cta {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  display: flex; flex-direction: column; align-items: center;
+  gap: 6px; text-align: center; padding: 64px 16px 22px;
+  background: linear-gradient(transparent, rgba(20, 18, 16, .88) 55%);
+  border-radius: 0 0 14px 14px; color: #f5f1e8;
+}
+.paid-teaser-cta-title { margin: 0; font-size: 17px; font-weight: 900; }
+.paid-teaser-cta-note { margin: 0; font-size: 13px; color: #e8ded0; }
+.paid-teaser-btn {
+  display: inline-block; margin-top: 6px; padding: 12px 20px;
+  border-radius: 999px; background: #d9261c; color: #fff;
+  font-size: 14px; font-weight: 900; text-decoration: none;
+}
+.paid-teaser-btn:hover { background: #b81f16; color: #fff; }
+html[data-theme="light"] .paid-teaser-cta {
+  background: linear-gradient(transparent, rgba(250, 244, 233, .94) 55%);
+  color: #222;
+}
+html[data-theme="light"] .paid-teaser-cta-note { color: #555; }
+
+/* 8) 有料会員タイルが出て6つになっても崩れないように少し詰める */
+.menu-tiles:has(.js-paid-tile:not([hidden])) { gap: 6px; }
+.menu-tiles:has(.js-paid-tile:not([hidden])) a {
+  font-size: 12px; padding: 11px 1px; letter-spacing: -.02em;
+}

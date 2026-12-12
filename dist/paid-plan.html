@@ -8,7 +8,7 @@
 <title>有料会員案内 | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="image.png">
-<link rel="stylesheet" href="style.css?v=20261212-css38">
+<link rel="stylesheet" href="style.css?v=20261212-css39">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
@@ -18,7 +18,7 @@
      固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
 <button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
 <main>
-<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a></nav>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a class="js-paid-tile active" aria-current="page" href="paid-plan.html" hidden>有料会員</a></nav>
 <nav class="account-links" aria-label="会員メニュー"><a class="account-login js-login-link" href="login.html" data-login-href="login.html" data-mypage-href="mypage.html">ログイン</a><a class="account-paid js-member-link active" href="member.html" data-member-href="member.html" data-mypage-href="mypage.html">会員登録</a></nav>
 <nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 有料会員案内</nav>
 
@@ -33,7 +33,7 @@
 <p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。申込・決済は現在準備中です。</p>
 <div class="ai-accuracy">
 <strong>料金について</strong>
-<p><strong>月額400円</strong>で、<strong>最初の1ヶ月は無料</strong>で使えます。</p>
+<p class="paid-price-line"><strong>月額400円</strong>で、<strong>最初の1ヶ月は無料</strong>で使えます。</p>
 <p>対戦表・結果・戦歴の閲覧は今まで通り無料です。勝敗予想の投票は無料会員でできます。有料会員では、下のデータ系の内容が見られるようになる想定です。</p>
 </div>
 <h2 class="section-title">有料会員の内容</h2>
@@ -72,11 +72,6 @@
 <h3>相性データ</h3>
 <p>牛を選ぶと、過去に対戦した相手ごとの勝敗をまとめて見られます。</p>
 <a class="hm-card-link" href="aishou-data.html">内容を見る</a>
-</article>
-<article class="paid-feature">
-<h3>広告なし</h3>
-<p>有料会員には広告を表示しません。下の切り替えで、表示の違いを確認できます。</p>
-<a class="hm-card-link" href="#ad-demo">内容を見る</a>
 </article></div>
 <h2 class="section-title">無料会員と有料会員の違い</h2>
 <div class="cmp-table-wrap"><table class="cmp-table paid-table">
@@ -94,55 +89,7 @@
 <tr><th scope="row">広告</th><td>表示される場合があります</td><td>広告なし</td></tr>
 </tbody>
 </table></div>
-<h2 class="section-title" id="ad-demo">広告なしの表示例</h2>
-<div class="ai-accuracy">
-<strong>表示の切り替えを試せます</strong>
-<p>現在サイトに広告は入っていません。将来広告を入れる場合に、有料会員には表示しない場合の表示例です。下のボタンで、無料表示と有料会員表示を切り替えて確認できます。実際の会員判定はまだ行っていません。</p>
-</div>
-<div class="paid-toggle" role="group" aria-label="広告表示の切り替え">
-<button type="button" class="paid-toggle-btn is-active" id="paid-demo-free" aria-pressed="true">無料表示</button>
-<button type="button" class="paid-toggle-btn" id="paid-demo-paid" aria-pressed="false">有料会員表示</button>
-</div>
-<div class="paid-demo" id="paid-demo">
-<p class="paid-demo-status" id="paid-demo-status">無料表示：広告枠が表示されています（ダミー）</p>
-<div class="ad-slot" data-ad-slot>
-<span class="ad-slot-label">広告</span>
-<strong>広告枠（ダミー）</strong>
-<small>将来、ここに広告が入る想定です</small>
-</div>
-<article class="ai-card">
-<p class="ai-banzuke">コンテンツの例</p>
-<p class="paid-demo-text">対戦表や戦歴などの本文は、無料でも有料会員でも同じように見られます。有料会員では、この前後の広告枠が表示されなくなります。</p>
-</article>
-<div class="ad-slot" data-ad-slot>
-<span class="ad-slot-label">広告</span>
-<strong>広告枠（ダミー）</strong>
-<small>有料会員表示に切り替えると消えます</small>
-</div>
-</div>
-<p class="ai-note">※この表示例では、ボタンを押しても実際の会員状態は変わりません。</p>
 <div class="hm-card-links"><a class="hm-card-link" href="ai-yosou.html">AI予想を見る</a><a class="hm-card-link" href="elo-ranking.html">ELOランキングを見る</a><a class="hm-card-link" href="moshi-taisen.html">もし対戦させたらを見る</a><a class="hm-card-link" href="taisen-hikaku.html">対戦カード詳細比較を見る</a><a class="hm-card-link" href="choushi-graph.html">調子グラフを見る</a><a class="hm-card-link" href="taikai-simulation.html">大会シミュレーションを見る</a><a class="hm-card-link" href="aishou-data.html">相性データを見る</a></div>
-<script>
-(function () {
-  var freeBtn = document.getElementById("paid-demo-free");
-  var paidBtn = document.getElementById("paid-demo-paid");
-  var status = document.getElementById("paid-demo-status");
-  var slots = Array.prototype.slice.call(
-    document.querySelectorAll("[data-ad-slot]"));
-  function setPaid(isPaid) {
-    slots.forEach(function (slot) { slot.hidden = isPaid; });
-    freeBtn.classList.toggle("is-active", !isPaid);
-    paidBtn.classList.toggle("is-active", isPaid);
-    freeBtn.setAttribute("aria-pressed", String(!isPaid));
-    paidBtn.setAttribute("aria-pressed", String(isPaid));
-    status.textContent = isPaid
-      ? "有料会員表示：広告枠は表示されていません"
-      : "無料表示：広告枠が表示されています（ダミー）";
-  }
-  freeBtn.addEventListener("click", function () { setPaid(false); });
-  paidBtn.addEventListener("click", function () { setPaid(true); });
-})();
-</script>
 
 </main>
 <footer>

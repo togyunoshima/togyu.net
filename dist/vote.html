@@ -8,7 +8,7 @@
 <title>予想ページ | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="image.png">
-<link rel="stylesheet" href="style.css?v=20261212-css38">
+<link rel="stylesheet" href="style.css?v=20261212-css39">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
@@ -18,7 +18,7 @@
      固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
 <button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
 <main>
-<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html" class="active" aria-current="page">予想ページ</a><a href="rekidai.html">歴代王者</a></nav>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html" class="active" aria-current="page">予想ページ</a><a href="rekidai.html">歴代王者</a><a class="js-paid-tile" href="paid-plan.html" hidden>有料会員</a></nav>
 <nav class="account-links" aria-label="会員メニュー"><a class="account-login js-login-link" href="login.html" data-login-href="login.html" data-mypage-href="mypage.html">ログイン</a><a class="account-paid js-member-link" href="member.html" data-member-href="member.html" data-mypage-href="mypage.html">会員登録</a></nav>
 <nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 予想ページ</nav>
 <h1>予想・投票</h1>
@@ -46,12 +46,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">龍弦福力</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">BIG(勝)大神</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -67,12 +69,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">健宝</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">森組竜芯☆煌輝</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -88,12 +92,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">与那国大力</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">二代目 友心花形</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -109,12 +115,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">海(絆)心天叢雲剣</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">神三郎</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -130,12 +138,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">闘神煌希</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">彊寅花姫</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -151,12 +161,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">強慎皇</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">HOPE KIZAMI</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -172,12 +184,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">進撃 赤荒嵐</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">陽莉號</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -193,12 +207,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">珀銀</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">靁 Raihou 宝</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -220,12 +236,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">突撃☆ヤッチャ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">鷹 OZAN 山</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -241,12 +259,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">大翔王</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">大来真ジョリー</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -262,12 +282,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">18･19年生 勝鬨</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">成人記念ライト</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -283,12 +305,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">凜道</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">寿覇</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -304,12 +328,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">突撃白嵐</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">友心トガイ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -325,12 +351,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">竜捷</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">しぃじゃ白タビ茉也號</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -346,12 +374,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">天海地</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">輝赤</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -367,12 +397,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">だだ吉☆二世</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">荒天真優葉</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -388,12 +420,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">牛若琉輝丸</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">(遊)焰バンビ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -415,12 +449,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">秀吉大宝</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">56赤棟蛇</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -436,12 +472,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">林山いとこ会 はる次郎</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">彩剣トガイ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -457,12 +495,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">楓佳トガイ彪雅</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">レオ☆キング</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -478,12 +518,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">猛者</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">力拳心鉄</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -499,12 +541,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">平成3.4年 心凰</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">かずゆきホワイトドラゴン</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -520,12 +564,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">心四兄弟</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">北天バンビ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -541,12 +587,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">戦闘白虎</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">昇力号</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -562,12 +610,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">ぎのわんニーズ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">晃竜トガイ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -589,12 +639,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">琴龍王</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">まさみ号</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -610,12 +662,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">大勝同志会 RYOMA</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">大心ニーズ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -631,12 +685,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">瑛宝</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">重田建設號</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -652,12 +708,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">GOLD☆萌愛</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">旭天砲</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -673,12 +731,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">TYSON</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">平成16・17年生 千寿</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -694,12 +754,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">ゆかり雷電</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">闘天山</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -715,12 +777,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">二代目 流星美龍</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">黒砲</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -736,12 +800,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">それいけ!!真平</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">小 くゎりき 力</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -757,12 +823,14 @@
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">シンバル會 赤鷲</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">大麒麟</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -872,8 +940,8 @@
   function renderStatus() {
     if (currentUser) {
       statusEl.innerHTML = "";
-      statusEl.textContent = currentUser.email +
-        " でログイン中。牛名を押すと投票できます（締切までは変更・取り消しもできます）。";
+      statusEl.textContent =
+        "ログイン中です。牛名を押すと投票できます（締切までは変更・取り消しもできます）。";
       statusEl.className = "auth-message auth-ok";
     } else {
       statusEl.innerHTML =

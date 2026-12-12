@@ -186,12 +186,17 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
                  ("search", "search.html", "戦歴検索"),
                  ("vote", "vote.html", "予想ページ"),
                  ("rekidai", "rekidai.html", "歴代王者")]
+        # 有料会員だけ項目タイルに「有料会員」を追加（auth-nav.js が出し分ける）
+        paid_tile_cls = "js-paid-tile active" if active == "paid" else "js-paid-tile"
+        paid_tile_current = ' aria-current="page"' if active == "paid" else ""
         menu_html = ('<nav class="menu-tiles page-menu" aria-label="主なページ">'
                      + "".join(
                          f'<a href="{prefix}{href}"'
                          f'{" class=\"active\" aria-current=\"page\"" if key == active else ""}>'
                          f'{label}</a>'
                          for key, href, label in tiles)
+                     + f'<a class="{paid_tile_cls}"{paid_tile_current}'
+                     + f' href="{prefix}paid-plan.html" hidden>有料会員</a>'
                      + '</nav>')
     # ログインと有料会員は項目タイルから外し、まとめて別の行に置く
     # （ゆぴ指定 2026-12-12：項目がちょっと多い）
@@ -220,7 +225,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css38">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css39">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -649,6 +654,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <a href="search.html">戦歴検索</a>
 <a href="vote.html">予想ページ</a>
 <a href="rekidai.html">歴代王者</a>
+<a class="js-paid-tile" href="paid-plan.html" hidden>有料会員</a>
 </nav>
 <nav class="account-links" aria-label="会員メニュー">
 <a class="account-login js-login-link" href="login.html" data-login-href="login.html" data-mypage-href="mypage.html">ログイン</a>
@@ -1356,12 +1362,14 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
       <span class="vote-name">{esc(m['east'])}</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
     </button>
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
       <span class="vote-name">{esc(m['west'])}</span>
+      <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
     </button>
   </div>
@@ -2537,7 +2545,6 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 <p class="hero-when">年末年始4大会・全{total}試合の勝率と根拠</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>AI予想の的中率の実績</strong>
 <p>過去の試合で検証した結果、両牛に戦歴がある255試合で的中率62%、2026年は124試合中72試合的中（58%）でした。闘牛は番狂わせも多いので、あくまで予想の材料として見てください。</p>
@@ -2669,7 +2676,7 @@ def build_elo_ranking(bulls, matches):
                   if e["streak"] >= 3 else "")
         search_text = esc(e["name"] + " " + " ".join(e["former"]))
         rows.append(f"""
-<a class="elo-row" href="bulls/{esc(e['id'])}.html" data-search="{search_text}">
+<a class="elo-row" href="choushi-graph.html?bull={esc(e['id'])}" data-search="{search_text}" aria-label="{esc(e['name'])}の調子グラフを見る">
 <span class="elo-rank">{rank}</span>
 <span class="elo-main"><strong>{esc(e['name'])}</strong><small>{e['wins']}勝{e['losses']}敗{e['draws']}分・{e['n']}試合</small></span>
 {streak}
@@ -2685,11 +2692,10 @@ def build_elo_ranking(bulls, matches):
 <p class="hero-when">戦歴データ750試合から計算した強さの順位</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>レーティングの見方</strong>
 <p>全ての牛が1500からスタートし、勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がる計算です。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度の順位として見てください。</p>
-<p>戦歴データがない牛{no_data}頭は対象外です。名前を押すと戦歴が見られます。</p>
+<p>戦歴データがない牛{no_data}頭は対象外です。牛名を押すと、その牛の調子グラフが見られます。</p>
 <p>※このランキングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さと順位がずれる場合があります。</p>
 </div>
 <div class="elo-search">
@@ -2753,7 +2759,6 @@ def build_moshi_taisen(bulls, matches):
 <p class="hero-when">気になる2頭を選ぶと、AIが勝率を出します</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>勝率の見方</strong>
 <p>戦歴データ750試合から計算したレーティングで勝率を出しています。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度に楽しんでください。</p>
@@ -3147,7 +3152,6 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
 <p class="hero-when">年末年始4大会・全{total}試合の2頭を並べて比べられます</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>比較の見方</strong>
 <p>通算成績、勝率、レーティング、直近3試合の調子（○が勝ち、✕が負け、△が引き分け）、対戦タイムの傾向、長期戦と最長対戦タイム、対戦相手の強さ、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
@@ -3266,7 +3270,6 @@ def build_choushi_graph(bulls, matches):
 <p class="hero-when">牛を選ぶと、レーティングの上がり下がりが見られます</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>グラフの見方</strong>
 <p>全ての牛が1500からスタートし、試合ごとに勝てば上がり、負ければ下がります。強い相手に勝つほど大きく上がる計算です。横軸は試合の順番で、試合と試合の間隔は期間の長さを表していません。点を押すと、その試合の相手や結果が出ます。</p>
@@ -3405,11 +3408,21 @@ var GRAPH = {data_json};
   }}
   function selectBull(id) {{
     current = byId[id];
+    if (!current) return;
     selected = current.pts.length - 1;
     pickerInput.value = current.n;
     render();
   }}
-  selectBull(GRAPH.bulls[0].i);
+  // ELOランキング等から ?bull=牛ID（または牛名・元名）で直接開ける
+  var bullParam = new URLSearchParams(window.location.search).get("bull");
+  var bullTarget = bullParam ? byId[bullParam] : null;
+  if (bullParam && !bullTarget) {{
+    bullTarget = GRAPH.bulls.filter(function (b) {{
+      return b.n === bullParam ||
+        (b.f && b.f.split(" ").indexOf(bullParam) !== -1);
+    }})[0] || null;
+  }}
+  selectBull(bullTarget ? bullTarget.i : GRAPH.bulls[0].i);
 }})();
 </script>
 """
@@ -3552,7 +3565,6 @@ def build_taikai_simulation(bulls, matches):
 <p class="hero-when">年末年始4大会・優勝旗争奪戦{len(title_matches)}試合の勝敗確率</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>計算方法</strong>
 <p>優勝旗争奪戦は、チャンピオンとチャレンジャーが1試合で勝ち負けを決める一戦です。そのため勝敗確率は、その試合でどちらが勝つかの確率です。勝率は戦歴データ750試合から計算したレーティングで出し、計量があるタイトルマッチだけ体重差も少し加味しています（AI予想と同じ計算です）。</p>
@@ -3668,7 +3680,6 @@ def build_aishou_data(bulls, matches):
 <p class="hero-when">牛を選ぶと、過去の対戦相手との勝敗がまとめて見られます</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>相性データの見方</strong>
 <p>選んだ牛が過去に対戦した相手ごとに、勝ち・負け・引き分けをまとめています。相手のレーティングと通算成績は、対戦した当時ではなく現在の値です。</p>
@@ -3795,10 +3806,9 @@ var AISHOU = {data_json};
 
 
 def build_paid_plan():
-    """有料会員案内の試作ページ（paid-plan.html）。内容の紹介と、
-    「広告なし」の試作（広告枠ダミーの表示切替）をまとめる。
-    実際の決済・会員判定はまだ実装しない。料金は未決定のため
-    400円案を「仮」として明記する（2026-12-12）。"""
+    """有料会員案内ページ（paid-plan.html）。月額400円・最初の1ヶ月無料。
+    「広告なし」は比較表の記載のみで、説明セクションは置かない
+    （2026-12-12 ゆぴ指定）。"""
     features = [
         ("AI予想", "ai-yosou.html",
          "年末年始4大会・全34試合の勝率％と根拠を表示します。"
@@ -3821,9 +3831,6 @@ def build_paid_plan():
         ("相性データ", "aishou-data.html",
          "牛を選ぶと、過去に対戦した相手ごとの勝敗を"
          "まとめて見られます。"),
-        ("広告なし", "#ad-demo",
-         "有料会員には広告を表示しません。"
-         "下の切り替えで、表示の違いを確認できます。"),
     ]
     feature_cards = "".join(f"""
 <article class="paid-feature">
@@ -3844,7 +3851,7 @@ def build_paid_plan():
 <p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。申込・決済は現在準備中です。</p>
 <div class="ai-accuracy">
 <strong>料金について</strong>
-<p><strong>月額400円</strong>で、<strong>最初の1ヶ月は無料</strong>で使えます。</p>
+<p class="paid-price-line"><strong>月額400円</strong>で、<strong>最初の1ヶ月は無料</strong>で使えます。</p>
 <p>対戦表・結果・戦歴の閲覧は今まで通り無料です。勝敗予想の投票は無料会員でできます。有料会員では、下のデータ系の内容が見られるようになる想定です。</p>
 </div>
 <h2 class="section-title">有料会員の内容</h2>
@@ -3865,55 +3872,7 @@ def build_paid_plan():
 <tr><th scope="row">広告</th><td>表示される場合があります</td><td>広告なし</td></tr>
 </tbody>
 </table></div>
-<h2 class="section-title" id="ad-demo">広告なしの表示例</h2>
-<div class="ai-accuracy">
-<strong>表示の切り替えを試せます</strong>
-<p>現在サイトに広告は入っていません。将来広告を入れる場合に、有料会員には表示しない場合の表示例です。下のボタンで、無料表示と有料会員表示を切り替えて確認できます。実際の会員判定はまだ行っていません。</p>
-</div>
-<div class="paid-toggle" role="group" aria-label="広告表示の切り替え">
-<button type="button" class="paid-toggle-btn is-active" id="paid-demo-free" aria-pressed="true">無料表示</button>
-<button type="button" class="paid-toggle-btn" id="paid-demo-paid" aria-pressed="false">有料会員表示</button>
-</div>
-<div class="paid-demo" id="paid-demo">
-<p class="paid-demo-status" id="paid-demo-status">無料表示：広告枠が表示されています（ダミー）</p>
-<div class="ad-slot" data-ad-slot>
-<span class="ad-slot-label">広告</span>
-<strong>広告枠（ダミー）</strong>
-<small>将来、ここに広告が入る想定です</small>
-</div>
-<article class="ai-card">
-<p class="ai-banzuke">コンテンツの例</p>
-<p class="paid-demo-text">対戦表や戦歴などの本文は、無料でも有料会員でも同じように見られます。有料会員では、この前後の広告枠が表示されなくなります。</p>
-</article>
-<div class="ad-slot" data-ad-slot>
-<span class="ad-slot-label">広告</span>
-<strong>広告枠（ダミー）</strong>
-<small>有料会員表示に切り替えると消えます</small>
-</div>
-</div>
-<p class="ai-note">※この表示例では、ボタンを押しても実際の会員状態は変わりません。</p>
 {_paid_trial_links("paid-plan.html")}
-<script>
-(function () {{
-  var freeBtn = document.getElementById("paid-demo-free");
-  var paidBtn = document.getElementById("paid-demo-paid");
-  var status = document.getElementById("paid-demo-status");
-  var slots = Array.prototype.slice.call(
-    document.querySelectorAll("[data-ad-slot]"));
-  function setPaid(isPaid) {{
-    slots.forEach(function (slot) {{ slot.hidden = isPaid; }});
-    freeBtn.classList.toggle("is-active", !isPaid);
-    paidBtn.classList.toggle("is-active", isPaid);
-    freeBtn.setAttribute("aria-pressed", String(!isPaid));
-    paidBtn.setAttribute("aria-pressed", String(isPaid));
-    status.textContent = isPaid
-      ? "有料会員表示：広告枠は表示されていません"
-      : "無料表示：広告枠が表示されています（ダミー）";
-  }}
-  freeBtn.addEventListener("click", function () {{ setPaid(false); }});
-  paidBtn.addEventListener("click", function () {{ setPaid(true); }});
-}})();
-</script>
 """
     (DIST / "paid-plan.html").write_text(
         page("有料会員案内", body, active="paid",

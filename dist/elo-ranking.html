@@ -8,7 +8,7 @@
 <title>ELOランキング | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="image.png">
-<link rel="stylesheet" href="style.css?v=20261212-css38">
+<link rel="stylesheet" href="style.css?v=20261212-css39">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
@@ -20,7 +20,7 @@
      固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
 <button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
 <main>
-<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a></nav>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a><a class="js-paid-tile active" aria-current="page" href="paid-plan.html" hidden>有料会員</a></nav>
 <nav class="account-links" aria-label="会員メニュー"><a class="account-login js-login-link" href="login.html" data-login-href="login.html" data-mypage-href="mypage.html">ログイン</a><a class="account-paid js-member-link active" href="member.html" data-member-href="member.html" data-mypage-href="mypage.html">会員登録</a></nav>
 <nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; ELOランキング</nav>
 
@@ -32,11 +32,10 @@
 <p class="hero-when">戦歴データ750試合から計算した強さの順位</p>
 </div>
 </section>
-<p class="ai-note">※有料会員向けの内容です。月額400円、最初の1ヶ月は無料で使えます。</p>
 <div class="ai-accuracy">
 <strong>レーティングの見方</strong>
 <p>全ての牛が1500からスタートし、勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がる計算です。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度の順位として見てください。</p>
-<p>戦歴データがない牛1頭は対象外です。名前を押すと戦歴が見られます。</p>
+<p>戦歴データがない牛1頭は対象外です。牛名を押すと、その牛の調子グラフが見られます。</p>
 <p>※このランキングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さと順位がずれる場合があります。</p>
 </div>
 <div class="elo-search">
@@ -44,2365 +43,2365 @@
 <p class="elo-count" id="elo-count">全394頭</p>
 </div>
 <div id="elo-list">
-<a class="elo-row" href="bulls/791.html" data-search="秀吉大宝 ">
+<a class="elo-row" href="choushi-graph.html?bull=791" data-search="秀吉大宝 " aria-label="秀吉大宝の調子グラフを見る">
 <span class="elo-rank">1</span>
 <span class="elo-main"><strong>秀吉大宝</strong><small>12勝0敗0分・12試合</small></span>
 <span class="elo-streak">12連勝中</span>
 <span class="elo-rating">1661</span>
 </a>
-<a class="elo-row" href="bulls/6796.html" data-search="シンバル會赤鷲 元沖縄 おおやまトガイー赤鷲 優力也赤鷲">
+<a class="elo-row" href="choushi-graph.html?bull=6796" data-search="シンバル會赤鷲 元沖縄 おおやまトガイー赤鷲 優力也赤鷲" aria-label="シンバル會赤鷲の調子グラフを見る">
 <span class="elo-rank">2</span>
 <span class="elo-main"><strong>シンバル會赤鷲</strong><small>11勝1敗0分・12試合</small></span>
 
 <span class="elo-rating">1624</span>
 </a>
-<a class="elo-row" href="bulls/5224.html" data-search="突撃白嵐 元 3年3組 突撃白嵐 元沖縄 獣王パンダ 突撃白嵐 伊波重機☆白嵐">
+<a class="elo-row" href="choushi-graph.html?bull=5224" data-search="突撃白嵐 元 3年3組 突撃白嵐 元沖縄 獣王パンダ 突撃白嵐 伊波重機☆白嵐" aria-label="突撃白嵐の調子グラフを見る">
 <span class="elo-rank">3</span>
 <span class="elo-main"><strong>突撃白嵐</strong><small>10勝2敗0分・12試合</small></span>
 <span class="elo-streak">6連勝中</span>
 <span class="elo-rating">1613</span>
 </a>
-<a class="elo-row" href="bulls/1519.html" data-search="友羽総業天王鬼 元沖縄 南星神刃 勝山天王">
+<a class="elo-row" href="choushi-graph.html?bull=1519" data-search="友羽総業天王鬼 元沖縄 南星神刃 勝山天王" aria-label="友羽総業天王鬼の調子グラフを見る">
 <span class="elo-rank">4</span>
 <span class="elo-main"><strong>友羽総業天王鬼</strong><small>10勝2敗0分・12試合</small></span>
 <span class="elo-streak">4連勝中</span>
 <span class="elo-rating">1604</span>
 </a>
-<a class="elo-row" href="bulls/819.html" data-search="友良牛 ">
+<a class="elo-row" href="choushi-graph.html?bull=819" data-search="友良牛 " aria-label="友良牛の調子グラフを見る">
 <span class="elo-rank">5</span>
 <span class="elo-main"><strong>友良牛</strong><small>8勝1敗0分・9試合</small></span>
 
 <span class="elo-rating">1600</span>
 </a>
-<a class="elo-row" href="bulls/717.html" data-search="突撃☆ヤッチャ 元 花掛友人会栄冠 突撃★ヤッチャ 突撃 ヤッチャうよ">
+<a class="elo-row" href="choushi-graph.html?bull=717" data-search="突撃☆ヤッチャ 元 花掛友人会栄冠 突撃★ヤッチャ 突撃 ヤッチャうよ" aria-label="突撃☆ヤッチャの調子グラフを見る">
 <span class="elo-rank">6</span>
 <span class="elo-main"><strong>突撃☆ヤッチャ</strong><small>8勝1敗1分・10試合</small></span>
 
 <span class="elo-rating">1598</span>
 </a>
-<a class="elo-row" href="bulls/957.html" data-search="夢玄白虎 元 侑玄白虎 心愛白雪">
+<a class="elo-row" href="choushi-graph.html?bull=957" data-search="夢玄白虎 元 侑玄白虎 心愛白雪" aria-label="夢玄白虎の調子グラフを見る">
 <span class="elo-rank">7</span>
 <span class="elo-main"><strong>夢玄白虎</strong><small>9勝2敗1分・12試合</small></span>
 
 <span class="elo-rating">1595</span>
 </a>
-<a class="elo-row" href="bulls/1043.html" data-search="豊(祈)島 幸輝心 ">
+<a class="elo-row" href="choushi-graph.html?bull=1043" data-search="豊(祈)島 幸輝心 " aria-label="豊(祈)島 幸輝心の調子グラフを見る">
 <span class="elo-rank">8</span>
 <span class="elo-main"><strong>豊(祈)島 幸輝心</strong><small>7勝1敗0分・8試合</small></span>
 
 <span class="elo-rating">1590</span>
 </a>
-<a class="elo-row" href="bulls/789.html" data-search="閻覇 ">
+<a class="elo-row" href="choushi-graph.html?bull=789" data-search="閻覇 " aria-label="閻覇の調子グラフを見る">
 <span class="elo-rank">9</span>
 <span class="elo-main"><strong>閻覇</strong><small>7勝1敗0分・8試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1589</span>
 </a>
-<a class="elo-row" href="bulls/990.html" data-search="ぎのわんニーズ 元 闘心ニーズ 拳桜">
+<a class="elo-row" href="choushi-graph.html?bull=990" data-search="ぎのわんニーズ 元 闘心ニーズ 拳桜" aria-label="ぎのわんニーズの調子グラフを見る">
 <span class="elo-rank">10</span>
 <span class="elo-main"><strong>ぎのわんニーズ</strong><small>6勝0敗0分・6試合</small></span>
 <span class="elo-streak">6連勝中</span>
 <span class="elo-rating">1588</span>
 </a>
-<a class="elo-row" href="bulls/1243.html" data-search="猛者 元 黒天桜輝 元沖縄 清風羅旺">
+<a class="elo-row" href="choushi-graph.html?bull=1243" data-search="猛者 元 黒天桜輝 元沖縄 清風羅旺" aria-label="猛者の調子グラフを見る">
 <span class="elo-rank">11</span>
 <span class="elo-main"><strong>猛者</strong><small>8勝2敗0分・10試合</small></span>
 
 <span class="elo-rating">1584</span>
 </a>
-<a class="elo-row" href="bulls/8373.html" data-search="神三郎 元沖縄 幹三郎">
+<a class="elo-row" href="choushi-graph.html?bull=8373" data-search="神三郎 元沖縄 幹三郎" aria-label="神三郎の調子グラフを見る">
 <span class="elo-rank">12</span>
 <span class="elo-main"><strong>神三郎</strong><small>7勝1敗0分・8試合</small></span>
 
 <span class="elo-rating">1580</span>
 </a>
-<a class="elo-row" href="bulls/817.html" data-search="友花形 光ちゃん号 ">
+<a class="elo-row" href="choushi-graph.html?bull=817" data-search="友花形 光ちゃん号 " aria-label="友花形 光ちゃん号の調子グラフを見る">
 <span class="elo-rank">13</span>
 <span class="elo-main"><strong>友花形 光ちゃん号</strong><small>7勝1敗0分・8試合</small></span>
 
 <span class="elo-rating">1578</span>
 </a>
-<a class="elo-row" href="bulls/5719.html" data-search="ヤンバシ会 凛然 元 拳心">
+<a class="elo-row" href="choushi-graph.html?bull=5719" data-search="ヤンバシ会 凛然 元 拳心" aria-label="ヤンバシ会 凛然の調子グラフを見る">
 <span class="elo-rank">14</span>
 <span class="elo-main"><strong>ヤンバシ会 凛然</strong><small>8勝2敗0分・10試合</small></span>
 
 <span class="elo-rating">1575</span>
 </a>
-<a class="elo-row" href="bulls/3002.html" data-search="戦闘刃牙實工業 ">
+<a class="elo-row" href="choushi-graph.html?bull=3002" data-search="戦闘刃牙實工業 " aria-label="戦闘刃牙實工業の調子グラフを見る">
 <span class="elo-rank">15</span>
 <span class="elo-main"><strong>戦闘刃牙實工業</strong><small>5勝0敗0分・5試合</small></span>
 <span class="elo-streak">5連勝中</span>
 <span class="elo-rating">1574</span>
 </a>
-<a class="elo-row" href="bulls/753.html" data-search="闘魂仲琉正號 元沖縄 仲琉正">
+<a class="elo-row" href="choushi-graph.html?bull=753" data-search="闘魂仲琉正號 元沖縄 仲琉正" aria-label="闘魂仲琉正號の調子グラフを見る">
 <span class="elo-rank">16</span>
 <span class="elo-main"><strong>闘魂仲琉正號</strong><small>5勝0敗0分・5試合</small></span>
 <span class="elo-streak">5連勝中</span>
 <span class="elo-rating">1574</span>
 </a>
-<a class="elo-row" href="bulls/1153.html" data-search="銭亀 元 天雅トガイ">
+<a class="elo-row" href="choushi-graph.html?bull=1153" data-search="銭亀 元 天雅トガイ" aria-label="銭亀の調子グラフを見る">
 <span class="elo-rank">17</span>
 <span class="elo-main"><strong>銭亀</strong><small>6勝1敗0分・7試合</small></span>
 
 <span class="elo-rating">1572</span>
 </a>
-<a class="elo-row" href="bulls/1022.html" data-search="烈⭕️夏 ">
+<a class="elo-row" href="choushi-graph.html?bull=1022" data-search="烈⭕️夏 " aria-label="烈⭕️夏の調子グラフを見る">
 <span class="elo-rank">18</span>
 <span class="elo-main"><strong>烈⭕️夏</strong><small>4勝0敗0分・4試合</small></span>
 <span class="elo-streak">4連勝中</span>
 <span class="elo-rating">1568</span>
 </a>
-<a class="elo-row" href="bulls/1409.html" data-search="Tyson 元 基山太孫 元沖縄 闘将☆Tyson">
+<a class="elo-row" href="choushi-graph.html?bull=1409" data-search="Tyson 元 基山太孫 元沖縄 闘将☆Tyson" aria-label="Tysonの調子グラフを見る">
 <span class="elo-rank">19</span>
 <span class="elo-main"><strong>Tyson</strong><small>6勝2敗0分・8試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1566</span>
 </a>
-<a class="elo-row" href="bulls/824.html" data-search="黒龍王 ">
+<a class="elo-row" href="choushi-graph.html?bull=824" data-search="黒龍王 " aria-label="黒龍王の調子グラフを見る">
 <span class="elo-rank">20</span>
 <span class="elo-main"><strong>黒龍王</strong><small>7勝2敗0分・9試合</small></span>
 
 <span class="elo-rating">1566</span>
 </a>
-<a class="elo-row" href="bulls/4213.html" data-search="琴龍王 元沖縄 辺土名大力(志)">
+<a class="elo-row" href="choushi-graph.html?bull=4213" data-search="琴龍王 元沖縄 辺土名大力(志)" aria-label="琴龍王の調子グラフを見る">
 <span class="elo-rank">21</span>
 <span class="elo-main"><strong>琴龍王</strong><small>4勝0敗0分・4試合</small></span>
 <span class="elo-streak">4連勝中</span>
 <span class="elo-rating">1563</span>
 </a>
-<a class="elo-row" href="bulls/1120.html" data-search="Bar Shinka 武虎煌 ">
+<a class="elo-row" href="choushi-graph.html?bull=1120" data-search="Bar Shinka 武虎煌 " aria-label="Bar Shinka 武虎煌の調子グラフを見る">
 <span class="elo-rank">22</span>
 <span class="elo-main"><strong>Bar Shinka 武虎煌</strong><small>4勝0敗0分・4試合</small></span>
 <span class="elo-streak">4連勝中</span>
 <span class="elo-rating">1562</span>
 </a>
-<a class="elo-row" href="bulls/689.html" data-search="来浩桜 元 菜々海トガイ来浩桜 元沖縄 伊良皆圧送来浩桜">
+<a class="elo-row" href="choushi-graph.html?bull=689" data-search="来浩桜 元 菜々海トガイ来浩桜 元沖縄 伊良皆圧送来浩桜" aria-label="来浩桜の調子グラフを見る">
 <span class="elo-rank">23</span>
 <span class="elo-main"><strong>来浩桜</strong><small>5勝1敗0分・6試合</small></span>
 
 <span class="elo-rating">1562</span>
 </a>
-<a class="elo-row" href="bulls/996.html" data-search="碧心 ">
+<a class="elo-row" href="choushi-graph.html?bull=996" data-search="碧心 " aria-label="碧心の調子グラフを見る">
 <span class="elo-rank">24</span>
 <span class="elo-main"><strong>碧心</strong><small>4勝0敗0分・4試合</small></span>
 <span class="elo-streak">4連勝中</span>
 <span class="elo-rating">1562</span>
 </a>
-<a class="elo-row" href="bulls/2977.html" data-search="平成16・17年生 千寿 元 勇気凛々 闘将♡凛々 元沖縄 琉〜Ryuto〜翔">
+<a class="elo-row" href="choushi-graph.html?bull=2977" data-search="平成16・17年生 千寿 元 勇気凛々 闘将♡凛々 元沖縄 琉〜Ryuto〜翔" aria-label="平成16・17年生 千寿の調子グラフを見る">
 <span class="elo-rank">25</span>
 <span class="elo-main"><strong>平成16・17年生 千寿</strong><small>5勝1敗0分・6試合</small></span>
 <span class="elo-streak">4連勝中</span>
 <span class="elo-rating">1561</span>
 </a>
-<a class="elo-row" href="bulls/7469.html" data-search="まさみ号 元沖縄 馬天運送まさみ号">
+<a class="elo-row" href="choushi-graph.html?bull=7469" data-search="まさみ号 元沖縄 馬天運送まさみ号" aria-label="まさみ号の調子グラフを見る">
 <span class="elo-rank">26</span>
 <span class="elo-main"><strong>まさみ号</strong><small>4勝0敗0分・4試合</small></span>
 <span class="elo-streak">4連勝中</span>
 <span class="elo-rating">1560</span>
 </a>
-<a class="elo-row" href="bulls/1137.html" data-search="友羽総業牙♡鬼 ">
+<a class="elo-row" href="choushi-graph.html?bull=1137" data-search="友羽総業牙♡鬼 " aria-label="友羽総業牙♡鬼の調子グラフを見る">
 <span class="elo-rank">27</span>
 <span class="elo-main"><strong>友羽総業牙♡鬼</strong><small>5勝1敗0分・6試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1559</span>
 </a>
-<a class="elo-row" href="bulls/1301.html" data-search="覇武露 ">
+<a class="elo-row" href="choushi-graph.html?bull=1301" data-search="覇武露 " aria-label="覇武露の調子グラフを見る">
 <span class="elo-rank">28</span>
 <span class="elo-main"><strong>覇武露</strong><small>6勝2敗0分・8試合</small></span>
 
 <span class="elo-rating">1558</span>
 </a>
-<a class="elo-row" href="bulls/5775.html" data-search="闘神煌希 元 恋真煌 中原牛">
+<a class="elo-row" href="choushi-graph.html?bull=5775" data-search="闘神煌希 元 恋真煌 中原牛" aria-label="闘神煌希の調子グラフを見る">
 <span class="elo-rank">29</span>
 <span class="elo-main"><strong>闘神煌希</strong><small>5勝1敗0分・6試合</small></span>
 
 <span class="elo-rating">1557</span>
 </a>
-<a class="elo-row" href="bulls/1097.html" data-search="GALIBAR ">
+<a class="elo-row" href="choushi-graph.html?bull=1097" data-search="GALIBAR " aria-label="GALIBARの調子グラフを見る">
 <span class="elo-rank">30</span>
 <span class="elo-main"><strong>GALIBAR</strong><small>5勝1敗0分・6試合</small></span>
 
 <span class="elo-rating">1557</span>
 </a>
-<a class="elo-row" href="bulls/8380.html" data-search="与那国大力 元沖縄 バブル">
+<a class="elo-row" href="choushi-graph.html?bull=8380" data-search="与那国大力 元沖縄 バブル" aria-label="与那国大力の調子グラフを見る">
 <span class="elo-rank">31</span>
 <span class="elo-main"><strong>与那国大力</strong><small>5勝1敗0分・6試合</small></span>
 
 <span class="elo-rating">1554</span>
 </a>
-<a class="elo-row" href="bulls/928.html" data-search="丸勝MARUMO 元 友心MARUMO">
+<a class="elo-row" href="choushi-graph.html?bull=928" data-search="丸勝MARUMO 元 友心MARUMO" aria-label="丸勝MARUMOの調子グラフを見る">
 <span class="elo-rank">32</span>
 <span class="elo-main"><strong>丸勝MARUMO</strong><small>6勝2敗0分・8試合</small></span>
 
 <span class="elo-rating">1552</span>
 </a>
-<a class="elo-row" href="bulls/2309.html" data-search="岡田律希 RIKKUN ">
+<a class="elo-row" href="choushi-graph.html?bull=2309" data-search="岡田律希 RIKKUN " aria-label="岡田律希 RIKKUNの調子グラフを見る">
 <span class="elo-rank">33</span>
 <span class="elo-main"><strong>岡田律希 RIKKUN</strong><small>3勝0敗0分・3試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1551</span>
 </a>
-<a class="elo-row" href="bulls/3564.html" data-search="与論拳法 勇トガイ蓮斗 元沖縄 マチー大城 昇龍">
+<a class="elo-row" href="choushi-graph.html?bull=3564" data-search="与論拳法 勇トガイ蓮斗 元沖縄 マチー大城 昇龍" aria-label="与論拳法 勇トガイ蓮斗の調子グラフを見る">
 <span class="elo-rank">34</span>
 <span class="elo-main"><strong>与論拳法 勇トガイ蓮斗</strong><small>8勝4敗0分・12試合</small></span>
 
 <span class="elo-rating">1550</span>
 </a>
-<a class="elo-row" href="bulls/1051.html" data-search="S56･H11福龍桜 元 平成11年生 福龍桜">
+<a class="elo-row" href="choushi-graph.html?bull=1051" data-search="S56･H11福龍桜 元 平成11年生 福龍桜" aria-label="S56･H11福龍桜の調子グラフを見る">
 <span class="elo-rank">35</span>
 <span class="elo-main"><strong>S56･H11福龍桜</strong><small>4勝1敗0分・5試合</small></span>
 
 <span class="elo-rating">1550</span>
 </a>
-<a class="elo-row" href="bulls/965.html" data-search="闘将台風秋子号 ">
+<a class="elo-row" href="choushi-graph.html?bull=965" data-search="闘将台風秋子号 " aria-label="闘将台風秋子号の調子グラフを見る">
 <span class="elo-rank">36</span>
 <span class="elo-main"><strong>闘将台風秋子号</strong><small>3勝0敗0分・3試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1549</span>
 </a>
-<a class="elo-row" href="bulls/932.html" data-search="猿會小鉄。 元 一撃つ。">
+<a class="elo-row" href="choushi-graph.html?bull=932" data-search="猿會小鉄。 元 一撃つ。" aria-label="猿會小鉄。の調子グラフを見る">
 <span class="elo-rank">37</span>
 <span class="elo-main"><strong>猿會小鉄。</strong><small>3勝0敗0分・3試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1548</span>
 </a>
-<a class="elo-row" href="bulls/967.html" data-search="(富)同志会縁真ちゃん ">
+<a class="elo-row" href="choushi-graph.html?bull=967" data-search="(富)同志会縁真ちゃん " aria-label="(富)同志会縁真ちゃんの調子グラフを見る">
 <span class="elo-rank">38</span>
 <span class="elo-main"><strong>(富)同志会縁真ちゃん</strong><small>3勝0敗0分・3試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1548</span>
 </a>
-<a class="elo-row" href="bulls/4152.html" data-search="凜道 ">
+<a class="elo-row" href="choushi-graph.html?bull=4152" data-search="凜道 " aria-label="凜道の調子グラフを見る">
 <span class="elo-rank">39</span>
 <span class="elo-main"><strong>凜道</strong><small>3勝0敗0分・3試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1547</span>
 </a>
-<a class="elo-row" href="bulls/669.html" data-search="吉村畜産☆美乱 元 前心★美乱">
+<a class="elo-row" href="choushi-graph.html?bull=669" data-search="吉村畜産☆美乱 元 前心★美乱" aria-label="吉村畜産☆美乱の調子グラフを見る">
 <span class="elo-rank">40</span>
 <span class="elo-main"><strong>吉村畜産☆美乱</strong><small>3勝0敗0分・3試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1547</span>
 </a>
-<a class="elo-row" href="bulls/1247.html" data-search="豊島達心宝 ">
+<a class="elo-row" href="choushi-graph.html?bull=1247" data-search="豊島達心宝 " aria-label="豊島達心宝の調子グラフを見る">
 <span class="elo-rank">41</span>
 <span class="elo-main"><strong>豊島達心宝</strong><small>3勝0敗0分・3試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1547</span>
 </a>
-<a class="elo-row" href="bulls/2992.html" data-search="与那国牡丹 ">
+<a class="elo-row" href="choushi-graph.html?bull=2992" data-search="与那国牡丹 " aria-label="与那国牡丹の調子グラフを見る">
 <span class="elo-rank">42</span>
 <span class="elo-main"><strong>与那国牡丹</strong><small>4勝1敗0分・5試合</small></span>
 <span class="elo-streak">4連勝中</span>
 <span class="elo-rating">1546</span>
 </a>
-<a class="elo-row" href="bulls/887.html" data-search="光姫龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=887" data-search="光姫龍 " aria-label="光姫龍の調子グラフを見る">
 <span class="elo-rank">43</span>
 <span class="elo-main"><strong>光姫龍</strong><small>3勝0敗0分・3試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1546</span>
 </a>
-<a class="elo-row" href="bulls/4277.html" data-search="56赤棟蛇 元 一天張">
+<a class="elo-row" href="choushi-graph.html?bull=4277" data-search="56赤棟蛇 元 一天張" aria-label="56赤棟蛇の調子グラフを見る">
 <span class="elo-rank">44</span>
 <span class="elo-main"><strong>56赤棟蛇</strong><small>3勝0敗0分・3試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1546</span>
 </a>
-<a class="elo-row" href="bulls/879.html" data-search="二代目 力道山 ">
+<a class="elo-row" href="choushi-graph.html?bull=879" data-search="二代目 力道山 " aria-label="二代目 力道山の調子グラフを見る">
 <span class="elo-rank">45</span>
 <span class="elo-main"><strong>二代目 力道山</strong><small>5勝2敗0分・7試合</small></span>
 
 <span class="elo-rating">1545</span>
 </a>
-<a class="elo-row" href="bulls/1295.html" data-search="海進山 ">
+<a class="elo-row" href="choushi-graph.html?bull=1295" data-search="海進山 " aria-label="海進山の調子グラフを見る">
 <span class="elo-rank">46</span>
 <span class="elo-main"><strong>海進山</strong><small>4勝1敗0分・5試合</small></span>
 <span class="elo-streak">4連勝中</span>
 <span class="elo-rating">1545</span>
 </a>
-<a class="elo-row" href="bulls/2646.html" data-search="美(ちゅらさん)三 元 大勝金龍">
+<a class="elo-row" href="choushi-graph.html?bull=2646" data-search="美(ちゅらさん)三 元 大勝金龍" aria-label="美(ちゅらさん)三の調子グラフを見る">
 <span class="elo-rank">47</span>
 <span class="elo-main"><strong>美(ちゅらさん)三</strong><small>4勝1敗0分・5試合</small></span>
 
 <span class="elo-rating">1544</span>
 </a>
-<a class="elo-row" href="bulls/1241.html" data-search="MK友人会 千両 元 千竜パンダ蓮翔 八輝 千寿">
+<a class="elo-row" href="choushi-graph.html?bull=1241" data-search="MK友人会 千両 元 千竜パンダ蓮翔 八輝 千寿" aria-label="MK友人会 千両の調子グラフを見る">
 <span class="elo-rank">48</span>
 <span class="elo-main"><strong>MK友人会 千両</strong><small>4勝1敗0分・5試合</small></span>
 
 <span class="elo-rating">1544</span>
 </a>
-<a class="elo-row" href="bulls/1009.html" data-search="マルシン荒鷲 ">
+<a class="elo-row" href="choushi-graph.html?bull=1009" data-search="マルシン荒鷲 " aria-label="マルシン荒鷲の調子グラフを見る">
 <span class="elo-rank">49</span>
 <span class="elo-main"><strong>マルシン荒鷲</strong><small>5勝2敗0分・7試合</small></span>
 
 <span class="elo-rating">1544</span>
 </a>
-<a class="elo-row" href="bulls/8435.html" data-search="寿覇 元沖縄 闘剣">
+<a class="elo-row" href="choushi-graph.html?bull=8435" data-search="寿覇 元沖縄 闘剣" aria-label="寿覇の調子グラフを見る">
 <span class="elo-rank">50</span>
 <span class="elo-main"><strong>寿覇</strong><small>4勝1敗0分・5試合</small></span>
 
 <span class="elo-rating">1544</span>
 </a>
-<a class="elo-row" href="bulls/3550.html" data-search="大勝同志会 RYOMA 元 悠青煌 元沖縄 新垣ミィーズ">
+<a class="elo-row" href="choushi-graph.html?bull=3550" data-search="大勝同志会 RYOMA 元 悠青煌 元沖縄 新垣ミィーズ" aria-label="大勝同志会 RYOMAの調子グラフを見る">
 <span class="elo-rank">51</span>
 <span class="elo-main"><strong>大勝同志会 RYOMA</strong><small>4勝1敗0分・5試合</small></span>
 
 <span class="elo-rating">1543</span>
 </a>
-<a class="elo-row" href="bulls/6364.html" data-search="小原荒波 元 戦闘鯱 元沖縄 朝貴 馬天白冠">
+<a class="elo-row" href="choushi-graph.html?bull=6364" data-search="小原荒波 元 戦闘鯱 元沖縄 朝貴 馬天白冠" aria-label="小原荒波の調子グラフを見る">
 <span class="elo-rank">52</span>
 <span class="elo-main"><strong>小原荒波</strong><small>8勝4敗0分・12試合</small></span>
 
 <span class="elo-rating">1543</span>
 </a>
-<a class="elo-row" href="bulls/687.html" data-search="マルゲン ">
+<a class="elo-row" href="choushi-graph.html?bull=687" data-search="マルゲン " aria-label="マルゲンの調子グラフを見る">
 <span class="elo-rank">53</span>
 <span class="elo-main"><strong>マルゲン</strong><small>4勝1敗0分・5試合</small></span>
 
 <span class="elo-rating">1543</span>
 </a>
-<a class="elo-row" href="bulls/808.html" data-search="勇健天一 ">
+<a class="elo-row" href="choushi-graph.html?bull=808" data-search="勇健天一 " aria-label="勇健天一の調子グラフを見る">
 <span class="elo-rank">54</span>
 <span class="elo-main"><strong>勇健天一</strong><small>4勝1敗1分・6試合</small></span>
 
 <span class="elo-rating">1541</span>
 </a>
-<a class="elo-row" href="bulls/3016.html" data-search="憲(壽)龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=3016" data-search="憲(壽)龍 " aria-label="憲(壽)龍の調子グラフを見る">
 <span class="elo-rank">55</span>
 <span class="elo-main"><strong>憲(壽)龍</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1540</span>
 </a>
-<a class="elo-row" href="bulls/5058.html" data-search="力心琥白玖 元 ブルースカイ農園 栄号 力心">
+<a class="elo-row" href="choushi-graph.html?bull=5058" data-search="力心琥白玖 元 ブルースカイ農園 栄号 力心" aria-label="力心琥白玖の調子グラフを見る">
 <span class="elo-rank">56</span>
 <span class="elo-main"><strong>力心琥白玖</strong><small>3勝1敗0分・4試合</small></span>
 <span class="elo-streak">3連勝中</span>
 <span class="elo-rating">1539</span>
 </a>
-<a class="elo-row" href="bulls/4042.html" data-search="平成18・19年生 侍衛 元 慈英 侑玄侍英 元八重山 ジェイ">
+<a class="elo-row" href="choushi-graph.html?bull=4042" data-search="平成18・19年生 侍衛 元 慈英 侑玄侍英 元八重山 ジェイ" aria-label="平成18・19年生 侍衛の調子グラフを見る">
 <span class="elo-rank">57</span>
 <span class="elo-main"><strong>平成18・19年生 侍衛</strong><small>4勝2敗0分・6試合</small></span>
 
 <span class="elo-rating">1537</span>
 </a>
-<a class="elo-row" href="bulls/4220.html" data-search="晃竜トガイ ">
+<a class="elo-row" href="choushi-graph.html?bull=4220" data-search="晃竜トガイ " aria-label="晃竜トガイの調子グラフを見る">
 <span class="elo-rank">58</span>
 <span class="elo-main"><strong>晃竜トガイ</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1535</span>
 </a>
-<a class="elo-row" href="bulls/3542.html" data-search="鷹 OZAN 山 元 フクシマ建装 ポチ">
+<a class="elo-row" href="choushi-graph.html?bull=3542" data-search="鷹 OZAN 山 元 フクシマ建装 ポチ" aria-label="鷹 OZAN 山の調子グラフを見る">
 <span class="elo-rank">59</span>
 <span class="elo-main"><strong>鷹 OZAN 山</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1534</span>
 </a>
-<a class="elo-row" href="bulls/866.html" data-search="暴れ無法松 ">
+<a class="elo-row" href="choushi-graph.html?bull=866" data-search="暴れ無法松 " aria-label="暴れ無法松の調子グラフを見る">
 <span class="elo-rank">60</span>
 <span class="elo-main"><strong>暴れ無法松</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1534</span>
 </a>
-<a class="elo-row" href="bulls/6198.html" data-search="18･19年生 勝鬨 元 平成12･13年生 勝鬨">
+<a class="elo-row" href="choushi-graph.html?bull=6198" data-search="18･19年生 勝鬨 元 平成12･13年生 勝鬨" aria-label="18･19年生 勝鬨の調子グラフを見る">
 <span class="elo-rank">61</span>
 <span class="elo-main"><strong>18･19年生 勝鬨</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1534</span>
 </a>
-<a class="elo-row" href="bulls/1039.html" data-search="Victory 元 白松昇天山 伊仙中41年生号">
+<a class="elo-row" href="choushi-graph.html?bull=1039" data-search="Victory 元 白松昇天山 伊仙中41年生号" aria-label="Victoryの調子グラフを見る">
 <span class="elo-rank">62</span>
 <span class="elo-main"><strong>Victory</strong><small>4勝2敗0分・6試合</small></span>
 
 <span class="elo-rating">1534</span>
 </a>
-<a class="elo-row" href="bulls/772.html" data-search="蹴球小僧 極 元 大來心 極">
+<a class="elo-row" href="choushi-graph.html?bull=772" data-search="蹴球小僧 極 元 大來心 極" aria-label="蹴球小僧 極の調子グラフを見る">
 <span class="elo-rank">63</span>
 <span class="elo-main"><strong>蹴球小僧 極</strong><small>5勝2敗1分・8試合</small></span>
 
 <span class="elo-rating">1534</span>
 </a>
-<a class="elo-row" href="bulls/3008.html" data-search="東山嵐 元 山嵐">
+<a class="elo-row" href="choushi-graph.html?bull=3008" data-search="東山嵐 元 山嵐" aria-label="東山嵐の調子グラフを見る">
 <span class="elo-rank">64</span>
 <span class="elo-main"><strong>東山嵐</strong><small>4勝2敗0分・6試合</small></span>
 
 <span class="elo-rating">1533</span>
 </a>
-<a class="elo-row" href="bulls/2720.html" data-search="壱~itsuki~輝 ">
+<a class="elo-row" href="choushi-graph.html?bull=2720" data-search="壱~itsuki~輝 " aria-label="壱~itsuki~輝の調子グラフを見る">
 <span class="elo-rank">65</span>
 <span class="elo-main"><strong>壱~itsuki~輝</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1533</span>
 </a>
-<a class="elo-row" href="bulls/799.html" data-search="林山いとこ会 はる次郎 ">
+<a class="elo-row" href="choushi-graph.html?bull=799" data-search="林山いとこ会 はる次郎 " aria-label="林山いとこ会 はる次郎の調子グラフを見る">
 <span class="elo-rank">66</span>
 <span class="elo-main"><strong>林山いとこ会 はる次郎</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1533</span>
 </a>
-<a class="elo-row" href="bulls/4198.html" data-search="大舞伸 ">
+<a class="elo-row" href="choushi-graph.html?bull=4198" data-search="大舞伸 " aria-label="大舞伸の調子グラフを見る">
 <span class="elo-rank">67</span>
 <span class="elo-main"><strong>大舞伸</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1533</span>
 </a>
-<a class="elo-row" href="bulls/806.html" data-search="東(祈)勝 ゴン ">
+<a class="elo-row" href="choushi-graph.html?bull=806" data-search="東(祈)勝 ゴン " aria-label="東(祈)勝 ゴンの調子グラフを見る">
 <span class="elo-rank">68</span>
 <span class="elo-main"><strong>東(祈)勝 ゴン</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1533</span>
 </a>
-<a class="elo-row" href="bulls/6129.html" data-search="達 Hiigerr 磨 ">
+<a class="elo-row" href="choushi-graph.html?bull=6129" data-search="達 Hiigerr 磨 " aria-label="達 Hiigerr 磨の調子グラフを見る">
 <span class="elo-rank">69</span>
 <span class="elo-main"><strong>達 Hiigerr 磨</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1532</span>
 </a>
-<a class="elo-row" href="bulls/1057.html" data-search="凰雅 元 海均将 力進夏渚">
+<a class="elo-row" href="choushi-graph.html?bull=1057" data-search="凰雅 元 海均将 力進夏渚" aria-label="凰雅の調子グラフを見る">
 <span class="elo-rank">70</span>
 <span class="elo-main"><strong>凰雅</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1532</span>
 </a>
-<a class="elo-row" href="bulls/6971.html" data-search="竜捷 ">
+<a class="elo-row" href="choushi-graph.html?bull=6971" data-search="竜捷 " aria-label="竜捷の調子グラフを見る">
 <span class="elo-rank">71</span>
 <span class="elo-main"><strong>竜捷</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1532</span>
 </a>
-<a class="elo-row" href="bulls/4146.html" data-search="たみこ花形 元八重山 パプリカ光ちゃん">
+<a class="elo-row" href="choushi-graph.html?bull=4146" data-search="たみこ花形 元八重山 パプリカ光ちゃん" aria-label="たみこ花形の調子グラフを見る">
 <span class="elo-rank">72</span>
 <span class="elo-main"><strong>たみこ花形</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1532</span>
 </a>
-<a class="elo-row" href="bulls/5060.html" data-search="健宝 ">
+<a class="elo-row" href="choushi-graph.html?bull=5060" data-search="健宝 " aria-label="健宝の調子グラフを見る">
 <span class="elo-rank">73</span>
 <span class="elo-main"><strong>健宝</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1532</span>
 </a>
-<a class="elo-row" href="bulls/1122.html" data-search="上昇一角 元 あたり実業">
+<a class="elo-row" href="choushi-graph.html?bull=1122" data-search="上昇一角 元 あたり実業" aria-label="上昇一角の調子グラフを見る">
 <span class="elo-rank">74</span>
 <span class="elo-main"><strong>上昇一角</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/4048.html" data-search="大心ニーズ ">
+<a class="elo-row" href="choushi-graph.html?bull=4048" data-search="大心ニーズ " aria-label="大心ニーズの調子グラフを見る">
 <span class="elo-rank">75</span>
 <span class="elo-main"><strong>大心ニーズ</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/4737.html" data-search="大麒麟 ">
+<a class="elo-row" href="choushi-graph.html?bull=4737" data-search="大麒麟 " aria-label="大麒麟の調子グラフを見る">
 <span class="elo-rank">76</span>
 <span class="elo-main"><strong>大麒麟</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/782.html" data-search="天龍☆輝 ">
+<a class="elo-row" href="choushi-graph.html?bull=782" data-search="天龍☆輝 " aria-label="天龍☆輝の調子グラフを見る">
 <span class="elo-rank">77</span>
 <span class="elo-main"><strong>天龍☆輝</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/6261.html" data-search="龍弦福力 ">
+<a class="elo-row" href="choushi-graph.html?bull=6261" data-search="龍弦福力 " aria-label="龍弦福力の調子グラフを見る">
 <span class="elo-rank">78</span>
 <span class="elo-main"><strong>龍弦福力</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/943.html" data-search="新橋會 小次郎 元沖縄 小次郎">
+<a class="elo-row" href="choushi-graph.html?bull=943" data-search="新橋會 小次郎 元沖縄 小次郎" aria-label="新橋會 小次郎の調子グラフを見る">
 <span class="elo-rank">79</span>
 <span class="elo-main"><strong>新橋會 小次郎</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/4050.html" data-search="燈進力 ">
+<a class="elo-row" href="choushi-graph.html?bull=4050" data-search="燈進力 " aria-label="燈進力の調子グラフを見る">
 <span class="elo-rank">80</span>
 <span class="elo-main"><strong>燈進力</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/1036.html" data-search="森組竜芯☆煌輝 ">
+<a class="elo-row" href="choushi-graph.html?bull=1036" data-search="森組竜芯☆煌輝 " aria-label="森組竜芯☆煌輝の調子グラフを見る">
 <span class="elo-rank">81</span>
 <span class="elo-main"><strong>森組竜芯☆煌輝</strong><small>3勝1敗1分・5試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/6975.html" data-search="昭和59年生 赤とんぼ ">
+<a class="elo-row" href="choushi-graph.html?bull=6975" data-search="昭和59年生 赤とんぼ " aria-label="昭和59年生 赤とんぼの調子グラフを見る">
 <span class="elo-rank">82</span>
 <span class="elo-main"><strong>昭和59年生 赤とんぼ</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/839.html" data-search="琉斗花形 ">
+<a class="elo-row" href="choushi-graph.html?bull=839" data-search="琉斗花形 " aria-label="琉斗花形の調子グラフを見る">
 <span class="elo-rank">83</span>
 <span class="elo-main"><strong>琉斗花形</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/6608.html" data-search="三代目 八Hatsuki輝 ">
+<a class="elo-row" href="choushi-graph.html?bull=6608" data-search="三代目 八Hatsuki輝 " aria-label="三代目 八Hatsuki輝の調子グラフを見る">
 <span class="elo-rank">84</span>
 <span class="elo-main"><strong>三代目 八Hatsuki輝</strong><small>2勝0敗0分・2試合</small></span>
 
 <span class="elo-rating">1531</span>
 </a>
-<a class="elo-row" href="bulls/1104.html" data-search="闘進 元 蒼龍">
+<a class="elo-row" href="choushi-graph.html?bull=1104" data-search="闘進 元 蒼龍" aria-label="闘進の調子グラフを見る">
 <span class="elo-rank">85</span>
 <span class="elo-main"><strong>闘進</strong><small>4勝2敗0分・6試合</small></span>
 
 <span class="elo-rating">1530</span>
 </a>
-<a class="elo-row" href="bulls/963.html" data-search="小美剣武v威 元 武V威">
+<a class="elo-row" href="choushi-graph.html?bull=963" data-search="小美剣武v威 元 武V威" aria-label="小美剣武v威の調子グラフを見る">
 <span class="elo-rank">86</span>
 <span class="elo-main"><strong>小美剣武v威</strong><small>5勝3敗0分・8試合</small></span>
 
 <span class="elo-rating">1529</span>
 </a>
-<a class="elo-row" href="bulls/2998.html" data-search="千竜 ">
+<a class="elo-row" href="choushi-graph.html?bull=2998" data-search="千竜 " aria-label="千竜の調子グラフを見る">
 <span class="elo-rank">87</span>
 <span class="elo-main"><strong>千竜</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1529</span>
 </a>
-<a class="elo-row" href="bulls/711.html" data-search="三男坊碧希 ">
+<a class="elo-row" href="choushi-graph.html?bull=711" data-search="三男坊碧希 " aria-label="三男坊碧希の調子グラフを見る">
 <span class="elo-rank">88</span>
 <span class="elo-main"><strong>三男坊碧希</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1529</span>
 </a>
-<a class="elo-row" href="bulls/770.html" data-search="覇久 元 晃建設従業員 覇久">
+<a class="elo-row" href="choushi-graph.html?bull=770" data-search="覇久 元 晃建設従業員 覇久" aria-label="覇久の調子グラフを見る">
 <span class="elo-rank">89</span>
 <span class="elo-main"><strong>覇久</strong><small>5勝3敗0分・8試合</small></span>
 
 <span class="elo-rating">1529</span>
 </a>
-<a class="elo-row" href="bulls/692.html" data-search="伊鵬山 ">
+<a class="elo-row" href="choushi-graph.html?bull=692" data-search="伊鵬山 " aria-label="伊鵬山の調子グラフを見る">
 <span class="elo-rank">90</span>
 <span class="elo-main"><strong>伊鵬山</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1529</span>
 </a>
-<a class="elo-row" href="bulls/715.html" data-search="茉也虎三男坊 ">
+<a class="elo-row" href="choushi-graph.html?bull=715" data-search="茉也虎三男坊 " aria-label="茉也虎三男坊の調子グラフを見る">
 <span class="elo-rank">91</span>
 <span class="elo-main"><strong>茉也虎三男坊</strong><small>5勝3敗0分・8試合</small></span>
 
 <span class="elo-rating">1528</span>
 </a>
-<a class="elo-row" href="bulls/673.html" data-search="結一千 元 千竜トガイ富士 元沖縄 天下一">
+<a class="elo-row" href="choushi-graph.html?bull=673" data-search="結一千 元 千竜トガイ富士 元沖縄 天下一" aria-label="結一千の調子グラフを見る">
 <span class="elo-rank">92</span>
 <span class="elo-main"><strong>結一千</strong><small>4勝2敗0分・6試合</small></span>
 
 <span class="elo-rating">1528</span>
 </a>
-<a class="elo-row" href="bulls/2297.html" data-search="猛虎 元 戦闘シャネル">
+<a class="elo-row" href="choushi-graph.html?bull=2297" data-search="猛虎 元 戦闘シャネル" aria-label="猛虎の調子グラフを見る">
 <span class="elo-rank">93</span>
 <span class="elo-main"><strong>猛虎</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1527</span>
 </a>
-<a class="elo-row" href="bulls/1007.html" data-search="孔潤トガイ 元 悟羽勇トガイ">
+<a class="elo-row" href="choushi-graph.html?bull=1007" data-search="孔潤トガイ 元 悟羽勇トガイ" aria-label="孔潤トガイの調子グラフを見る">
 <span class="elo-rank">94</span>
 <span class="elo-main"><strong>孔潤トガイ</strong><small>4勝2敗0分・6試合</small></span>
 
 <span class="elo-rating">1525</span>
 </a>
-<a class="elo-row" href="bulls/857.html" data-search="栄心晴 元 成人記念赤獣王 二代目赤獣王 怒倫坊">
+<a class="elo-row" href="choushi-graph.html?bull=857" data-search="栄心晴 元 成人記念赤獣王 二代目赤獣王 怒倫坊" aria-label="栄心晴の調子グラフを見る">
 <span class="elo-rank">95</span>
 <span class="elo-main"><strong>栄心晴</strong><small>5勝3敗0分・8試合</small></span>
 
 <span class="elo-rating">1523</span>
 </a>
-<a class="elo-row" href="bulls/2956.html" data-search="一虎 元 帆船花">
+<a class="elo-row" href="choushi-graph.html?bull=2956" data-search="一虎 元 帆船花" aria-label="一虎の調子グラフを見る">
 <span class="elo-rank">96</span>
 <span class="elo-main"><strong>一虎</strong><small>3勝2敗0分・5試合</small></span>
 
 <span class="elo-rating">1521</span>
 </a>
-<a class="elo-row" href="bulls/3878.html" data-search="雷神桜華キズナ號 ">
+<a class="elo-row" href="choushi-graph.html?bull=3878" data-search="雷神桜華キズナ號 " aria-label="雷神桜華キズナ號の調子グラフを見る">
 <span class="elo-rank">97</span>
 <span class="elo-main"><strong>雷神桜華キズナ號</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1521</span>
 </a>
-<a class="elo-row" href="bulls/795.html" data-search="二代目 八輝 元 翔柊王">
+<a class="elo-row" href="choushi-graph.html?bull=795" data-search="二代目 八輝 元 翔柊王" aria-label="二代目 八輝の調子グラフを見る">
 <span class="elo-rank">98</span>
 <span class="elo-main"><strong>二代目 八輝</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1520</span>
 </a>
-<a class="elo-row" href="bulls/4759.html" data-search="黄金無双 元 亜華梨 元沖縄 亜華梨豪龍">
+<a class="elo-row" href="choushi-graph.html?bull=4759" data-search="黄金無双 元 亜華梨 元沖縄 亜華梨豪龍" aria-label="黄金無双の調子グラフを見る">
 <span class="elo-rank">99</span>
 <span class="elo-main"><strong>黄金無双</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1519</span>
 </a>
-<a class="elo-row" href="bulls/7461.html" data-search="樹鬼 元沖縄 友羽総業覇鬼">
+<a class="elo-row" href="choushi-graph.html?bull=7461" data-search="樹鬼 元沖縄 友羽総業覇鬼" aria-label="樹鬼の調子グラフを見る">
 <span class="elo-rank">100</span>
 <span class="elo-main"><strong>樹鬼</strong><small>6勝4敗0分・10試合</small></span>
 
 <span class="elo-rating">1519</span>
 </a>
-<a class="elo-row" href="bulls/7485.html" data-search="小 くゎりき 力 元沖縄 小力 元 小 くゎ〜りき 力">
+<a class="elo-row" href="choushi-graph.html?bull=7485" data-search="小 くゎりき 力 元沖縄 小力 元 小 くゎ〜りき 力" aria-label="小 くゎりき 力の調子グラフを見る">
 <span class="elo-rank">101</span>
 <span class="elo-main"><strong>小 くゎりき 力</strong><small>4勝3敗0分・7試合</small></span>
 
 <span class="elo-rating">1519</span>
 </a>
-<a class="elo-row" href="bulls/6145.html" data-search="蓮 GUCCI 捷 ">
+<a class="elo-row" href="choushi-graph.html?bull=6145" data-search="蓮 GUCCI 捷 " aria-label="蓮 GUCCI 捷の調子グラフを見る">
 <span class="elo-rank">102</span>
 <span class="elo-main"><strong>蓮 GUCCI 捷</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1519</span>
 </a>
-<a class="elo-row" href="bulls/950.html" data-search="絆結心 島虎 ">
+<a class="elo-row" href="choushi-graph.html?bull=950" data-search="絆結心 島虎 " aria-label="絆結心 島虎の調子グラフを見る">
 <span class="elo-rank">103</span>
 <span class="elo-main"><strong>絆結心 島虎</strong><small>3勝2敗0分・5試合</small></span>
 
 <span class="elo-rating">1518</span>
 </a>
-<a class="elo-row" href="bulls/6125.html" data-search="律〜RITSUKI〜希 ">
+<a class="elo-row" href="choushi-graph.html?bull=6125" data-search="律〜RITSUKI〜希 " aria-label="律〜RITSUKI〜希の調子グラフを見る">
 <span class="elo-rank">104</span>
 <span class="elo-main"><strong>律〜RITSUKI〜希</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1518</span>
 </a>
-<a class="elo-row" href="bulls/638.html" data-search="闘〜Touki〜気 ">
+<a class="elo-row" href="choushi-graph.html?bull=638" data-search="闘〜Touki〜気 " aria-label="闘〜Touki〜気の調子グラフを見る">
 <span class="elo-rank">105</span>
 <span class="elo-main"><strong>闘〜Touki〜気</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1518</span>
 </a>
-<a class="elo-row" href="bulls/6973.html" data-search="昭和56年生 栄勝 元 一闘勝">
+<a class="elo-row" href="choushi-graph.html?bull=6973" data-search="昭和56年生 栄勝 元 一闘勝" aria-label="昭和56年生 栄勝の調子グラフを見る">
 <span class="elo-rank">106</span>
 <span class="elo-main"><strong>昭和56年生 栄勝</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1518</span>
 </a>
-<a class="elo-row" href="bulls/2996.html" data-search="天神會 闘牙威 ">
+<a class="elo-row" href="choushi-graph.html?bull=2996" data-search="天神會 闘牙威 " aria-label="天神會 闘牙威の調子グラフを見る">
 <span class="elo-rank">107</span>
 <span class="elo-main"><strong>天神會 闘牙威</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1518</span>
 </a>
-<a class="elo-row" href="bulls/7666.html" data-search="マルゲン赤獅子 ">
+<a class="elo-row" href="choushi-graph.html?bull=7666" data-search="マルゲン赤獅子 " aria-label="マルゲン赤獅子の調子グラフを見る">
 <span class="elo-rank">108</span>
 <span class="elo-main"><strong>マルゲン赤獅子</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/7674.html" data-search="強慎皇 ">
+<a class="elo-row" href="choushi-graph.html?bull=7674" data-search="強慎皇 " aria-label="強慎皇の調子グラフを見る">
 <span class="elo-rank">109</span>
 <span class="elo-main"><strong>強慎皇</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/3979.html" data-search="彊寅花姫 元 森山号">
+<a class="elo-row" href="choushi-graph.html?bull=3979" data-search="彊寅花姫 元 森山号" aria-label="彊寅花姫の調子グラフを見る">
 <span class="elo-rank">110</span>
 <span class="elo-main"><strong>彊寅花姫</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/6614.html" data-search="牛若琉輝丸 ">
+<a class="elo-row" href="choushi-graph.html?bull=6614" data-search="牛若琉輝丸 " aria-label="牛若琉輝丸の調子グラフを見る">
 <span class="elo-rank">111</span>
 <span class="elo-main"><strong>牛若琉輝丸</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/2986.html" data-search="赤荒嵐 元 刀剣乱舞Aka RED BULL">
+<a class="elo-row" href="choushi-graph.html?bull=2986" data-search="赤荒嵐 元 刀剣乱舞Aka RED BULL" aria-label="赤荒嵐の調子グラフを見る">
 <span class="elo-rank">112</span>
 <span class="elo-main"><strong>赤荒嵐</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/3566.html" data-search="闘将☆岩鉄 ">
+<a class="elo-row" href="choushi-graph.html?bull=3566" data-search="闘将☆岩鉄 " aria-label="闘将☆岩鉄の調子グラフを見る">
 <span class="elo-rank">113</span>
 <span class="elo-main"><strong>闘将☆岩鉄</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/4740.html" data-search="栄仁大力 ">
+<a class="elo-row" href="choushi-graph.html?bull=4740" data-search="栄仁大力 " aria-label="栄仁大力の調子グラフを見る">
 <span class="elo-rank">114</span>
 <span class="elo-main"><strong>栄仁大力</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/6135.html" data-search="平成3.4年 心凰 元 龍星友人 心凰">
+<a class="elo-row" href="choushi-graph.html?bull=6135" data-search="平成3.4年 心凰 元 龍星友人 心凰" aria-label="平成3.4年 心凰の調子グラフを見る">
 <span class="elo-rank">115</span>
 <span class="elo-main"><strong>平成3.4年 心凰</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/7314.html" data-search="前の誉 天進 ">
+<a class="elo-row" href="choushi-graph.html?bull=7314" data-search="前の誉 天進 " aria-label="前の誉 天進の調子グラフを見る">
 <span class="elo-rank">116</span>
 <span class="elo-main"><strong>前の誉 天進</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/871.html" data-search="兼光白舞 ">
+<a class="elo-row" href="choushi-graph.html?bull=871" data-search="兼光白舞 " aria-label="兼光白舞の調子グラフを見る">
 <span class="elo-rank">117</span>
 <span class="elo-main"><strong>兼光白舞</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/2316.html" data-search="纒 ">
+<a class="elo-row" href="choushi-graph.html?bull=2316" data-search="纒 " aria-label="纒の調子グラフを見る">
 <span class="elo-rank">118</span>
 <span class="elo-main"><strong>纒</strong><small>2勝1敗2分・5試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/755.html" data-search="海志(寅)天力 ">
+<a class="elo-row" href="choushi-graph.html?bull=755" data-search="海志(寅)天力 " aria-label="海志(寅)天力の調子グラフを見る">
 <span class="elo-rank">119</span>
 <span class="elo-main"><strong>海志(寅)天力</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1517</span>
 </a>
-<a class="elo-row" href="bulls/5054.html" data-search="(夢) 元 千裕畜産 光龍">
+<a class="elo-row" href="choushi-graph.html?bull=5054" data-search="(夢) 元 千裕畜産 光龍" aria-label="(夢)の調子グラフを見る">
 <span class="elo-rank">120</span>
 <span class="elo-main"><strong>(夢)</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/5217.html" data-search="風雅 ">
+<a class="elo-row" href="choushi-graph.html?bull=5217" data-search="風雅 " aria-label="風雅の調子グラフを見る">
 <span class="elo-rank">121</span>
 <span class="elo-main"><strong>風雅</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/8045.html" data-search="荒天真優葉 ">
+<a class="elo-row" href="choushi-graph.html?bull=8045" data-search="荒天真優葉 " aria-label="荒天真優葉の調子グラフを見る">
 <span class="elo-rank">122</span>
 <span class="elo-main"><strong>荒天真優葉</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/6960.html" data-search="力拳心鉄 元 力拳小鉄">
+<a class="elo-row" href="choushi-graph.html?bull=6960" data-search="力拳心鉄 元 力拳小鉄" aria-label="力拳心鉄の調子グラフを見る">
 <span class="elo-rank">123</span>
 <span class="elo-main"><strong>力拳心鉄</strong><small>1勝0敗1分・2試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/7809.html" data-search="(遊)焰バンビ ">
+<a class="elo-row" href="choushi-graph.html?bull=7809" data-search="(遊)焰バンビ " aria-label="(遊)焰バンビの調子グラフを見る">
 <span class="elo-rank">124</span>
 <span class="elo-main"><strong>(遊)焰バンビ</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/6453.html" data-search="きりん組 ここなちゃん ">
+<a class="elo-row" href="choushi-graph.html?bull=6453" data-search="きりん組 ここなちゃん " aria-label="きりん組 ここなちゃんの調子グラフを見る">
 <span class="elo-rank">125</span>
 <span class="elo-main"><strong>きりん組 ここなちゃん</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/7680.html" data-search="くれいじ〜 ">
+<a class="elo-row" href="choushi-graph.html?bull=7680" data-search="くれいじ〜 " aria-label="くれいじ〜の調子グラフを見る">
 <span class="elo-rank">126</span>
 <span class="elo-main"><strong>くれいじ〜</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/6444.html" data-search="しぃじゃ白タビ茉也號 ">
+<a class="elo-row" href="choushi-graph.html?bull=6444" data-search="しぃじゃ白タビ茉也號 " aria-label="しぃじゃ白タビ茉也號の調子グラフを見る">
 <span class="elo-rank">127</span>
 <span class="elo-main"><strong>しぃじゃ白タビ茉也號</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/8072.html" data-search="それいけ!!真平 ">
+<a class="elo-row" href="choushi-graph.html?bull=8072" data-search="それいけ!!真平 " aria-label="それいけ!!真平の調子グラフを見る">
 <span class="elo-rank">128</span>
 <span class="elo-main"><strong>それいけ!!真平</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/7801.html" data-search="ゆかり雷電 ">
+<a class="elo-row" href="choushi-graph.html?bull=7801" data-search="ゆかり雷電 " aria-label="ゆかり雷電の調子グラフを見る">
 <span class="elo-rank">129</span>
 <span class="elo-main"><strong>ゆかり雷電</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/8065.html" data-search="三代目七錻会 華七 ">
+<a class="elo-row" href="choushi-graph.html?bull=8065" data-search="三代目七錻会 華七 " aria-label="三代目七錻会 華七の調子グラフを見る">
 <span class="elo-rank">130</span>
 <span class="elo-main"><strong>三代目七錻会 華七</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/6930.html" data-search="二代目 流星美龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=6930" data-search="二代目 流星美龍 " aria-label="二代目 流星美龍の調子グラフを見る">
 <span class="elo-rank">131</span>
 <span class="elo-main"><strong>二代目 流星美龍</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/4279.html" data-search="住木野 男梅沢 ">
+<a class="elo-row" href="choushi-graph.html?bull=4279" data-search="住木野 男梅沢 " aria-label="住木野 男梅沢の調子グラフを見る">
 <span class="elo-rank">132</span>
 <span class="elo-main"><strong>住木野 男梅沢</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/784.html" data-search="全勝工業黄金龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=784" data-search="全勝工業黄金龍 " aria-label="全勝工業黄金龍の調子グラフを見る">
 <span class="elo-rank">133</span>
 <span class="elo-main"><strong>全勝工業黄金龍</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/7741.html" data-search="小前田 KARASU ">
+<a class="elo-row" href="choushi-graph.html?bull=7741" data-search="小前田 KARASU " aria-label="小前田 KARASUの調子グラフを見る">
 <span class="elo-rank">134</span>
 <span class="elo-main"><strong>小前田 KARASU</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/6980.html" data-search="幸隼 ">
+<a class="elo-row" href="choushi-graph.html?bull=6980" data-search="幸隼 " aria-label="幸隼の調子グラフを見る">
 <span class="elo-rank">135</span>
 <span class="elo-main"><strong>幸隼</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/2926.html" data-search="強襲辛富士 ">
+<a class="elo-row" href="choushi-graph.html?bull=2926" data-search="強襲辛富士 " aria-label="強襲辛富士の調子グラフを見る">
 <span class="elo-rank">136</span>
 <span class="elo-main"><strong>強襲辛富士</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/697.html" data-search="成人(真)同志 ">
+<a class="elo-row" href="choushi-graph.html?bull=697" data-search="成人(真)同志 " aria-label="成人(真)同志の調子グラフを見る">
 <span class="elo-rank">137</span>
 <span class="elo-main"><strong>成人(真)同志</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/5498.html" data-search="海(絆)心天叢雲剣 ">
+<a class="elo-row" href="choushi-graph.html?bull=5498" data-search="海(絆)心天叢雲剣 " aria-label="海(絆)心天叢雲剣の調子グラフを見る">
 <span class="elo-rank">138</span>
 <span class="elo-main"><strong>海(絆)心天叢雲剣</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/8068.html" data-search="珀銀 ">
+<a class="elo-row" href="choushi-graph.html?bull=8068" data-search="珀銀 " aria-label="珀銀の調子グラフを見る">
 <span class="elo-rank">139</span>
 <span class="elo-main"><strong>珀銀</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/7726.html" data-search="白龍喰 ">
+<a class="elo-row" href="choushi-graph.html?bull=7726" data-search="白龍喰 " aria-label="白龍喰の調子グラフを見る">
 <span class="elo-rank">140</span>
 <span class="elo-main"><strong>白龍喰</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/8060.html" data-search="盛商会 夢天八竜 ">
+<a class="elo-row" href="choushi-graph.html?bull=8060" data-search="盛商会 夢天八竜 " aria-label="盛商会 夢天八竜の調子グラフを見る">
 <span class="elo-rank">141</span>
 <span class="elo-main"><strong>盛商会 夢天八竜</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/6604.html" data-search="石原大宝 ">
+<a class="elo-row" href="choushi-graph.html?bull=6604" data-search="石原大宝 " aria-label="石原大宝の調子グラフを見る">
 <span class="elo-rank">142</span>
 <span class="elo-main"><strong>石原大宝</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/1516.html" data-search="福田商店万葉号 ">
+<a class="elo-row" href="choushi-graph.html?bull=1516" data-search="福田商店万葉号 " aria-label="福田商店万葉号の調子グラフを見る">
 <span class="elo-rank">143</span>
 <span class="elo-main"><strong>福田商店万葉号</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/8049.html" data-search="絆紅大力 ">
+<a class="elo-row" href="choushi-graph.html?bull=8049" data-search="絆紅大力 " aria-label="絆紅大力の調子グラフを見る">
 <span class="elo-rank">144</span>
 <span class="elo-main"><strong>絆紅大力</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/3880.html" data-search="覇琥我 ">
+<a class="elo-row" href="choushi-graph.html?bull=3880" data-search="覇琥我 " aria-label="覇琥我の調子グラフを見る">
 <span class="elo-rank">145</span>
 <span class="elo-main"><strong>覇琥我</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/5513.html" data-search="龍破打 ">
+<a class="elo-row" href="choushi-graph.html?bull=5513" data-search="龍破打 " aria-label="龍破打の調子グラフを見る">
 <span class="elo-rank">146</span>
 <span class="elo-main"><strong>龍破打</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/2311.html" data-search="遊撃 ">
+<a class="elo-row" href="choushi-graph.html?bull=2311" data-search="遊撃 " aria-label="遊撃の調子グラフを見る">
 <span class="elo-rank">147</span>
 <span class="elo-main"><strong>遊撃</strong><small>3勝2敗0分・5試合</small></span>
 
 <span class="elo-rating">1516</span>
 </a>
-<a class="elo-row" href="bulls/7807.html" data-search="瑛宝 ">
+<a class="elo-row" href="choushi-graph.html?bull=7807" data-search="瑛宝 " aria-label="瑛宝の調子グラフを見る">
 <span class="elo-rank">148</span>
 <span class="elo-main"><strong>瑛宝</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/7803.html" data-search="闘魂☆Lovely ">
+<a class="elo-row" href="choushi-graph.html?bull=7803" data-search="闘魂☆Lovely " aria-label="闘魂☆Lovelyの調子グラフを見る">
 <span class="elo-rank">149</span>
 <span class="elo-main"><strong>闘魂☆Lovely</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/926.html" data-search="大砲 ">
+<a class="elo-row" href="choushi-graph.html?bull=926" data-search="大砲 " aria-label="大砲の調子グラフを見る">
 <span class="elo-rank">150</span>
 <span class="elo-main"><strong>大砲</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/1026.html" data-search="GOLD☆萌愛 ">
+<a class="elo-row" href="choushi-graph.html?bull=1026" data-search="GOLD☆萌愛 " aria-label="GOLD☆萌愛の調子グラフを見る">
 <span class="elo-rank">151</span>
 <span class="elo-main"><strong>GOLD☆萌愛</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/5444.html" data-search="爆〜battou〜闘 ">
+<a class="elo-row" href="choushi-graph.html?bull=5444" data-search="爆〜battou〜闘 " aria-label="爆〜battou〜闘の調子グラフを見る">
 <span class="elo-rank">152</span>
 <span class="elo-main"><strong>爆〜battou〜闘</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/914.html" data-search="絆 ">
+<a class="elo-row" href="choushi-graph.html?bull=914" data-search="絆 " aria-label="絆の調子グラフを見る">
 <span class="elo-rank">153</span>
 <span class="elo-main"><strong>絆</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/8386.html" data-search="BIG(勝)大神 元沖縄 それいけ大神">
+<a class="elo-row" href="choushi-graph.html?bull=8386" data-search="BIG(勝)大神 元沖縄 それいけ大神" aria-label="BIG(勝)大神の調子グラフを見る">
 <span class="elo-rank">154</span>
 <span class="elo-main"><strong>BIG(勝)大神</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/903.html" data-search="三強大力ひまり號 元 ファイティング日葵">
+<a class="elo-row" href="choushi-graph.html?bull=903" data-search="三強大力ひまり號 元 ファイティング日葵" aria-label="三強大力ひまり號の調子グラフを見る">
 <span class="elo-rank">155</span>
 <span class="elo-main"><strong>三強大力ひまり號</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/3884.html" data-search="だだ吉☆二世 元 だだ吉二世">
+<a class="elo-row" href="choushi-graph.html?bull=3884" data-search="だだ吉☆二世 元 だだ吉二世" aria-label="だだ吉☆二世の調子グラフを見る">
 <span class="elo-rank">156</span>
 <span class="elo-main"><strong>だだ吉☆二世</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/1062.html" data-search="江田幸龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=1062" data-search="江田幸龍 " aria-label="江田幸龍の調子グラフを見る">
 <span class="elo-rank">157</span>
 <span class="elo-main"><strong>江田幸龍</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/1049.html" data-search="平成12・13年生 白波 ">
+<a class="elo-row" href="choushi-graph.html?bull=1049" data-search="平成12・13年生 白波 " aria-label="平成12・13年生 白波の調子グラフを見る">
 <span class="elo-rank">158</span>
 <span class="elo-main"><strong>平成12・13年生 白波</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/4297.html" data-search="結兎覇 ">
+<a class="elo-row" href="choushi-graph.html?bull=4297" data-search="結兎覇 " aria-label="結兎覇の調子グラフを見る">
 <span class="elo-rank">159</span>
 <span class="elo-main"><strong>結兎覇</strong><small>1勝0敗0分・1試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/6438.html" data-search="愛進龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=6438" data-search="愛進龍 " aria-label="愛進龍の調子グラフを見る">
 <span class="elo-rank">160</span>
 <span class="elo-main"><strong>愛進龍</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/2994.html" data-search="輝け☆真龍星 ">
+<a class="elo-row" href="choushi-graph.html?bull=2994" data-search="輝け☆真龍星 " aria-label="輝け☆真龍星の調子グラフを見る">
 <span class="elo-rank">161</span>
 <span class="elo-main"><strong>輝け☆真龍星</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1515</span>
 </a>
-<a class="elo-row" href="bulls/6212.html" data-search="兄丸トガイ ">
+<a class="elo-row" href="choushi-graph.html?bull=6212" data-search="兄丸トガイ " aria-label="兄丸トガイの調子グラフを見る">
 <span class="elo-rank">162</span>
 <span class="elo-main"><strong>兄丸トガイ</strong><small>3勝1敗0分・4試合</small></span>
 
 <span class="elo-rating">1514</span>
 </a>
-<a class="elo-row" href="bulls/3535.html" data-search="陽莉號 元 昊雅">
+<a class="elo-row" href="choushi-graph.html?bull=3535" data-search="陽莉號 元 昊雅" aria-label="陽莉號の調子グラフを見る">
 <span class="elo-rank">163</span>
 <span class="elo-main"><strong>陽莉號</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1514</span>
 </a>
-<a class="elo-row" href="bulls/759.html" data-search="三代目 絆 元 勇松輝 賞 トロフィー 杯 元沖縄 剛毅花形">
+<a class="elo-row" href="choushi-graph.html?bull=759" data-search="三代目 絆 元 勇松輝 賞 トロフィー 杯 元沖縄 剛毅花形" aria-label="三代目 絆の調子グラフを見る">
 <span class="elo-rank">164</span>
 <span class="elo-main"><strong>三代目 絆</strong><small>3勝2敗0分・5試合</small></span>
 
 <span class="elo-rating">1514</span>
 </a>
-<a class="elo-row" href="bulls/766.html" data-search="輝利號 元 一男號">
+<a class="elo-row" href="choushi-graph.html?bull=766" data-search="輝利號 元 一男號" aria-label="輝利號の調子グラフを見る">
 <span class="elo-rank">165</span>
 <span class="elo-main"><strong>輝利號</strong><small>3勝2敗0分・5試合</small></span>
 
 <span class="elo-rating">1514</span>
 </a>
-<a class="elo-row" href="bulls/6794.html" data-search="闘恩大力 ">
+<a class="elo-row" href="choushi-graph.html?bull=6794" data-search="闘恩大力 " aria-label="闘恩大力の調子グラフを見る">
 <span class="elo-rank">166</span>
 <span class="elo-main"><strong>闘恩大力</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1514</span>
 </a>
-<a class="elo-row" href="bulls/2988.html" data-search="龍羽輝願夢 元沖縄 みゆわの願夢 優力也願夢">
+<a class="elo-row" href="choushi-graph.html?bull=2988" data-search="龍羽輝願夢 元沖縄 みゆわの願夢 優力也願夢" aria-label="龍羽輝願夢の調子グラフを見る">
 <span class="elo-rank">167</span>
 <span class="elo-main"><strong>龍羽輝願夢</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1514</span>
 </a>
-<a class="elo-row" href="bulls/901.html" data-search="富士龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=901" data-search="富士龍 " aria-label="富士龍の調子グラフを見る">
 <span class="elo-rank">168</span>
 <span class="elo-main"><strong>富士龍</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1513</span>
 </a>
-<a class="elo-row" href="bulls/5505.html" data-search="流星ミニオン 元 ミニ(輝)ミニオン">
+<a class="elo-row" href="choushi-graph.html?bull=5505" data-search="流星ミニオン 元 ミニ(輝)ミニオン" aria-label="流星ミニオンの調子グラフを見る">
 <span class="elo-rank">169</span>
 <span class="elo-main"><strong>流星ミニオン</strong><small>2勝1敗0分・3試合</small></span>
 
 <span class="elo-rating">1513</span>
 </a>
-<a class="elo-row" href="bulls/666.html" data-search="一心悪餓鬼 ">
+<a class="elo-row" href="choushi-graph.html?bull=666" data-search="一心悪餓鬼 " aria-label="一心悪餓鬼の調子グラフを見る">
 <span class="elo-rank">170</span>
 <span class="elo-main"><strong>一心悪餓鬼</strong><small>3勝2敗0分・5試合</small></span>
 
 <span class="elo-rating">1513</span>
 </a>
-<a class="elo-row" href="bulls/8367.html" data-search="大来真ジョリー 元 将太朗">
+<a class="elo-row" href="choushi-graph.html?bull=8367" data-search="大来真ジョリー 元 将太朗" aria-label="大来真ジョリーの調子グラフを見る">
 <span class="elo-rank">171</span>
 <span class="elo-main"><strong>大来真ジョリー</strong><small>4勝3敗0分・7試合</small></span>
 
 <span class="elo-rating">1512</span>
 </a>
-<a class="elo-row" href="bulls/6370.html" data-search="耀 元沖縄 熊元陸心">
+<a class="elo-row" href="choushi-graph.html?bull=6370" data-search="耀 元沖縄 熊元陸心" aria-label="耀の調子グラフを見る">
 <span class="elo-rank">172</span>
 <span class="elo-main"><strong>耀</strong><small>3勝2敗0分・5試合</small></span>
 
 <span class="elo-rating">1511</span>
 </a>
-<a class="elo-row" href="bulls/948.html" data-search="ダルちゃん 元 ダルメシアン 二代目 絆">
+<a class="elo-row" href="choushi-graph.html?bull=948" data-search="ダルちゃん 元 ダルメシアン 二代目 絆" aria-label="ダルちゃんの調子グラフを見る">
 <span class="elo-rank">173</span>
 <span class="elo-main"><strong>ダルちゃん</strong><small>4勝3敗0分・7試合</small></span>
 
 <span class="elo-rating">1510</span>
 </a>
-<a class="elo-row" href="bulls/6802.html" data-search="煌輝 元 徳伸ルビー(勝) 元沖縄 馬天オーヤー 馬天オーヤー莉希愛">
+<a class="elo-row" href="choushi-graph.html?bull=6802" data-search="煌輝 元 徳伸ルビー(勝) 元沖縄 馬天オーヤー 馬天オーヤー莉希愛" aria-label="煌輝の調子グラフを見る">
 <span class="elo-rank">174</span>
 <span class="elo-main"><strong>煌輝</strong><small>4勝3敗0分・7試合</small></span>
 
 <span class="elo-rating">1509</span>
 </a>
-<a class="elo-row" href="bulls/938.html" data-search="亜蛇魔小僧 ">
+<a class="elo-row" href="choushi-graph.html?bull=938" data-search="亜蛇魔小僧 " aria-label="亜蛇魔小僧の調子グラフを見る">
 <span class="elo-rank">175</span>
 <span class="elo-main"><strong>亜蛇魔小僧</strong><small>4勝3敗0分・7試合</small></span>
 
 <span class="elo-rating">1508</span>
 </a>
-<a class="elo-row" href="bulls/1111.html" data-search="宝緑園花形鉄志號 元 一千映 二代目 おゆき號">
+<a class="elo-row" href="choushi-graph.html?bull=1111" data-search="宝緑園花形鉄志號 元 一千映 二代目 おゆき號" aria-label="宝緑園花形鉄志號の調子グラフを見る">
 <span class="elo-rank">176</span>
 <span class="elo-main"><strong>宝緑園花形鉄志號</strong><small>3勝3敗0分・6試合</small></span>
 
 <span class="elo-rating">1508</span>
 </a>
-<a class="elo-row" href="bulls/3983.html" data-search="なつき大力 元 ゆうりブル嵐 元沖縄 天心ブル嵐">
+<a class="elo-row" href="choushi-graph.html?bull=3983" data-search="なつき大力 元 ゆうりブル嵐 元沖縄 天心ブル嵐" aria-label="なつき大力の調子グラフを見る">
 <span class="elo-rank">177</span>
 <span class="elo-main"><strong>なつき大力</strong><small>4勝3敗0分・7試合</small></span>
 
 <span class="elo-rating">1507</span>
 </a>
-<a class="elo-row" href="bulls/1311.html" data-search="王King orca鯱 ">
+<a class="elo-row" href="choushi-graph.html?bull=1311" data-search="王King orca鯱 " aria-label="王King orca鯱の調子グラフを見る">
 <span class="elo-rank">178</span>
 <span class="elo-main"><strong>王King orca鯱</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1505</span>
 </a>
-<a class="elo-row" href="bulls/826.html" data-search="藤野組 闘’勢琥珀 元沖縄 闘勢琥珀">
+<a class="elo-row" href="choushi-graph.html?bull=826" data-search="藤野組 闘’勢琥珀 元沖縄 闘勢琥珀" aria-label="藤野組 闘’勢琥珀の調子グラフを見る">
 <span class="elo-rank">179</span>
 <span class="elo-main"><strong>藤野組 闘’勢琥珀</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1505</span>
 </a>
-<a class="elo-row" href="bulls/1005.html" data-search="照天龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=1005" data-search="照天龍 " aria-label="照天龍の調子グラフを見る">
 <span class="elo-rank">180</span>
 <span class="elo-main"><strong>照天龍</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1504</span>
 </a>
-<a class="elo-row" href="bulls/841.html" data-search="徳成 元 いぶき">
+<a class="elo-row" href="choushi-graph.html?bull=841" data-search="徳成 元 いぶき" aria-label="徳成の調子グラフを見る">
 <span class="elo-rank">181</span>
 <span class="elo-main"><strong>徳成</strong><small>2勝2敗0分・4試合</small></span>
 
 <span class="elo-rating">1504</span>
 </a>
-<a class="elo-row" href="bulls/1159.html" data-search="鉄拳 元 ヤンバシ会 驀 元沖縄 驀(まっしぐら)宜野王">
+<a class="elo-row" href="choushi-graph.html?bull=1159" data-search="鉄拳 元 ヤンバシ会 驀 元沖縄 驀(まっしぐら)宜野王" aria-label="鉄拳の調子グラフを見る">
 <span class="elo-rank">182</span>
 <span class="elo-main"><strong>鉄拳</strong><small>2勝2敗0分・4試合</small></span>
 
 <span class="elo-rating">1504</span>
 </a>
-<a class="elo-row" href="bulls/5041.html" data-search="乾坤一擲赤桜号 ">
+<a class="elo-row" href="choushi-graph.html?bull=5041" data-search="乾坤一擲赤桜号 " aria-label="乾坤一擲赤桜号の調子グラフを見る">
 <span class="elo-rank">183</span>
 <span class="elo-main"><strong>乾坤一擲赤桜号</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1502</span>
 </a>
-<a class="elo-row" href="bulls/7539.html" data-search="Mr.剛力 ">
+<a class="elo-row" href="choushi-graph.html?bull=7539" data-search="Mr.剛力 " aria-label="Mr.剛力の調子グラフを見る">
 <span class="elo-rank">184</span>
 <span class="elo-main"><strong>Mr.剛力</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1502</span>
 </a>
-<a class="elo-row" href="bulls/920.html" data-search="龍弦一花 ">
+<a class="elo-row" href="choushi-graph.html?bull=920" data-search="龍弦一花 " aria-label="龍弦一花の調子グラフを見る">
 <span class="elo-rank">185</span>
 <span class="elo-main"><strong>龍弦一花</strong><small>1勝1敗1分・3試合</small></span>
 
 <span class="elo-rating">1501</span>
 </a>
-<a class="elo-row" href="bulls/6141.html" data-search="彩剣トガイ ">
+<a class="elo-row" href="choushi-graph.html?bull=6141" data-search="彩剣トガイ " aria-label="彩剣トガイの調子グラフを見る">
 <span class="elo-rank">186</span>
 <span class="elo-main"><strong>彩剣トガイ</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1501</span>
 </a>
-<a class="elo-row" href="bulls/1101.html" data-search="大三元同志號 ">
+<a class="elo-row" href="choushi-graph.html?bull=1101" data-search="大三元同志號 " aria-label="大三元同志號の調子グラフを見る">
 <span class="elo-rank">187</span>
 <span class="elo-main"><strong>大三元同志號</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1501</span>
 </a>
-<a class="elo-row" href="bulls/1095.html" data-search="大勝同志会 将軍 ">
+<a class="elo-row" href="choushi-graph.html?bull=1095" data-search="大勝同志会 将軍 " aria-label="大勝同志会 将軍の調子グラフを見る">
 <span class="elo-rank">188</span>
 <span class="elo-main"><strong>大勝同志会 将軍</strong><small>2勝2敗0分・4試合</small></span>
 
 <span class="elo-rating">1501</span>
 </a>
-<a class="elo-row" href="bulls/845.html" data-search="三将大俐吹 ">
+<a class="elo-row" href="choushi-graph.html?bull=845" data-search="三将大俐吹 " aria-label="三将大俐吹の調子グラフを見る">
 <span class="elo-rank">189</span>
 <span class="elo-main"><strong>三将大俐吹</strong><small>2勝2敗0分・4試合</small></span>
 
 <span class="elo-rating">1501</span>
 </a>
-<a class="elo-row" href="bulls/2984.html" data-search="龍英トガイ ">
+<a class="elo-row" href="choushi-graph.html?bull=2984" data-search="龍英トガイ " aria-label="龍英トガイの調子グラフを見る">
 <span class="elo-rank">190</span>
 <span class="elo-main"><strong>龍英トガイ</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1501</span>
 </a>
-<a class="elo-row" href="bulls/713.html" data-search="梵天丸朱雀 ">
+<a class="elo-row" href="choushi-graph.html?bull=713" data-search="梵天丸朱雀 " aria-label="梵天丸朱雀の調子グラフを見る">
 <span class="elo-rank">191</span>
 <span class="elo-main"><strong>梵天丸朱雀</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1501</span>
 </a>
-<a class="elo-row" href="bulls/1034.html" data-search="二代目 友人花形 ">
+<a class="elo-row" href="choushi-graph.html?bull=1034" data-search="二代目 友人花形 " aria-label="二代目 友人花形の調子グラフを見る">
 <span class="elo-rank">192</span>
 <span class="elo-main"><strong>二代目 友人花形</strong><small>1勝1敗1分・3試合</small></span>
 
 <span class="elo-rating">1501</span>
 </a>
-<a class="elo-row" href="bulls/1030.html" data-search="突撃パンダ(勇) 元 芳倉美装突撃パンダ 突撃パンダ絆羽 森山工業突撃パンダ">
+<a class="elo-row" href="choushi-graph.html?bull=1030" data-search="突撃パンダ(勇) 元 芳倉美装突撃パンダ 突撃パンダ絆羽 森山工業突撃パンダ" aria-label="突撃パンダ(勇)の調子グラフを見る">
 <span class="elo-rank">193</span>
 <span class="elo-main"><strong>突撃パンダ(勇)</strong><small>4勝4敗0分・8試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/6239.html" data-search="凛勝 ">
+<a class="elo-row" href="choushi-graph.html?bull=6239" data-search="凛勝 " aria-label="凛勝の調子グラフを見る">
 <span class="elo-rank">194</span>
 <span class="elo-main"><strong>凛勝</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/6096.html" data-search="戦闘轟天 ">
+<a class="elo-row" href="choushi-graph.html?bull=6096" data-search="戦闘轟天 " aria-label="戦闘轟天の調子グラフを見る">
 <span class="elo-rank">195</span>
 <span class="elo-main"><strong>戦闘轟天</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/5049.html" data-search="龍桜大バチ ">
+<a class="elo-row" href="choushi-graph.html?bull=5049" data-search="龍桜大バチ " aria-label="龍桜大バチの調子グラフを見る">
 <span class="elo-rank">196</span>
 <span class="elo-main"><strong>龍桜大バチ</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/2970.html" data-search="一撃マルちゃん ">
+<a class="elo-row" href="choushi-graph.html?bull=2970" data-search="一撃マルちゃん " aria-label="一撃マルちゃんの調子グラフを見る">
 <span class="elo-rank">197</span>
 <span class="elo-main"><strong>一撃マルちゃん</strong><small>0勝0敗1分・1試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/2694.html" data-search="南海王凰 ">
+<a class="elo-row" href="choushi-graph.html?bull=2694" data-search="南海王凰 " aria-label="南海王凰の調子グラフを見る">
 <span class="elo-rank">198</span>
 <span class="elo-main"><strong>南海王凰</strong><small>0勝0敗1分・1試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/6957.html" data-search="壱～itsuki～輝 ">
+<a class="elo-row" href="choushi-graph.html?bull=6957" data-search="壱～itsuki～輝 " aria-label="壱～itsuki～輝の調子グラフを見る">
 <span class="elo-rank">199</span>
 <span class="elo-main"><strong>壱～itsuki～輝</strong><small>0勝0敗1分・1試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/6953.html" data-search="ホワイトウルフ 元 東和技研光春丸">
+<a class="elo-row" href="choushi-graph.html?bull=6953" data-search="ホワイトウルフ 元 東和技研光春丸" aria-label="ホワイトウルフの調子グラフを見る">
 <span class="elo-rank">200</span>
 <span class="elo-main"><strong>ホワイトウルフ</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/3006.html" data-search="爆真丸 ">
+<a class="elo-row" href="choushi-graph.html?bull=3006" data-search="爆真丸 " aria-label="爆真丸の調子グラフを見る">
 <span class="elo-rank">201</span>
 <span class="elo-main"><strong>爆真丸</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/3975.html" data-search="也Ya-hho宝 元 志悟郎會 天昇龍">
+<a class="elo-row" href="choushi-graph.html?bull=3975" data-search="也Ya-hho宝 元 志悟郎會 天昇龍" aria-label="也Ya-hho宝の調子グラフを見る">
 <span class="elo-rank">202</span>
 <span class="elo-main"><strong>也Ya-hho宝</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/3887.html" data-search="拳王 ">
+<a class="elo-row" href="choushi-graph.html?bull=3887" data-search="拳王 " aria-label="拳王の調子グラフを見る">
 <span class="elo-rank">203</span>
 <span class="elo-main"><strong>拳王</strong><small>2勝2敗0分・4試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/1523.html" data-search="ゆーりーたっちゅう ">
+<a class="elo-row" href="choushi-graph.html?bull=1523" data-search="ゆーりーたっちゅう " aria-label="ゆーりーたっちゅうの調子グラフを見る">
 <span class="elo-rank">204</span>
 <span class="elo-main"><strong>ゆーりーたっちゅう</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/774.html" data-search="鬼虎 ">
+<a class="elo-row" href="choushi-graph.html?bull=774" data-search="鬼虎 " aria-label="鬼虎の調子グラフを見る">
 <span class="elo-rank">205</span>
 <span class="elo-main"><strong>鬼虎</strong><small>2勝2敗1分・5試合</small></span>
 
 <span class="elo-rating">1500</span>
 </a>
-<a class="elo-row" href="bulls/3012.html" data-search="重田建設號 ">
+<a class="elo-row" href="choushi-graph.html?bull=3012" data-search="重田建設號 " aria-label="重田建設號の調子グラフを見る">
 <span class="elo-rank">206</span>
 <span class="elo-main"><strong>重田建設號</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1499</span>
 </a>
-<a class="elo-row" href="bulls/893.html" data-search="東和技研龍舞 ">
+<a class="elo-row" href="choushi-graph.html?bull=893" data-search="東和技研龍舞 " aria-label="東和技研龍舞の調子グラフを見る">
 <span class="elo-rank">207</span>
 <span class="elo-main"><strong>東和技研龍舞</strong><small>2勝2敗0分・4試合</small></span>
 
 <span class="elo-rating">1499</span>
 </a>
-<a class="elo-row" href="bulls/1249.html" data-search="誠信パンダ美宝 ">
+<a class="elo-row" href="choushi-graph.html?bull=1249" data-search="誠信パンダ美宝 " aria-label="誠信パンダ美宝の調子グラフを見る">
 <span class="elo-rank">208</span>
 <span class="elo-main"><strong>誠信パンダ美宝</strong><small>2勝2敗0分・4試合</small></span>
 
 <span class="elo-rating">1499</span>
 </a>
-<a class="elo-row" href="bulls/778.html" data-search="春蓮 元 ヤンバシ会 Kｰ3">
+<a class="elo-row" href="choushi-graph.html?bull=778" data-search="春蓮 元 ヤンバシ会 Kｰ3" aria-label="春蓮の調子グラフを見る">
 <span class="elo-rank">209</span>
 <span class="elo-main"><strong>春蓮</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1499</span>
 </a>
-<a class="elo-row" href="bulls/793.html" data-search="勝山無双 ">
+<a class="elo-row" href="choushi-graph.html?bull=793" data-search="勝山無双 " aria-label="勝山無双の調子グラフを見る">
 <span class="elo-rank">210</span>
 <span class="elo-main"><strong>勝山無双</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1499</span>
 </a>
-<a class="elo-row" href="bulls/918.html" data-search="らいとパンダ 元 常勝斬鉄 二代目七錻会 カイドウ 元沖縄 永昇パンタ 永昇斬鉄 航進会斬鉄 カイドウ 乱暴瑠儀2">
+<a class="elo-row" href="choushi-graph.html?bull=918" data-search="らいとパンダ 元 常勝斬鉄 二代目七錻会 カイドウ 元沖縄 永昇パンタ 永昇斬鉄 航進会斬鉄 カイドウ 乱暴瑠儀2" aria-label="らいとパンダの調子グラフを見る">
 <span class="elo-rank">211</span>
 <span class="elo-main"><strong>らいとパンダ</strong><small>6勝6敗0分・12試合</small></span>
 
 <span class="elo-rating">1499</span>
 </a>
-<a class="elo-row" href="bulls/5030.html" data-search="琉球珀愛 ">
+<a class="elo-row" href="choushi-graph.html?bull=5030" data-search="琉球珀愛 " aria-label="琉球珀愛の調子グラフを見る">
 <span class="elo-rank">212</span>
 <span class="elo-main"><strong>琉球珀愛</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1499</span>
 </a>
-<a class="elo-row" href="bulls/1307.html" data-search="咲進龍 元 昭和62年生 昇進龍">
+<a class="elo-row" href="choushi-graph.html?bull=1307" data-search="咲進龍 元 昭和62年生 昇進龍" aria-label="咲進龍の調子グラフを見る">
 <span class="elo-rank">213</span>
 <span class="elo-main"><strong>咲進龍</strong><small>2勝2敗0分・4試合</small></span>
 
 <span class="elo-rating">1499</span>
 </a>
-<a class="elo-row" href="bulls/706.html" data-search="一番星 ">
+<a class="elo-row" href="choushi-graph.html?bull=706" data-search="一番星 " aria-label="一番星の調子グラフを見る">
 <span class="elo-rank">214</span>
 <span class="elo-main"><strong>一番星</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1499</span>
 </a>
-<a class="elo-row" href="bulls/924.html" data-search="剛剣 元 亀山三兄弟坊ぐわぁ 知念重機土木☆剛剣">
+<a class="elo-row" href="choushi-graph.html?bull=924" data-search="剛剣 元 亀山三兄弟坊ぐわぁ 知念重機土木☆剛剣" aria-label="剛剣の調子グラフを見る">
 <span class="elo-rank">215</span>
 <span class="elo-main"><strong>剛剣</strong><small>2勝2敗0分・4試合</small></span>
 
 <span class="elo-rating">1498</span>
 </a>
-<a class="elo-row" href="bulls/2303.html" data-search="極小龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=2303" data-search="極小龍 " aria-label="極小龍の調子グラフを見る">
 <span class="elo-rank">216</span>
 <span class="elo-main"><strong>極小龍</strong><small>1勝1敗0分・2試合</small></span>
 
 <span class="elo-rating">1498</span>
 </a>
-<a class="elo-row" href="bulls/983.html" data-search="小原闘神会 大輔 元 大仁勝龍宮助号">
+<a class="elo-row" href="choushi-graph.html?bull=983" data-search="小原闘神会 大輔 元 大仁勝龍宮助号" aria-label="小原闘神会 大輔の調子グラフを見る">
 <span class="elo-rank">217</span>
 <span class="elo-main"><strong>小原闘神会 大輔</strong><small>3勝3敗0分・6試合</small></span>
 
 <span class="elo-rating">1498</span>
 </a>
-<a class="elo-row" href="bulls/7465.html" data-search="クロミちゃん ">
+<a class="elo-row" href="choushi-graph.html?bull=7465" data-search="クロミちゃん " aria-label="クロミちゃんの調子グラフを見る">
 <span class="elo-rank">218</span>
 <span class="elo-main"><strong>クロミちゃん</strong><small>3勝3敗0分・6試合</small></span>
 
 <span class="elo-rating">1497</span>
 </a>
-<a class="elo-row" href="bulls/7489.html" data-search="荒岩王 ">
+<a class="elo-row" href="choushi-graph.html?bull=7489" data-search="荒岩王 " aria-label="荒岩王の調子グラフを見る">
 <span class="elo-rank">219</span>
 <span class="elo-main"><strong>荒岩王</strong><small>3勝3敗0分・6試合</small></span>
 
 <span class="elo-rating">1497</span>
 </a>
-<a class="elo-row" href="bulls/974.html" data-search="丸亀(愛)同志会 元 闘(将)龍 摩天楼 つばさ丸亀山号">
+<a class="elo-row" href="choushi-graph.html?bull=974" data-search="丸亀(愛)同志会 元 闘(将)龍 摩天楼 つばさ丸亀山号" aria-label="丸亀(愛)同志会の調子グラフを見る">
 <span class="elo-rank">220</span>
 <span class="elo-main"><strong>丸亀(愛)同志会</strong><small>2勝3敗0分・5試合</small></span>
 
 <span class="elo-rating">1494</span>
 </a>
-<a class="elo-row" href="bulls/2702.html" data-search="赤とら 元 美王 朱闘嵐">
+<a class="elo-row" href="choushi-graph.html?bull=2702" data-search="赤とら 元 美王 朱闘嵐" aria-label="赤とらの調子グラフを見る">
 <span class="elo-rank">221</span>
 <span class="elo-main"><strong>赤とら</strong><small>2勝3敗0分・5試合</small></span>
 
 <span class="elo-rating">1493</span>
 </a>
-<a class="elo-row" href="bulls/875.html" data-search="白真竜 元 白神煌龍 白神龍">
+<a class="elo-row" href="choushi-graph.html?bull=875" data-search="白真竜 元 白神煌龍 白神龍" aria-label="白真竜の調子グラフを見る">
 <span class="elo-rank">222</span>
 <span class="elo-main"><strong>白真竜</strong><small>2勝3敗0分・5試合</small></span>
 
 <span class="elo-rating">1492</span>
 </a>
-<a class="elo-row" href="bulls/695.html" data-search="平成20年生 はろじ同志会 鼠 元 美☆星 元沖縄 華☆丸">
+<a class="elo-row" href="choushi-graph.html?bull=695" data-search="平成20年生 はろじ同志会 鼠 元 美☆星 元沖縄 華☆丸" aria-label="平成20年生 はろじ同志会 鼠の調子グラフを見る">
 <span class="elo-rank">223</span>
 <span class="elo-main"><strong>平成20年生 はろじ同志会 鼠</strong><small>5勝6敗0分・11試合</small></span>
 
 <span class="elo-rating">1491</span>
 </a>
-<a class="elo-row" href="bulls/814.html" data-search="壱心嵐 ">
+<a class="elo-row" href="choushi-graph.html?bull=814" data-search="壱心嵐 " aria-label="壱心嵐の調子グラフを見る">
 <span class="elo-rank">224</span>
 <span class="elo-main"><strong>壱心嵐</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1490</span>
 </a>
-<a class="elo-row" href="bulls/3560.html" data-search="大金剛 ">
+<a class="elo-row" href="choushi-graph.html?bull=3560" data-search="大金剛 " aria-label="大金剛の調子グラフを見る">
 <span class="elo-rank">225</span>
 <span class="elo-main"><strong>大金剛</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1489</span>
 </a>
-<a class="elo-row" href="bulls/4770.html" data-search="赤桜宝 ">
+<a class="elo-row" href="choushi-graph.html?bull=4770" data-search="赤桜宝 " aria-label="赤桜宝の調子グラフを見る">
 <span class="elo-rank">226</span>
 <span class="elo-main"><strong>赤桜宝</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1489</span>
 </a>
-<a class="elo-row" href="bulls/7309.html" data-search="天龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=7309" data-search="天龍 " aria-label="天龍の調子グラフを見る">
 <span class="elo-rank">227</span>
 <span class="elo-main"><strong>天龍</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1489</span>
 </a>
-<a class="elo-row" href="bulls/5518.html" data-search="隠岐爆弾 ">
+<a class="elo-row" href="choushi-graph.html?bull=5518" data-search="隠岐爆弾 " aria-label="隠岐爆弾の調子グラフを見る">
 <span class="elo-rank">228</span>
 <span class="elo-main"><strong>隠岐爆弾</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1487</span>
 </a>
-<a class="elo-row" href="bulls/2314.html" data-search="乾坤一擲マサル號 元 乾坤一擲浬叶号">
+<a class="elo-row" href="choushi-graph.html?bull=2314" data-search="乾坤一擲マサル號 元 乾坤一擲浬叶号" aria-label="乾坤一擲マサル號の調子グラフを見る">
 <span class="elo-rank">229</span>
 <span class="elo-main"><strong>乾坤一擲マサル號</strong><small>2勝3敗0分・5試合</small></span>
 
 <span class="elo-rating">1487</span>
 </a>
-<a class="elo-row" href="bulls/2690.html" data-search="虎壱誉 ">
+<a class="elo-row" href="choushi-graph.html?bull=2690" data-search="虎壱誉 " aria-label="虎壱誉の調子グラフを見る">
 <span class="elo-rank">230</span>
 <span class="elo-main"><strong>虎壱誉</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1487</span>
 </a>
-<a class="elo-row" href="bulls/952.html" data-search="みずき白神鷹 ">
+<a class="elo-row" href="choushi-graph.html?bull=952" data-search="みずき白神鷹 " aria-label="みずき白神鷹の調子グラフを見る">
 <span class="elo-rank">231</span>
 <span class="elo-main"><strong>みずき白神鷹</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1487</span>
 </a>
-<a class="elo-row" href="bulls/2292.html" data-search="神風蛇鬼徠慎號 ">
+<a class="elo-row" href="choushi-graph.html?bull=2292" data-search="神風蛇鬼徠慎號 " aria-label="神風蛇鬼徠慎號の調子グラフを見る">
 <span class="elo-rank">232</span>
 <span class="elo-main"><strong>神風蛇鬼徠慎號</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1486</span>
 </a>
-<a class="elo-row" href="bulls/1099.html" data-search="永太若虎號 ">
+<a class="elo-row" href="choushi-graph.html?bull=1099" data-search="永太若虎號 " aria-label="永太若虎號の調子グラフを見る">
 <span class="elo-rank">233</span>
 <span class="elo-main"><strong>永太若虎號</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1486</span>
 </a>
-<a class="elo-row" href="bulls/6446.html" data-search="絆 元 パプリカ">
+<a class="elo-row" href="choushi-graph.html?bull=6446" data-search="絆 元 パプリカ" aria-label="絆の調子グラフを見る">
 <span class="elo-rank">234</span>
 <span class="elo-main"><strong>絆</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1486</span>
 </a>
-<a class="elo-row" href="bulls/8076.html" data-search="大翔王 ">
+<a class="elo-row" href="choushi-graph.html?bull=8076" data-search="大翔王 " aria-label="大翔王の調子グラフを見る">
 <span class="elo-rank">235</span>
 <span class="elo-main"><strong>大翔王</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/6079.html" data-search="夢乃爆弾 ">
+<a class="elo-row" href="choushi-graph.html?bull=6079" data-search="夢乃爆弾 " aria-label="夢乃爆弾の調子グラフを見る">
 <span class="elo-rank">236</span>
 <span class="elo-main"><strong>夢乃爆弾</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/2698.html" data-search="Mr.K ">
+<a class="elo-row" href="choushi-graph.html?bull=2698" data-search="Mr.K " aria-label="Mr.Kの調子グラフを見る">
 <span class="elo-rank">237</span>
 <span class="elo-main"><strong>Mr.K</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/7655.html" data-search="ジェイソン ">
+<a class="elo-row" href="choushi-graph.html?bull=7655" data-search="ジェイソン " aria-label="ジェイソンの調子グラフを見る">
 <span class="elo-rank">238</span>
 <span class="elo-main"><strong>ジェイソン</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/992.html" data-search="蓮 ">
+<a class="elo-row" href="choushi-graph.html?bull=992" data-search="蓮 " aria-label="蓮の調子グラフを見る">
 <span class="elo-rank">239</span>
 <span class="elo-main"><strong>蓮</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/908.html" data-search="蓮心☆力輝 リンダマン 元 富岡輪蛇">
+<a class="elo-row" href="choushi-graph.html?bull=908" data-search="蓮心☆力輝 リンダマン 元 富岡輪蛇" aria-label="蓮心☆力輝 リンダマンの調子グラフを見る">
 <span class="elo-rank">240</span>
 <span class="elo-main"><strong>蓮心☆力輝 リンダマン</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/1411.html" data-search="隠岐爆撃 元 王将">
+<a class="elo-row" href="choushi-graph.html?bull=1411" data-search="隠岐爆撃 元 王将" aria-label="隠岐爆撃の調子グラフを見る">
 <span class="elo-rank">241</span>
 <span class="elo-main"><strong>隠岐爆撃</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/8056.html" data-search="王〜キング〜 ">
+<a class="elo-row" href="choushi-graph.html?bull=8056" data-search="王〜キング〜 " aria-label="王〜キング〜の調子グラフを見る">
 <span class="elo-rank">242</span>
 <span class="elo-main"><strong>王〜キング〜</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/895.html" data-search="居酒屋ヤドカリ 元 神風暴威大慎号 久保商店">
+<a class="elo-row" href="choushi-graph.html?bull=895" data-search="居酒屋ヤドカリ 元 神風暴威大慎号 久保商店" aria-label="居酒屋ヤドカリの調子グラフを見る">
 <span class="elo-rank">243</span>
 <span class="elo-main"><strong>居酒屋ヤドカリ</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/5503.html" data-search="翔隆王 元 突撃あかり号">
+<a class="elo-row" href="choushi-graph.html?bull=5503" data-search="翔隆王 元 突撃あかり号" aria-label="翔隆王の調子グラフを見る">
 <span class="elo-rank">244</span>
 <span class="elo-main"><strong>翔隆王</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/2711.html" data-search="旭天砲 頂">
+<a class="elo-row" href="choushi-graph.html?bull=2711" data-search="旭天砲 頂" aria-label="旭天砲の調子グラフを見る">
 <span class="elo-rank">245</span>
 <span class="elo-main"><strong>旭天砲</strong><small>2勝3敗0分・5試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/1059.html" data-search="大昇 鉄平 元 炭治郎">
+<a class="elo-row" href="choushi-graph.html?bull=1059" data-search="大昇 鉄平 元 炭治郎" aria-label="大昇 鉄平の調子グラフを見る">
 <span class="elo-rank">246</span>
 <span class="elo-main"><strong>大昇 鉄平</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/7312.html" data-search="福住建 獅虎 ">
+<a class="elo-row" href="choushi-graph.html?bull=7312" data-search="福住建 獅虎 " aria-label="福住建 獅虎の調子グラフを見る">
 <span class="elo-rank">247</span>
 <span class="elo-main"><strong>福住建 獅虎</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/5495.html" data-search="JOKER ">
+<a class="elo-row" href="choushi-graph.html?bull=5495" data-search="JOKER " aria-label="JOKERの調子グラフを見る">
 <span class="elo-rank">248</span>
 <span class="elo-main"><strong>JOKER</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/1032.html" data-search="将真琥鉄 元 将真琥">
+<a class="elo-row" href="choushi-graph.html?bull=1032" data-search="将真琥鉄 元 将真琥" aria-label="将真琥鉄の調子グラフを見る">
 <span class="elo-rank">249</span>
 <span class="elo-main"><strong>将真琥鉄</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/6966.html" data-search="みどり2号 ">
+<a class="elo-row" href="choushi-graph.html?bull=6966" data-search="みどり2号 " aria-label="みどり2号の調子グラフを見る">
 <span class="elo-rank">250</span>
 <span class="elo-main"><strong>みどり2号</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/6433.html" data-search="二代目 凜勝❤︎珠凜 ">
+<a class="elo-row" href="choushi-graph.html?bull=6433" data-search="二代目 凜勝❤︎珠凜 " aria-label="二代目 凜勝❤︎珠凜の調子グラフを見る">
 <span class="elo-rank">251</span>
 <span class="elo-main"><strong>二代目 凜勝❤︎珠凜</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/884.html" data-search="前心牛 ">
+<a class="elo-row" href="choushi-graph.html?bull=884" data-search="前心牛 " aria-label="前心牛の調子グラフを見る">
 <span class="elo-rank">252</span>
 <span class="elo-main"><strong>前心牛</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/1012.html" data-search="壱☆輝 ">
+<a class="elo-row" href="choushi-graph.html?bull=1012" data-search="壱☆輝 " aria-label="壱☆輝の調子グラフを見る">
 <span class="elo-rank">253</span>
 <span class="elo-main"><strong>壱☆輝</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/6878.html" data-search="愛 Aou 桜 ">
+<a class="elo-row" href="choushi-graph.html?bull=6878" data-search="愛 Aou 桜 " aria-label="愛 Aou 桜の調子グラフを見る">
 <span class="elo-rank">254</span>
 <span class="elo-main"><strong>愛 Aou 桜</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/1047.html" data-search="琴莉號 元 池田牛昇進王">
+<a class="elo-row" href="choushi-graph.html?bull=1047" data-search="琴莉號 元 池田牛昇進王" aria-label="琴莉號の調子グラフを見る">
 <span class="elo-rank">255</span>
 <span class="elo-main"><strong>琴莉號</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/2294.html" data-search="蓮-Renshin-心 元八重山 チーズ">
+<a class="elo-row" href="choushi-graph.html?bull=2294" data-search="蓮-Renshin-心 元八重山 チーズ" aria-label="蓮-Renshin-心の調子グラフを見る">
 <span class="elo-rank">256</span>
 <span class="elo-main"><strong>蓮-Renshin-心</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/4757.html" data-search="虎凰 ">
+<a class="elo-row" href="choushi-graph.html?bull=4757" data-search="虎凰 " aria-label="虎凰の調子グラフを見る">
 <span class="elo-rank">257</span>
 <span class="elo-main"><strong>虎凰</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/4215.html" data-search="関天トガイ ">
+<a class="elo-row" href="choushi-graph.html?bull=4215" data-search="関天トガイ " aria-label="関天トガイの調子グラフを見る">
 <span class="elo-rank">258</span>
 <span class="elo-main"><strong>関天トガイ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/6455.html" data-search="花掛友人会 嵐覇 ">
+<a class="elo-row" href="choushi-graph.html?bull=6455" data-search="花掛友人会 嵐覇 " aria-label="花掛友人会 嵐覇の調子グラフを見る">
 <span class="elo-rank">259</span>
 <span class="elo-main"><strong>花掛友人会 嵐覇</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/7724.html" data-search="あがりやま ">
+<a class="elo-row" href="choushi-graph.html?bull=7724" data-search="あがりやま " aria-label="あがりやまの調子グラフを見る">
 <span class="elo-rank">260</span>
 <span class="elo-main"><strong>あがりやま</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/6983.html" data-search="リトルキング MI-MO ">
+<a class="elo-row" href="choushi-graph.html?bull=6983" data-search="リトルキング MI-MO " aria-label="リトルキング MI-MOの調子グラフを見る">
 <span class="elo-rank">261</span>
 <span class="elo-main"><strong>リトルキング MI-MO</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/6834.html" data-search="一文字 元 ラウンジ 輝 きらり">
+<a class="elo-row" href="choushi-graph.html?bull=6834" data-search="一文字 元 ラウンジ 輝 きらり" aria-label="一文字の調子グラフを見る">
 <span class="elo-rank">262</span>
 <span class="elo-main"><strong>一文字</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/2732.html" data-search="二代目 ラッキーパンダ航心 ">
+<a class="elo-row" href="choushi-graph.html?bull=2732" data-search="二代目 ラッキーパンダ航心 " aria-label="二代目 ラッキーパンダ航心の調子グラフを見る">
 <span class="elo-rank">263</span>
 <span class="elo-main"><strong>二代目 ラッキーパンダ航心</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/1413.html" data-search="白闘山 元 昇龍拳 蒙武">
+<a class="elo-row" href="choushi-graph.html?bull=1413" data-search="白闘山 元 昇龍拳 蒙武" aria-label="白闘山の調子グラフを見る">
 <span class="elo-rank">264</span>
 <span class="elo-main"><strong>白闘山</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/5314.html" data-search="いつきカキヤー 元沖縄 下地カキヤー 全勝工業カキヤー">
+<a class="elo-row" href="choushi-graph.html?bull=5314" data-search="いつきカキヤー 元沖縄 下地カキヤー 全勝工業カキヤー" aria-label="いつきカキヤーの調子グラフを見る">
 <span class="elo-rank">265</span>
 <span class="elo-main"><strong>いつきカキヤー</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1485</span>
 </a>
-<a class="elo-row" href="bulls/1141.html" data-search="心樹龍 元 心花紋">
+<a class="elo-row" href="choushi-graph.html?bull=1141" data-search="心樹龍 元 心花紋" aria-label="心樹龍の調子グラフを見る">
 <span class="elo-rank">266</span>
 <span class="elo-main"><strong>心樹龍</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/1146.html" data-search="黒勝瓶 ">
+<a class="elo-row" href="choushi-graph.html?bull=1146" data-search="黒勝瓶 " aria-label="黒勝瓶の調子グラフを見る">
 <span class="elo-rank">267</span>
 <span class="elo-main"><strong>黒勝瓶</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/3981.html" data-search="大和撫子 ">
+<a class="elo-row" href="choushi-graph.html?bull=3981" data-search="大和撫子 " aria-label="大和撫子の調子グラフを見る">
 <span class="elo-rank">268</span>
 <span class="elo-main"><strong>大和撫子</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/3556.html" data-search="壱 いつは 覇 ">
+<a class="elo-row" href="choushi-graph.html?bull=3556" data-search="壱 いつは 覇 " aria-label="壱 いつは 覇の調子グラフを見る">
 <span class="elo-rank">269</span>
 <span class="elo-main"><strong>壱 いつは 覇</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/4295.html" data-search="宇良部強王 ">
+<a class="elo-row" href="choushi-graph.html?bull=4295" data-search="宇良部強王 " aria-label="宇良部強王の調子グラフを見る">
 <span class="elo-rank">270</span>
 <span class="elo-main"><strong>宇良部強王</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/936.html" data-search="なんす嵐 元 ヤンバシ会 仁恋 ヤンバシ会 喜 琥士郎">
+<a class="elo-row" href="choushi-graph.html?bull=936" data-search="なんす嵐 元 ヤンバシ会 仁恋 ヤンバシ会 喜 琥士郎" aria-label="なんす嵐の調子グラフを見る">
 <span class="elo-rank">271</span>
 <span class="elo-main"><strong>なんす嵐</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/1305.html" data-search="三幸真琉 ">
+<a class="elo-row" href="choushi-graph.html?bull=1305" data-search="三幸真琉 " aria-label="三幸真琉の調子グラフを見る">
 <span class="elo-rank">272</span>
 <span class="elo-main"><strong>三幸真琉</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/1245.html" data-search="吉田大力 ">
+<a class="elo-row" href="choushi-graph.html?bull=1245" data-search="吉田大力 " aria-label="吉田大力の調子グラフを見る">
 <span class="elo-rank">273</span>
 <span class="elo-main"><strong>吉田大力</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/768.html" data-search="104×2会 力斗夢想 ">
+<a class="elo-row" href="choushi-graph.html?bull=768" data-search="104×2会 力斗夢想 " aria-label="104×2会 力斗夢想の調子グラフを見る">
 <span class="elo-rank">274</span>
 <span class="elo-main"><strong>104×2会 力斗夢想</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6955.html" data-search="FK爆弾 ">
+<a class="elo-row" href="choushi-graph.html?bull=6955" data-search="FK爆弾 " aria-label="FK爆弾の調子グラフを見る">
 <span class="elo-rank">275</span>
 <span class="elo-main"><strong>FK爆弾</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6964.html" data-search="こうすけ大力 ">
+<a class="elo-row" href="choushi-graph.html?bull=6964" data-search="こうすけ大力 " aria-label="こうすけ大力の調子グラフを見る">
 <span class="elo-rank">276</span>
 <span class="elo-main"><strong>こうすけ大力</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/3977.html" data-search="ごうちゃん ">
+<a class="elo-row" href="choushi-graph.html?bull=3977" data-search="ごうちゃん " aria-label="ごうちゃんの調子グラフを見る">
 <span class="elo-rank">277</span>
 <span class="elo-main"><strong>ごうちゃん</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/685.html" data-search="ぱぁーりーぴぃーぽぉ ">
+<a class="elo-row" href="choushi-graph.html?bull=685" data-search="ぱぁーりーぴぃーぽぉ " aria-label="ぱぁーりーぴぃーぽぉの調子グラフを見る">
 <span class="elo-rank">278</span>
 <span class="elo-main"><strong>ぱぁーりーぴぃーぽぉ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/1093.html" data-search="むっちむち 隆心力 ">
+<a class="elo-row" href="choushi-graph.html?bull=1093" data-search="むっちむち 隆心力 " aria-label="むっちむち 隆心力の調子グラフを見る">
 <span class="elo-rank">279</span>
 <span class="elo-main"><strong>むっちむち 隆心力</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/4735.html" data-search="サムライ 元沖縄 新力武士 武士">
+<a class="elo-row" href="choushi-graph.html?bull=4735" data-search="サムライ 元沖縄 新力武士 武士" aria-label="サムライの調子グラフを見る">
 <span class="elo-rank">280</span>
 <span class="elo-main"><strong>サムライ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/7798.html" data-search="セブンスター KAZU ">
+<a class="elo-row" href="choushi-graph.html?bull=7798" data-search="セブンスター KAZU " aria-label="セブンスター KAZUの調子グラフを見る">
 <span class="elo-rank">281</span>
 <span class="elo-main"><strong>セブンスター KAZU</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6241.html" data-search="チビパンダ ">
+<a class="elo-row" href="choushi-graph.html?bull=6241" data-search="チビパンダ " aria-label="チビパンダの調子グラフを見る">
 <span class="elo-rank">282</span>
 <span class="elo-main"><strong>チビパンダ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/1139.html" data-search="ベルアコー ">
+<a class="elo-row" href="choushi-graph.html?bull=1139" data-search="ベルアコー " aria-label="ベルアコーの調子グラフを見る">
 <span class="elo-rank">283</span>
 <span class="elo-main"><strong>ベルアコー</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/8066.html" data-search="レオ☆キング ">
+<a class="elo-row" href="choushi-graph.html?bull=8066" data-search="レオ☆キング " aria-label="レオ☆キングの調子グラフを見る">
 <span class="elo-rank">284</span>
 <span class="elo-main"><strong>レオ☆キング</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/4052.html" data-search="上昇輝龍幸 ">
+<a class="elo-row" href="choushi-graph.html?bull=4052" data-search="上昇輝龍幸 " aria-label="上昇輝龍幸の調子グラフを見る">
 <span class="elo-rank">285</span>
 <span class="elo-main"><strong>上昇輝龍幸</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/4283.html" data-search="上面縄🍺CROWN ">
+<a class="elo-row" href="choushi-graph.html?bull=4283" data-search="上面縄🍺CROWN " aria-label="上面縄🍺CROWNの調子グラフを見る">
 <span class="elo-rank">286</span>
 <span class="elo-main"><strong>上面縄🍺CROWN</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/4150.html" data-search="二代目 吉川実業 ">
+<a class="elo-row" href="choushi-graph.html?bull=4150" data-search="二代目 吉川実業 " aria-label="二代目 吉川実業の調子グラフを見る">
 <span class="elo-rank">287</span>
 <span class="elo-main"><strong>二代目 吉川実業</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/8017.html" data-search="代打 ">
+<a class="elo-row" href="choushi-graph.html?bull=8017" data-search="代打 " aria-label="代打の調子グラフを見る">
 <span class="elo-rank">288</span>
 <span class="elo-main"><strong>代打</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/780.html" data-search="伊吹桜 ">
+<a class="elo-row" href="choushi-graph.html?bull=780" data-search="伊吹桜 " aria-label="伊吹桜の調子グラフを見る">
 <span class="elo-rank">289</span>
 <span class="elo-main"><strong>伊吹桜</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/1024.html" data-search="倖羽獅子 ">
+<a class="elo-row" href="choushi-graph.html?bull=1024" data-search="倖羽獅子 " aria-label="倖羽獅子の調子グラフを見る">
 <span class="elo-rank">290</span>
 <span class="elo-main"><strong>倖羽獅子</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/8058.html" data-search="兄丸軍団 サウザー ">
+<a class="elo-row" href="choushi-graph.html?bull=8058" data-search="兄丸軍団 サウザー " aria-label="兄丸軍団 サウザーの調子グラフを見る">
 <span class="elo-rank">291</span>
 <span class="elo-main"><strong>兄丸軍団 サウザー</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/2300.html" data-search="友心キング ">
+<a class="elo-row" href="choushi-graph.html?bull=2300" data-search="友心キング " aria-label="友心キングの調子グラフを見る">
 <span class="elo-rank">292</span>
 <span class="elo-main"><strong>友心キング</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/8051.html" data-search="四強嵐 宝劉 ">
+<a class="elo-row" href="choushi-graph.html?bull=8051" data-search="四強嵐 宝劉 " aria-label="四強嵐 宝劉の調子グラフを見る">
 <span class="elo-rank">293</span>
 <span class="elo-main"><strong>四強嵐 宝劉</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/3558.html" data-search="夢翔龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=3558" data-search="夢翔龍 " aria-label="夢翔龍の調子グラフを見る">
 <span class="elo-rank">294</span>
 <span class="elo-main"><strong>夢翔龍</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6263.html" data-search="天下一品 ">
+<a class="elo-row" href="choushi-graph.html?bull=6263" data-search="天下一品 " aria-label="天下一品の調子グラフを見る">
 <span class="elo-rank">295</span>
 <span class="elo-main"><strong>天下一品</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6928.html" data-search="天翔隼凰 ">
+<a class="elo-row" href="choushi-graph.html?bull=6928" data-search="天翔隼凰 " aria-label="天翔隼凰の調子グラフを見る">
 <span class="elo-rank">296</span>
 <span class="elo-main"><strong>天翔隼凰</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/877.html" data-search="天龍はやぶさ ">
+<a class="elo-row" href="choushi-graph.html?bull=877" data-search="天龍はやぶさ " aria-label="天龍はやぶさの調子グラフを見る">
 <span class="elo-rank">297</span>
 <span class="elo-main"><strong>天龍はやぶさ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/8074.html" data-search="富山牛 ">
+<a class="elo-row" href="choushi-graph.html?bull=8074" data-search="富山牛 " aria-label="富山牛の調子グラフを見る">
 <span class="elo-rank">298</span>
 <span class="elo-main"><strong>富山牛</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6436.html" data-search="小(くゎーむん)夢 ">
+<a class="elo-row" href="choushi-graph.html?bull=6436" data-search="小(くゎーむん)夢 " aria-label="小(くゎーむん)夢の調子グラフを見る">
 <span class="elo-rank">299</span>
 <span class="elo-main"><strong>小(くゎーむん)夢</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/709.html" data-search="小前田グループ 突撃白龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=709" data-search="小前田グループ 突撃白龍 " aria-label="小前田グループ 突撃白龍の調子グラフを見る">
 <span class="elo-rank">300</span>
 <span class="elo-main"><strong>小前田グループ 突撃白龍</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/703.html" data-search="小美剣刀宝 ">
+<a class="elo-row" href="choushi-graph.html?bull=703" data-search="小美剣刀宝 " aria-label="小美剣刀宝の調子グラフを見る">
 <span class="elo-rank">301</span>
 <span class="elo-main"><strong>小美剣刀宝</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/812.html" data-search="平成13・14年生 爆隆 ">
+<a class="elo-row" href="choushi-graph.html?bull=812" data-search="平成13・14年生 爆隆 " aria-label="平成13・14年生 爆隆の調子グラフを見る">
 <span class="elo-rank">302</span>
 <span class="elo-main"><strong>平成13・14年生 爆隆</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/3010.html" data-search="弘健友人会勝南桜 ">
+<a class="elo-row" href="choushi-graph.html?bull=3010" data-search="弘健友人会勝南桜 " aria-label="弘健友人会勝南桜の調子グラフを見る">
 <span class="elo-rank">303</span>
 <span class="elo-main"><strong>弘健友人会勝南桜</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/7728.html" data-search="愛武花形 ">
+<a class="elo-row" href="choushi-graph.html?bull=7728" data-search="愛武花形 " aria-label="愛武花形の調子グラフを見る">
 <span class="elo-rank">304</span>
 <span class="elo-main"><strong>愛武花形</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/5501.html" data-search="政岡塗装 和樹爆弾 ">
+<a class="elo-row" href="choushi-graph.html?bull=5501" data-search="政岡塗装 和樹爆弾 " aria-label="政岡塗装 和樹爆弾の調子グラフを見る">
 <span class="elo-rank">305</span>
 <span class="elo-main"><strong>政岡塗装 和樹爆弾</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/4046.html" data-search="桓騎 ">
+<a class="elo-row" href="choushi-graph.html?bull=4046" data-search="桓騎 " aria-label="桓騎の調子グラフを見る">
 <span class="elo-rank">306</span>
 <span class="elo-main"><strong>桓騎</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/1514.html" data-search="武南 ">
+<a class="elo-row" href="choushi-graph.html?bull=1514" data-search="武南 " aria-label="武南の調子グラフを見る">
 <span class="elo-rank">307</span>
 <span class="elo-main"><strong>武南</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6442.html" data-search="海帆汐千英孝天一 ">
+<a class="elo-row" href="choushi-graph.html?bull=6442" data-search="海帆汐千英孝天一 " aria-label="海帆汐千英孝天一の調子グラフを見る">
 <span class="elo-rank">308</span>
 <span class="elo-main"><strong>海帆汐千英孝天一</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/899.html" data-search="珀金龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=899" data-search="珀金龍 " aria-label="珀金龍の調子グラフを見る">
 <span class="elo-rank">309</span>
 <span class="elo-main"><strong>珀金龍</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/7682.html" data-search="琉秀 ">
+<a class="elo-row" href="choushi-graph.html?bull=7682" data-search="琉秀 " aria-label="琉秀の調子グラフを見る">
 <span class="elo-rank">310</span>
 <span class="elo-main"><strong>琉秀</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/3562.html" data-search="瑠衣大力 ">
+<a class="elo-row" href="choushi-graph.html?bull=3562" data-search="瑠衣大力 " aria-label="瑠衣大力の調子グラフを見る">
 <span class="elo-rank">311</span>
 <span class="elo-main"><strong>瑠衣大力</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/8054.html" data-search="眞喜屋産業 岩鶴 ">
+<a class="elo-row" href="choushi-graph.html?bull=8054" data-search="眞喜屋産業 岩鶴 " aria-label="眞喜屋産業 岩鶴の調子グラフを見る">
 <span class="elo-rank">312</span>
 <span class="elo-main"><strong>眞喜屋産業 岩鶴</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/822.html" data-search="真瀬名ヒーラー ">
+<a class="elo-row" href="choushi-graph.html?bull=822" data-search="真瀬名ヒーラー " aria-label="真瀬名ヒーラーの調子グラフを見る">
 <span class="elo-rank">313</span>
 <span class="elo-main"><strong>真瀬名ヒーラー</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/801.html" data-search="神風パン次郎 ">
+<a class="elo-row" href="choushi-graph.html?bull=801" data-search="神風パン次郎 " aria-label="神風パン次郎の調子グラフを見る">
 <span class="elo-rank">314</span>
 <span class="elo-main"><strong>神風パン次郎</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/757.html" data-search="絆翔大蛇王Jr ">
+<a class="elo-row" href="choushi-graph.html?bull=757" data-search="絆翔大蛇王Jr " aria-label="絆翔大蛇王Jrの調子グラフを見る">
 <span class="elo-rank">315</span>
 <span class="elo-main"><strong>絆翔大蛇王Jr</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6132.html" data-search="翔心皇 ">
+<a class="elo-row" href="choushi-graph.html?bull=6132" data-search="翔心皇 " aria-label="翔心皇の調子グラフを見る">
 <span class="elo-rank">316</span>
 <span class="elo-main"><strong>翔心皇</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6440.html" data-search="翔龍皇ゼッツ ">
+<a class="elo-row" href="choushi-graph.html?bull=6440" data-search="翔龍皇ゼッツ " aria-label="翔龍皇ゼッツの調子グラフを見る">
 <span class="elo-rank">317</span>
 <span class="elo-main"><strong>翔龍皇ゼッツ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/930.html" data-search="花掛友人会 カール ">
+<a class="elo-row" href="choushi-graph.html?bull=930" data-search="花掛友人会 カール " aria-label="花掛友人会 カールの調子グラフを見る">
 <span class="elo-rank">318</span>
 <span class="elo-main"><strong>花掛友人会 カール</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/4764.html" data-search="茜 ">
+<a class="elo-row" href="choushi-graph.html?bull=4764" data-search="茜 " aria-label="茜の調子グラフを見る">
 <span class="elo-rank">319</span>
 <span class="elo-main"><strong>茜</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/2930.html" data-search="豊風パンダ ">
+<a class="elo-row" href="choushi-graph.html?bull=2930" data-search="豊風パンダ " aria-label="豊風パンダの調子グラフを見る">
 <span class="elo-rank">320</span>
 <span class="elo-main"><strong>豊風パンダ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/7739.html" data-search="赤虎綺月 ">
+<a class="elo-row" href="choushi-graph.html?bull=7739" data-search="赤虎綺月 " aria-label="赤虎綺月の調子グラフを見る">
 <span class="elo-rank">321</span>
 <span class="elo-main"><strong>赤虎綺月</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6451.html" data-search="迫田興産バリザク ">
+<a class="elo-row" href="choushi-graph.html?bull=6451" data-search="迫田興産バリザク " aria-label="迫田興産バリザクの調子グラフを見る">
 <span class="elo-rank">322</span>
 <span class="elo-main"><strong>迫田興産バリザク</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/8070.html" data-search="酒呑童子べる ">
+<a class="elo-row" href="choushi-graph.html?bull=8070" data-search="酒呑童子べる " aria-label="酒呑童子べるの調子グラフを見る">
 <span class="elo-rank">323</span>
 <span class="elo-main"><strong>酒呑童子べる</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/804.html" data-search="闘(必勝)将 黒★宝 ">
+<a class="elo-row" href="choushi-graph.html?bull=804" data-search="闘(必勝)将 黒★宝 " aria-label="闘(必勝)将 黒★宝の調子グラフを見る">
 <span class="elo-rank">324</span>
 <span class="elo-main"><strong>闘(必勝)将 黒★宝</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/810.html" data-search="闘将★大力 ">
+<a class="elo-row" href="choushi-graph.html?bull=810" data-search="闘将★大力 " aria-label="闘将★大力の調子グラフを見る">
 <span class="elo-rank">325</span>
 <span class="elo-main"><strong>闘将★大力</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/787.html" data-search="闘魂トラトラ ">
+<a class="elo-row" href="choushi-graph.html?bull=787" data-search="闘魂トラトラ " aria-label="闘魂トラトラの調子グラフを見る">
 <span class="elo-rank">326</span>
 <span class="elo-main"><strong>闘魂トラトラ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/5511.html" data-search="颯荒号 ">
+<a class="elo-row" href="choushi-graph.html?bull=5511" data-search="颯荒号 " aria-label="颯荒号の調子グラフを見る">
 <span class="elo-rank">327</span>
 <span class="elo-main"><strong>颯荒号</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6606.html" data-search="飛魚 ">
+<a class="elo-row" href="choushi-graph.html?bull=6606" data-search="飛魚 " aria-label="飛魚の調子グラフを見る">
 <span class="elo-rank">328</span>
 <span class="elo-main"><strong>飛魚</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/2707.html" data-search="鬼達磨 ">
+<a class="elo-row" href="choushi-graph.html?bull=2707" data-search="鬼達磨 " aria-label="鬼達磨の調子グラフを見る">
 <span class="elo-rank">329</span>
 <span class="elo-main"><strong>鬼達磨</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/5051.html" data-search="鮫島パンダ ">
+<a class="elo-row" href="choushi-graph.html?bull=5051" data-search="鮫島パンダ " aria-label="鮫島パンダの調子グラフを見る">
 <span class="elo-rank">330</span>
 <span class="elo-main"><strong>鮫島パンダ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/5310.html" data-search="突撃凰志號 ">
+<a class="elo-row" href="choushi-graph.html?bull=5310" data-search="突撃凰志號 " aria-label="突撃凰志號の調子グラフを見る">
 <span class="elo-rank">331</span>
 <span class="elo-main"><strong>突撃凰志號</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/6978.html" data-search="力戦力おおか ">
+<a class="elo-row" href="choushi-graph.html?bull=6978" data-search="力戦力おおか " aria-label="力戦力おおかの調子グラフを見る">
 <span class="elo-rank">332</span>
 <span class="elo-main"><strong>力戦力おおか</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/1113.html" data-search="暴れ邪馬丑 ">
+<a class="elo-row" href="choushi-graph.html?bull=1113" data-search="暴れ邪馬丑 " aria-label="暴れ邪馬丑の調子グラフを見る">
 <span class="elo-rank">333</span>
 <span class="elo-main"><strong>暴れ邪馬丑</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1484</span>
 </a>
-<a class="elo-row" href="bulls/873.html" data-search="大黒天 ">
+<a class="elo-row" href="choushi-graph.html?bull=873" data-search="大黒天 " aria-label="大黒天の調子グラフを見る">
 <span class="elo-rank">334</span>
 <span class="elo-main"><strong>大黒天</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/7541.html" data-search="パプリカ ">
+<a class="elo-row" href="choushi-graph.html?bull=7541" data-search="パプリカ " aria-label="パプリカの調子グラフを見る">
 <span class="elo-rank">335</span>
 <span class="elo-main"><strong>パプリカ</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/776.html" data-search="戦闘ニーズ徠凰 ">
+<a class="elo-row" href="choushi-graph.html?bull=776" data-search="戦闘ニーズ徠凰 " aria-label="戦闘ニーズ徠凰の調子グラフを見る">
 <span class="elo-rank">336</span>
 <span class="elo-main"><strong>戦闘ニーズ徠凰</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/6100.html" data-search="福与大力 ">
+<a class="elo-row" href="choushi-graph.html?bull=6100" data-search="福与大力 " aria-label="福与大力の調子グラフを見る">
 <span class="elo-rank">337</span>
 <span class="elo-main"><strong>福与大力</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/6249.html" data-search="天神パンダ愛汐 ">
+<a class="elo-row" href="choushi-graph.html?bull=6249" data-search="天神パンダ愛汐 " aria-label="天神パンダ愛汐の調子グラフを見る">
 <span class="elo-rank">338</span>
 <span class="elo-main"><strong>天神パンダ愛汐</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/910.html" data-search="JIN ">
+<a class="elo-row" href="choushi-graph.html?bull=910" data-search="JIN " aria-label="JINの調子グラフを見る">
 <span class="elo-rank">339</span>
 <span class="elo-main"><strong>JIN</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/3531.html" data-search="しんりゅう ">
+<a class="elo-row" href="choushi-graph.html?bull=3531" data-search="しんりゅう " aria-label="しんりゅうの調子グラフを見る">
 <span class="elo-rank">340</span>
 <span class="elo-main"><strong>しんりゅう</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/2974.html" data-search="内舞〆乱 ">
+<a class="elo-row" href="choushi-graph.html?bull=2974" data-search="内舞〆乱 " aria-label="内舞〆乱の調子グラフを見る">
 <span class="elo-rank">341</span>
 <span class="elo-main"><strong>内舞〆乱</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/6082.html" data-search="木偶の坊 ">
+<a class="elo-row" href="choushi-graph.html?bull=6082" data-search="木偶の坊 " aria-label="木偶の坊の調子グラフを見る">
 <span class="elo-rank">342</span>
 <span class="elo-main"><strong>木偶の坊</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/851.html" data-search="悠蜂 元 晴天荒鷲 有源紅覇 ゆうちゃんトガイ 元沖縄 紅勝牙">
+<a class="elo-row" href="choushi-graph.html?bull=851" data-search="悠蜂 元 晴天荒鷲 有源紅覇 ゆうちゃんトガイ 元沖縄 紅勝牙" aria-label="悠蜂の調子グラフを見る">
 <span class="elo-rank">343</span>
 <span class="elo-main"><strong>悠蜂</strong><small>4勝5敗0分・9試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/683.html" data-search="トシマ 元 十島魁力">
+<a class="elo-row" href="choushi-graph.html?bull=683" data-search="トシマ 元 十島魁力" aria-label="トシマの調子グラフを見る">
 <span class="elo-rank">344</span>
 <span class="elo-main"><strong>トシマ</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/680.html" data-search="龍(古)桜 福廣丸 元 龍神大王丸 大王丸 (真)大王丸">
+<a class="elo-row" href="choushi-graph.html?bull=680" data-search="龍(古)桜 福廣丸 元 龍神大王丸 大王丸 (真)大王丸" aria-label="龍(古)桜 福廣丸の調子グラフを見る">
 <span class="elo-rank">345</span>
 <span class="elo-main"><strong>龍(古)桜 福廣丸</strong><small>2勝3敗0分・5試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/987.html" data-search="鬼武将 ">
+<a class="elo-row" href="choushi-graph.html?bull=987" data-search="鬼武将 " aria-label="鬼武将の調子グラフを見る">
 <span class="elo-rank">346</span>
 <span class="elo-main"><strong>鬼武将</strong><small>1勝2敗0分・3試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/6840.html" data-search="炎 ">
+<a class="elo-row" href="choushi-graph.html?bull=6840" data-search="炎 " aria-label="炎の調子グラフを見る">
 <span class="elo-rank">347</span>
 <span class="elo-main"><strong>炎</strong><small>0勝1敗0分・1試合</small></span>
 
 <span class="elo-rating">1483</span>
 </a>
-<a class="elo-row" href="bulls/916.html" data-search="角 天一 元 真牛虎 宗駿五郎丸">
+<a class="elo-row" href="choushi-graph.html?bull=916" data-search="角 天一 元 真牛虎 宗駿五郎丸" aria-label="角 天一の調子グラフを見る">
 <span class="elo-rank">348</span>
 <span class="elo-main"><strong>角 天一</strong><small>3勝4敗0分・7試合</small></span>
 
 <span class="elo-rating">1481</span>
 </a>
-<a class="elo-row" href="bulls/1157.html" data-search="上木畜産五大力 元 桃若">
+<a class="elo-row" href="choushi-graph.html?bull=1157" data-search="上木畜産五大力 元 桃若" aria-label="上木畜産五大力の調子グラフを見る">
 <span class="elo-rank">349</span>
 <span class="elo-main"><strong>上木畜産五大力</strong><small>2勝3敗0分・5試合</small></span>
 
 <span class="elo-rating">1481</span>
 </a>
-<a class="elo-row" href="bulls/3554.html" data-search="幸和龍 元 円香友力號">
+<a class="elo-row" href="choushi-graph.html?bull=3554" data-search="幸和龍 元 円香友力號" aria-label="幸和龍の調子グラフを見る">
 <span class="elo-rank">350</span>
 <span class="elo-main"><strong>幸和龍</strong><small>1勝3敗0分・4試合</small></span>
 
 <span class="elo-rating">1475</span>
 </a>
-<a class="elo-row" href="bulls/978.html" data-search="NAKA友人会 勇磨王 元 哲松">
+<a class="elo-row" href="choushi-graph.html?bull=978" data-search="NAKA友人会 勇磨王 元 哲松" aria-label="NAKA友人会 勇磨王の調子グラフを見る">
 <span class="elo-rank">351</span>
 <span class="elo-main"><strong>NAKA友人会 勇磨王</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1475</span>
 </a>
-<a class="elo-row" href="bulls/853.html" data-search="龍天龍晴虎 ">
+<a class="elo-row" href="choushi-graph.html?bull=853" data-search="龍天龍晴虎 " aria-label="龍天龍晴虎の調子グラフを見る">
 <span class="elo-rank">352</span>
 <span class="elo-main"><strong>龍天龍晴虎</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1473</span>
 </a>
-<a class="elo-row" href="bulls/3545.html" data-search="角信 元 友花形 光ちゃん号パートII 元八重山 二代目ガマちゃんパンダ">
+<a class="elo-row" href="choushi-graph.html?bull=3545" data-search="角信 元 友花形 光ちゃん号パートII 元八重山 二代目ガマちゃんパンダ" aria-label="角信の調子グラフを見る">
 <span class="elo-rank">353</span>
 <span class="elo-main"><strong>角信</strong><small>1勝3敗0分・4試合</small></span>
 
 <span class="elo-rating">1473</span>
 </a>
-<a class="elo-row" href="bulls/1124.html" data-search="八咫烏 元 豪縁">
+<a class="elo-row" href="choushi-graph.html?bull=1124" data-search="八咫烏 元 豪縁" aria-label="八咫烏の調子グラフを見る">
 <span class="elo-rank">354</span>
 <span class="elo-main"><strong>八咫烏</strong><small>0勝2敗1分・3試合</small></span>
 
 <span class="elo-rating">1472</span>
 </a>
-<a class="elo-row" href="bulls/3004.html" data-search="四強嵐 白隆 ">
+<a class="elo-row" href="choushi-graph.html?bull=3004" data-search="四強嵐 白隆 " aria-label="四強嵐 白隆の調子グラフを見る">
 <span class="elo-rank">355</span>
 <span class="elo-main"><strong>四強嵐 白隆</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1471</span>
 </a>
-<a class="elo-row" href="bulls/969.html" data-search="鬼金坊 ">
+<a class="elo-row" href="choushi-graph.html?bull=969" data-search="鬼金坊 " aria-label="鬼金坊の調子グラフを見る">
 <span class="elo-rank">356</span>
 <span class="elo-main"><strong>鬼金坊</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1471</span>
 </a>
-<a class="elo-row" href="bulls/859.html" data-search="てんてんパンダ結愛 元 カンフーパンダ">
+<a class="elo-row" href="choushi-graph.html?bull=859" data-search="てんてんパンダ結愛 元 カンフーパンダ" aria-label="てんてんパンダ結愛の調子グラフを見る">
 <span class="elo-rank">357</span>
 <span class="elo-main"><strong>てんてんパンダ結愛</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1471</span>
 </a>
-<a class="elo-row" href="bulls/3000.html" data-search="52(ごっつ)ヒーゲー 元 昭吉のヒーゲー 51ヒーゲー">
+<a class="elo-row" href="choushi-graph.html?bull=3000" data-search="52(ごっつ)ヒーゲー 元 昭吉のヒーゲー 51ヒーゲー" aria-label="52(ごっつ)ヒーゲーの調子グラフを見る">
 <span class="elo-rank">358</span>
 <span class="elo-main"><strong>52(ごっつ)ヒーゲー</strong><small>1勝3敗0分・4試合</small></span>
 
 <span class="elo-rating">1470</span>
 </a>
-<a class="elo-row" href="bulls/5456.html" data-search="恵白竜 元沖縄 べるじゃん">
+<a class="elo-row" href="choushi-graph.html?bull=5456" data-search="恵白竜 元沖縄 べるじゃん" aria-label="恵白竜の調子グラフを見る">
 <span class="elo-rank">359</span>
 <span class="elo-main"><strong>恵白竜</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1470</span>
 </a>
-<a class="elo-row" href="bulls/4762.html" data-search="王駕 元 龍蛇">
+<a class="elo-row" href="choushi-graph.html?bull=4762" data-search="王駕 元 龍蛇" aria-label="王駕の調子グラフを見る">
 <span class="elo-rank">360</span>
 <span class="elo-main"><strong>王駕</strong><small>1勝3敗0分・4試合</small></span>
 
 <span class="elo-rating">1470</span>
 </a>
-<a class="elo-row" href="bulls/4273.html" data-search="浜心隆 元 突撃★Ƶ 平成13･14年生 Z">
+<a class="elo-row" href="choushi-graph.html?bull=4273" data-search="浜心隆 元 突撃★Ƶ 平成13･14年生 Z" aria-label="浜心隆の調子グラフを見る">
 <span class="elo-rank">361</span>
 <span class="elo-main"><strong>浜心隆</strong><small>1勝3敗0分・4試合</small></span>
 
 <span class="elo-rating">1470</span>
 </a>
-<a class="elo-row" href="bulls/5749.html" data-search="東中60同志號 元沖縄 王駿">
+<a class="elo-row" href="choushi-graph.html?bull=5749" data-search="東中60同志號 元沖縄 王駿" aria-label="東中60同志號の調子グラフを見る">
 <span class="elo-rank">362</span>
 <span class="elo-main"><strong>東中60同志號</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1470</span>
 </a>
-<a class="elo-row" href="bulls/868.html" data-search="くくる 元 心玖留 元沖縄 保乃奨 闘勢心玖留">
+<a class="elo-row" href="choushi-graph.html?bull=868" data-search="くくる 元 心玖留 元沖縄 保乃奨 闘勢心玖留" aria-label="くくるの調子グラフを見る">
 <span class="elo-rank">363</span>
 <span class="elo-main"><strong>くくる</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/985.html" data-search="摩守進 ">
+<a class="elo-row" href="choushi-graph.html?bull=985" data-search="摩守進 " aria-label="摩守進の調子グラフを見る">
 <span class="elo-rank">364</span>
 <span class="elo-main"><strong>摩守進</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/891.html" data-search="天心★トガイ ">
+<a class="elo-row" href="choushi-graph.html?bull=891" data-search="天心★トガイ " aria-label="天心★トガイの調子グラフを見る">
 <span class="elo-rank">365</span>
 <span class="elo-main"><strong>天心★トガイ</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/7793.html" data-search="森建装爆撃 元 爆斗市力">
+<a class="elo-row" href="choushi-graph.html?bull=7793" data-search="森建装爆撃 元 爆斗市力" aria-label="森建装爆撃の調子グラフを見る">
 <span class="elo-rank">366</span>
 <span class="elo-main"><strong>森建装爆撃</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/889.html" data-search="まっとーばー 元 天水">
+<a class="elo-row" href="choushi-graph.html?bull=889" data-search="まっとーばー 元 天水" aria-label="まっとーばーの調子グラフを見る">
 <span class="elo-rank">367</span>
 <span class="elo-main"><strong>まっとーばー</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/1064.html" data-search="兄丸軍団 上野兄弟号 元 豊 正国号">
+<a class="elo-row" href="choushi-graph.html?bull=1064" data-search="兄丸軍団 上野兄弟号 元 豊 正国号" aria-label="兄丸軍団 上野兄弟号の調子グラフを見る">
 <span class="elo-rank">368</span>
 <span class="elo-main"><strong>兄丸軍団 上野兄弟号</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/1293.html" data-search="伊波進號 元 佐平号">
+<a class="elo-row" href="choushi-graph.html?bull=1293" data-search="伊波進號 元 佐平号" aria-label="伊波進號の調子グラフを見る">
 <span class="elo-rank">369</span>
 <span class="elo-main"><strong>伊波進號</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/764.html" data-search="福田トガイ 元 楓佳トガイ">
+<a class="elo-row" href="choushi-graph.html?bull=764" data-search="福田トガイ 元 楓佳トガイ" aria-label="福田トガイの調子グラフを見る">
 <span class="elo-rank">370</span>
 <span class="elo-main"><strong>福田トガイ</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/6599.html" data-search="ミニエルマッチョ 元 ミニハヤテ號">
+<a class="elo-row" href="choushi-graph.html?bull=6599" data-search="ミニエルマッチョ 元 ミニハヤテ號" aria-label="ミニエルマッチョの調子グラフを見る">
 <span class="elo-rank">371</span>
 <span class="elo-main"><strong>ミニエルマッチョ</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/3548.html" data-search="輝心壱 ">
+<a class="elo-row" href="choushi-graph.html?bull=3548" data-search="輝心壱 " aria-label="輝心壱の調子グラフを見る">
 <span class="elo-rank">372</span>
 <span class="elo-main"><strong>輝心壱</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/912.html" data-search="IBIS丸 ">
+<a class="elo-row" href="choushi-graph.html?bull=912" data-search="IBIS丸 " aria-label="IBIS丸の調子グラフを見る">
 <span class="elo-rank">373</span>
 <span class="elo-main"><strong>IBIS丸</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/1028.html" data-search="丸愛一撃 ">
+<a class="elo-row" href="choushi-graph.html?bull=1028" data-search="丸愛一撃 " aria-label="丸愛一撃の調子グラフを見る">
 <span class="elo-rank">374</span>
 <span class="elo-main"><strong>丸愛一撃</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/922.html" data-search="宇堅アコー 元 琴櫻">
+<a class="elo-row" href="choushi-graph.html?bull=922" data-search="宇堅アコー 元 琴櫻" aria-label="宇堅アコーの調子グラフを見る">
 <span class="elo-rank">375</span>
 <span class="elo-main"><strong>宇堅アコー</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/3889.html" data-search="極心 元 極昇">
+<a class="elo-row" href="choushi-graph.html?bull=3889" data-search="極心 元 極昇" aria-label="極心の調子グラフを見る">
 <span class="elo-rank">376</span>
 <span class="elo-main"><strong>極心</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/905.html" data-search="極神龍 ">
+<a class="elo-row" href="choushi-graph.html?bull=905" data-search="極神龍 " aria-label="極神龍の調子グラフを見る">
 <span class="elo-rank">377</span>
 <span class="elo-main"><strong>極神龍</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/1309.html" data-search="結宝 元 基山結宝">
+<a class="elo-row" href="choushi-graph.html?bull=1309" data-search="結宝 元 基山結宝" aria-label="結宝の調子グラフを見る">
 <span class="elo-rank">378</span>
 <span class="elo-main"><strong>結宝</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/829.html" data-search="Superstar ぶちかまし 元 永岡牛 元沖縄 琉仁ぶちかまし">
+<a class="elo-row" href="choushi-graph.html?bull=829" data-search="Superstar ぶちかまし 元 永岡牛 元沖縄 琉仁ぶちかまし" aria-label="Superstar ぶちかましの調子グラフを見る">
 <span class="elo-rank">379</span>
 <span class="elo-main"><strong>Superstar ぶちかまし</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1469</span>
 </a>
-<a class="elo-row" href="bulls/6137.html" data-search="希爛 元 希燗">
+<a class="elo-row" href="choushi-graph.html?bull=6137" data-search="希爛 元 希燗" aria-label="希爛の調子グラフを見る">
 <span class="elo-rank">380</span>
 <span class="elo-main"><strong>希爛</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1468</span>
 </a>
-<a class="elo-row" href="bulls/6981.html" data-search="信長翔力 元 永里工務店剛城号">
+<a class="elo-row" href="choushi-graph.html?bull=6981" data-search="信長翔力 元 永里工務店剛城号" aria-label="信長翔力の調子グラフを見る">
 <span class="elo-rank">381</span>
 <span class="elo-main"><strong>信長翔力</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1468</span>
 </a>
-<a class="elo-row" href="bulls/4148.html" data-search="武将白嵐 ">
+<a class="elo-row" href="choushi-graph.html?bull=4148" data-search="武将白嵐 " aria-label="武将白嵐の調子グラフを見る">
 <span class="elo-rank">382</span>
 <span class="elo-main"><strong>武将白嵐</strong><small>0勝2敗0分・2試合</small></span>
 
 <span class="elo-rating">1468</span>
 </a>
-<a class="elo-row" href="bulls/849.html" data-search="昇(政)龍 むっく ">
+<a class="elo-row" href="choushi-graph.html?bull=849" data-search="昇(政)龍 むっく " aria-label="昇(政)龍 むっくの調子グラフを見る">
 <span class="elo-rank">383</span>
 <span class="elo-main"><strong>昇(政)龍 むっく</strong><small>0勝2敗1分・3試合</small></span>
 
 <span class="elo-rating">1468</span>
 </a>
-<a class="elo-row" href="bulls/934.html" data-search="突撃心虎 元 三代目 三虎あやね 三虎郁音">
+<a class="elo-row" href="choushi-graph.html?bull=934" data-search="突撃心虎 元 三代目 三虎あやね 三虎郁音" aria-label="突撃心虎の調子グラフを見る">
 <span class="elo-rank">384</span>
 <span class="elo-main"><strong>突撃心虎</strong><small>1勝4敗0分・5試合</small></span>
 
 <span class="elo-rating">1460</span>
 </a>
-<a class="elo-row" href="bulls/2932.html" data-search="轟力 ">
+<a class="elo-row" href="choushi-graph.html?bull=2932" data-search="轟力 " aria-label="轟力の調子グラフを見る">
 <span class="elo-rank">385</span>
 <span class="elo-main"><strong>轟力</strong><small>0勝3敗0分・3試合</small></span>
 
 <span class="elo-rating">1457</span>
 </a>
-<a class="elo-row" href="bulls/3014.html" data-search="優誠アコー 元 天心さくら 元沖縄 南星朱蘭">
+<a class="elo-row" href="choushi-graph.html?bull=3014" data-search="優誠アコー 元 天心さくら 元沖縄 南星朱蘭" aria-label="優誠アコーの調子グラフを見る">
 <span class="elo-rank">386</span>
 <span class="elo-main"><strong>優誠アコー</strong><small>0勝3敗0分・3試合</small></span>
 
 <span class="elo-rating">1456</span>
 </a>
-<a class="elo-row" href="bulls/1126.html" data-search="企画 島牛楽 元 二代目 大陸王">
+<a class="elo-row" href="choushi-graph.html?bull=1126" data-search="企画 島牛楽 元 二代目 大陸王" aria-label="企画 島牛楽の調子グラフを見る">
 <span class="elo-rank">387</span>
 <span class="elo-main"><strong>企画 島牛楽</strong><small>0勝3敗0分・3試合</small></span>
 
 <span class="elo-rating">1456</span>
 </a>
-<a class="elo-row" href="bulls/6092.html" data-search="カイリ花形 元 一閃小力 シロインジャー 一撃グラタン">
+<a class="elo-row" href="choushi-graph.html?bull=6092" data-search="カイリ花形 元 一閃小力 シロインジャー 一撃グラタン" aria-label="カイリ花形の調子グラフを見る">
 <span class="elo-rank">388</span>
 <span class="elo-main"><strong>カイリ花形</strong><small>0勝3敗0分・3試合</small></span>
 
 <span class="elo-rating">1456</span>
 </a>
-<a class="elo-row" href="bulls/843.html" data-search="しゃんしゃん 元 超星香香 三八会 香香">
+<a class="elo-row" href="choushi-graph.html?bull=843" data-search="しゃんしゃん 元 超星香香 三八会 香香" aria-label="しゃんしゃんの調子グラフを見る">
 <span class="elo-rank">389</span>
 <span class="elo-main"><strong>しゃんしゃん</strong><small>0勝3敗0分・3試合</small></span>
 
 <span class="elo-rating">1455</span>
 </a>
-<a class="elo-row" href="bulls/1053.html" data-search="勝勇力 元 金色聖也">
+<a class="elo-row" href="choushi-graph.html?bull=1053" data-search="勝勇力 元 金色聖也" aria-label="勝勇力の調子グラフを見る">
 <span class="elo-rank">390</span>
 <span class="elo-main"><strong>勝勇力</strong><small>0勝3敗0分・3試合</small></span>
 
 <span class="elo-rating">1454</span>
 </a>
-<a class="elo-row" href="bulls/4299.html" data-search="大(勝)力 元 強襲大力">
+<a class="elo-row" href="choushi-graph.html?bull=4299" data-search="大(勝)力 元 強襲大力" aria-label="大(勝)力の調子グラフを見る">
 <span class="elo-rank">391</span>
 <span class="elo-main"><strong>大(勝)力</strong><small>2勝6敗0分・8試合</small></span>
 
 <span class="elo-rating">1454</span>
 </a>
-<a class="elo-row" href="bulls/1133.html" data-search="ラーテル 元 突弾ラーテル">
+<a class="elo-row" href="choushi-graph.html?bull=1133" data-search="ラーテル 元 突弾ラーテル" aria-label="ラーテルの調子グラフを見る">
 <span class="elo-rank">392</span>
 <span class="elo-main"><strong>ラーテル</strong><small>0勝3敗0分・3試合</small></span>
 
 <span class="elo-rating">1453</span>
 </a>
-<a class="elo-row" href="bulls/897.html" data-search="疾風 元 常勝ハヤテ 砕破 桓騎">
+<a class="elo-row" href="choushi-graph.html?bull=897" data-search="疾風 元 常勝ハヤテ 砕破 桓騎" aria-label="疾風の調子グラフを見る">
 <span class="elo-rank">393</span>
 <span class="elo-main"><strong>疾風</strong><small>0勝4敗0分・4試合</small></span>
 
 <span class="elo-rating">1444</span>
 </a>
-<a class="elo-row" href="bulls/3533.html" data-search="輝赤 元 松田自動車 優陽王 虎王">
+<a class="elo-row" href="choushi-graph.html?bull=3533" data-search="輝赤 元 松田自動車 優陽王 虎王" aria-label="輝赤の調子グラフを見る">
 <span class="elo-rank">394</span>
 <span class="elo-main"><strong>輝赤</strong><small>0勝4敗0分・4試合</small></span>
 
