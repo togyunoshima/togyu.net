@@ -254,7 +254,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css45">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css46">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -309,6 +309,11 @@ def former_chip(f):
 def result_badge(result):
     cls = {"勝ち": "result-win", "負け": "result-lose"}.get(result, "result-draw")
     return f'<span class="{cls}">{esc(result)}</span>'
+
+
+def title_label_class(label):
+    return {"チャンピオン": "champion",
+            "チャレンジャー": "challenger"}.get(label, "")
 
 
 # ---------------------------------------------------------------- ページ生成
@@ -457,6 +462,12 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
                                  if bid in bull_by_id else esc(name))
                     district = cell.get("district") or pm.get(
                         f"{side_key}_district") or ""
+                    title_label = next(
+                        (w for w in ("チャンピオン", "チャレンジャー")
+                         if w in (cell.get("prefix") or "").split()), "")
+                    title_label_html = (
+                        f'<span class="hm-vs-title {title_label_class(title_label)}">'
+                        f'{esc(title_label)}</span>' if title_label else "")
                     record = cell.get("record") or ""
                     # デビュー戦は元データ（プログラム）に記載がある牛だけ
                     # 文字で出す。記載が無ければ何も書かない
@@ -468,6 +479,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
                     sides.append(f"""
 <div class="hm-vs-side hm-vs-{side_key}">
 <span class="hm-vs-district">{esc(district)}</span>
+{title_label_html}
 <strong class="hm-vs-name">{name_html}</strong>
 <span class="hm-vs-record">{esc(record)}</span>
 </div>""")
@@ -700,6 +712,13 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <h2 class="section-title">闘牛場</h2>
 <div class="venues">
 {''.join(venue_items)}
+</div>
+<h2 class="section-title">関連リンク</h2>
+<div class="hm-external-links">
+<a class="hm-external-link" href="https://www.instagram.com/togyunoshima" target="_blank" rel="noopener noreferrer">
+<strong>Instagram</strong><small>@togyunoshima</small><span aria-hidden="true">↗</span></a>
+<a class="hm-external-link" href="https://shimadouraku.com/" target="_blank" rel="noopener noreferrer">
+<strong>徳之島闘牛動画サイト</strong><small>shimadouraku.com</small><span aria-hidden="true">↗</span></a>
 </div>
 {mockup_note}
 {countdown_script}
@@ -1365,6 +1384,22 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
         head = _norm_name(cell.get("head") or "")
         return label if vote_name and vote_name in head else ""
 
+    def title_label_of(t, match_idx, m, side):
+        # チャンピオン／チャレンジャーはプログラム側の前付けから取る
+        # （load_programs の補完を含む）。牛名が一致する場合だけ採用する
+        prog = (programs_by_date or {}).get(
+            tuple(int(x) for x in t["date"].split("-")))
+        if not prog or match_idx >= len(prog.get("matches", [])):
+            return ""
+        cell = prog["matches"][match_idx].get(side) or {}
+        label = next((w for w in ("チャンピオン", "チャレンジャー")
+                      if w in (cell.get("prefix") or "").split()), "")
+        if not label:
+            return ""
+        vote_name = _norm_name(m.get(side) or "")
+        head = _norm_name(cell.get("head") or "")
+        return label if vote_name and vote_name in head else ""
+
     sections = []
     opt_upcoming, opt_past = [], []
     for idx, (t, past_flag) in enumerate(ordered):
@@ -1386,12 +1421,21 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
                     result_html = (f'<p class="vote-result">結果：{esc(winner)}'
                                    f'　<a href="{y:04d}{mo:02d}{d:02d}result/">'
                                    f'結果ページ</a></p>')
+            east_title = title_label_of(t, match_idx, m, 'east')
+            west_title = title_label_of(t, match_idx, m, 'west')
+            east_title_html = (
+                f'<span class="vote-title-label {title_label_class(east_title)}">'
+                f'{esc(east_title)}</span>' if east_title else "")
+            west_title_html = (
+                f'<span class="vote-title-label {title_label_class(west_title)}">'
+                f'{esc(west_title)}</span>' if west_title else "")
             cards.append(f"""
 <div class="vote-match" id="vote-m-{esc(m['match_key'])}" data-match-key="{esc(m['match_key'])}" data-deadline="{esc(deadline)}">
   <div class="vote-banzuke">{banzuke}</div>
   <div class="vote-sides">
     <button type="button" class="vote-btn" data-choice="east">
       <span class="vote-side vote-east">東</span>
+      {east_title_html}
       <span class="vote-name">{esc(m['east'])}</span>
       <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="east"></span>
@@ -1399,6 +1443,7 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
     <span class="vote-vs">vs</span>
     <button type="button" class="vote-btn" data-choice="west">
       <span class="vote-side vote-west">西</span>
+      {west_title_html}
       <span class="vote-name">{esc(m['west'])}</span>
       <span class="vote-voted" aria-hidden="true"></span>
       <span class="vote-count" data-count="west"></span>
@@ -1709,6 +1754,25 @@ def load_programs(bulls):
                 cell["_date"] = p["date"]
                 cell["_side"] = side
                 match_program_cell(cell, index)
+                # ゆぴ指定（2026-12-12）：令和9年1月3日ミニ軽量級と同様に、
+                # 軽量級・中量級・全島一の優勝旗争奪戦にも牛名の上に
+                # チャンピオン／チャレンジャーを付ける。現チャンピオンは
+                # 歴代王者データで確認（軽量級=突撃☆ヤッチャ、
+                # 中量級=秀吉大宝、全島一=琴龍王。いずれも東方）。
+                # 成人杯優勝旗争奪戦・優勝旗決定戦には付けない。
+                title_labels = {
+                    ("20270101", "軽量級 優勝旗争奪戦"):
+                        {"east": "チャンピオン", "west": "チャレンジャー"},
+                    ("20270102", "中量級 優勝旗争奪戦"):
+                        {"east": "チャンピオン", "west": "チャレンジャー"},
+                    ("20270103", "全島一 優勝旗争奪戦"):
+                        {"east": "チャンピオン", "west": "チャレンジャー"},
+                }
+                label = title_labels.get(
+                    (p.get("date"), m.get("banzuke")), {}).get(side)
+                if label and label not in (cell.get("prefix") or "").split():
+                    cell["prefix"] = (label + " " +
+                                      (cell.get("prefix") or "")).strip()
                 m[side] = cell
                 stats[cell["method"]] += 1
                 if not cell["bull_id"]:
