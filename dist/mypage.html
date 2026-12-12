@@ -12,6 +12,7 @@
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
+<script src="assets/billing-config.js"></script>
 </head>
 <body class="ai-page">
 <!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
@@ -39,7 +40,9 @@
 <a class="hm-card-link hm-card-vote" href="vote.html">予想・投票へ</a>
 <a class="hm-card-link" href="member.html">会員プランの確認・変更</a>
 <a class="hm-card-link" href="paid-plan.html">有料会員の内容</a>
+<button type="button" class="hm-card-link" data-billing-portal hidden>お支払い・解約の管理</button>
 </div>
+<p class="ai-note" data-billing-status hidden></p>
 <p><button type="button" data-mypage-logout>ログアウト</button></p>
 </div>
 
@@ -68,12 +71,17 @@
     if (user && plan !== "paid") {
       if (freeBtn) { freeBtn.textContent = "無料会員を利用中"; freeBtn.removeAttribute("href"); }
       if (freeBadge) freeBadge.hidden = false;
-      if (paidBtn) paidBtn.textContent = "最初の1ヶ月無料で始める（申込準備中）";
+      if (paidBtn) paidBtn.textContent = window.TOGYU_BILLING_ENABLED
+        ? "最初の1ヶ月無料で始める" : "最初の1ヶ月無料で始める（申込準備中）";
     }
     if (user && plan === "paid") {
       if (paidBtn) paidBtn.textContent = "有料会員を利用中";
       if (paidBadge) paidBadge.hidden = false;
-      if (freeBtn) { freeBtn.textContent = "無料会員に戻す（準備中）"; freeBtn.removeAttribute("href"); }
+      if (freeBtn) {
+        freeBtn.textContent = window.TOGYU_BILLING_ENABLED
+          ? "無料会員に戻すにはマイページから解約" : "無料会員に戻す（準備中）";
+        freeBtn.removeAttribute("href");
+      }
     }
     var guest = document.querySelector("[data-mypage-guest]");
     var mine = document.querySelector("[data-mypage-mine]");
@@ -128,5 +136,6 @@
 </footer>
 <script src="assets/auth-nav.js"></script>
 <script src="assets/theme.js"></script>
+<script src="assets/billing.js"></script>
 </body>
 </html>

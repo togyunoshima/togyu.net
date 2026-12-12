@@ -12,6 +12,7 @@
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
+<script src="assets/billing-config.js"></script>
 </head>
 <body class="ai-page">
 <!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
@@ -40,9 +41,10 @@
 <p>AI予想、ELOランキング、もし対戦させたら、対戦カード詳細比較、調子グラフ、大会シミュレーション、相性データ、広告なし。</p>
 <a class="hm-card-link" href="paid-plan.html">有料会員の内容を見る</a>
 <p><button type="button" class="member-upgrade-btn" data-paid-btn disabled>最初の1ヶ月無料で始める（申込準備中）</button></p>
+<p class="ai-note" data-billing-status hidden></p>
 </article>
 </div>
-<p class="ai-note">※有料会員の申込・決済は現在準備中です。申込開始まで、まずは無料会員で予想投票をお楽しみください。</p>
+<p class="ai-note" data-billing-note>※有料会員の申込・決済は現在準備中です。申込開始まで、まずは無料会員で予想投票をお楽しみください。</p>
 
 <script>
 (function () {
@@ -69,12 +71,17 @@
     if (user && plan !== "paid") {
       if (freeBtn) { freeBtn.textContent = "無料会員を利用中"; freeBtn.removeAttribute("href"); }
       if (freeBadge) freeBadge.hidden = false;
-      if (paidBtn) paidBtn.textContent = "最初の1ヶ月無料で始める（申込準備中）";
+      if (paidBtn) paidBtn.textContent = window.TOGYU_BILLING_ENABLED
+        ? "最初の1ヶ月無料で始める" : "最初の1ヶ月無料で始める（申込準備中）";
     }
     if (user && plan === "paid") {
       if (paidBtn) paidBtn.textContent = "有料会員を利用中";
       if (paidBadge) paidBadge.hidden = false;
-      if (freeBtn) { freeBtn.textContent = "無料会員に戻す（準備中）"; freeBtn.removeAttribute("href"); }
+      if (freeBtn) {
+        freeBtn.textContent = window.TOGYU_BILLING_ENABLED
+          ? "無料会員に戻すにはマイページから解約" : "無料会員に戻す（準備中）";
+        freeBtn.removeAttribute("href");
+      }
     }
     var guest = document.querySelector("[data-mypage-guest]");
     var mine = document.querySelector("[data-mypage-mine]");
@@ -129,5 +136,6 @@
 </footer>
 <script src="assets/auth-nav.js"></script>
 <script src="assets/theme.js"></script>
+<script src="assets/billing.js"></script>
 </body>
 </html>
