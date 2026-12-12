@@ -371,8 +371,9 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
                       programs_by_date):
     """ホーム強化モックアップ（別ページ home-mockup.html）。
     本体のホーム（index.html）は変更せず、完成形の提案として生成する。
-    カウントダウン／注目の対戦／連勝ランキング／現チャンピオン／
-    最近の結果／予想導線を、現在のホーム構成に組み込んだ形。"""
+    並びはゆぴ指定（2026-12-12）：最新記事／勝敗予想受付中／注目の対戦／
+    現チャンピオン／連勝牛（5位まで）／闘牛場。ヒーローには
+    次の大会までの「あと何日」カウントダウンを置く。"""
     import urllib.parse
     today = datetime.date.today()
     today_key = (today.year, today.month, today.day)
@@ -477,22 +478,14 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
 <h2 class="section-title">闘牛大会日程</h2>
 {rows}"""
 
-        # 注目の対戦：結び・優勝旗争奪戦・大関などを優先して3試合
+        # 注目の対戦（ゆぴ指定 2026-12-12）：1番上と一番下の試合と、
+        # 番付に指名特別・スペシャルマッチ・争奪戦等を含む試合を入れる
         if prog and prog.get("matches"):
-            def featured_score(item):
-                idx, pm = item
-                banzuke = pm.get("banzuke") or ""
-                score = 0
-                for word, point in (("結び", 100), ("優勝旗", 90),
-                                    ("全島一", 85), ("大一番", 80),
-                                    ("大関", 70), ("大型", 60),
-                                    ("スペシャル", 50), ("特別", 40)):
-                    if word in banzuke:
-                        score = max(score, point)
-                return (-score, idx)
-            picked = sorted(enumerate(prog["matches"]),
-                            key=featured_score)[:3]
-            picked.sort(key=lambda x: x[0])
+            last_idx = len(prog["matches"]) - 1
+            picked = [(idx, pm) for idx, pm in enumerate(prog["matches"])
+                      if idx in (0, last_idx)
+                      or any(word in (pm.get("banzuke") or "")
+                             for word in ("指名", "スペシャル", "争奪戦"))]
             cards = []
             for idx, pm in picked:
                 sides = []
@@ -529,7 +522,7 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
             if cards:
                 featured_html = f"""
 <h2 class="section-title">注目の対戦</h2>
-<p class="hm-section-lead">{dk[1]}月{dk[2]}日大会の目玉カード</p>
+<p class="hm-section-lead">{dk[1]}月{dk[2]}日大会から、最初の試合・最後の試合と、指名特別・スペシャルマッチ・争奪戦をピックアップ</p>
 {''.join(cards)}"""
     else:
         hero_html = """
@@ -605,7 +598,7 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
     if streak_rows:
         items = []
         for rank, (streak, wins, _dk, bid, losses, draws, last_date) in \
-                enumerate(streak_rows[:8], 1):
+                enumerate(streak_rows[:5], 1):
             items.append(f"""
 <a class="hm-rank-row" href="bulls/{esc(bid)}.html">
 <span class="hm-rank-no">{rank}</span>
@@ -614,11 +607,42 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
 <span class="hm-streak-badge">{streak}連勝中</span>
 </a>""")
         streak_html = f"""
-<h2 class="section-title">連勝中の牛</h2>
-<p class="hm-section-lead">今いちばん勢いのある牛たち</p>
+<h2 class="section-title">連勝牛ベスト5</h2>
+<p class="hm-section-lead">直近の試合から連勝が続いている牛を、連勝数の多い順に5頭紹介します。名前を押すと戦歴が見られます</p>
 {''.join(items)}"""
 
     # 歴代王者ハイライト（現チャンピオン4階級）
+    # 名前は最新のプログラムの表記を採用する（ゆぴ指定 2026-12-12。
+    # 例：突撃 ヤッチャうよ→突撃☆ヤッチャ、Tyson→TYSON）
+    def latest_program_name(bid, fallback):
+        if not bid:
+            return fallback
+        for dk in sorted(programs_by_date, reverse=True):
+            prog = programs_by_date[dk]
+            for pm in prog.get("matches", []):
+                for side in ("east", "west"):
+                    cell = pm.get(side) or {}
+                    if cell.get("bull_id") != bid:
+                        continue
+                    prefix = (cell.get("prefix") or "").strip()
+                    name = (cell.get("name") or cell.get("head")
+                            or fallback).strip()
+                    head_full = cell.get("head") or ""
+                    for table in (CELL_DISPLAY_OVERRIDES,
+                                  CELL_DISPLAY_OVERRIDES_BY_HEAD):
+                        for (d, sd, hp), val in table.items():
+                            if d == slug(dk) and sd == side \
+                                    and head_full.startswith(hp):
+                                prefix = val.get("prefix", prefix)
+                                name = val.get("name", name)
+                    # チャンピオン／チャレンジャー等の肩書きと祝い表記は
+                    # 牛名ではないので外し、それ以外はプログラム通り並べる
+                    tokens = [t for t in prefix.split()
+                              if t not in ("チャンピオン", "チャレンジャー")
+                              and not t.startswith("祝")]
+                    return " ".join(tokens + [name]).strip() or fallback
+        return fallback
+
     champ_cards = []
     for slug_name, _title in REKIDAI_CLASSES:
         path = DATA_DIR / "rekidai" / f"{slug_name}.txt"
@@ -633,6 +657,7 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
             continue
         _no, champ, opp, _time, date, place, _note = (first + [""] * 7)[:7]
         bid = _resolve_vote_name(bull_index, champ)
+        champ = latest_program_name(bid, champ)
         champ_html = (f'<a href="bulls/{esc(bid)}.html">{esc(champ)}</a>'
                       if bid in bull_by_id else esc(champ))
         champ_cards.append(f"""
@@ -647,75 +672,6 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
         champ_html = f"""
 <h2 class="section-title">現チャンピオン</h2>
 <div class="hm-champ-grid">{''.join(champ_cards)}</div>"""
-
-    # 最近の結果ダイジェスト（直近の結果大会）
-    recent_html = ""
-    result_tournaments = [t for t in tournaments
-                          if t["kind"] == "結果" and t["date_key"]
-                          and t["date_key"] <= today_key
-                          and t["date_key"] in by_date]
-    result_tournaments.sort(key=lambda t: t["date_key"], reverse=True)
-    if result_tournaments:
-        rt = result_tournaments[0]
-        dk = rt["date_key"]
-        rows = by_date[dk]
-        digest = []
-        prog = programs_by_date.get(dk)
-        if prog and prog.get("matches"):
-            by_ids, by_names = {}, {}
-            for m in rows:
-                if m["a_id"] and m["b_id"]:
-                    by_ids[frozenset((m["a_id"], m["b_id"]))] = m
-                by_names[frozenset((_norm_name(m["a_name"]),
-                                    _norm_name(m["b_name"])))] = m
-            for pm in prog["matches"]:
-                east, west = pm["east"], pm["west"]
-                m = None
-                if east["bull_id"] and west["bull_id"]:
-                    m = by_ids.get(frozenset((east["bull_id"],
-                                              west["bull_id"])))
-                if m is None:
-                    m = by_names.get(frozenset((_norm_name(east["name"]),
-                                                _norm_name(west["name"]))))
-                if not m:
-                    continue
-                east_is_a = ((east["bull_id"]
-                              and east["bull_id"] == m["a_id"])
-                             or _norm_name(east["name"])
-                             == _norm_name(m["a_name"]))
-                if m["winner"] == "引き分け":
-                    winner, loser = east["name"], west["name"]
-                    mark = "分"
-                elif (m["winner"] == "A") == bool(east_is_a):
-                    winner, loser, mark = east["name"], west["name"], "○"
-                else:
-                    winner, loser, mark = west["name"], east["name"], "○"
-                digest.append((pm.get("banzuke") or "", winner, loser,
-                               m["time"], mark))
-        else:
-            for m in rows:
-                if m["winner"] == "引き分け":
-                    digest.append(("", m["a_name"], m["b_name"],
-                                   m["time"], "分"))
-                elif m["winner"] == "A":
-                    digest.append(("", m["a_name"], m["b_name"],
-                                   m["time"], "○"))
-                else:
-                    digest.append(("", m["b_name"], m["a_name"],
-                                   m["time"], "○"))
-        if digest:
-            items = "".join(f"""
-<div class="hm-result-row">
-<span class="hm-result-banzuke">{esc(banzuke)}</span>
-<span class="hm-result-main"><strong>{esc(mark)} {esc(winner)}</strong>
-<small>対 {esc(loser)}</small></span>
-<span class="hm-result-time">{esc(time_text)}</span>
-</div>""" for banzuke, winner, loser, time_text, mark in digest)
-            recent_html = f"""
-<h2 class="section-title">最近の結果</h2>
-<p class="hm-section-lead">{dk[1]}月{dk[2]}日 {esc(re.sub(r'\(結果\)$', '', rt['title']))}</p>
-<div class="hm-result-grid">{items}</div>
-<a class="hm-more-link" href="{esc(result_href(dk))}">この大会の結果を全部見る ›</a>"""
 
     # 最新記事（現在のホームと同じ）
     def pub_key(t):
@@ -759,14 +715,13 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
 <a href="vote.html">予想ページ</a>
 <a href="rekidai.html">歴代王者</a>
 </nav>
-{featured_html}
-{vote_html}
-{schedule_html}
-{streak_html}
-{champ_html}
-{recent_html}
 <h2 class="section-title">最新記事</h2>
 {''.join(latest_items)}
+{vote_html}
+{featured_html}
+{champ_html}
+{streak_html}
+{schedule_html}
 <h2 class="section-title">闘牛場</h2>
 <div class="venues">
 {''.join(venue_items)}
