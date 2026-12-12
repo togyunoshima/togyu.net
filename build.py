@@ -256,123 +256,14 @@ def result_badge(result):
 
 
 # ---------------------------------------------------------------- ページ生成
-def build_index(bulls, matches, tournaments, by_date, program_dates, programs_by_date):
-    today = datetime.date.today()
-    today_key = (today.year, today.month, today.day)
-
-    def internal_href(t):
-        dk = t["date_key"]
-        if t["kind"] == "プログラム" and dk in program_dates:
-            return program_href(dk)
-        if t["kind"] == "結果" and dk in by_date:
-            return result_href(dk)
-        return t["url"]
-
-    # 最新記事：公開日の新しい順（現行サイトのトップと同じ並び）
-    def pub_key(t):
-        return (t["published"] or "", t["date_key"] or (0, 0, 0))
-    latest = sorted(tournaments, key=pub_key, reverse=True)[:5]
-    latest_items = []
-    for t in latest:
-        dk = t["date_key"]
-        date_label = f"{dk[1]}/{dk[2]}" if dk else ""
-        kind = "結果" if t["kind"] == "結果" else "プログラム"
-        latest_items.append(f"""
-<a class="dark-row" href="{esc(internal_href(t))}">
-<span class="dark-row-main">{esc(t['title'])}<small>{kind}</small></span>
-<span class="dark-row-date">{esc(date_label)}</span>
-</a>""")
-
-    # 今後の大会（B案：次の大会をヒーローで大きく、日程は暗色カード行で）
-    upcoming = [t for t in tournaments
-                if t["kind"] == "プログラム" and t["date_key"] and t["date_key"] >= today_key]
-    upcoming.sort(key=lambda t: t["date_key"])
-    if upcoming:
-        nxt = upcoming[0]
-        dk = nxt["date_key"]
-        weekday = "月火水木金土日"[datetime.date(*dk).weekday()]
-        prog = programs_by_date.get(dk)
-        meta_line = ""
-        if prog and prog.get("meta"):
-            # 「日 時：令和8年12月30日 午後1時00分対戦開始予定」→ 時刻部分だけ
-            meta_line = esc(re.sub(r"^日\s*時：.*?日\s*", "", prog["meta"][0]))
-        hero_html = f"""
-<section class="hero">
-<div class="hero-shade"></div>
-<div class="hero-in">
-<p class="hero-kicker">NEXT FIGHT</p>
-<h1 class="hero-title"><a href="{esc(internal_href(nxt))}">{esc(nxt['title'])}</a></h1>
-<p class="hero-when">{dk[1]}月{dk[2]}日（{weekday}）{('　' + meta_line) if meta_line else ''}</p>
-</div>
-</section>"""
-        rows = "\n".join(
-            f'<a class="dark-row" href="{esc(internal_href(t))}">'
-            f'<span class="dark-row-main">{esc(t["title"])}</span>'
-            f'<span class="dark-row-date">{t["date_key"][1]}/{t["date_key"][2]}</span></a>'
-            for t in upcoming)
-        schedule_html = f"""
-<h2 class="section-title">闘牛大会日程</h2>
-{rows}"""
-    else:
-        hero_html = """
-<section class="hero">
-<div class="hero-shade"></div>
-<div class="hero-in">
-<p class="hero-kicker">TOKNOSHIMA BULLFIGHTING</p>
-<h1 class="hero-title">徳之島闘牛サイト</h1>
-<p class="hero-when">対戦表・結果と、各牛の戦歴</p>
-</div>
-</section>"""
-        schedule_html = ""
-
-    # 闘牛場をタップしたらGoogleマップが下に開く（ゆぴ指定 2026-12-11）
-    import urllib.parse
-    venue_items = []
-    for vname, vaddr in [
-            ("徳之島なくさみ館", "鹿児島県大島郡伊仙町大字目手久626"),
-            ("わいど〜む あまぎ", "鹿児島県大島郡天城町大字浅間331-6"),
-            ("松原闘牛場", "鹿児島県大島郡天城町松原57"),
-            ("花徳闘牛場", "鹿児島県大島郡徳之島町花徳3357-1")]:
-        q = urllib.parse.quote(f"{vname} {vaddr}")
-        venue_items.append(f"""
-<details class="venue">
-<summary><strong>{esc(vname)}</strong><span>住所：{esc(vaddr)}</span><span class="venue-map-label">地図を開く</span></summary>
-<div class="venue-map">
-<iframe title="{esc(vname)}の地図" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
- src="https://www.google.com/maps?q={q}&amp;output=embed"></iframe>
-<p><a href="https://www.google.com/maps/search/?api=1&amp;query={q}" target="_blank" rel="noopener">Googleマップで開く</a></p>
-</div>
-</details>""")
-    venues_html = "".join(venue_items)
-
-    body = f"""
-{hero_html}
-<nav class="menu-tiles" aria-label="主なページ">
-<a href="index.html" class="active" aria-current="page">ホーム</a>
-<a href="programitiran/">対戦表</a>
-<a href="search.html">戦歴検索</a>
-<a href="vote.html">予想ページ</a>
-<a href="rekidai.html">歴代王者</a>
-</nav>
-{schedule_html}
-<h2 class="section-title">最新記事</h2>
-{''.join(latest_items)}
-<h2 class="section-title">闘牛場</h2>
-<div class="venues">
-{venues_html}
-</div>
-"""
-    (DIST / "index.html").write_text(
-        page("トップ", body, active="index", body_class="top-page", menu=False), encoding="utf-8")
-
-
-
-def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
-                      programs_by_date):
-    """ホーム強化モックアップ（別ページ home-mockup.html）。
-    本体のホーム（index.html）は変更せず、完成形の提案として生成する。
+def build_home_page(bulls, matches, tournaments, by_date, program_dates,
+                    programs_by_date, output_filename="index.html",
+                    page_title="トップ", mockup=False):
+    """ホーム（index.html）。ゆぴ確認済みのホーム強化モックアップ構成を
+    本体に反映したもの（2026-12-12）。同じ構成でモックアップページ
+    （home-mockup.html）も生成する。
     並びはゆぴ指定（2026-12-12）：最新記事／勝敗予想受付中／注目の対戦／
-    現チャンピオン／連勝牛（5位まで）／闘牛場。ヒーローには
+    現チャンピオン／連勝牛（5位まで）／闘牛大会日程／闘牛場。ヒーローには
     次の大会までの「あと何日」カウントダウンを置く。"""
     import urllib.parse
     today = datetime.date.today()
@@ -726,6 +617,9 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
 </div>
 </details>""")
 
+    mockup_note = ('<p class="hm-mockup-note">'
+                   '※ホーム強化のモックアップです（本体のホームと同じ構成です）</p>'
+                   if mockup else "")
     body = f"""
 {hero_html}
 <nav class="menu-tiles" aria-label="主なページ">
@@ -746,11 +640,11 @@ def build_home_mockup(bulls, matches, tournaments, by_date, program_dates,
 <div class="venues">
 {''.join(venue_items)}
 </div>
-<p class="hm-mockup-note">※ホーム強化のモックアップです（本体のホームはまだ変更していません）</p>
+{mockup_note}
 {countdown_script}
 """
-    (DIST / "home-mockup.html").write_text(
-        page("ホーム強化モックアップ", body, active="index",
+    (DIST / output_filename).write_text(
+        page(page_title, body, active="index",
              body_class="top-page hm-page", menu=False), encoding="utf-8")
 
 
@@ -2396,8 +2290,13 @@ def main():
             programs_by_date[dk] = prog
     by_date = build_result_pages(matches, tournaments, programs_by_date)
     program_dates = build_program_pages(programs, by_date, tournaments)
-    build_index(bulls, matches, tournaments, by_date, program_dates, programs_by_date)
-    build_home_mockup(bulls, matches, tournaments, by_date, program_dates, programs_by_date)
+    # 本体ホームはホーム強化モックアップ構成（ゆぴ確認・反映指示 2026-12-12）。
+    # モックアップページ自体も同じ構成で残す。
+    build_home_page(bulls, matches, tournaments, by_date, program_dates,
+                    programs_by_date)
+    build_home_page(bulls, matches, tournaments, by_date, program_dates,
+                    programs_by_date, output_filename="home-mockup.html",
+                    page_title="ホーム強化モックアップ", mockup=True)
     build_bull_pages(bulls, matches)
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
