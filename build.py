@@ -4269,10 +4269,18 @@ def main():
     shutil.copy(ROOT / "style.css", DIST / "style.css")
     # サイトアイコン（闘牛イラスト。バイナリpush不可のためSVG＋data URI埋め込み）
     shutil.copy(ROOT / "favicon.svg", DIST / "favicon.svg")
-    # 対戦表デザイン案モックアップ（単独ページ、既存ページには影響しない）
-    shutil.copy(ROOT / "templates" / "mockup.html", DIST / "mockup.html")
-    # サイト全体リニューアル案モックアップ（単独ページ、既存ページには影響しない）
-    shutil.copy(ROOT / "templates" / "renewal-mockup.html", DIST / "renewal-mockup.html")
+    # モックアップ類は公開版では無効化し、トップへのリダイレクトに置き換える
+    # （snapshot pushではリポジトリの旧ファイルを削除できないため上書き方式。
+    #   元テンプレートは templates/ に残る）
+    for _name in ("mockup.html", "renewal-mockup.html", "home-mockup.html"):
+        (DIST / _name).write_text(
+            '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">'
+            '<meta name="robots" content="noindex">'
+            '<meta http-equiv="refresh" content="0; url=./">'
+            '<link rel="canonical" href="./">'
+            '<title>徳之島闘牛サイト</title></head>'
+            '<body><p><a href="./">トップページ</a>へ移動します。</p></body></html>\n',
+            encoding="utf-8")
     shutil.copytree(ROOT / "assets", DIST / "assets")
     (DIST / "data").mkdir()
     shutil.copy(DATA_DIR / "bulls.json", DIST / "data" / "bulls.json")
@@ -4290,12 +4298,9 @@ def main():
     by_date = build_result_pages(matches, tournaments, programs_by_date)
     program_dates = build_program_pages(programs, by_date, tournaments)
     # 本体ホームはホーム強化モックアップ構成（ゆぴ確認・反映指示 2026-12-12）。
-    # モックアップページ自体も同じ構成で残す。
+    # モックアップページは公開準備でリダイレクト化済み（上記）。
     build_home_page(bulls, matches, tournaments, by_date, program_dates,
                     programs_by_date)
-    build_home_page(bulls, matches, tournaments, by_date, program_dates,
-                    programs_by_date, output_filename="home-mockup.html",
-                    page_title="ホーム強化モックアップ", mockup=True)
     build_bull_pages(bulls, matches)
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
