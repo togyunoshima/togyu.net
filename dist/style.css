@@ -2053,7 +2053,7 @@ html[data-theme="light"] .moshi-item:hover:not(:disabled) { background: rgba(217
 html[data-theme="light"] .moshi-item small { color: #777; }
 html[data-theme="light"] .moshi-none { color: #777; }
 
-/* ---------- 対戦カード詳細比較／有料会員案内 試作ページ専用（css29） ---------- */
+/* ---------- 対戦カード詳細比較／有料会員案内 試作ページ専用（css30） ---------- */
 .cmp-picker { margin: 14px 0 6px; }
 .cmp-picker label {
   display: block; margin: 0 2px 6px; color: #ffb3ab;
@@ -2083,6 +2083,13 @@ html[data-theme="light"] .moshi-none { color: #777; }
   width: 34%; color: #b8ab98; font-weight: 800; text-align: left;
 }
 .cmp-table tbody td { width: 33%; text-align: center; font-weight: 700; }
+/* 比較表だけ：項目名は指定位置（<br>）以外で改行させない（2026-12-12）。
+   項目列を少し広げ、文字は画面幅連動で縮めて収める。 */
+.cmp-card .cmp-table { font-size: clamp(11.5px, 3.5vw, 13px); }
+.cmp-card .cmp-table tbody th {
+  width: 37%; white-space: nowrap; padding-left: 4px; padding-right: 4px;
+}
+.cmp-card .cmp-table tbody td { width: 31.5%; }
 .cmp-table td.cmp-better { color: #ff8a7a; font-weight: 900; }
 .cmp-past { margin: 10px 0 0; font-size: 13px; line-height: 1.75; overflow-wrap: anywhere; }
 .paid-features { display: grid; gap: 10px; margin-bottom: 6px; }
