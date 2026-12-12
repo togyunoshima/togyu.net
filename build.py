@@ -254,7 +254,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
-<link rel="stylesheet" href="{prefix}style.css?v=20261212-css43">
+<link rel="stylesheet" href="{prefix}style.css?v=20261212-css44">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -3473,7 +3473,7 @@ var GRAPH = {data_json};
 
 def build_taikai_simulation(bulls, matches):
     """大会シミュレーションの試作ページ（taikai-simulation.html）。
-    年末年始4大会の優勝旗争奪戦5試合について、ELO勝率（計量がある
+    優勝旗争奪戦について、ELO勝率（計量がある
     試合は体重差の小さい補正込み、AI予想と同じ計算）から勝敗確率を出し、
     ブラウザ上で1万回シミュレーションできる形にする（2026-12-12）。
     優勝旗争奪戦は各1試合で決まるため、勝敗確率＝その試合の勝率。
@@ -3582,7 +3582,7 @@ def build_taikai_simulation(bulls, matches):
 <div class="ai-bar" role="img" aria-label="勝敗確率 東方{pct_east:.1f}% 西方{pct_west:.1f}%">
 <span class="ai-bar-east" style="width:{pct_east:.1f}%"></span>
 </div>
-<p class="ai-verdict">勝敗予想：{esc(fav_name)}が勝ちそう</p>
+<p class="ai-verdict">勝敗予想：{esc(fav_name)}</p>
 <ul class="ai-reasons"><li>{esc(basis)}</li></ul>
 <div class="hm-card-links">
 <a class="hm-card-link" href="{esc(program_href(tm['dk']))}">プログラムを見る</a>
@@ -3600,7 +3600,7 @@ def build_taikai_simulation(bulls, matches):
 <div class="hero-in">
 <p class="hero-kicker">TOURNAMENT SIMULATION</p>
 <h1 class="hero-title">大会シミュレーション</h1>
-<p class="hero-when">年末年始4大会・優勝旗争奪戦{len(title_matches)}試合の勝敗確率</p>
+<p class="hero-when">優勝旗争奪戦{len(title_matches)}試合の勝敗確率</p>
 </div>
 </section>
 <div class="ai-accuracy">
@@ -3627,7 +3627,7 @@ def build_taikai_simulation(bulls, matches):
 <div><span>勝率が低い方が勝つ見込み数</span><strong>{expected_upsets:.2f}試合</strong></div>
 </div>
 <div class="ai-accuracy">
-<strong>年末年始{total_matches}試合全体では</strong>
+<strong>全{total_matches}試合全体では</strong>
 <p>全{total_matches}試合の勝率を合計すると、勝率が高い方が勝つ見込みは約{fav_expected:.1f}試合、勝率が低い方が勝つ見込みは約{total_matches - fav_expected:.1f}試合です。各試合が互いに影響しない前提で計算しています。戦歴データがない牛は基準値1500で計算しているため、その試合の確率は特に不確かです。</p>
 </div>
 <p class="ai-note">※予想は的中を保証するものではありません。</p>
@@ -3653,7 +3653,7 @@ var SIM = {sim_json};
       document.getElementById("sim-count-" + i + "-west").textContent =
         "1万回中" + c[1].toLocaleString("ja-JP") + "回勝ち";
     }});
-    status.textContent = "シミュレーション完了：勝率が低い方が勝つ試合は、優勝旗争奪戦5試合あたり平均"
+    status.textContent = "シミュレーション完了：勝率が低い方が勝つ試合は、優勝旗争奪戦" + SIM.length + "試合あたり平均"
       + (upsets / 10000).toFixed(2) + "試合でした。";
   }}
   document.getElementById("sim-run").addEventListener("click", run);
@@ -3876,7 +3876,7 @@ def build_paid_plan():
     compare_rows = [
         ("対戦表・結果・戦歴の閲覧", "○", "○"),
         ("勝敗予想の投票", "○（無料会員）", "○"),
-        ("AI予想・ELOランキング等の有料コンテンツ", "×", "○"),
+    ] + [(title, "×", "○") for title, _href, _desc in features] + [
         ("広告なし", "×", "○"),
     ]
     compare = "".join(

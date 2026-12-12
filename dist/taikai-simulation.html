@@ -8,7 +8,7 @@
 <title>大会シミュレーション | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="image.png">
-<link rel="stylesheet" href="style.css?v=20261212-css43">
+<link rel="stylesheet" href="style.css?v=20261212-css44">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="assets/supabase-config.js"></script>
@@ -30,7 +30,7 @@
 <div class="hero-in">
 <p class="hero-kicker">TOURNAMENT SIMULATION</p>
 <h1 class="hero-title">大会シミュレーション</h1>
-<p class="hero-when">年末年始4大会・優勝旗争奪戦5試合の勝敗確率</p>
+<p class="hero-when">優勝旗争奪戦5試合の勝敗確率</p>
 </div>
 </section>
 <div class="ai-accuracy">
@@ -60,7 +60,7 @@
 <div class="ai-bar" role="img" aria-label="勝敗確率 東方58.2% 西方41.8%">
 <span class="ai-bar-east" style="width:58.2%"></span>
 </div>
-<p class="ai-verdict">勝敗予想：突撃☆ヤッチャが勝ちそう</p>
+<p class="ai-verdict">勝敗予想：突撃☆ヤッチャ</p>
 <ul class="ai-reasons"><li>計量は突撃☆ヤッチャ787kg、鷹 OZAN 山794kg。体重差も少し加味しています。</li></ul>
 <div class="hm-card-links">
 <a class="hm-card-link" href="20270101program/">プログラムを見る</a>
@@ -85,7 +85,7 @@
 <div class="ai-bar" role="img" aria-label="勝敗確率 東方52.3% 西方47.7%">
 <span class="ai-bar-east" style="width:52.3%"></span>
 </div>
-<p class="ai-verdict">勝敗予想：竜捷が勝ちそう</p>
+<p class="ai-verdict">勝敗予想：竜捷</p>
 <ul class="ai-reasons"><li>計量データがないため、レーティングだけで計算しています。</li></ul>
 <div class="hm-card-links">
 <a class="hm-card-link" href="20270101program/">プログラムを見る</a>
@@ -110,7 +110,7 @@
 <div class="ai-bar" role="img" aria-label="勝敗確率 東方66.9% 西方33.1%">
 <span class="ai-bar-east" style="width:66.9%"></span>
 </div>
-<p class="ai-verdict">勝敗予想：秀吉大宝が勝ちそう</p>
+<p class="ai-verdict">勝敗予想：秀吉大宝</p>
 <ul class="ai-reasons"><li>計量は秀吉大宝884kg、56赤棟蛇877kg。体重差も少し加味しています。</li></ul>
 <div class="hm-card-links">
 <a class="hm-card-link" href="20270102program/">プログラムを見る</a>
@@ -135,7 +135,7 @@
 <div class="ai-bar" role="img" aria-label="勝敗確率 東方50.3% 西方49.7%">
 <span class="ai-bar-east" style="width:50.3%"></span>
 </div>
-<p class="ai-verdict">勝敗予想：琴龍王が勝ちそう</p>
+<p class="ai-verdict">勝敗予想：琴龍王</p>
 <ul class="ai-reasons"><li>計量データがないため、レーティングだけで計算しています。</li></ul>
 <div class="hm-card-links">
 <a class="hm-card-link" href="20270103program/">プログラムを見る</a>
@@ -160,7 +160,7 @@
 <div class="ai-bar" role="img" aria-label="勝敗確率 東方51.2% 西方48.8%">
 <span class="ai-bar-east" style="width:51.2%"></span>
 </div>
-<p class="ai-verdict">勝敗予想：TYSONが勝ちそう</p>
+<p class="ai-verdict">勝敗予想：TYSON</p>
 <ul class="ai-reasons"><li>計量はTYSON679kg、平成16・17年生 千寿676kg。体重差も少し加味しています。</li></ul>
 <div class="hm-card-links">
 <a class="hm-card-link" href="20270103program/">プログラムを見る</a>
@@ -182,7 +182,7 @@
 <div><span>勝率が低い方が勝つ見込み数</span><strong>2.21試合</strong></div>
 </div>
 <div class="ai-accuracy">
-<strong>年末年始34試合全体では</strong>
+<strong>全34試合全体では</strong>
 <p>全34試合の勝率を合計すると、勝率が高い方が勝つ見込みは約18.5試合、勝率が低い方が勝つ見込みは約15.5試合です。各試合が互いに影響しない前提で計算しています。戦歴データがない牛は基準値1500で計算しているため、その試合の確率は特に不確かです。</p>
 </div>
 <p class="ai-note">※予想は的中を保証するものではありません。</p>
@@ -208,7 +208,7 @@ var SIM = [{"east": "突撃☆ヤッチャ", "west": "鷹 OZAN 山", "p": 0.5816
       document.getElementById("sim-count-" + i + "-west").textContent =
         "1万回中" + c[1].toLocaleString("ja-JP") + "回勝ち";
     });
-    status.textContent = "シミュレーション完了：勝率が低い方が勝つ試合は、優勝旗争奪戦5試合あたり平均"
+    status.textContent = "シミュレーション完了：勝率が低い方が勝つ試合は、優勝旗争奪戦" + SIM.length + "試合あたり平均"
       + (upsets / 10000).toFixed(2) + "試合でした。";
   }
   document.getElementById("sim-run").addEventListener("click", run);

@@ -2567,3 +2567,40 @@ html[data-theme="light"] .paid-menu-tiles a.active { color: #fff; }
 .vote-voted { line-height: 1.1; font-size: .8rem; }
 .vote-sides:has(.vote-btn.selected) .vote-voted { min-height: 1.1em; }
 .vote-count { line-height: 1.1; }
+
+/* ---------- 2026-12-12 追加要望（css44） ---------- */
+/* 2) ライトモードで有料会員登録ボタンが見えない問題:
+   ライトの .hm-card-link（白地）が .paid-cta の赤地を上書きしていた */
+a.paid-cta { background: #d9261c; border-color: #d9261c; color: #fff; }
+a.paid-cta:hover { background: #b81f16; color: #fff; }
+html[data-theme="light"] a.paid-cta {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}
+html[data-theme="light"] a.paid-cta:hover { background: #b81f16; color: #fff; }
+
+/* 4) ホームの赤い「予想ページで投票する」ボタン:
+   ライトの a { color:青 } が .vote-cta の白文字を上書きしていた */
+a.vote-cta { color: #fff; }
+a.vote-cta:hover { color: #fff; }
+html[data-theme="light"] a.vote-cta { color: #fff; }
+html[data-theme="light"] a.vote-cta:hover { color: #fff; }
+
+/* 3) 投票カード: 上下余白は前の幅に戻す。投票済み試合で
+   投票していない側は「✓投票中」の空き行を確保せず牛名のすぐ下に% */
+.vote-btn { padding: 14px 8px; }
+.vote-sides:has(.vote-btn.selected) .vote-voted { min-height: 0; }
+.vote-sides:has(.vote-btn.selected) .vote-btn.selected .vote-voted {
+  min-height: 1.1em;
+}
+
+/* 5) 歴代王者: 牛名・対戦相手名は改行させず1行（現行サイト同様）。
+   表は備考欄ら辺から横スワイプする幅感にし、日付・場所は改行なし維持 */
+.rekidai-table { min-width: 620px; }
+.rekidai-table td.rekidai-champ,
+.rekidai-table td.rekidai-opp {
+  max-width: none; white-space: nowrap;
+  word-break: normal; overflow-wrap: normal;
+}
+.rekidai-table .rekidai-date,
+.rekidai-table .rekidai-place { white-space: nowrap; }
+.rekidai-table .rekidai-note { min-width: 150px; }
