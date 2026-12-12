@@ -198,7 +198,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
-<link rel="apple-touch-icon" href="{prefix}favicon.svg">
+<link rel="apple-touch-icon" href="{prefix}image.png">
 <link rel="stylesheet" href="{prefix}style.css?v=20261212-css26">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1215,7 +1215,7 @@ def build_tournaments(tournaments, by_date, program_dates):
         '<meta http-equiv="refresh" content="0; url=programitiran/">'
         '<link rel="canonical" href="programitiran/">'
         '<link rel="icon" type="image/svg+xml" href="favicon.svg">'
-        '<link rel="apple-touch-icon" href="favicon.svg">'
+        '<link rel="apple-touch-icon" href="image.png">'
         '<title>対戦表 | 徳之島闘牛サイト</title></head>'
         '<body><p><a href="programitiran/">対戦表</a>へ移動しました。</p>'
         '</body></html>\n', encoding="utf-8")
@@ -2264,9 +2264,17 @@ def main():
     (DATA_DIR / "matches.json").write_text(
         json.dumps(matches, ensure_ascii=False, indent=1), encoding="utf-8")
 
+    # iPhoneホーム画面用アイコン image.png は、バイナリpush不可のため
+    # ゆぴがGitHubのdist/へ直接アップロードしたもの。ローカルにコピーが
+    # ある場合はdist作り直しで消さずに引き継ぐ（無くてもリポジトリ側の
+    # ファイルはsnapshot pushで削除されない）。
+    touch_icon = DIST / "image.png"
+    touch_icon_bytes = touch_icon.read_bytes() if touch_icon.exists() else None
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
+    if touch_icon_bytes is not None:
+        (DIST / "image.png").write_bytes(touch_icon_bytes)
     shutil.copy(ROOT / "style.css", DIST / "style.css")
     # サイトアイコン（闘牛イラスト。バイナリpush不可のためSVG＋data URI埋め込み）
     shutil.copy(ROOT / "favicon.svg", DIST / "favicon.svg")
