@@ -105,19 +105,27 @@ def load_bulls():
     return bulls
 
 
+# 戦歴表記 -> 投稿ID の別名（ID未紐付け行の補完。ゆぴ確認済みのみ）
+MATCH_NAME_ALIASES = {
+    "虎面": "6094",  # 虎 tiger mask 面（戦闘轟天の戦歴では「虎面」表記）
+}
+
+
 def load_matches():
     matches = []
     path = SRC / "senreki-data" / "matches_unified.csv"
     with open(path, encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
+            a_name = row["牛A表記"].strip()
+            b_name = row["牛B表記"].strip()
             matches.append({
                 "date": row["日時"].strip(),
                 "date_key": parse_jp_date(row["日時"]),
                 "place": row["場所"].strip(),
-                "a_id": row["牛A投稿ID"].strip(),
-                "a_name": row["牛A表記"].strip(),
-                "b_id": row["牛B投稿ID"].strip(),
-                "b_name": row["牛B表記"].strip(),
+                "a_id": row["牛A投稿ID"].strip() or MATCH_NAME_ALIASES.get(a_name, ""),
+                "a_name": a_name,
+                "b_id": row["牛B投稿ID"].strip() or MATCH_NAME_ALIASES.get(b_name, ""),
+                "b_name": b_name,
                 "winner": row["勝者"].strip(),
                 "time": row["対戦タイム"].strip(),
                 "note": row["備考"].strip(),
@@ -2936,6 +2944,8 @@ def build_elo_ranking(bulls, matches):
     （2026-12-12）。"""
     entries, _ = _elo_entries(bulls, matches)
     no_data = len(bulls) - len(entries)
+    no_data_note = (f"戦歴データがない牛{no_data}頭は対象外です。"
+                    if no_data else "")
 
     rows = []
     for rank, e in enumerate(entries, 1):
@@ -2962,7 +2972,7 @@ def build_elo_ranking(bulls, matches):
 <div class="ai-accuracy">
 <strong>レーティングの見方</strong>
 <p>全ての牛が1500からスタートし、勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がる計算です。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある255試合で62%でした。あくまで参考程度の順位として見てください。</p>
-<p>戦歴データがない牛{no_data}頭は対象外です。牛名を押すと、その牛の調子グラフが見られます。</p>
+<p>{no_data_note}牛名を押すと、その牛の調子グラフが見られます。</p>
 <p>※このランキングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さと順位がずれる場合があります。</p>
 </div>
 <div class="elo-search">
