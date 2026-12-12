@@ -97,8 +97,7 @@ var AISHOU = {"bulls": [{"i": "791", "n": "秀吉大宝", "f": "", "r": 1661, "w
   }
   function badge(o) {
     var c = category(o);
-    return c === "win" ? "勝ち越し" : c === "lose" ? "負け越し"
-      : (o.d && !o.w && !o.l ? "引き分け" : "五分");
+    return c === "win" ? "勝ち" : c === "lose" ? "負け" : "引き分け";
   }
   function summary(b) {
     var win = 0, lose = 0, even = 0;
@@ -119,9 +118,9 @@ var AISHOU = {"bulls": [{"i": "791", "n": "秀吉大宝", "f": "", "r": 1661, "w
     var b = current;
     var s = summary(b);
     var filters = [["all", "すべての相手（" + b.opps.length + "頭）"],
-      ["win", "勝ち越し（" + s.win + "頭）"],
-      ["lose", "負け越し（" + s.lose + "頭）"],
-      ["even", "五分・引き分け（" + s.even + "頭）"]];
+      ["win", "勝ち（" + s.win + "頭）"],
+      ["lose", "負け（" + s.lose + "頭）"],
+      ["even", "引き分け（" + s.even + "頭）"]];
     var shown = b.opps.filter(function (o) {
       return filter === "all" || category(o) === filter;
     });
@@ -157,9 +156,9 @@ var AISHOU = {"bulls": [{"i": "791", "n": "秀吉大宝", "f": "", "r": 1661, "w
       + '<div class="graph-stats aishou-stats">'
       + '<div><span>対戦した相手</span><strong>' + b.opps.length
       + "頭</strong></div>"
-      + '<div><span>勝ち越しの相手</span><strong>' + s.win + "頭</strong></div>"
-      + '<div><span>負け越しの相手</span><strong>' + s.lose + "頭</strong></div>"
-      + '<div><span>五分・引き分け</span><strong>' + s.even + "頭</strong></div>"
+      + '<div><span>勝ちの相手</span><strong>' + s.win + "頭</strong></div>"
+      + '<div><span>負けの相手</span><strong>' + s.lose + "頭</strong></div>"
+      + '<div><span>引き分け</span><strong>' + s.even + "頭</strong></div>"
       + "</div>"
       + '<p class="aishou-note">現在のレーティングが自分より高い相手とは'
       + s.strong + "、低い相手とは" + s.weak
