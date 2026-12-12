@@ -3518,7 +3518,7 @@ def build_taikai_simulation(bulls, matches):
         y, mo, d = (int(x) for x in t["date"].split("-"))
         dk = (y, mo, d)
         weekday = "月火水木金土日"[datetime.date(*dk).weekday()]
-        for m in t.get("matches", []):
+        for pos, m in enumerate(t.get("matches", [])):
             total_matches += 1
             east, west, wi, p_east = win_prob(m)
             fav_expected += max(p_east, 1 - p_east)
@@ -3527,8 +3527,13 @@ def build_taikai_simulation(bulls, matches):
                     "date": f"{mo}月{d}日（{weekday}）", "dk": dk,
                     "banzuke": m["banzuke"], "east": east, "west": west,
                     "wi": wi, "p_east": p_east,
-                    "match_key": m["match_key"],
+                    "match_key": m["match_key"], "pos": pos,
                 })
+
+    # 試合が始まる順に並べる（ゆぴ指定 2026-12-12）。
+    # プログラムは下から進んでいく（下の試合が先、結びの大一番が最後）
+    # ため、大会日順・各大会の中ではプログラムの並びを逆順にする。
+    title_matches.sort(key=lambda tm: (tm["dk"], -tm["pos"]))
 
     # 本命（勝率が高い方）が負ける「番狂わせ」の確率を全通りで計算
     upset_probs = [min(tm["p_east"], 1 - tm["p_east"])
@@ -3879,8 +3884,13 @@ def build_paid_plan():
     ] + [(title, "×", "○") for title, _href, _desc in features] + [
         ("広告なし", "×", "○"),
     ]
+    # 「大会シミュレーション」だけ「大会／シミュレーション」と改行する
+    # （ゆぴ指定 2026-12-12。他の行は変えない）
     compare = "".join(
-        f"<tr><th>{esc(item)}</th><td>{esc(free)}</td><td>{esc(paid)}</td></tr>"
+        "<tr><th>{}</th><td>{}</td><td>{}</td></tr>".format(
+            "大会<br>シミュレーション" if item == "大会シミュレーション"
+            else esc(item),
+            esc(free), esc(paid))
         for item, free, paid in compare_rows)
     body = f"""
 <section class="hero hm-hero">
