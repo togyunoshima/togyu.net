@@ -4344,35 +4344,82 @@ def build_member_pages():
 
 def build_admin_page():
     """ゆぴ専用管理ページ（admin.html）。メニューには出さず noindex。
-    アクセス数（今見てる人数・今ログイン中数・今日・過去7日・ページ別PV）と
-    会員数（無料/有料）を表示する。数字は Supabase の admin_stats() RPC が
-    profiles.is_admin = true のログイン中ユーザーにだけ返すので、
-    未ログイン・非管理者には見えない。計測は assets/auth-nav.js が
-    page_views へ insert する（このページ自体は計測除外）。
+    Jetpack統計風に、今日の表示数を大きく、日別棒グラフ（表示数/訪問者）、
+    ページ別PVはタイトル＋表示数＋割合バーで表示する。数字は Supabase の
+    admin_stats() RPC が profiles.is_admin = true のログイン中ユーザーに
+    だけ返す。タイトル未記録の過去分は assets/page-titles.json で補完。
+    計測は assets/auth-nav.js（このページ自体は計測除外）。
     設定手順は ADMIN_SETUP.md / supabase/admin.sql。"""
     body = """
 <h1>管理ページ</h1>
 <style>
-.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
-.admin-card{border:1px solid rgba(128,128,128,.45);border-radius:14px;padding:14px;background:rgba(128,128,128,.08)}
+.admin-hero{border:1px solid rgba(128,128,128,.45);border-radius:18px;
+padding:18px 16px 12px;background:rgba(128,128,128,.10);margin:14px 0}
+.admin-hero-label{font-size:13px;font-weight:800;opacity:.75}
+.admin-hero-num{font-size:52px;font-weight:900;line-height:1.15}
+.admin-hero-sub{font-size:14px;opacity:.85;margin-bottom:8px}
+.admin-chart{display:flex;align-items:flex-end;gap:3px;height:150px;
+margin-top:12px}
+.admin-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;
+justify-content:flex-end;height:100%;min-width:0}
+.admin-bar-wrap{position:relative;width:100%;max-width:26px;height:118px;
+display:flex;align-items:flex-end}
+.admin-bar-pv{width:100%;background:#ff7a5c;border-radius:4px 4px 0 0;
+min-height:2px}
+.admin-bar-vis{position:absolute;bottom:0;left:0;width:100%;
+background:#d9261c;border-radius:4px 4px 0 0;min-height:0}
+.admin-bar-date{font-size:10px;opacity:.7;margin-top:4px;white-space:nowrap}
+.admin-legend{display:flex;gap:16px;font-size:12px;opacity:.85;margin-top:6px}
+.admin-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;
+margin-right:5px;vertical-align:-1px}
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+gap:10px;margin:14px 0}
+.admin-card{border:1px solid rgba(128,128,128,.45);border-radius:14px;
+padding:14px;background:rgba(128,128,128,.08)}
 .admin-card .admin-label{font-size:13px;font-weight:800;opacity:.75}
 .admin-card .admin-num{font-size:34px;font-weight:900;line-height:1.25}
 .admin-card .admin-sub{font-size:12px;opacity:.75}
-.admin-table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14px}
-.admin-table th,.admin-table td{border-bottom:1px solid rgba(128,128,128,.35);padding:7px 8px;text-align:right}
-.admin-table th:first-child,.admin-table td:first-child{text-align:left;overflow-wrap:anywhere}
 .admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-.admin-tabs button{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer}
-.admin-tabs button[aria-pressed="true"]{background:#d9261c;border-color:#d9261c;color:#fff}
+.admin-tabs button{border:1px solid rgba(128,128,128,.55);background:transparent;
+color:inherit;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer}
+.admin-tabs button[aria-pressed="true"]{background:#d9261c;border-color:#d9261c;
+color:#fff}
+.admin-pages{border:1px solid rgba(128,128,128,.45);border-radius:16px;
+padding:6px 14px;background:rgba(128,128,128,.08);margin-bottom:12px}
+.admin-page-row{padding:10px 0;border-bottom:1px solid rgba(128,128,128,.28)}
+.admin-page-row:last-child{border-bottom:none}
+.admin-page-top{display:flex;justify-content:space-between;gap:12px;
+align-items:flex-start}
+.admin-page-title{font-weight:700;overflow-wrap:anywhere}
+.admin-page-path{font-size:11px;opacity:.55;overflow-wrap:anywhere}
+.admin-page-count{text-align:right;white-space:nowrap}
+.admin-page-count b{font-size:18px}
+.admin-page-count span{display:block;font-size:11px;opacity:.65}
+.admin-page-bar{height:6px;border-radius:3px;background:rgba(128,128,128,.25);
+margin-top:7px;overflow:hidden}
+.admin-page-bar i{display:block;height:100%;background:#d9261c;border-radius:3px}
+.admin-more{display:block;width:100%;padding:12px;border-radius:999px;
+border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;
+font-weight:800;cursor:pointer;margin-bottom:20px}
 </style>
 <div class="auth-box" data-admin-message>
 <p data-admin-status>確認中…</p>
 <p data-admin-login hidden><a class="button-link" href="login.html">ログインへ</a></p>
 </div>
 <div data-admin-main hidden>
-<p class="ai-note">直近5分以内のアクセスで数えています。30秒ごとに自動更新します。
+<p class="ai-note">30秒ごとに自動更新します。
 <button type="button" data-admin-reload>今すぐ更新</button>
 <span data-admin-updated></span></p>
+<div class="admin-hero">
+<div class="admin-hero-label">今日の表示数 <span data-admin-today-date></span></div>
+<div class="admin-hero-num" data-admin-today-pv>-</div>
+<div class="admin-hero-sub">訪問者 <b data-admin-today-visitors>-</b> 人</div>
+<div class="admin-chart" data-admin-chart></div>
+<div class="admin-legend">
+<span><i style="background:#ff7a5c"></i>表示数</span>
+<span><i style="background:#d9261c"></i>訪問者</span>
+</div>
+</div>
 <div class="admin-grid">
 <div class="admin-card"><div class="admin-label">今サイトを見てる人数</div>
 <div class="admin-num" data-admin-now-visitors>-</div>
@@ -4380,12 +4427,6 @@ def build_admin_page():
 <div class="admin-card"><div class="admin-label">今ログイン中数</div>
 <div class="admin-num" data-admin-now-logged-in>-</div>
 <div class="admin-sub">直近5分・ログイン中</div></div>
-<div class="admin-card"><div class="admin-label">今日の訪問者</div>
-<div class="admin-num" data-admin-today-visitors>-</div>
-<div class="admin-sub" data-admin-today-date></div></div>
-<div class="admin-card"><div class="admin-label">今日のPV</div>
-<div class="admin-num" data-admin-today-pv>-</div>
-<div class="admin-sub">ページビュー</div></div>
 <div class="admin-card"><div class="admin-label">会員数（合計）</div>
 <div class="admin-num" data-admin-members-total>-</div>
 <div class="admin-sub">登録アカウント</div></div>
@@ -4396,22 +4437,15 @@ def build_admin_page():
 <div class="admin-num" data-admin-members-paid>-</div>
 <div class="admin-sub">paid</div></div>
 </div>
-<h2 class="section-title">過去7日</h2>
-<table class="admin-table">
-<thead><tr><th>日付</th><th>訪問者</th><th>PV</th></tr></thead>
-<tbody data-admin-week></tbody>
-</table>
-<h2 class="section-title">ページ別PV</h2>
+<h2 class="section-title">投稿とページ</h2>
 <div class="admin-tabs" role="group" aria-label="期間">
 <button type="button" data-admin-period="popular_today" aria-pressed="true">今日</button>
 <button type="button" data-admin-period="popular_week" aria-pressed="false">過去7日</button>
 <button type="button" data-admin-period="popular_all" aria-pressed="false">全期間</button>
 </div>
-<table class="admin-table">
-<thead><tr><th>ページ</th><th>PV</th><th>訪問者</th></tr></thead>
-<tbody data-admin-popular></tbody>
-</table>
-<p class="ai-note">ページ別PVは上位50ページまで表示します。計測は管理ページ導入後からで、
+<div class="admin-pages" data-admin-popular></div>
+<button type="button" class="admin-more" data-admin-more hidden>さらに表示</button>
+<p class="ai-note">ページ別は上位50ページまで。計測は管理ページ導入後からで、
 このページ自体は数に入りません。</p>
 </div>
 <script>
@@ -4421,9 +4455,11 @@ def build_admin_page():
   var loginEl = document.querySelector("[data-admin-login]");
   var mainEl = document.querySelector("[data-admin-main]");
   var messageEl = document.querySelector("[data-admin-message]");
+  var moreBtn = document.querySelector("[data-admin-more]");
   var stats = null;
   var period = "popular_today";
   var timer = null;
+  var showCount = 10;
   var pageTitles = {};
   // タイトル未記録の過去分は、ビルド時に生成した path→title 対応表で補完する
   fetch("assets/page-titles.json").then(function (r) {
@@ -4447,21 +4483,50 @@ def build_admin_page():
     var p = String(d || "").split("-");
     return p.length === 3 ? (Number(p[1]) + "/" + Number(p[2])) : String(d || "");
   }
+  function titleOf(r) {
+    return r.title || pageTitles[r.path] ||
+      pageTitles[r.path.replace(/index\.html$/, "")] ||
+      (r.path.slice(-1) === "/" ? pageTitles[r.path + "index.html"] : "") ||
+      r.path;
+  }
+  function renderChart() {
+    var days = (stats && (stats.last_14_days || stats.last_7_days)) || [];
+    var max = 1;
+    days.forEach(function (d) { max = Math.max(max, d.page_views || 0); });
+    document.querySelector("[data-admin-chart]").innerHTML =
+      days.map(function (d, i) {
+        var pvH = Math.round((d.page_views || 0) / max * 100);
+        var visH = Math.round((d.visitors || 0) / max * 100);
+        var label = (i % 2 === days.length % 2 || i === days.length - 1)
+          ? dateLabel(d.date) : "";
+        return '<div class="admin-bar-col" title="' + esc(dateLabel(d.date)) +
+          " 表示数" + num(d.page_views) + " 訪問者" + num(d.visitors) + '">' +
+          '<div class="admin-bar-wrap">' +
+          '<div class="admin-bar-pv" style="height:' + pvH + '%"></div>' +
+          '<div class="admin-bar-vis" style="height:' + visH + '%"></div>' +
+          '</div><div class="admin-bar-date">' + esc(label) + "</div></div>";
+      }).join("");
+  }
   function renderPopular() {
     var rows = (stats && stats[period]) || [];
-    var tbody = document.querySelector("[data-admin-popular]");
+    var box = document.querySelector("[data-admin-popular]");
     if (!rows.length) {
-      tbody.innerHTML = '<tr><td colspan="3">まだ記録がありません</td></tr>';
+      box.innerHTML = '<div class="admin-page-row">まだ記録がありません</div>';
+      moreBtn.hidden = true;
       return;
     }
-    tbody.innerHTML = rows.map(function (r) {
-      var title = r.title || pageTitles[r.path] ||
-        pageTitles[r.path.replace(/index\\.html$/, "")] ||
-        (r.path.slice(-1) === "/" ? pageTitles[r.path + "index.html"] : "");
-      var label = title ? title + "（" + r.path + "）" : r.path;
-      return "<tr><td>" + esc(label) + "</td><td>" + num(r.page_views) +
-        "</td><td>" + num(r.visitors) + "</td></tr>";
+    var max = rows[0].page_views || 1;
+    box.innerHTML = rows.slice(0, showCount).map(function (r) {
+      var pct = Math.max(2, Math.round((r.page_views || 0) / max * 100));
+      return '<div class="admin-page-row"><div class="admin-page-top">' +
+        '<div><div class="admin-page-title">' + esc(titleOf(r)) + "</div>" +
+        '<div class="admin-page-path">' + esc(r.path) + "</div></div>" +
+        '<div class="admin-page-count"><b>' + num(r.page_views) + "</b>" +
+        "<span>訪問者 " + num(r.visitors) + "</span></div></div>" +
+        '<div class="admin-page-bar"><i style="width:' + pct + '%"></i></div>' +
+        "</div>";
     }).join("");
+    moreBtn.hidden = rows.length <= showCount;
   }
   function render() {
     if (!stats) return;
@@ -4470,15 +4535,11 @@ def build_admin_page():
     set("[data-admin-today-visitors]", num(stats.today && stats.today.visitors));
     set("[data-admin-today-pv]", num(stats.today && stats.today.page_views));
     set("[data-admin-today-date]",
-        stats.today && stats.today.date ? dateLabel(stats.today.date) : "");
+        stats.today && stats.today.date ? "（" + dateLabel(stats.today.date) + "）" : "");
     set("[data-admin-members-total]", num(stats.members && stats.members.total));
     set("[data-admin-members-free]", num(stats.members && stats.members.free));
     set("[data-admin-members-paid]", num(stats.members && stats.members.paid));
-    var week = stats.last_7_days || [];
-    document.querySelector("[data-admin-week]").innerHTML = week.map(function (r) {
-      return "<tr><td>" + esc(dateLabel(r.date)) + "</td><td>" +
-        num(r.visitors) + "</td><td>" + num(r.page_views) + "</td></tr>";
-    }).join("");
+    renderChart();
     renderPopular();
     var t = new Date();
     set("[data-admin-updated]", "（" + t.getHours() + ":" +
@@ -4519,11 +4580,16 @@ def build_admin_page():
   document.querySelectorAll("[data-admin-period]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       period = btn.getAttribute("data-admin-period");
+      showCount = 10;
       document.querySelectorAll("[data-admin-period]").forEach(function (b) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
       renderPopular();
     });
+  });
+  moreBtn.addEventListener("click", function () {
+    showCount += 20;
+    renderPopular();
   });
   var reloadBtn = document.querySelector("[data-admin-reload]");
   if (reloadBtn) reloadBtn.addEventListener("click", load);

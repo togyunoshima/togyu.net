@@ -128,6 +128,20 @@ begin
            group by gs
         ) d
     ), '[]'::jsonb),
+    'last_14_days', coalesce((
+      select jsonb_agg(row_to_json(d) order by d.date)
+        from (
+          select gs::date as date,
+                 count(distinct pv.session_id) as visitors,
+                 count(pv.id) as page_views
+            from generate_series(v_today - 13, v_today, interval '1 day') gs
+            left join public.page_views pv
+              on pv.created_at >= (gs::timestamp at time zone 'Asia/Tokyo')
+             and pv.created_at < ((gs + interval '1 day')::timestamp
+                                  at time zone 'Asia/Tokyo')
+           group by gs
+        ) d
+    ), '[]'::jsonb),
     'popular_today', coalesce((
       select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
         from (
