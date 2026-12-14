@@ -260,6 +260,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta http-equiv="Cache-Control" content="no-cache">
 {('<meta name="robots" content="noindex,nofollow">' + chr(10)) if noindex else ''}<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
+<link rel="icon" type="image/png" sizes="512x512" href="{prefix}image.png">
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
 <link rel="manifest" href="{prefix}manifest.webmanifest">
@@ -1445,6 +1446,7 @@ def build_tournaments(tournaments, by_date, program_dates):
         '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">'
         '<meta http-equiv="refresh" content="0; url=programitiran/">'
         '<link rel="canonical" href="programitiran/">'
+        '<link rel="icon" type="image/png" sizes="512x512" href="image.png">'
         '<link rel="icon" type="image/svg+xml" href="favicon.svg">'
         '<link rel="apple-touch-icon" href="image.png">'
         '<title>対戦表 | 徳之島闘牛サイト</title></head>'
@@ -4862,6 +4864,30 @@ def main():
             '<link rel="canonical" href="./">'
             '<title>徳之島闘牛サイト</title></head>'
             '<body><p><a href="./">トップページ</a>へ移動します。</p></body></html>\n',
+            encoding="utf-8")
+    # 旧WordPressカテゴリURL等（Googleサイトリンクに残っているもの）を
+    # 新サイト内の該当ページへ転送する。旧サイトへは飛ばさない。
+    _redirects = {
+        "category/プログラム": "/programitiran/",
+        "category/結果": "/programitiran/",
+        "category/予想ページ": "/vote.html",
+        "category/歴代チャンピオン": "/rekidai.html",
+        "category/計量結果": "/programitiran/",
+        "category/program": "/programitiran/",
+        "category/result": "/programitiran/",
+        "program": "/programitiran/",
+        "result": "/programitiran/",
+    }
+    for _path, _dest in _redirects.items():
+        _dir = DIST / _path
+        _dir.mkdir(parents=True, exist_ok=True)
+        (_dir / "index.html").write_text(
+            '<!DOCTYPE html>\n<html lang="ja"><head><meta charset="utf-8">'
+            '<meta name="robots" content="noindex">'
+            f'<meta http-equiv="refresh" content="0; url={_dest}">'
+            f'<link rel="canonical" href="https://togyu.net{_dest}">'
+            '<title>徳之島闘牛サイト</title></head>'
+            f'<body><p><a href="{_dest}">こちら</a>へ移動します。</p></body></html>\n',
             encoding="utf-8")
     shutil.copytree(ROOT / "assets", DIST / "assets")
     (DIST / "data").mkdir()
