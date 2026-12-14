@@ -41,7 +41,19 @@ padding:18px 16px 12px;background:rgba(128,128,128,.10);margin:14px 0}
 .admin-chart{display:flex;align-items:flex-end;gap:3px;height:150px;
 margin-top:12px}
 .admin-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;
-justify-content:flex-end;height:100%;min-width:0}
+justify-content:flex-end;height:100%;min-width:0;border:none;background:none;
+color:inherit;font:inherit;padding:2px 0;cursor:pointer;border-radius:8px;
+-webkit-tap-highlight-color:transparent}
+.admin-bar-col:active{background:rgba(128,128,128,.18)}
+.admin-bar-col[aria-pressed="true"]{background:rgba(217,38,28,.14);
+box-shadow:inset 0 0 0 2px #d9261c}
+.admin-bar-col[aria-pressed="true"] .admin-bar-date{opacity:1;font-weight:900}
+.admin-day{margin-top:14px}
+.admin-day-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;
+margin-bottom:8px}
+.admin-day-title{font-size:18px;font-weight:900}
+.admin-day-num{font-size:14px;opacity:.9}
+.admin-day-num b{font-size:24px;font-weight:900}
 .admin-bar-wrap{position:relative;width:100%;max-width:26px;height:118px;
 display:flex;align-items:flex-end}
 .admin-bar-pv{width:100%;background:#ff7a5c;border-radius:4px 4px 0 0;
@@ -100,6 +112,18 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <div class="admin-legend">
 <span><i style="background:#ff7a5c"></i>表示数</span>
 <span><i style="background:#d9261c"></i>訪問者</span>
+<span>棒を押すとその日の統計が見られます</span>
+</div>
+<div class="admin-day" data-admin-day hidden>
+<div class="admin-day-head">
+<span class="admin-day-title" data-admin-day-title></span>
+<span class="admin-day-num">表示数 <b data-admin-day-pv>-</b></span>
+<span class="admin-day-num">訪問者 <b data-admin-day-visitors>-</b> 人</span>
+</div>
+<div class="admin-pages" data-admin-day-breakdown></div>
+<h3 class="section-title">投稿とページ</h3>
+<div class="admin-pages" data-admin-day-popular></div>
+<button type="button" class="admin-more" data-admin-day-more hidden>さらに表示</button>
 </div>
 </div>
 <div class="admin-grid">
@@ -148,12 +172,17 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
   var timer = null;
   var showCount = 10;
   var pageTitles = {};
+  var selectedDate = null;
+  var dayStats = null;
+  var dayShowCount = 10;
+  var dayMoreBtn = document.querySelector("[data-admin-day-more]");
   // タイトル未記録の過去分は、ビルド時に生成した path→title 対応表で補完する
   fetch("assets/page-titles.json").then(function (r) {
     return r.ok ? r.json() : {};
   }).then(function (j) {
     pageTitles = j || {};
     if (stats) renderPopular();
+    if (dayStats) renderDayPopular();
   }).catch(function () {});
 
   function esc(s) {
@@ -186,12 +215,16 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
         var visH = Math.round((d.visitors || 0) / max * 100);
         var label = (i % 2 === days.length % 2 || i === days.length - 1)
           ? dateLabel(d.date) : "";
-        return '<div class="admin-bar-col" title="' + esc(dateLabel(d.date)) +
+        var pressed = selectedDate === d.date ? "true" : "false";
+        return '<button type="button" class="admin-bar-col" data-admin-day-btn="' +
+          esc(d.date) + '" aria-pressed="' + pressed + '" aria-label="' +
+          esc(dateLabel(d.date)) + "の統計を見る" + '" title="' +
+          esc(dateLabel(d.date)) +
           " 表示数" + num(d.page_views) + " 訪問者" + num(d.visitors) + '">' +
           '<div class="admin-bar-wrap">' +
           '<div class="admin-bar-pv" style="height:' + pvH + '%"></div>' +
           '<div class="admin-bar-vis" style="height:' + visH + '%"></div>' +
-          '</div><div class="admin-bar-date">' + esc(label) + "</div></div>";
+          '</div><div class="admin-bar-date">' + esc(label) + "</div></button>";
       }).join("");
   }
   var segmentLabels = {guest: "未会員", free: "無料会員", paid: "有料会員"};
@@ -261,6 +294,121 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
     }).join("");
     moreBtn.hidden = rows.length <= showCount;
   }
+  function fullDateLabel(d) {
+    var p = String(d || "").split("-");
+    return p.length === 3
+      ? (p[0] + "年" + Number(p[1]) + "月" + Number(p[2]) + "日")
+      : String(d || "");
+  }
+  function renderDayBreakdown() {
+    var box = document.querySelector("[data-admin-day-breakdown]");
+    if (!box) return;
+    var rows = ((dayStats && dayStats.breakdown) || [])
+      .filter(function (r) { return (r.page_views || 0) > 0; });
+    if (!rows.length) {
+      box.innerHTML = '<div class="admin-page-row">この日の記録はありません</div>';
+      return;
+    }
+    var max = Math.max.apply(null, rows.map(function (r) {
+      return r.page_views || 0;
+    })) || 1;
+    box.innerHTML = rows.map(function (r) {
+      var pct = Math.max(2, Math.round((r.page_views || 0) / max * 100));
+      var color = segmentColors[r.segment] || "#d9261c";
+      return '<div class="admin-page-row"><div class="admin-page-top">' +
+        '<div class="admin-page-title">' +
+        esc(segmentLabels[r.segment] || r.segment) + "</div>" +
+        '<div class="admin-page-count"><b>' + num(r.page_views) + "回</b>" +
+        "<span>" + num(r.visitors) + "人</span></div></div>" +
+        '<div class="admin-page-bar"><i style="width:' + pct +
+        "%;background:" + color + '"></i></div></div>';
+    }).join("");
+  }
+  function renderDayPopular() {
+    var box = document.querySelector("[data-admin-day-popular]");
+    if (!box) return;
+    var rows = (dayStats && dayStats.popular) || [];
+    if (!rows.length) {
+      box.innerHTML = '<div class="admin-page-row">この日の記録はありません</div>';
+      if (dayMoreBtn) dayMoreBtn.hidden = true;
+      return;
+    }
+    var max = rows[0].page_views || 1;
+    box.innerHTML = rows.slice(0, dayShowCount).map(function (r) {
+      var pct = Math.max(2, Math.round((r.page_views || 0) / max * 100));
+      var href = r.path.charAt(0) === "/" ? r.path : "/" + r.path;
+      var parts = [];
+      [["guest", "未会員"], ["free", "無料会員"], ["paid", "有料会員"]]
+        .forEach(function (seg) {
+          var pv = r[seg[0] + "_page_views"];
+          if (pv) parts.push(seg[1] + " " + num(pv) + "回・" +
+            num(r[seg[0] + "_visitors"]) + "人");
+        });
+      var breakdown = parts.length
+        ? '<div class="admin-page-breakdown">（' + esc(parts.join("／")) +
+          "）</div>"
+        : "";
+      return '<div class="admin-page-row"><div class="admin-page-top">' +
+        '<div><div class="admin-page-title"><a href="' + esc(href) +
+        '" target="_blank" rel="noopener">' + esc(titleOf(r)) + "</a></div>" +
+        '<div class="admin-page-path">' + esc(r.path) + "</div>" +
+        breakdown + "</div>" +
+        '<div class="admin-page-count"><b>' + num(r.page_views) + "</b>" +
+        "<span>訪問者 " + num(r.visitors) + "</span></div></div>" +
+        '<div class="admin-page-bar"><i style="width:' + pct + '%"></i></div>' +
+        "</div>";
+    }).join("");
+    if (dayMoreBtn) dayMoreBtn.hidden = rows.length <= dayShowCount;
+  }
+  function renderDay() {
+    var box = document.querySelector("[data-admin-day]");
+    if (!box) return;
+    if (!selectedDate) { box.hidden = true; return; }
+    box.hidden = false;
+    set("[data-admin-day-title]", fullDateLabel(selectedDate) + "の統計");
+    set("[data-admin-day-pv]", num(dayStats && dayStats.page_views));
+    set("[data-admin-day-visitors]", num(dayStats && dayStats.visitors));
+    renderDayBreakdown();
+    renderDayPopular();
+  }
+  function selectDay(date) {
+    if (selectedDate === date) {
+      selectedDate = null;
+      dayStats = null;
+      renderChart();
+      renderDay();
+      return;
+    }
+    selectedDate = date;
+    dayShowCount = 10;
+    renderChart();
+    var box = document.querySelector("[data-admin-day]");
+    if (box) box.hidden = false;
+    set("[data-admin-day-title]", fullDateLabel(date) + "の統計");
+    set("[data-admin-day-pv]", "-");
+    set("[data-admin-day-visitors]", "-");
+    var bd = document.querySelector("[data-admin-day-breakdown]");
+    if (bd) bd.innerHTML = '<div class="admin-page-row">読み込み中…</div>';
+    var pop = document.querySelector("[data-admin-day-popular]");
+    if (pop) pop.innerHTML = "";
+    if (dayMoreBtn) dayMoreBtn.hidden = true;
+    if (!sb) return;
+    sb.rpc("admin_day_stats", {p_date: date}).then(function (r) {
+      if (selectedDate !== date) return;
+      if (r.error || !r.data) {
+        dayStats = null;
+        if (bd) bd.innerHTML = '<div class="admin-page-row">' +
+          "その日の統計はSQL（admin.sql）再実行後に表示されます</div>";
+        return;
+      }
+      dayStats = r.data;
+      renderDay();
+    }, function () {
+      if (selectedDate !== date) return;
+      if (bd) bd.innerHTML = '<div class="admin-page-row">' +
+        "読み込めませんでした。もう一度棒を押してください</div>";
+    });
+  }
   function render() {
     if (!stats) return;
     set("[data-admin-now-visitors]", num(stats.now && stats.now.visitors));
@@ -311,6 +459,15 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
       messageEl.hidden = true;
       mainEl.hidden = false;
       render();
+      if (selectedDate && sb) {
+        var d = selectedDate;
+        sb.rpc("admin_day_stats", {p_date: d}).then(function (dr) {
+          if (selectedDate === d && !dr.error && dr.data) {
+            dayStats = dr.data;
+            renderDay();
+          }
+        }, function () {});
+      }
       if (!timer) timer = window.setInterval(load, 30000);
     }, function () {
       showMessage("読み込めませんでした。再読み込みしてください。", false);
@@ -330,6 +487,16 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
   moreBtn.addEventListener("click", function () {
     showCount += 20;
     renderPopular();
+  });
+  if (dayMoreBtn) dayMoreBtn.addEventListener("click", function () {
+    dayShowCount += 20;
+    renderDayPopular();
+  });
+  var chartEl = document.querySelector("[data-admin-chart]");
+  if (chartEl) chartEl.addEventListener("click", function (e) {
+    var btn = e.target.closest
+      ? e.target.closest("[data-admin-day-btn]") : null;
+    if (btn) selectDay(btn.getAttribute("data-admin-day-btn"));
   });
   var reloadBtn = document.querySelector("[data-admin-reload]");
   if (reloadBtn) reloadBtn.addEventListener("click", load);

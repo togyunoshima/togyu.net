@@ -8,6 +8,8 @@
 --     （今見てる人数／今ログイン中数／今日の訪問者・PV／会員数 無料・有料／
 --       過去14日の日別／ページ別PV 今日・過去7日・全期間 各上位50／
 --       訪問者内訳 未会員・無料会員・有料会員 今日・過去7日・全期間）
+--   * admin_day_stats(日付) で棒グラフを押した日の詳細
+--     （表示数／訪問者／内訳／投稿とページ上位50）も見られる
 --   * 会員数は、本人（is_admin）と無料招待（is_complimentary）を除いて数える
 --   * 閲覧統計は管理者（is_admin）の閲覧を除く（無料招待の閲覧は含める）
 --
@@ -343,6 +345,110 @@ $$;
 revoke execute on function public.admin_stats() from public;
 revoke execute on function public.admin_stats() from anon;
 grant execute on function public.admin_stats() to authenticated;
+
+-- ---------------------------------------------------------------- 日別詳細RPC
+-- 棒グラフの棒を押した日の統計。admin_stats() と同じく
+-- profiles.is_admin = true の呼び出しユーザーだけに返す。
+-- 日付の区切りは日本時間（Asia/Tokyo）。管理者の閲覧は除外し、
+-- 無料招待は plan='paid' のため有料会員に含める。0回の区分は行が出ない。
+create or replace function public.admin_day_stats(p_date date)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_is_admin boolean;
+  v_start timestamptz := (p_date::timestamp at time zone 'Asia/Tokyo');
+  v_end timestamptz := ((p_date + 1)::timestamp at time zone 'Asia/Tokyo');
+  v_result jsonb;
+begin
+  select coalesce(p.is_admin, false) into v_is_admin
+    from public.profiles p
+   where p.id = auth.uid();
+
+  if auth.uid() is null or not coalesce(v_is_admin, false) then
+    raise exception 'not admin' using errcode = '42501';
+  end if;
+
+  select jsonb_build_object(
+    'date', p_date,
+    'visitors', (select count(distinct pv.session_id)
+                   from public.page_views pv
+                   left join public.profiles pr on pr.id = pv.user_id
+                  where pv.created_at >= v_start
+                    and pv.created_at < v_end
+                    and (pv.user_id is null
+                         or not coalesce(pr.is_admin, false))),
+    'page_views', (select count(*)
+                     from public.page_views pv
+                     left join public.profiles pr on pr.id = pv.user_id
+                    where pv.created_at >= v_start
+                      and pv.created_at < v_end
+                      and (pv.user_id is null
+                           or not coalesce(pr.is_admin, false))),
+    'breakdown', coalesce((
+      select jsonb_agg(row_to_json(b) order by b.sort_order)
+        from (
+          select segment, sort_order,
+                 count(distinct visitor_key) as visitors,
+                 count(*) as page_views
+            from (
+              select case
+                       when pv.user_id is null then 'guest'
+                       when pr.plan = 'paid' then 'paid'
+                       else 'free'
+                     end as segment,
+                     case
+                       when pv.user_id is null then 1
+                       when pr.plan = 'paid' then 3
+                       else 2
+                     end as sort_order,
+                     coalesce(pv.user_id::text, pv.session_id) as visitor_key
+                from public.page_views pv
+                left join public.profiles pr on pr.id = pv.user_id
+               where pv.created_at >= v_start
+                 and pv.created_at < v_end
+                 and (pv.user_id is null or not coalesce(pr.is_admin, false))
+            ) classified
+           group by segment, sort_order
+          having count(*) > 0
+        ) b
+    ), '[]'::jsonb),
+    'popular', coalesce((
+      select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
+        from (
+          select pv.path,
+                 (array_agg(pv.title order by pv.created_at desc)
+                    filter (where pv.title is not null and pv.title <> ''))[1]
+                   as title,
+                 count(*) as page_views,
+                 count(distinct pv.session_id) as visitors,
+                 count(*) filter (where pv.user_id is null) as guest_page_views,
+                 count(distinct pv.session_id) filter (where pv.user_id is null) as guest_visitors,
+                 count(*) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_page_views,
+                 count(distinct pv.user_id) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_visitors,
+                 count(*) filter (where pr.plan = 'paid') as paid_page_views,
+                 count(distinct pv.user_id) filter (where pr.plan = 'paid') as paid_visitors
+            from public.page_views pv
+            left join public.profiles pr on pr.id = pv.user_id
+           where pv.created_at >= v_start
+             and pv.created_at < v_end
+             and (pv.user_id is null or not coalesce(pr.is_admin, false))
+           group by pv.path
+           order by count(*) desc, pv.path
+           limit 50
+        ) p
+    ), '[]'::jsonb)
+  ) into v_result;
+
+  return v_result;
+end;
+$$;
+
+revoke execute on function public.admin_day_stats(date) from public;
+revoke execute on function public.admin_day_stats(date) from anon;
+grant execute on function public.admin_day_stats(date) to authenticated;
 
 -- ---------------------------------------------------------------- 管理者登録
 -- ★ここを自分のメールアドレスに書き換えて、コメントを外して Run する。
