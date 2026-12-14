@@ -4399,6 +4399,8 @@ padding:6px 14px;background:rgba(128,128,128,.08);margin-bottom:12px}
 .admin-page-top{display:flex;justify-content:space-between;gap:12px;
 align-items:flex-start}
 .admin-page-title{font-weight:700;overflow-wrap:anywhere}
+.admin-page-title a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.admin-page-breakdown{font-size:12px;opacity:.8;margin-top:3px;overflow-wrap:anywhere}
 .admin-page-path{font-size:11px;opacity:.55;overflow-wrap:anywhere}
 .admin-page-count{text-align:right;white-space:nowrap}
 .admin-page-count b{font-size:18px}
@@ -4458,7 +4460,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <h2 class="section-title">投稿とページ</h2>
 <div class="admin-pages" data-admin-popular></div>
 <button type="button" class="admin-more" data-admin-more hidden>さらに表示</button>
-<p class="ai-note">ページ別は上位50ページまで。計測は管理ページ導入後からで、
+<p class="ai-note">タイトルを押すとそのページが開きます。ページ別は上位50ページまで。計測は管理ページ導入後からで、
 このページ自体は数に入りません。</p>
 </div>
 <script>
@@ -4563,9 +4565,23 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
     var max = rows[0].page_views || 1;
     box.innerHTML = rows.slice(0, showCount).map(function (r) {
       var pct = Math.max(2, Math.round((r.page_views || 0) / max * 100));
+      var href = r.path.charAt(0) === "/" ? r.path : "/" + r.path;
+      var parts = [];
+      [["guest", "未会員"], ["free", "無料会員"], ["paid", "有料会員"]]
+        .forEach(function (seg) {
+          var pv = r[seg[0] + "_page_views"];
+          if (pv) parts.push(seg[1] + " " + num(pv) + "回・" +
+            num(r[seg[0] + "_visitors"]) + "人");
+        });
+      var breakdown = parts.length
+        ? '<div class="admin-page-breakdown">（' + esc(parts.join("／")) +
+          "）</div>"
+        : "";
       return '<div class="admin-page-row"><div class="admin-page-top">' +
-        '<div><div class="admin-page-title">' + esc(titleOf(r)) + "</div>" +
-        '<div class="admin-page-path">' + esc(r.path) + "</div></div>" +
+        '<div><div class="admin-page-title"><a href="' + esc(href) +
+        '" target="_blank" rel="noopener">' + esc(titleOf(r)) + "</a></div>" +
+        '<div class="admin-page-path">' + esc(r.path) + "</div>" +
+        breakdown + "</div>" +
         '<div class="admin-page-count"><b>' + num(r.page_views) + "</b>" +
         "<span>訪問者 " + num(r.visitors) + "</span></div></div>" +
         '<div class="admin-page-bar"><i style="width:' + pct + '%"></i></div>' +

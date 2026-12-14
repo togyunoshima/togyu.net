@@ -265,51 +265,72 @@ begin
     'popular_today', coalesce((
       select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
         from (
-          select path,
-                 (array_agg(title order by created_at desc)
-                    filter (where title is not null and title <> ''))[1]
+          select pv.path,
+                 (array_agg(pv.title order by pv.created_at desc)
+                    filter (where pv.title is not null and pv.title <> ''))[1]
                    as title,
                  count(*) as page_views,
-                 count(distinct session_id) as visitors
-            from public.page_views
-           where created_at >= v_today_start
-             and (user_id is null or user_id not in (select id from public.profiles where coalesce(is_admin,false)))
-           group by path
-           order by count(*) desc, path
+                 count(distinct pv.session_id) as visitors,
+                 count(*) filter (where pv.user_id is null) as guest_page_views,
+                 count(distinct pv.session_id) filter (where pv.user_id is null) as guest_visitors,
+                 count(*) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_page_views,
+                 count(distinct pv.user_id) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_visitors,
+                 count(*) filter (where pr.plan = 'paid') as paid_page_views,
+                 count(distinct pv.user_id) filter (where pr.plan = 'paid') as paid_visitors
+            from public.page_views pv
+            left join public.profiles pr on pr.id = pv.user_id
+           where pv.created_at >= v_today_start
+             and (pv.user_id is null or not coalesce(pr.is_admin, false))
+           group by pv.path
+           order by count(*) desc, pv.path
            limit 50
         ) p
     ), '[]'::jsonb),
     'popular_week', coalesce((
       select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
         from (
-          select path,
-                 (array_agg(title order by created_at desc)
-                    filter (where title is not null and title <> ''))[1]
+          select pv.path,
+                 (array_agg(pv.title order by pv.created_at desc)
+                    filter (where pv.title is not null and pv.title <> ''))[1]
                    as title,
                  count(*) as page_views,
-                 count(distinct session_id) as visitors
-            from public.page_views
-           where created_at >= v_week_start
-             and (user_id is null or user_id not in (select id from public.profiles where coalesce(is_admin,false)))
-           group by path
-           order by count(*) desc, path
+                 count(distinct pv.session_id) as visitors,
+                 count(*) filter (where pv.user_id is null) as guest_page_views,
+                 count(distinct pv.session_id) filter (where pv.user_id is null) as guest_visitors,
+                 count(*) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_page_views,
+                 count(distinct pv.user_id) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_visitors,
+                 count(*) filter (where pr.plan = 'paid') as paid_page_views,
+                 count(distinct pv.user_id) filter (where pr.plan = 'paid') as paid_visitors
+            from public.page_views pv
+            left join public.profiles pr on pr.id = pv.user_id
+           where pv.created_at >= v_week_start
+             and (pv.user_id is null or not coalesce(pr.is_admin, false))
+           group by pv.path
+           order by count(*) desc, pv.path
            limit 50
         ) p
     ), '[]'::jsonb),
     'popular_all', coalesce((
       select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
         from (
-          select path,
-                 (array_agg(title order by created_at desc)
-                    filter (where title is not null and title <> ''))[1]
+          select pv.path,
+                 (array_agg(pv.title order by pv.created_at desc)
+                    filter (where pv.title is not null and pv.title <> ''))[1]
                    as title,
                  count(*) as page_views,
-                 count(distinct session_id) as visitors
-            from public.page_views
-           where (user_id is null or user_id not in
-                    (select id from public.profiles where coalesce(is_admin,false)))
-           group by path
-           order by count(*) desc, path
+                 count(distinct pv.session_id) as visitors,
+                 count(*) filter (where pv.user_id is null) as guest_page_views,
+                 count(distinct pv.session_id) filter (where pv.user_id is null) as guest_visitors,
+                 count(*) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_page_views,
+                 count(distinct pv.user_id) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_visitors,
+                 count(*) filter (where pr.plan = 'paid') as paid_page_views,
+                 count(distinct pv.user_id) filter (where pr.plan = 'paid') as paid_visitors
+            from public.page_views pv
+            left join public.profiles pr on pr.id = pv.user_id
+           where true
+             and (pv.user_id is null or not coalesce(pr.is_admin, false))
+           group by pv.path
+           order by count(*) desc, pv.path
            limit 50
         ) p
     ), '[]'::jsonb)
