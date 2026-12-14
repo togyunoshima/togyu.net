@@ -2776,3 +2776,13 @@ html[data-theme="light"] .bull-accuracy {
 .senreki-table td.time,
 .senreki-table td.date,
 .senreki-table td:nth-child(6) { font-size: 1.15em; }
+
+/* ---------- 2026-12-14 予想ページ下までスワイプできない修正（css53） ----------
+   iOSのアプリ内ブラウザ等で下部ツールバー／セーフエリアに
+   フッター下部が隠れて最後まで届かない問題への対策。
+   フッター下に余白を足し、投票カード上からでも縦スワイプが
+   ページスクロールになるよう touch-action を明示する。 */
+html, body { overflow-x: clip; }
+body { touch-action: pan-y; }
+footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
+.vote-match, .vote-btn, .vote-record-link { touch-action: pan-y; }
