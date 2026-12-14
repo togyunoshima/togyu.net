@@ -262,6 +262,12 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
+<link rel="manifest" href="{prefix}manifest.webmanifest">
+<meta name="theme-color" content="#14100d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="徳之島闘牛">
 <link rel="stylesheet" href="{prefix}style.css?v=20261212-css53">
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -4843,6 +4849,8 @@ def main():
     shutil.copy(ROOT / "style.css", DIST / "style.css")
     # サイトアイコン（闘牛イラスト。バイナリpush不可のためSVG＋data URI埋め込み）
     shutil.copy(ROOT / "favicon.svg", DIST / "favicon.svg")
+    # ホーム画面追加（PWA）用マニフェスト
+    shutil.copy(ROOT / "manifest.webmanifest", DIST / "manifest.webmanifest")
     # モックアップ類は公開版では無効化し、トップへのリダイレクトに置き換える
     # （snapshot pushではリポジトリの旧ファイルを削除できないため上書き方式。
     #   元テンプレートは templates/ に残る）

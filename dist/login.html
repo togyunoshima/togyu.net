@@ -8,6 +8,12 @@
 <title>ログイン | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="apple-touch-icon" href="image.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14100d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="徳之島闘牛">
 <link rel="stylesheet" href="style.css?v=20261212-css53">
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -27,7 +33,9 @@
 閲覧（戦歴・結果・プログラム）はログインなしで自由にできます。</p>
 <p class="lead">ログイン状態はこのブラウザに保存され、次に開いた時もログインしたままになります。
 アプリ内のブラウザで開くと保存が消えて毎回ログインが必要になる場合があるので、
-Safariなどのブラウザで開くか、ホーム画面に追加して使うのがおすすめです。</p>
+Safariなどのブラウザで開くか、ホーム画面に追加して使うのがおすすめです。
+ホーム画面に追加した場合は、追加後にそのアイコンから開いて一度ログインしてください。
+その後は開いたらログイン中の状態になります。</p>
 
 <div id="auth-logged-in" class="auth-box" hidden>
   <p><span class="badge badge-soon">ログイン中</span></p>
