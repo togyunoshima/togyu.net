@@ -1,0 +1,186 @@
+-- togyu.net 管理ページ（ゆぴ専用）セットアップ
+-- Supabase ダッシュボード → SQL Editor → New query にこのファイル全体を貼って Run する。
+-- 何度実行しても大丈夫な書き方にしてある（冪等）。
+--
+-- できること:
+--   * page_views テーブルにアクセス計測（パス・セッション・ログイン中なら user_id）を記録
+--   * profiles.is_admin = true の人だけ admin_stats() で統計を見られる
+--     （今見てる人数／今ログイン中数／今日の訪問者・PV／会員数 無料・有料／
+--       過去7日の日別／ページ別PV 今日・過去7日・全期間 各上位50）
+--
+-- 実行後、最後の「管理者登録」の update を自分のメールアドレスに書き換えて
+-- もう一度 Run すること（このファイル内ではコメントアウトしてある）。
+
+-- ---------------------------------------------------------------- 管理者フラグ
+alter table public.profiles
+  add column if not exists is_admin boolean not null default false;
+
+-- 一般ユーザーが自分の is_admin / plan を書き換えられないようにする
+-- （billing.sql と同じ制限を再確認。display_name だけ更新可）
+revoke update on public.profiles from authenticated;
+revoke update on public.profiles from anon;
+grant update (display_name) on public.profiles to authenticated;
+grant select on public.profiles to authenticated;
+
+-- ---------------------------------------------------------------- アクセス計測
+create table if not exists public.page_views (
+  id bigint generated always as identity primary key,
+  path text not null check (char_length(path) between 1 and 500),
+  session_id text not null check (char_length(session_id) between 1 and 100),
+  user_id uuid references auth.users (id) on delete set null,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists page_views_created_at_idx
+  on public.page_views (created_at desc);
+create index if not exists page_views_session_idx
+  on public.page_views (session_id, created_at desc);
+create index if not exists page_views_user_idx
+  on public.page_views (user_id, created_at desc)
+  where user_id is not null;
+
+alter table public.page_views enable row level security;
+
+-- 記録（insert）だけ全員可。user_id は未ログインなら null、
+-- ログイン中なら本人の id だけ入れられる（他人の id は詐称できない）。
+-- select ポリシーは作らないので、誰も生データを読めない。
+drop policy if exists "anyone can record a page view" on public.page_views;
+create policy "anyone can record a page view"
+  on public.page_views for insert
+  to anon, authenticated
+  with check (user_id is null or user_id = auth.uid());
+
+revoke all on public.page_views from anon, authenticated;
+grant insert on public.page_views to anon, authenticated;
+grant usage, select on sequence public.page_views_id_seq to anon, authenticated;
+
+-- ---------------------------------------------------------------- 管理統計RPC
+-- profiles.is_admin = true の呼び出しユーザーだけに統計JSONを返す。
+-- 日付の区切りは日本時間（Asia/Tokyo）。
+create or replace function public.admin_stats()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_is_admin boolean;
+  v_today date := (now() at time zone 'Asia/Tokyo')::date;
+  v_today_start timestamptz := (v_today::timestamp at time zone 'Asia/Tokyo');
+  v_week_start timestamptz := ((v_today - 6)::timestamp at time zone 'Asia/Tokyo');
+  v_result jsonb;
+begin
+  select coalesce(p.is_admin, false) into v_is_admin
+    from public.profiles p
+   where p.id = auth.uid();
+
+  if auth.uid() is null or not coalesce(v_is_admin, false) then
+    raise exception 'not admin' using errcode = '42501';
+  end if;
+
+  select jsonb_build_object(
+    'generated_at', now(),
+    'now', jsonb_build_object(
+      -- 直近5分に見たセッション数 = 今サイトを見てる人数（目安）
+      'visitors', (select count(distinct session_id)
+                     from public.page_views
+                    where created_at >= now() - interval '5 minutes'),
+      -- 直近5分に見たログイン中ユーザー数 = 今ログイン中数（目安）
+      'logged_in', (select count(distinct user_id)
+                      from public.page_views
+                     where created_at >= now() - interval '5 minutes'
+                       and user_id is not null)
+    ),
+    'today', jsonb_build_object(
+      'date', v_today,
+      'visitors', (select count(distinct session_id)
+                     from public.page_views
+                    where created_at >= v_today_start),
+      'page_views', (select count(*)
+                       from public.page_views
+                      where created_at >= v_today_start),
+      'logged_in_visitors', (select count(distinct user_id)
+                               from public.page_views
+                              where created_at >= v_today_start
+                                and user_id is not null)
+    ),
+    'members', jsonb_build_object(
+      'free', (select count(*) from public.profiles where plan = 'free'),
+      'paid', (select count(*) from public.profiles where plan = 'paid'),
+      'total', (select count(*) from public.profiles)
+    ),
+    'last_7_days', coalesce((
+      select jsonb_agg(row_to_json(d) order by d.date)
+        from (
+          select gs::date as date,
+                 count(distinct pv.session_id) as visitors,
+                 count(pv.id) as page_views
+            from generate_series(v_today - 6, v_today, interval '1 day') gs
+            left join public.page_views pv
+              on pv.created_at >= (gs::timestamp at time zone 'Asia/Tokyo')
+             and pv.created_at < ((gs + interval '1 day')::timestamp
+                                  at time zone 'Asia/Tokyo')
+           group by gs
+        ) d
+    ), '[]'::jsonb),
+    'popular_today', coalesce((
+      select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
+        from (
+          select path,
+                 count(*) as page_views,
+                 count(distinct session_id) as visitors
+            from public.page_views
+           where created_at >= v_today_start
+           group by path
+           order by count(*) desc, path
+           limit 50
+        ) p
+    ), '[]'::jsonb),
+    'popular_week', coalesce((
+      select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
+        from (
+          select path,
+                 count(*) as page_views,
+                 count(distinct session_id) as visitors
+            from public.page_views
+           where created_at >= v_week_start
+           group by path
+           order by count(*) desc, path
+           limit 50
+        ) p
+    ), '[]'::jsonb),
+    'popular_all', coalesce((
+      select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
+        from (
+          select path,
+                 count(*) as page_views,
+                 count(distinct session_id) as visitors
+            from public.page_views
+           group by path
+           order by count(*) desc, path
+           limit 50
+        ) p
+    ), '[]'::jsonb)
+  ) into v_result;
+
+  return v_result;
+end;
+$$;
+
+revoke execute on function public.admin_stats() from public;
+revoke execute on function public.admin_stats() from anon;
+grant execute on function public.admin_stats() to authenticated;
+
+-- ---------------------------------------------------------------- 管理者登録
+-- ★ここを自分のメールアドレスに書き換えて、コメントを外して Run する。
+--   メールアドレスはこのファイルやチャットに残さないこと。
+--
+-- update public.profiles
+--    set is_admin = true
+--  where id = (select id from auth.users where email = 'ここに自分のメールアドレス');
+--
+-- 確認用（is_admin が true になっていればOK）:
+-- select p.plan, p.is_admin
+--   from public.profiles p
+--   join auth.users u on u.id = p.id
+--  where u.email = 'ここに自分のメールアドレス';

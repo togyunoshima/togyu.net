@@ -3,6 +3,41 @@
 // 無料会員: 「マイページ」→ mypage.html ／「有料会員にアップグレード」→ member.html#upgrade
 // 有料会員: 「マイページ」→ mypage.html ／「有料会員（利用中）」→ mypage.html
 //           ＋通常タイルの下に有料コンテンツの項目タイル行を追加表示する
+
+// アクセス計測（管理ページ用・自前計測）
+// ページ表示ごとに page_views へ1行 insert する。記録するのはパスと
+// ランダムなセッションID（sessionStorage）、ログイン中なら user_id だけ。
+// 生データは読めず、統計は管理者（profiles.is_admin）だけが見られる。
+// 管理ページ自体は計測しない。失敗しても表示には影響させない。
+(function () {
+  if (!window.togyuSupabase) return;
+  var path = window.location.pathname || "/";
+  if (/(^|\/)admin\.html$/.test(path)) return;
+  var sessionId = null;
+  try {
+    sessionId = window.sessionStorage.getItem("togyu-session-id");
+    if (!sessionId) {
+      sessionId = (window.crypto && window.crypto.randomUUID)
+        ? window.crypto.randomUUID()
+        : "s-" + Date.now().toString(36) + "-" +
+          Math.random().toString(36).slice(2, 12);
+      window.sessionStorage.setItem("togyu-session-id", sessionId);
+    }
+  } catch (e) {
+    sessionId = "s-" + Date.now().toString(36) + "-" +
+      Math.random().toString(36).slice(2, 12);
+  }
+  var sb = window.togyuSupabase;
+  sb.auth.getSession().then(function (res) {
+    var user = res.data.session ? res.data.session.user : null;
+    return sb.from("page_views").insert({
+      path: path.slice(0, 500),
+      session_id: sessionId,
+      user_id: user ? user.id : null
+    });
+  }).then(function () {}, function () {});
+})();
+
 (function () {
   var loginLinks = Array.prototype.slice.call(
     document.querySelectorAll(".js-login-link"));

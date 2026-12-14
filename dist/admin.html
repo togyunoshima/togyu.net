@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
+<title>管理ページ | 徳之島闘牛サイト</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="image.png">
+<link rel="stylesheet" href="style.css?v=20261212-css52">
+<script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="assets/supabase-config.js"></script>
+</head>
+<body class="ai-page">
+<!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
+     固定配置で画面内に収め、見切れないようにする。表示は今のモード。 -->
+<button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
+<main>
+<div class="site-header-photo" aria-hidden="true"><div class="hero-shade"></div></div>
+<nav class="menu-tiles page-menu" aria-label="主なページ"><a href="index.html">ホーム</a><a href="programitiran/">対戦表</a><a href="search.html">戦歴検索</a><a href="vote.html">予想ページ</a><a href="rekidai.html">歴代王者</a></nav><nav class="menu-tiles paid-menu-tiles js-paid-menu" aria-label="有料コンテンツ" hidden><a href="ai-yosou.html">AI予想</a><a href="elo-ranking.html">ELOランキング</a><a href="moshi-taisen.html">もし対戦</a><a href="taisen-hikaku.html">詳細比較</a><a href="choushi-graph.html">調子グラフ</a><a href="taikai-simulation.html">シミュレーション</a><a href="aishou-data.html">相性データ</a></nav>
+<nav class="account-links" aria-label="会員メニュー"><a class="account-login js-login-link" href="login.html" data-login-href="login.html" data-mypage-href="mypage.html">ログイン</a><a class="account-paid js-member-link" href="member.html" data-member-href="member.html" data-mypage-href="mypage.html">会員登録</a></nav>
+<nav class="breadcrumb"><a href="index.html">ホーム</a> &gt; 管理ページ</nav>
+
+<h1>管理ページ</h1>
+<style>
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.admin-card{border:1px solid rgba(128,128,128,.45);border-radius:14px;padding:14px;background:rgba(128,128,128,.08)}
+.admin-card .admin-label{font-size:13px;font-weight:800;opacity:.75}
+.admin-card .admin-num{font-size:34px;font-weight:900;line-height:1.25}
+.admin-card .admin-sub{font-size:12px;opacity:.75}
+.admin-table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14px}
+.admin-table th,.admin-table td{border-bottom:1px solid rgba(128,128,128,.35);padding:7px 8px;text-align:right}
+.admin-table th:first-child,.admin-table td:first-child{text-align:left;overflow-wrap:anywhere}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.admin-tabs button{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer}
+.admin-tabs button[aria-pressed="true"]{background:#d9261c;border-color:#d9261c;color:#fff}
+</style>
+<div class="auth-box" data-admin-message>
+<p data-admin-status>確認中…</p>
+<p data-admin-login hidden><a class="button-link" href="login.html">ログインへ</a></p>
+</div>
+<div data-admin-main hidden>
+<p class="ai-note">直近5分以内のアクセスで数えています。30秒ごとに自動更新します。
+<button type="button" data-admin-reload>今すぐ更新</button>
+<span data-admin-updated></span></p>
+<div class="admin-grid">
+<div class="admin-card"><div class="admin-label">今サイトを見てる人数</div>
+<div class="admin-num" data-admin-now-visitors>-</div>
+<div class="admin-sub">直近5分</div></div>
+<div class="admin-card"><div class="admin-label">今ログイン中数</div>
+<div class="admin-num" data-admin-now-logged-in>-</div>
+<div class="admin-sub">直近5分・ログイン中</div></div>
+<div class="admin-card"><div class="admin-label">今日の訪問者</div>
+<div class="admin-num" data-admin-today-visitors>-</div>
+<div class="admin-sub" data-admin-today-date></div></div>
+<div class="admin-card"><div class="admin-label">今日のPV</div>
+<div class="admin-num" data-admin-today-pv>-</div>
+<div class="admin-sub">ページビュー</div></div>
+<div class="admin-card"><div class="admin-label">会員数（合計）</div>
+<div class="admin-num" data-admin-members-total>-</div>
+<div class="admin-sub">登録アカウント</div></div>
+<div class="admin-card"><div class="admin-label">無料会員</div>
+<div class="admin-num" data-admin-members-free>-</div>
+<div class="admin-sub">free</div></div>
+<div class="admin-card"><div class="admin-label">有料会員</div>
+<div class="admin-num" data-admin-members-paid>-</div>
+<div class="admin-sub">paid</div></div>
+</div>
+<h2 class="section-title">過去7日</h2>
+<table class="admin-table">
+<thead><tr><th>日付</th><th>訪問者</th><th>PV</th></tr></thead>
+<tbody data-admin-week></tbody>
+</table>
+<h2 class="section-title">ページ別PV</h2>
+<div class="admin-tabs" role="group" aria-label="期間">
+<button type="button" data-admin-period="popular_today" aria-pressed="true">今日</button>
+<button type="button" data-admin-period="popular_week" aria-pressed="false">過去7日</button>
+<button type="button" data-admin-period="popular_all" aria-pressed="false">全期間</button>
+</div>
+<table class="admin-table">
+<thead><tr><th>ページ</th><th>PV</th><th>訪問者</th></tr></thead>
+<tbody data-admin-popular></tbody>
+</table>
+<p class="ai-note">ページ別PVは上位50ページまで表示します。計測は管理ページ導入後からで、
+このページ自体は数に入りません。</p>
+</div>
+<script>
+(function () {
+  var sb = window.togyuSupabase;
+  var statusEl = document.querySelector("[data-admin-status]");
+  var loginEl = document.querySelector("[data-admin-login]");
+  var mainEl = document.querySelector("[data-admin-main]");
+  var messageEl = document.querySelector("[data-admin-message]");
+  var stats = null;
+  var period = "popular_today";
+  var timer = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function num(v) { return (v == null ? 0 : v).toLocaleString("ja-JP"); }
+  function set(sel, v) {
+    var el = document.querySelector(sel);
+    if (el) el.textContent = v;
+  }
+  function dateLabel(d) {
+    var p = String(d || "").split("-");
+    return p.length === 3 ? (Number(p[1]) + "/" + Number(p[2])) : String(d || "");
+  }
+  function renderPopular() {
+    var rows = (stats && stats[period]) || [];
+    var tbody = document.querySelector("[data-admin-popular]");
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="3">まだ記録がありません</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(function (r) {
+      return "<tr><td>" + esc(r.path) + "</td><td>" + num(r.page_views) +
+        "</td><td>" + num(r.visitors) + "</td></tr>";
+    }).join("");
+  }
+  function render() {
+    if (!stats) return;
+    set("[data-admin-now-visitors]", num(stats.now && stats.now.visitors));
+    set("[data-admin-now-logged-in]", num(stats.now && stats.now.logged_in));
+    set("[data-admin-today-visitors]", num(stats.today && stats.today.visitors));
+    set("[data-admin-today-pv]", num(stats.today && stats.today.page_views));
+    set("[data-admin-today-date]",
+        stats.today && stats.today.date ? dateLabel(stats.today.date) : "");
+    set("[data-admin-members-total]", num(stats.members && stats.members.total));
+    set("[data-admin-members-free]", num(stats.members && stats.members.free));
+    set("[data-admin-members-paid]", num(stats.members && stats.members.paid));
+    var week = stats.last_7_days || [];
+    document.querySelector("[data-admin-week]").innerHTML = week.map(function (r) {
+      return "<tr><td>" + esc(dateLabel(r.date)) + "</td><td>" +
+        num(r.visitors) + "</td><td>" + num(r.page_views) + "</td></tr>";
+    }).join("");
+    renderPopular();
+    var t = new Date();
+    set("[data-admin-updated]", "（" + t.getHours() + ":" +
+        ("0" + t.getMinutes()).slice(-2) + ":" +
+        ("0" + t.getSeconds()).slice(-2) + " 更新）");
+  }
+  function showMessage(text, showLogin) {
+    mainEl.hidden = true;
+    messageEl.hidden = false;
+    statusEl.textContent = text;
+    loginEl.hidden = !showLogin;
+  }
+  function load() {
+    if (!sb) { showMessage("読み込めませんでした。再読み込みしてください。", false); return; }
+    sb.auth.getSession().then(function (res) {
+      var user = res.data.session ? res.data.session.user : null;
+      if (!user) {
+        showMessage("管理ページを見るにはログインしてください。", true);
+        return null;
+      }
+      return sb.rpc("admin_stats");
+    }).then(function (r) {
+      if (!r) return;
+      if (r.error || !r.data) {
+        showMessage("このアカウントでは管理ページを見られません。" +
+          "管理者として登録されていないか、設定がまだ完了していません。", false);
+        return;
+      }
+      stats = r.data;
+      messageEl.hidden = true;
+      mainEl.hidden = false;
+      render();
+      if (!timer) timer = window.setInterval(load, 30000);
+    }, function () {
+      showMessage("読み込めませんでした。再読み込みしてください。", false);
+    });
+  }
+  document.querySelectorAll("[data-admin-period]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      period = btn.getAttribute("data-admin-period");
+      document.querySelectorAll("[data-admin-period]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderPopular();
+    });
+  });
+  var reloadBtn = document.querySelector("[data-admin-reload]");
+  if (reloadBtn) reloadBtn.addEventListener("click", load);
+  load();
+  if (sb) sb.auth.onAuthStateChange(function () { load(); });
+})();
+</script>
+
+</main>
+<footer>
+  <nav class="footer-nav" aria-label="主なページ">
+    <a href="index.html">ホーム</a>
+    <a href="programitiran/">対戦表</a>
+    <a href="search.html">戦歴検索</a>
+    <a href="vote.html">予想ページ</a>
+    <a href="rekidai.html">歴代王者</a>
+  </nav>
+  <p><a href="terms/">利用規約</a>　<a href="privacy-policy/">プライバシーポリシー</a>　<a href="tokushoho/">特定商取引法に基づく表記</a></p>
+  <p>徳之島闘牛サイト</p>
+</footer>
+<script src="assets/auth-nav.js"></script>
+<script src="assets/theme.js"></script>
+</body>
+</html>

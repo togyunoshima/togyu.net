@@ -195,7 +195,7 @@ def paid_tiles_html(prefix="", active=""):
 
 
 def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=True,
-         extra_head_scripts=None, extra_scripts=None):
+         extra_head_scripts=None, extra_scripts=None, noindex=False):
     prefix = "../" * depth
     # 追加スクリプト（assets/ 配下のファイル名）。有料ページのゲートや
     # 会員ページの決済ボタンなど、特定ページだけに読み込ませるもの。
@@ -258,7 +258,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
+{('<meta name="robots" content="noindex,nofollow">' + chr(10)) if noindex else ''}<meta name="description" content="徳之島闘牛大会の対戦表・結果と、各牛の戦歴。改名した牛も元の名前で検索できます。">
 <title>{esc(title)} | 徳之島闘牛サイト</title>
 <link rel="icon" type="image/svg+xml" href="{prefix}favicon.svg">
 <link rel="apple-touch-icon" href="{prefix}image.png">
@@ -2550,8 +2550,9 @@ def _elo_update(ra, rb, score, pa, forfeit=False):
 
     不戦勝（対戦タイム「不戦勝」）は、対戦していない勝ち側の上昇を
     半分（K=16相当）にし、負け側の下降は通常（K=32相当）にする
-    （2026-12-12 ゆぴ決定）。score はA側のスコア（勝ち1.0／引き分け0.5。
-    データ上、勝者は常にA側）。戻り値は更新後の (ra, rb)。
+    （2026-12-12 ゆぴ決定）。
+    score はA側のスコア（勝ち1.0／引き分け0.5。データ上、勝者は常にA側）。
+    戻り値は更新後の (ra, rb)。
     """
     ka = kb = 32
     if forfeit:
@@ -2595,9 +2596,9 @@ def build_ai_yosou(bulls, matches, programs_by_date):
             pending.append((m, ka, kb, ra, rb, pa))
         for m, ka, kb, ra, rb, pa in pending:
             score = 1.0 if m["winner"] == "A" else 0.5
+            sec = _time_secs(m["time"])
             rating[ka], rating[kb] = _elo_update(
                 ra, rb, score, pa, forfeit=(m["time"] == "不戦勝"))
-            sec = _time_secs(m["time"])
             for side, opp in (("a", "b"), ("b", "a")):
                 bid = m[f"{side}_id"]
                 if bid not in bull_by_id:
@@ -2880,9 +2881,9 @@ def _elo_entries(bulls, matches):
             pending.append((m, ka, kb, ra, rb, pa))
         for m, ka, kb, ra, rb, pa in pending:
             score = 1.0 if m["winner"] == "A" else 0.5
+            sec = _time_secs(m["time"])
             rating[ka], rating[kb] = _elo_update(
                 ra, rb, score, pa, forfeit=(m["time"] == "不戦勝"))
-            sec = _time_secs(m["time"])
             for side, opp in (("a", "b"), ("b", "a")):
                 bid = m[f"{side}_id"]
                 if bid not in bull_by_id:
@@ -2987,7 +2988,7 @@ def build_elo_ranking(bulls, matches):
 </section>
 <div class="ai-accuracy">
 <strong>レーティングの見方</strong>
-<p>全ての牛が1500からスタートし、勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がる計算です。過去の試合で検証したAI予想の的中率は、両牛に戦歴がある256試合で62%でした。あくまで参考程度の順位として見てください。</p>
+<p>全ての牛が1500からスタートし、勝つと上がり、負けると下がります。強い相手に勝つほど大きく上がる計算で、過去の試合で検証したAI予想の的中率は、両牛に戦歴がある256試合で62%でした。あくまで参考程度の順位として見てください。</p>
 <p>{no_data_note}牛名を押すと、その牛の調子グラフが見られます。</p>
 <p>※このランキングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さと順位がずれる場合があります。</p>
 </div>
@@ -3576,7 +3577,7 @@ def build_choushi_graph(bulls, matches):
 </section>
 <div class="ai-accuracy">
 <strong>グラフの見方</strong>
-<p>全ての牛が1500からスタートし、試合ごとに勝てば上がり、負ければ下がります。強い相手に勝つほど大きく上がる計算です。横軸は試合の順番で、試合と試合の間隔は期間の長さを表していません。点を押すと、その試合の相手や結果が出ます。</p>
+<p>全ての牛が1500からスタートし、試合ごとに勝てば上がり、負ければ下がります。強い相手に勝つほど大きく上がる計算で、横軸は試合の順番で、試合と試合の間隔は期間の長さを表していません。点を押すと、その試合の相手や結果が出ます。</p>
 <p>過去の試合で検証したAI予想の的中率は、両牛に戦歴がある256試合で62%でした。レーティングは参考程度の強さの目安として見てください。</p>
 <p>{PAID_DATA_NOTE}</p>
 </div>
@@ -4341,6 +4342,191 @@ def build_member_pages():
         encoding="utf-8")
 
 
+def build_admin_page():
+    """ゆぴ専用管理ページ（admin.html）。メニューには出さず noindex。
+    アクセス数（今見てる人数・今ログイン中数・今日・過去7日・ページ別PV）と
+    会員数（無料/有料）を表示する。数字は Supabase の admin_stats() RPC が
+    profiles.is_admin = true のログイン中ユーザーにだけ返すので、
+    未ログイン・非管理者には見えない。計測は assets/auth-nav.js が
+    page_views へ insert する（このページ自体は計測除外）。
+    設定手順は ADMIN_SETUP.md / supabase/admin.sql。"""
+    body = """
+<h1>管理ページ</h1>
+<style>
+.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
+.admin-card{border:1px solid rgba(128,128,128,.45);border-radius:14px;padding:14px;background:rgba(128,128,128,.08)}
+.admin-card .admin-label{font-size:13px;font-weight:800;opacity:.75}
+.admin-card .admin-num{font-size:34px;font-weight:900;line-height:1.25}
+.admin-card .admin-sub{font-size:12px;opacity:.75}
+.admin-table{width:100%;border-collapse:collapse;margin:8px 0 20px;font-size:14px}
+.admin-table th,.admin-table td{border-bottom:1px solid rgba(128,128,128,.35);padding:7px 8px;text-align:right}
+.admin-table th:first-child,.admin-table td:first-child{text-align:left;overflow-wrap:anywhere}
+.admin-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.admin-tabs button{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:999px;padding:7px 16px;font-weight:800;cursor:pointer}
+.admin-tabs button[aria-pressed="true"]{background:#d9261c;border-color:#d9261c;color:#fff}
+</style>
+<div class="auth-box" data-admin-message>
+<p data-admin-status>確認中…</p>
+<p data-admin-login hidden><a class="button-link" href="login.html">ログインへ</a></p>
+</div>
+<div data-admin-main hidden>
+<p class="ai-note">直近5分以内のアクセスで数えています。30秒ごとに自動更新します。
+<button type="button" data-admin-reload>今すぐ更新</button>
+<span data-admin-updated></span></p>
+<div class="admin-grid">
+<div class="admin-card"><div class="admin-label">今サイトを見てる人数</div>
+<div class="admin-num" data-admin-now-visitors>-</div>
+<div class="admin-sub">直近5分</div></div>
+<div class="admin-card"><div class="admin-label">今ログイン中数</div>
+<div class="admin-num" data-admin-now-logged-in>-</div>
+<div class="admin-sub">直近5分・ログイン中</div></div>
+<div class="admin-card"><div class="admin-label">今日の訪問者</div>
+<div class="admin-num" data-admin-today-visitors>-</div>
+<div class="admin-sub" data-admin-today-date></div></div>
+<div class="admin-card"><div class="admin-label">今日のPV</div>
+<div class="admin-num" data-admin-today-pv>-</div>
+<div class="admin-sub">ページビュー</div></div>
+<div class="admin-card"><div class="admin-label">会員数（合計）</div>
+<div class="admin-num" data-admin-members-total>-</div>
+<div class="admin-sub">登録アカウント</div></div>
+<div class="admin-card"><div class="admin-label">無料会員</div>
+<div class="admin-num" data-admin-members-free>-</div>
+<div class="admin-sub">free</div></div>
+<div class="admin-card"><div class="admin-label">有料会員</div>
+<div class="admin-num" data-admin-members-paid>-</div>
+<div class="admin-sub">paid</div></div>
+</div>
+<h2 class="section-title">過去7日</h2>
+<table class="admin-table">
+<thead><tr><th>日付</th><th>訪問者</th><th>PV</th></tr></thead>
+<tbody data-admin-week></tbody>
+</table>
+<h2 class="section-title">ページ別PV</h2>
+<div class="admin-tabs" role="group" aria-label="期間">
+<button type="button" data-admin-period="popular_today" aria-pressed="true">今日</button>
+<button type="button" data-admin-period="popular_week" aria-pressed="false">過去7日</button>
+<button type="button" data-admin-period="popular_all" aria-pressed="false">全期間</button>
+</div>
+<table class="admin-table">
+<thead><tr><th>ページ</th><th>PV</th><th>訪問者</th></tr></thead>
+<tbody data-admin-popular></tbody>
+</table>
+<p class="ai-note">ページ別PVは上位50ページまで表示します。計測は管理ページ導入後からで、
+このページ自体は数に入りません。</p>
+</div>
+<script>
+(function () {
+  var sb = window.togyuSupabase;
+  var statusEl = document.querySelector("[data-admin-status]");
+  var loginEl = document.querySelector("[data-admin-login]");
+  var mainEl = document.querySelector("[data-admin-main]");
+  var messageEl = document.querySelector("[data-admin-message]");
+  var stats = null;
+  var period = "popular_today";
+  var timer = null;
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+  function num(v) { return (v == null ? 0 : v).toLocaleString("ja-JP"); }
+  function set(sel, v) {
+    var el = document.querySelector(sel);
+    if (el) el.textContent = v;
+  }
+  function dateLabel(d) {
+    var p = String(d || "").split("-");
+    return p.length === 3 ? (Number(p[1]) + "/" + Number(p[2])) : String(d || "");
+  }
+  function renderPopular() {
+    var rows = (stats && stats[period]) || [];
+    var tbody = document.querySelector("[data-admin-popular]");
+    if (!rows.length) {
+      tbody.innerHTML = '<tr><td colspan="3">まだ記録がありません</td></tr>';
+      return;
+    }
+    tbody.innerHTML = rows.map(function (r) {
+      return "<tr><td>" + esc(r.path) + "</td><td>" + num(r.page_views) +
+        "</td><td>" + num(r.visitors) + "</td></tr>";
+    }).join("");
+  }
+  function render() {
+    if (!stats) return;
+    set("[data-admin-now-visitors]", num(stats.now && stats.now.visitors));
+    set("[data-admin-now-logged-in]", num(stats.now && stats.now.logged_in));
+    set("[data-admin-today-visitors]", num(stats.today && stats.today.visitors));
+    set("[data-admin-today-pv]", num(stats.today && stats.today.page_views));
+    set("[data-admin-today-date]",
+        stats.today && stats.today.date ? dateLabel(stats.today.date) : "");
+    set("[data-admin-members-total]", num(stats.members && stats.members.total));
+    set("[data-admin-members-free]", num(stats.members && stats.members.free));
+    set("[data-admin-members-paid]", num(stats.members && stats.members.paid));
+    var week = stats.last_7_days || [];
+    document.querySelector("[data-admin-week]").innerHTML = week.map(function (r) {
+      return "<tr><td>" + esc(dateLabel(r.date)) + "</td><td>" +
+        num(r.visitors) + "</td><td>" + num(r.page_views) + "</td></tr>";
+    }).join("");
+    renderPopular();
+    var t = new Date();
+    set("[data-admin-updated]", "（" + t.getHours() + ":" +
+        ("0" + t.getMinutes()).slice(-2) + ":" +
+        ("0" + t.getSeconds()).slice(-2) + " 更新）");
+  }
+  function showMessage(text, showLogin) {
+    mainEl.hidden = true;
+    messageEl.hidden = false;
+    statusEl.textContent = text;
+    loginEl.hidden = !showLogin;
+  }
+  function load() {
+    if (!sb) { showMessage("読み込めませんでした。再読み込みしてください。", false); return; }
+    sb.auth.getSession().then(function (res) {
+      var user = res.data.session ? res.data.session.user : null;
+      if (!user) {
+        showMessage("管理ページを見るにはログインしてください。", true);
+        return null;
+      }
+      return sb.rpc("admin_stats");
+    }).then(function (r) {
+      if (!r) return;
+      if (r.error || !r.data) {
+        showMessage("このアカウントでは管理ページを見られません。" +
+          "管理者として登録されていないか、設定がまだ完了していません。", false);
+        return;
+      }
+      stats = r.data;
+      messageEl.hidden = true;
+      mainEl.hidden = false;
+      render();
+      if (!timer) timer = window.setInterval(load, 30000);
+    }, function () {
+      showMessage("読み込めませんでした。再読み込みしてください。", false);
+    });
+  }
+  document.querySelectorAll("[data-admin-period]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      period = btn.getAttribute("data-admin-period");
+      document.querySelectorAll("[data-admin-period]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      renderPopular();
+    });
+  });
+  var reloadBtn = document.querySelector("[data-admin-reload]");
+  if (reloadBtn) reloadBtn.addEventListener("click", load);
+  load();
+  if (sb) sb.auth.onAuthStateChange(function () { load(); });
+})();
+</script>
+"""
+    (DIST / "admin.html").write_text(
+        page("管理ページ", body, active="admin",
+             breadcrumb=["管理ページ"], body_class="ai-page",
+             noindex=True),
+        encoding="utf-8")
+
+
 def build_tokushoho():
     """特定商取引法に基づく表記（B案：請求があれば遅滞なく開示）。
     ゆぴ決定 2026-12-12。開示請求はフォームから自動送信する方式を予定し、
@@ -4538,6 +4724,12 @@ def main():
     DIST.mkdir(parents=True)
     if touch_icon_bytes is not None:
         (DIST / "image.png").write_bytes(touch_icon_bytes)
+    # 背景写真 image.jpeg は2026-12-14のドメイン切り替え時に旧WordPress
+    # 参照が切れて消えたため、原本を source-assets/ に控えてある。
+    # dist作り直しでも必ず戻す（GitHub側のdist/image.jpegが公開版）。
+    hero_photo = ROOT / "source-assets" / "image.jpeg"
+    if hero_photo.exists():
+        shutil.copy(hero_photo, DIST / "image.jpeg")
     shutil.copy(ROOT / "style.css", DIST / "style.css")
     # サイトアイコン（闘牛イラスト。バイナリpush不可のためSVG＋data URI埋め込み）
     shutil.copy(ROOT / "favicon.svg", DIST / "favicon.svg")
@@ -4587,6 +4779,7 @@ def main():
     build_aishou_data(bulls, matches)
     build_paid_plan()
     build_member_pages()
+    build_admin_page()
     build_rekidai(program_dates)
     build_tokushoho()
     build_terms()
