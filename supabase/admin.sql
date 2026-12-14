@@ -8,6 +8,7 @@
 --     （今見てる人数／今ログイン中数／今日の訪問者・PV／会員数 無料・有料／
 --       過去14日の日別／ページ別PV 今日・過去7日・全期間 各上位50）
 --   * 会員数は、本人（is_admin）と無料招待（is_complimentary）を除いて数える
+--   * 閲覧統計は管理者（is_admin）の閲覧を除く（無料招待の閲覧は含める）
 --
 -- 実行後、最後の「管理者登録」の update を自分のメールアドレスに書き換えて
 -- もう一度 Run すること（このファイル内ではコメントアウトしてある）。
@@ -95,25 +96,30 @@ begin
       -- 直近5分に見たセッション数 = 今サイトを見てる人数（目安）
       'visitors', (select count(distinct session_id)
                      from public.page_views
-                    where created_at >= now() - interval '5 minutes'),
+                    where created_at >= now() - interval '5 minutes'
+                       and (user_id is null or user_id not in (select id from public.profiles where coalesce(is_admin,false)))),
       -- 直近5分に見たログイン中ユーザー数 = 今ログイン中数（目安）
       'logged_in', (select count(distinct user_id)
                       from public.page_views
                      where created_at >= now() - interval '5 minutes'
-                       and user_id is not null)
+                       and user_id is not null
+                       and (user_id is null or user_id not in (select id from public.profiles where coalesce(is_admin,false))))
     ),
     'today', jsonb_build_object(
       'date', v_today,
       'visitors', (select count(distinct session_id)
                      from public.page_views
-                    where created_at >= v_today_start),
+                    where created_at >= v_today_start
+                                and (user_id is null or user_id not in (select id from public.profiles where coalesce(is_admin,false)))),
       'page_views', (select count(*)
                        from public.page_views
-                      where created_at >= v_today_start),
+                      where created_at >= v_today_start
+                                and (user_id is null or user_id not in (select id from public.profiles where coalesce(is_admin,false)))),
       'logged_in_visitors', (select count(distinct user_id)
                                from public.page_views
                               where created_at >= v_today_start
-                                and user_id is not null)
+                                and user_id is not null
+                                and (user_id is null or user_id not in (select id from public.profiles where coalesce(is_admin,false))))
     ),
     -- 会員数は本人（is_admin）と無料招待（is_complimentary）を除く。
     -- total は表示対象（free + paid）の合計。
@@ -150,6 +156,8 @@ begin
               on pv.created_at >= (gs::timestamp at time zone 'Asia/Tokyo')
              and pv.created_at < ((gs + interval '1 day')::timestamp
                                   at time zone 'Asia/Tokyo')
+             and (pv.user_id is null or pv.user_id not in
+                    (select id from public.profiles where coalesce(is_admin,false)))
            group by gs
         ) d
     ), '[]'::jsonb),
@@ -164,6 +172,8 @@ begin
               on pv.created_at >= (gs::timestamp at time zone 'Asia/Tokyo')
              and pv.created_at < ((gs + interval '1 day')::timestamp
                                   at time zone 'Asia/Tokyo')
+             and (pv.user_id is null or pv.user_id not in
+                    (select id from public.profiles where coalesce(is_admin,false)))
            group by gs
         ) d
     ), '[]'::jsonb),
@@ -178,6 +188,7 @@ begin
                  count(distinct session_id) as visitors
             from public.page_views
            where created_at >= v_today_start
+             and (user_id is null or user_id not in (select id from public.profiles where coalesce(is_admin,false)))
            group by path
            order by count(*) desc, path
            limit 50
@@ -194,6 +205,7 @@ begin
                  count(distinct session_id) as visitors
             from public.page_views
            where created_at >= v_week_start
+             and (user_id is null or user_id not in (select id from public.profiles where coalesce(is_admin,false)))
            group by path
            order by count(*) desc, path
            limit 50
@@ -209,6 +221,8 @@ begin
                  count(*) as page_views,
                  count(distinct session_id) as visitors
             from public.page_views
+           where (user_id is null or user_id not in
+                    (select id from public.profiles where coalesce(is_admin,false)))
            group by path
            order by count(*) desc, path
            limit 50

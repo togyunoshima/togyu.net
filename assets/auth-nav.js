@@ -8,7 +8,8 @@
 // ページ表示ごとに page_views へ1行 insert する。記録するのはパスと
 // ランダムなセッションID（sessionStorage）、ログイン中なら user_id だけ。
 // 生データは読めず、統計は管理者（profiles.is_admin）だけが見られる。
-// 管理ページ自体は計測しない。失敗しても表示には影響させない。
+// 管理ページ自体と管理者アカウントの閲覧は計測しない。
+// 失敗しても表示には影響させない。
 (function () {
   if (!window.togyuSupabase) return;
   var path = window.location.pathname || "/";
@@ -30,6 +31,16 @@
   var sb = window.togyuSupabase;
   sb.auth.getSession().then(function (res) {
     var user = res.data.session ? res.data.session.user : null;
+    if (!user) return record(null);
+    // 管理者アカウントの閲覧は統計に入れない
+    return sb.from("profiles").select("is_admin").eq("id", user.id).single()
+      .then(function (r) {
+        if (r.data && r.data.is_admin) return;
+        return record(user);
+      }, function () { return record(user); });
+  }).then(function () {}, function () {});
+
+  function record(user) {
     var row = {
       path: path.slice(0, 500),
       title: (document.title || "").replace(/\s*\|\s*徳之島闘牛サイト\s*$/, "").slice(0, 500) || null,
@@ -43,7 +54,7 @@
         return sb.from("page_views").insert(row);
       }
     });
-  }).then(function () {}, function () {});
+  }
 })();
 
 (function () {
