@@ -6,7 +6,8 @@
 --   * page_views テーブルにアクセス計測（パス・タイトル・セッション・ログイン中なら user_id）を記録
 --   * profiles.is_admin = true の人だけ admin_stats() で統計を見られる
 --     （今見てる人数／今ログイン中数／今日の訪問者・PV／会員数 無料・有料／
---       過去7日の日別／ページ別PV 今日・過去7日・全期間 各上位50）
+--       過去14日の日別／ページ別PV 今日・過去7日・全期間 各上位50）
+--   * 会員数は、本人（is_admin）と無料招待（is_complimentary）を除いて数える
 --
 -- 実行後、最後の「管理者登録」の update を自分のメールアドレスに書き換えて
 -- もう一度 Run すること（このファイル内ではコメントアウトしてある）。
@@ -15,7 +16,12 @@
 alter table public.profiles
   add column if not exists is_admin boolean not null default false;
 
--- 一般ユーザーが自分の is_admin / plan を書き換えられないようにする
+-- 無料招待（知り合いを支払いなしで有料会員扱いにしたアカウント）フラグ。
+-- 会員数の集計から除外するために使う。
+alter table public.profiles
+  add column if not exists is_complimentary boolean not null default false;
+
+-- 一般ユーザーが自分の is_admin / is_complimentary / plan を書き換えられないようにする
 -- （billing.sql と同じ制限を再確認。display_name だけ更新可）
 revoke update on public.profiles from authenticated;
 revoke update on public.profiles from anon;
@@ -109,10 +115,29 @@ begin
                               where created_at >= v_today_start
                                 and user_id is not null)
     ),
+    -- 会員数は本人（is_admin）と無料招待（is_complimentary）を除く。
+    -- total は表示対象（free + paid）の合計。
     'members', jsonb_build_object(
-      'free', (select count(*) from public.profiles where plan = 'free'),
-      'paid', (select count(*) from public.profiles where plan = 'paid'),
-      'total', (select count(*) from public.profiles)
+      'free', (select count(*) from public.profiles
+                where plan = 'free'
+                  and not coalesce(is_admin, false)
+                  and not coalesce(is_complimentary, false)),
+      'paid', (select count(*) from public.profiles
+                where plan = 'paid'
+                  and not coalesce(is_admin, false)
+                  and not coalesce(is_complimentary, false)),
+      'total', (select count(*) from public.profiles
+                 where plan in ('free', 'paid')
+                   and not coalesce(is_admin, false)
+                   and not coalesce(is_complimentary, false)),
+      'excluded', (select count(*) from public.profiles
+                    where coalesce(is_admin, false)
+                       or coalesce(is_complimentary, false)),
+      'excluded_admin', (select count(*) from public.profiles
+                          where coalesce(is_admin, false)),
+      'excluded_complimentary', (select count(*) from public.profiles
+                                  where coalesce(is_complimentary, false)
+                                    and not coalesce(is_admin, false))
     ),
     'last_7_days', coalesce((
       select jsonb_agg(row_to_json(d) order by d.date)
@@ -208,7 +233,18 @@ grant execute on function public.admin_stats() to authenticated;
 --  where id = (select id from auth.users where email = 'ここに自分のメールアドレス');
 --
 -- 確認用（is_admin が true になっていればOK）:
--- select p.plan, p.is_admin
+-- select p.plan, p.is_admin, p.is_complimentary
 --   from public.profiles p
 --   join auth.users u on u.id = p.id
 --  where u.email = 'ここに自分のメールアドレス';
+
+-- ---------------------------------------------------------------- 無料招待の登録
+-- 知り合いを支払いなしで有料会員扱いにする時は、plan と一緒に
+-- is_complimentary = true も付けること（会員数の集計から除外される）。
+-- 既に無料招待にしたアカウントも、下の文で後から付けられる。
+-- メールアドレスはこのファイルやチャットに残さないこと。1人ずつ実行する。
+--
+-- update public.profiles
+--    set plan = 'paid', is_complimentary = true
+--  where id = (select id from auth.users
+--               where email = 'ここに知り合いのメールアドレス');

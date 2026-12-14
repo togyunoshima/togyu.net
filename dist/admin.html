@@ -109,14 +109,15 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <div class="admin-sub">直近5分・ログイン中</div></div>
 <div class="admin-card"><div class="admin-label">会員数（合計）</div>
 <div class="admin-num" data-admin-members-total>-</div>
-<div class="admin-sub">登録アカウント</div></div>
+<div class="admin-sub">本人・無料招待を除く</div></div>
 <div class="admin-card"><div class="admin-label">無料会員</div>
 <div class="admin-num" data-admin-members-free>-</div>
-<div class="admin-sub">free</div></div>
+<div class="admin-sub">本人・無料招待を除く</div></div>
 <div class="admin-card"><div class="admin-label">有料会員</div>
 <div class="admin-num" data-admin-members-paid>-</div>
-<div class="admin-sub">paid</div></div>
+<div class="admin-sub">本人・無料招待を除く</div></div>
 </div>
+<p class="ai-note" data-admin-members-excluded></p>
 <h2 class="section-title">投稿とページ</h2>
 <div class="admin-tabs" role="group" aria-label="期間">
 <button type="button" data-admin-period="popular_today" aria-pressed="true">今日</button>
@@ -219,6 +220,11 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
     set("[data-admin-members-total]", num(stats.members && stats.members.total));
     set("[data-admin-members-free]", num(stats.members && stats.members.free));
     set("[data-admin-members-paid]", num(stats.members && stats.members.paid));
+    set("[data-admin-members-excluded]",
+        stats.members && stats.members.excluded != null
+          ? "会員数は本人と無料招待を除いています（除外 " +
+            num(stats.members.excluded) + " アカウント）"
+          : "");
     renderChart();
     renderPopular();
     var t = new Date();
