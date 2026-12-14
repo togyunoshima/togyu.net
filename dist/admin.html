@@ -34,7 +34,7 @@
 <h1>管理ページ</h1>
 <style>
 .admin-hero{border:1px solid rgba(128,128,128,.45);border-radius:18px;
-padding:18px 16px 12px;background:rgba(128,128,128,.10);margin:14px 0}
+padding:18px 16px 12px;background:rgba(128,128,128,.10);margin:14px 0;overflow:hidden}
 .admin-hero-label{font-size:13px;font-weight:800;opacity:.75}
 .admin-hero-num{font-size:52px;font-weight:900;line-height:1.15}
 .admin-hero-sub{font-size:14px;opacity:.85;margin-bottom:8px}
@@ -42,7 +42,8 @@ padding:18px 16px 12px;background:rgba(128,128,128,.10);margin:14px 0}
 margin-top:12px;overflow:hidden}
 .admin-bar-col{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
 justify-content:flex-end;height:150px;max-height:150px;min-height:0;min-width:0;
-border:none;background:none;color:inherit;font:inherit;padding:2px 0;
+border:none;background:none;color:inherit;font:inherit;padding:6px 0 2px;margin:0;
+-webkit-appearance:none;appearance:none;
 cursor:pointer;border-radius:8px;overflow:hidden;box-sizing:border-box;
 -webkit-tap-highlight-color:transparent}
 .admin-bar-col:active{background:rgba(128,128,128,.18)}
@@ -55,8 +56,8 @@ margin-bottom:8px}
 .admin-day-title{font-size:18px;font-weight:900}
 .admin-day-num{font-size:14px;opacity:.9}
 .admin-day-num b{font-size:24px;font-weight:900}
-.admin-bar-wrap{position:relative;width:100%;max-width:26px;height:112px;
-flex:0 0 112px;overflow:hidden}
+.admin-bar-wrap{position:relative;width:100%;max-width:26px;height:104px;
+flex:0 0 104px;overflow:hidden}
 .admin-bar-pv{position:absolute;bottom:0;left:0;width:100%;background:#ff7a5c;
 border-radius:4px 4px 0 0;min-height:2px;max-height:100%}
 .admin-bar-vis{position:absolute;bottom:0;left:0;width:100%;
@@ -102,7 +103,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <p data-admin-login hidden><a class="button-link" href="login.html">ログインへ</a></p>
 </div>
 <div data-admin-main hidden>
-<p class="ai-note">30秒ごとに自動更新します。
+<p class="ai-note">30秒ごとに自動更新します。（管理ページ 20261215a）
 <button type="button" data-admin-reload>今すぐ更新</button>
 <span data-admin-updated></span></p>
 <div class="admin-hero">

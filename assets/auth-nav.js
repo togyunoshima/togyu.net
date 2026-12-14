@@ -82,7 +82,7 @@
           : "";
         var a = document.createElement("a");
         a.className = "account-paid js-admin-link";
-        a.href = prefix + "admin.html";
+        a.href = prefix + "admin.html?v=20261215a";
         a.textContent = "管理ページ";
         nav.appendChild(a);
       });
