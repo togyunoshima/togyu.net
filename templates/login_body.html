@@ -1,6 +1,9 @@
 <h1>ログイン／会員登録</h1>
 <p class="lead">会員登録は無料です。予想投票と、将来のAI予想などの会員向け機能を利用できます。
 閲覧（戦歴・結果・プログラム）はログインなしで自由にできます。</p>
+<p class="lead">ログイン状態はこのブラウザに保存され、次に開いた時もログインしたままになります。
+アプリ内のブラウザで開くと保存が消えて毎回ログインが必要になる場合があるので、
+Safariなどのブラウザで開くか、ホーム画面に追加して使うのがおすすめです。</p>
 
 <div id="auth-logged-in" class="auth-box" hidden>
   <p><span class="badge badge-soon">ログイン中</span></p>
@@ -115,8 +118,8 @@
       if (res.error) {
         showMessage("ログインできませんでした：" + res.error.message, true);
       } else {
-        showMessage("ログインしました。", false);
-        render(res.data.user);
+        showMessage("ログインしました。マイページへ移動します。", false);
+        window.location.href = "mypage.html";
       }
     });
   });
@@ -137,8 +140,8 @@
       if (res.error) {
         showMessage("登録できませんでした：" + res.error.message, true);
       } else if (res.data.session) {
-        showMessage("登録が完了し、ログインしました。", false);
-        render(res.data.user);
+        showMessage("登録が完了し、ログインしました。マイページへ移動します。", false);
+        window.location.href = "mypage.html";
       } else {
         showMessage(
           "確認メールを送りました。メール内のリンクを開いて登録を完了してから、ログインしてください。",
