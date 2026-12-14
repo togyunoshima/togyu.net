@@ -29,7 +29,7 @@ body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background: url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+  background: url("hero.jpg")
     center / cover no-repeat;
   opacity: .14;
   z-index: -1;
@@ -547,7 +547,7 @@ h3 { color: #fff; }
 .hero, .bull-hero {
   position: relative;
   margin: -14px -14px 0;
-  background: url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+  background: url("hero.jpg")
     center / cover no-repeat #26221d;
   overflow: hidden;
 }
@@ -871,7 +871,7 @@ button.primary { background: #d9261c; border-radius: 12px; font-weight: 900; }
 .program-table {
   background:
     linear-gradient(rgba(250, 244, 233, .87), rgba(241, 231, 214, .84)),
-    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    url("hero.jpg")
       center / cover no-repeat;
   color: #241d16;
   box-shadow: 0 6px 24px rgba(0, 0, 0, .45);
@@ -1527,7 +1527,7 @@ html[data-theme="light"] .hero .hero-title a { color: #fff; }
 .basho-table {
   background:
     linear-gradient(rgba(30, 27, 23, .82), rgba(30, 27, 23, .78)),
-    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    url("hero.jpg")
       center / cover no-repeat;
   box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
 }
@@ -1535,7 +1535,7 @@ html[data-theme="light"] .hero .hero-title a { color: #fff; }
 html[data-theme="light"] .basho-table {
   background:
     linear-gradient(rgba(250, 244, 233, .80), rgba(241, 231, 214, .74)),
-    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    url("hero.jpg")
       center / cover no-repeat;
 }
 html[data-theme="light"] .basho-table td { background: transparent; }
@@ -1545,7 +1545,7 @@ html[data-theme="light"] .basho-table td { background: transparent; }
 html[data-theme="light"] .program-table {
   background:
     linear-gradient(rgba(250, 244, 233, .78), rgba(241, 231, 214, .70)),
-    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    url("hero.jpg")
       center / cover no-repeat;
 }
 
@@ -1625,7 +1625,7 @@ html[data-theme="light"] .rekidai-table td.rekidai-opp { color: #222; }
 .senreki-table {
   background:
     linear-gradient(rgba(30, 27, 23, .90), rgba(30, 27, 23, .86)),
-    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    url("hero.jpg")
       center / cover no-repeat;
   box-shadow: 0 4px 16px rgba(0, 0, 0, .35);
 }
@@ -1635,7 +1635,7 @@ html[data-theme="light"] .rekidai-table td.rekidai-opp { color: #222; }
 html[data-theme="light"] .senreki-table {
   background:
     linear-gradient(rgba(250, 244, 233, .93), rgba(241, 231, 214, .90)),
-    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    url("hero.jpg")
       center / cover no-repeat;
 }
 html[data-theme="light"] .senreki-table thead th {
@@ -1650,13 +1650,13 @@ html[data-theme="light"] .senreki-table tbody tr:nth-child(even) {
 html[data-theme="light"] .program-table {
   background:
     linear-gradient(rgba(250, 244, 233, .88), rgba(241, 231, 214, .84)),
-    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    url("hero.jpg")
       center / cover no-repeat;
 }
 html[data-theme="light"] .basho-table {
   background:
     linear-gradient(rgba(250, 244, 233, .90), rgba(241, 231, 214, .86)),
-    url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+    url("hero.jpg")
       center / cover no-repeat;
 }
 
@@ -2447,7 +2447,7 @@ html[data-theme="light"] .paid-teaser-cta-note { color: #555; }
   position: relative;
   height: 128px;
   margin: -14px -14px 0;
-  background: url("https://www.togyu.net/wp-content/uploads/2024/06/IMG_8395.jpeg")
+  background: url("hero.jpg")
     center 38% / cover no-repeat #26221d;
   overflow: hidden;
 }
