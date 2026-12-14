@@ -4424,6 +4424,14 @@ def build_admin_page():
   var stats = null;
   var period = "popular_today";
   var timer = null;
+  var pageTitles = {};
+  // タイトル未記録の過去分は、ビルド時に生成した path→title 対応表で補完する
+  fetch("assets/page-titles.json").then(function (r) {
+    return r.ok ? r.json() : {};
+  }).then(function (j) {
+    pageTitles = j || {};
+    if (stats) renderPopular();
+  }).catch(function () {});
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -4447,7 +4455,10 @@ def build_admin_page():
       return;
     }
     tbody.innerHTML = rows.map(function (r) {
-      var label = r.title ? r.title + "（" + r.path + "）" : r.path;
+      var title = r.title || pageTitles[r.path] ||
+        pageTitles[r.path.replace(/index\\.html$/, "")] ||
+        (r.path.slice(-1) === "/" ? pageTitles[r.path + "index.html"] : "");
+      var label = title ? title + "（" + r.path + "）" : r.path;
       return "<tr><td>" + esc(label) + "</td><td>" + num(r.page_views) +
         "</td><td>" + num(r.visitors) + "</td></tr>";
     }).join("");
@@ -4702,6 +4713,38 @@ def build_privacy():
              breadcrumb=["プライバシーポリシー"]), encoding="utf-8")
 
 
+def build_page_titles():
+    """dist/assets/page-titles.json（path→title）を生成する。
+
+    管理ページのページ別PVで、タイトル未記録の過去分（計測に
+    document.title 保存を入れる前の記録）も記事タイトルで表示するための
+    補完用対応表。全HTMLページの <title> から末尾の
+    「| 徳之島闘牛サイト」を除いて収録する。"""
+    titles = {}
+    for path in sorted(DIST.rglob("*.html")):
+        m = re.search(r"<title>(.*?)</title>",
+                      path.read_text(encoding="utf-8"), re.S)
+        if not m:
+            continue
+        title = html.unescape(m.group(1)).strip()
+        title = re.sub(r"\s*\|\s*徳之島闘牛サイト\s*$", "", title)
+        rel = path.relative_to(DIST).as_posix()
+        if rel == "index.html":
+            titles["/"] = title
+            titles["/index.html"] = title
+        elif rel.endswith("/index.html"):
+            titles["/" + rel[:-len("index.html")]] = title
+            titles["/" + rel] = title
+        else:
+            titles["/" + rel] = title
+    out = DIST / "assets" / "page-titles.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(titles, ensure_ascii=False,
+                              separators=(",", ":"), sort_keys=True),
+                   encoding="utf-8")
+    print(f"page titles: {len(titles)}")
+
+
 # ---------------------------------------------------------------- メイン
 def main():
     bulls = load_bulls()
@@ -4785,6 +4828,7 @@ def main():
     build_tokushoho()
     build_terms()
     build_privacy()
+    build_page_titles()
 
     print(f"bulls: {len(bulls)} / matches: {len(matches)} / tournaments: {len(tournaments)}"
           f" / result pages: {len(by_date)} / program pages: {len(program_dates)}")

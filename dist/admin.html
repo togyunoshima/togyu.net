@@ -97,6 +97,14 @@
   var stats = null;
   var period = "popular_today";
   var timer = null;
+  var pageTitles = {};
+  // タイトル未記録の過去分は、ビルド時に生成した path→title 対応表で補完する
+  fetch("assets/page-titles.json").then(function (r) {
+    return r.ok ? r.json() : {};
+  }).then(function (j) {
+    pageTitles = j || {};
+    if (stats) renderPopular();
+  }).catch(function () {});
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -120,7 +128,10 @@
       return;
     }
     tbody.innerHTML = rows.map(function (r) {
-      var label = r.title ? r.title + "（" + r.path + "）" : r.path;
+      var title = r.title || pageTitles[r.path] ||
+        pageTitles[r.path.replace(/index\.html$/, "")] ||
+        (r.path.slice(-1) === "/" ? pageTitles[r.path + "index.html"] : "");
+      var label = title ? title + "（" + r.path + "）" : r.path;
       return "<tr><td>" + esc(label) + "</td><td>" + num(r.page_views) +
         "</td><td>" + num(r.visitors) + "</td></tr>";
     }).join("");
