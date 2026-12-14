@@ -4375,8 +4375,9 @@ border:none;background:none;color:inherit;font:inherit;padding:6px 0 2px;margin:
 cursor:pointer;border-radius:8px;overflow:hidden;box-sizing:border-box;
 -webkit-tap-highlight-color:transparent}
 .admin-bar-col:active{background:rgba(128,128,128,.18)}
-.admin-bar-col[aria-pressed="true"]{background:rgba(217,38,28,.14);
-box-shadow:inset 0 0 0 2px #d9261c}
+.admin-bar-col[aria-pressed="true"] .admin-bar-pv::after{content:"";
+position:absolute;inset:0;border:2px solid #d9261c;border-radius:4px 4px 0 0;
+box-sizing:border-box;pointer-events:none}
 .admin-bar-col[aria-pressed="true"] .admin-bar-date{opacity:1;font-weight:900}
 .admin-day{margin-top:14px}
 .admin-day-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;
@@ -4431,7 +4432,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <p data-admin-login hidden><a class="button-link" href="login.html">ログインへ</a></p>
 </div>
 <div data-admin-main hidden>
-<p class="ai-note">30秒ごとに自動更新します。（管理ページ 20261215a）
+<p class="ai-note">30秒ごとに自動更新します。（管理ページ 20261215b）
 <button type="button" data-admin-reload>今すぐ更新</button>
 <span data-admin-updated></span></p>
 <div class="admin-hero">
