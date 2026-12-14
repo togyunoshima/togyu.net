@@ -4366,11 +4366,12 @@ padding:18px 16px 12px;background:rgba(128,128,128,.10);margin:14px 0}
 .admin-hero-label{font-size:13px;font-weight:800;opacity:.75}
 .admin-hero-num{font-size:52px;font-weight:900;line-height:1.15}
 .admin-hero-sub{font-size:14px;opacity:.85;margin-bottom:8px}
-.admin-chart{display:flex;align-items:flex-end;gap:3px;height:150px;
-margin-top:12px}
-.admin-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;
-justify-content:flex-end;height:100%;min-width:0;border:none;background:none;
-color:inherit;font:inherit;padding:2px 0;cursor:pointer;border-radius:8px;
+.admin-chart{display:flex;align-items:stretch;gap:3px;height:150px;
+margin-top:12px;overflow:hidden}
+.admin-bar-col{flex:1 1 0;display:flex;flex-direction:column;align-items:center;
+justify-content:flex-end;height:150px;max-height:150px;min-height:0;min-width:0;
+border:none;background:none;color:inherit;font:inherit;padding:2px 0;
+cursor:pointer;border-radius:8px;overflow:hidden;box-sizing:border-box;
 -webkit-tap-highlight-color:transparent}
 .admin-bar-col:active{background:rgba(128,128,128,.18)}
 .admin-bar-col[aria-pressed="true"]{background:rgba(217,38,28,.14);
@@ -4382,13 +4383,13 @@ margin-bottom:8px}
 .admin-day-title{font-size:18px;font-weight:900}
 .admin-day-num{font-size:14px;opacity:.9}
 .admin-day-num b{font-size:24px;font-weight:900}
-.admin-bar-wrap{position:relative;width:100%;max-width:26px;height:118px;
-display:flex;align-items:flex-end}
-.admin-bar-pv{width:100%;background:#ff7a5c;border-radius:4px 4px 0 0;
-min-height:2px}
+.admin-bar-wrap{position:relative;width:100%;max-width:26px;height:112px;
+flex:0 0 112px;overflow:hidden}
+.admin-bar-pv{position:absolute;bottom:0;left:0;width:100%;background:#ff7a5c;
+border-radius:4px 4px 0 0;min-height:2px;max-height:100%}
 .admin-bar-vis{position:absolute;bottom:0;left:0;width:100%;
 background:#d9261c;border-radius:4px 4px 0 0;min-height:0}
-.admin-bar-date{font-size:10px;opacity:.7;margin-top:4px;white-space:nowrap}
+.admin-bar-date{font-size:10px;line-height:14px;height:14px;opacity:.7;margin-top:4px;white-space:nowrap;flex:0 0 14px}
 .admin-legend{display:flex;gap:16px;font-size:12px;opacity:.85;margin-top:6px}
 .admin-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;
 margin-right:5px;vertical-align:-1px}
@@ -4433,7 +4434,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <button type="button" data-admin-reload>今すぐ更新</button>
 <span data-admin-updated></span></p>
 <div class="admin-hero">
-<div class="admin-hero-label">今日の表示数 <span data-admin-today-date></span></div>
+<div class="admin-hero-label"><span data-admin-hero-label>今日の表示数</span> <span data-admin-today-date></span></div>
 <div class="admin-hero-num" data-admin-today-pv>-</div>
 <div class="admin-hero-sub">訪問者 <b data-admin-today-visitors>-</b> 人</div>
 <div class="admin-chart" data-admin-chart></div>
@@ -4622,6 +4623,44 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
     }).join("");
     moreBtn.hidden = rows.length <= showCount;
   }
+  function heroLabel(d) {
+    var today = stats && stats.today && stats.today.date;
+    if (!d || d === today) return "今日の表示数";
+    var p = String(today || "").split("-");
+    if (p.length === 3) {
+      var y = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]) - 1);
+      var ys = y.getFullYear() + "-" +
+        ("0" + (y.getMonth() + 1)).slice(-2) + "-" +
+        ("0" + y.getDate()).slice(-2);
+      if (d === ys) return "昨日の表示数";
+    }
+    var q = String(d).split("-");
+    return q.length === 3
+      ? (Number(q[1]) + "月" + Number(q[2]) + "日の表示数")
+      : "表示数";
+  }
+  function renderHero() {
+    if (!stats) return;
+    if (!selectedDate) {
+      set("[data-admin-hero-label]", "今日の表示数");
+      set("[data-admin-today-date]",
+          stats.today && stats.today.date
+            ? "（" + dateLabel(stats.today.date) + "）" : "");
+      set("[data-admin-today-pv]", num(stats.today && stats.today.page_views));
+      set("[data-admin-today-visitors]",
+          num(stats.today && stats.today.visitors));
+      return;
+    }
+    var days = stats.last_14_days || stats.last_7_days || [];
+    var day = null;
+    days.forEach(function (d) { if (d.date === selectedDate) day = d; });
+    var pv = dayStats ? dayStats.page_views : (day && day.page_views);
+    var vis = dayStats ? dayStats.visitors : (day && day.visitors);
+    set("[data-admin-hero-label]", heroLabel(selectedDate));
+    set("[data-admin-today-date]", "（" + dateLabel(selectedDate) + "）");
+    set("[data-admin-today-pv]", pv == null ? "-" : num(pv));
+    set("[data-admin-today-visitors]", vis == null ? "-" : num(vis));
+  }
   function fullDateLabel(d) {
     var p = String(d || "").split("-");
     return p.length === 3
@@ -4696,6 +4735,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
     set("[data-admin-day-title]", fullDateLabel(selectedDate) + "の統計");
     set("[data-admin-day-pv]", num(dayStats && dayStats.page_views));
     set("[data-admin-day-visitors]", num(dayStats && dayStats.visitors));
+    renderHero();
     renderDayBreakdown();
     renderDayPopular();
   }
@@ -4704,12 +4744,15 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
       selectedDate = null;
       dayStats = null;
       renderChart();
+      renderHero();
       renderDay();
       return;
     }
     selectedDate = date;
+    dayStats = null;
     dayShowCount = 10;
     renderChart();
+    renderHero();
     var box = document.querySelector("[data-admin-day]");
     if (box) box.hidden = false;
     set("[data-admin-day-title]", fullDateLabel(date) + "の統計");
@@ -4741,10 +4784,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
     if (!stats) return;
     set("[data-admin-now-visitors]", num(stats.now && stats.now.visitors));
     set("[data-admin-now-logged-in]", num(stats.now && stats.now.logged_in));
-    set("[data-admin-today-visitors]", num(stats.today && stats.today.visitors));
-    set("[data-admin-today-pv]", num(stats.today && stats.today.page_views));
-    set("[data-admin-today-date]",
-        stats.today && stats.today.date ? "（" + dateLabel(stats.today.date) + "）" : "");
+    renderHero();
     set("[data-admin-members-total]", num(stats.members && stats.members.total));
     set("[data-admin-members-free]", num(stats.members && stats.members.free));
     set("[data-admin-members-paid]", num(stats.members && stats.members.paid));
