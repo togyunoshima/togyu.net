@@ -4447,7 +4447,8 @@ def build_admin_page():
       return;
     }
     tbody.innerHTML = rows.map(function (r) {
-      return "<tr><td>" + esc(r.path) + "</td><td>" + num(r.page_views) +
+      var label = r.title ? r.title + "（" + r.path + "）" : r.path;
+      return "<tr><td>" + esc(label) + "</td><td>" + num(r.page_views) +
         "</td><td>" + num(r.visitors) + "</td></tr>";
     }).join("");
   }

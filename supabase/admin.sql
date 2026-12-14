@@ -3,7 +3,7 @@
 -- 何度実行しても大丈夫な書き方にしてある（冪等）。
 --
 -- できること:
---   * page_views テーブルにアクセス計測（パス・セッション・ログイン中なら user_id）を記録
+--   * page_views テーブルにアクセス計測（パス・タイトル・セッション・ログイン中なら user_id）を記録
 --   * profiles.is_admin = true の人だけ admin_stats() で統計を見られる
 --     （今見てる人数／今ログイン中数／今日の訪問者・PV／会員数 無料・有料／
 --       過去7日の日別／ページ別PV 今日・過去7日・全期間 各上位50）
@@ -30,6 +30,11 @@ create table if not exists public.page_views (
   user_id uuid references auth.users (id) on delete set null,
   created_at timestamptz not null default now()
 );
+
+-- ページタイトル（既存テーブルへの追加も冪等に）
+alter table public.page_views
+  add column if not exists title text
+  check (title is null or char_length(title) <= 500);
 
 create index if not exists page_views_created_at_idx
   on public.page_views (created_at desc);
@@ -127,6 +132,9 @@ begin
       select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
         from (
           select path,
+                 (array_agg(title order by created_at desc)
+                    filter (where title is not null and title <> ''))[1]
+                   as title,
                  count(*) as page_views,
                  count(distinct session_id) as visitors
             from public.page_views
@@ -140,6 +148,9 @@ begin
       select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
         from (
           select path,
+                 (array_agg(title order by created_at desc)
+                    filter (where title is not null and title <> ''))[1]
+                   as title,
                  count(*) as page_views,
                  count(distinct session_id) as visitors
             from public.page_views
@@ -153,6 +164,9 @@ begin
       select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
         from (
           select path,
+                 (array_agg(title order by created_at desc)
+                    filter (where title is not null and title <> ''))[1]
+                   as title,
                  count(*) as page_views,
                  count(distinct session_id) as visitors
             from public.page_views

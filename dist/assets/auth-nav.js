@@ -30,10 +30,18 @@
   var sb = window.togyuSupabase;
   sb.auth.getSession().then(function (res) {
     var user = res.data.session ? res.data.session.user : null;
-    return sb.from("page_views").insert({
+    var row = {
       path: path.slice(0, 500),
+      title: (document.title || "").replace(/\s*\|\s*徳之島闘牛サイト\s*$/, "").slice(0, 500) || null,
       session_id: sessionId,
       user_id: user ? user.id : null
+    };
+    return sb.from("page_views").insert(row).then(function (r) {
+      // title列追加SQLの再実行前は列が無く失敗するので、タイトル無しで再送
+      if (r && r.error) {
+        delete row.title;
+        return sb.from("page_views").insert(row);
+      }
     });
   }).then(function () {}, function () {});
 })();
@@ -49,7 +57,25 @@
       !window.togyuSupabase) return;
   var sb = window.togyuSupabase;
 
-  function render(user, plan) {
+  function render(user, plan, isAdmin) {
+    // 管理者だけ、アカウント行に「管理ページ」リンクを追加
+    document.querySelectorAll(".js-admin-link").forEach(function (el) {
+      el.remove();
+    });
+    if (user && isAdmin) {
+      document.querySelectorAll(".account-links").forEach(function (nav) {
+        var ref = nav.querySelector(".js-login-link");
+        var prefix = ref
+          ? (ref.getAttribute("data-mypage-href") || "mypage.html")
+              .replace(/mypage\.html$/, "")
+          : "";
+        var a = document.createElement("a");
+        a.className = "account-paid js-admin-link";
+        a.href = prefix + "admin.html";
+        a.textContent = "管理ページ";
+        nav.appendChild(a);
+      });
+    }
     loginLinks.forEach(function (link) {
       if (user) {
         link.textContent = "マイページ";
@@ -83,10 +109,18 @@
     sb.auth.getSession().then(function (res) {
       var user = res.data.session ? res.data.session.user : null;
       if (!user) { render(null, null); return; }
-      sb.from("profiles").select("plan").eq("id", user.id).single()
+      sb.from("profiles").select("plan,is_admin").eq("id", user.id).single()
         .then(function (r) {
-          render(user, r.data ? r.data.plan : "free");
-        }, function () { render(user, "free"); });
+          if (r.error) {
+            sb.from("profiles").select("plan").eq("id", user.id).single()
+              .then(function (r2) {
+                render(user, r2.data ? r2.data.plan : "free", false);
+              }, function () { render(user, "free", false); });
+            return;
+          }
+          render(user, r.data ? r.data.plan : "free",
+                 !!(r.data && r.data.is_admin));
+        }, function () { render(user, "free", false); });
     });
   }
 
