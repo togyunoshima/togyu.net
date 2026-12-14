@@ -4446,12 +4446,16 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <div class="admin-sub">本人・無料招待を除く</div></div>
 </div>
 <p class="ai-note" data-admin-members-excluded></p>
-<h2 class="section-title">投稿とページ</h2>
+<h2 class="section-title">訪問者の内訳</h2>
 <div class="admin-tabs" role="group" aria-label="期間">
 <button type="button" data-admin-period="popular_today" aria-pressed="true">今日</button>
 <button type="button" data-admin-period="popular_week" aria-pressed="false">過去7日</button>
 <button type="button" data-admin-period="popular_all" aria-pressed="false">全期間</button>
 </div>
+<div class="admin-pages" data-admin-breakdown></div>
+<p class="ai-note">未会員・無料会員・有料会員の表示回数と人数です。
+0回の区分は表示しません。無料招待の閲覧は有料会員に含みます。</p>
+<h2 class="section-title">投稿とページ</h2>
 <div class="admin-pages" data-admin-popular></div>
 <button type="button" class="admin-more" data-admin-more hidden>さらに表示</button>
 <p class="ai-note">ページ別は上位50ページまで。計測は管理ページ導入後からで、
@@ -4516,6 +4520,38 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
           '</div><div class="admin-bar-date">' + esc(label) + "</div></div>";
       }).join("");
   }
+  var segmentLabels = {guest: "未会員", free: "無料会員", paid: "有料会員"};
+  var segmentColors = {guest: "#8a8a8a", free: "#3a7bd5", paid: "#d9261c"};
+  function renderBreakdown() {
+    var key = period.replace("popular_", "breakdown_");
+    var rows = stats ? stats[key] : null;
+    var box = document.querySelector("[data-admin-breakdown]");
+    if (!box) return;
+    if (!rows) {
+      box.innerHTML = '<div class="admin-page-row">' +
+        "内訳はSQL（admin.sql）再実行後に表示されます</div>";
+      return;
+    }
+    rows = rows.filter(function (r) { return (r.page_views || 0) > 0; });
+    if (!rows.length) {
+      box.innerHTML = '<div class="admin-page-row">まだ記録がありません</div>';
+      return;
+    }
+    var max = Math.max.apply(null, rows.map(function (r) {
+      return r.page_views || 0;
+    })) || 1;
+    box.innerHTML = rows.map(function (r) {
+      var pct = Math.max(2, Math.round((r.page_views || 0) / max * 100));
+      var color = segmentColors[r.segment] || "#d9261c";
+      return '<div class="admin-page-row"><div class="admin-page-top">' +
+        '<div class="admin-page-title">' +
+        esc(segmentLabels[r.segment] || r.segment) + "</div>" +
+        '<div class="admin-page-count"><b>' + num(r.page_views) + "回</b>" +
+        "<span>" + num(r.visitors) + "人</span></div></div>" +
+        '<div class="admin-page-bar"><i style="width:' + pct +
+        "%;background:" + color + '"></i></div></div>';
+    }).join("");
+  }
   function renderPopular() {
     var rows = (stats && stats[period]) || [];
     var box = document.querySelector("[data-admin-popular]");
@@ -4554,6 +4590,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
             num(stats.members.excluded) + " アカウント）"
           : "");
     renderChart();
+    renderBreakdown();
     renderPopular();
     var t = new Date();
     set("[data-admin-updated]", "（" + t.getHours() + ":" +
@@ -4598,6 +4635,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
       document.querySelectorAll("[data-admin-period]").forEach(function (b) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
+      renderBreakdown();
       renderPopular();
     });
   });

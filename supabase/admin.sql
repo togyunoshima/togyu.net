@@ -6,7 +6,8 @@
 --   * page_views テーブルにアクセス計測（パス・タイトル・セッション・ログイン中なら user_id）を記録
 --   * profiles.is_admin = true の人だけ admin_stats() で統計を見られる
 --     （今見てる人数／今ログイン中数／今日の訪問者・PV／会員数 無料・有料／
---       過去14日の日別／ページ別PV 今日・過去7日・全期間 各上位50）
+--       過去14日の日別／ページ別PV 今日・過去7日・全期間 各上位50／
+--       訪問者内訳 未会員・無料会員・有料会員 今日・過去7日・全期間）
 --   * 会員数は、本人（is_admin）と無料招待（is_complimentary）を除いて数える
 --   * 閲覧統計は管理者（is_admin）の閲覧を除く（無料招待の閲覧は含める）
 --
@@ -176,6 +177,90 @@ begin
                     (select id from public.profiles where coalesce(is_admin,false)))
            group by gs
         ) d
+    ), '[]'::jsonb),
+    -- 訪問者内訳: 未会員(user_id null)／無料会員／有料会員。
+    -- 無料招待も plan='paid' のため有料会員に含める。管理者は除外。
+    -- 0回の区分は行自体が出ない。
+    'breakdown_today', coalesce((
+      select jsonb_agg(row_to_json(b) order by b.sort_order)
+        from (
+          select segment, sort_order,
+                 count(distinct visitor_key) as visitors,
+                 count(*) as page_views
+            from (
+              select case
+                       when pv.user_id is null then 'guest'
+                       when pr.plan = 'paid' then 'paid'
+                       else 'free'
+                     end as segment,
+                     case
+                       when pv.user_id is null then 1
+                       when pr.plan = 'paid' then 3
+                       else 2
+                     end as sort_order,
+                     coalesce(pv.user_id::text, pv.session_id) as visitor_key
+                from public.page_views pv
+                left join public.profiles pr on pr.id = pv.user_id
+               where pv.created_at >= v_today_start
+                 and (pv.user_id is null or not coalesce(pr.is_admin, false))
+            ) classified
+           group by segment, sort_order
+          having count(*) > 0
+        ) b
+    ), '[]'::jsonb),
+    'breakdown_week', coalesce((
+      select jsonb_agg(row_to_json(b) order by b.sort_order)
+        from (
+          select segment, sort_order,
+                 count(distinct visitor_key) as visitors,
+                 count(*) as page_views
+            from (
+              select case
+                       when pv.user_id is null then 'guest'
+                       when pr.plan = 'paid' then 'paid'
+                       else 'free'
+                     end as segment,
+                     case
+                       when pv.user_id is null then 1
+                       when pr.plan = 'paid' then 3
+                       else 2
+                     end as sort_order,
+                     coalesce(pv.user_id::text, pv.session_id) as visitor_key
+                from public.page_views pv
+                left join public.profiles pr on pr.id = pv.user_id
+               where pv.created_at >= v_week_start
+                 and (pv.user_id is null or not coalesce(pr.is_admin, false))
+            ) classified
+           group by segment, sort_order
+          having count(*) > 0
+        ) b
+    ), '[]'::jsonb),
+    'breakdown_all', coalesce((
+      select jsonb_agg(row_to_json(b) order by b.sort_order)
+        from (
+          select segment, sort_order,
+                 count(distinct visitor_key) as visitors,
+                 count(*) as page_views
+            from (
+              select case
+                       when pv.user_id is null then 'guest'
+                       when pr.plan = 'paid' then 'paid'
+                       else 'free'
+                     end as segment,
+                     case
+                       when pv.user_id is null then 1
+                       when pr.plan = 'paid' then 3
+                       else 2
+                     end as sort_order,
+                     coalesce(pv.user_id::text, pv.session_id) as visitor_key
+                from public.page_views pv
+                left join public.profiles pr on pr.id = pv.user_id
+               where true
+                 and (pv.user_id is null or not coalesce(pr.is_admin, false))
+            ) classified
+           group by segment, sort_order
+          having count(*) > 0
+        ) b
     ), '[]'::jsonb),
     'popular_today', coalesce((
       select jsonb_agg(row_to_json(p) order by p.page_views desc, p.path)
