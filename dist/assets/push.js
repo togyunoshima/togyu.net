@@ -47,6 +47,7 @@
   var registration = null;
   var subscription = null;
   var user = null;
+  var isAdmin = false;
 
   function render() {
     if (testBtn) testBtn.hidden = true;
@@ -82,7 +83,8 @@
         btn.textContent = "通知をオフにする";
         btn.disabled = false;
       }
-      if (testBtn) testBtn.hidden = false;
+      // テスト通知ボタンは管理アカウントだけに表示する
+      if (testBtn) testBtn.hidden = !isAdmin;
     } else {
       setStatus("投票締切の1時間前と10分前に、アプリみたいな通知でお知らせします。");
       if (btn) {
@@ -199,6 +201,15 @@
     }
     sb.auth.getSession().then(function (res) {
       user = res.data.session ? res.data.session.user : null;
+      isAdmin = false;
+      if (user) {
+        // 管理アカウントかどうか確認して、テスト通知ボタンの表示に使う
+        sb.from("profiles").select("is_admin").eq("id", user.id).single()
+          .then(function (r) {
+            isAdmin = !!(r.data && r.data.is_admin);
+            render();
+          }, function () {});
+      }
       if (!user || !supported() || (isIOS() && !isStandalone())) {
         render();
         return;

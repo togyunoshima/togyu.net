@@ -5,8 +5,9 @@
 // 過ぎていて、まだ送っていない」ものだけ送り、push_send_log で二重送信を防ぐ。
 // 全試合に投票済みの人には送らない。
 //
-// mode:"test" はログイン中の本人の端末だけにテスト通知を送る
-// （マイページの「テスト通知を送る」ボタン用）。
+// mode:"test" は管理アカウント（profiles.is_admin）本人の端末だけに
+// テスト通知を送る（マイページの「テスト通知を送る」ボタン用。
+// ボタン自体も管理アカウントだけに表示される）。
 //
 // 必要な Secrets:
 //   VAPID_PRIVATE_KEY（秘密鍵。公開鍵は下の定数とサイト側 assets/push.js）
@@ -276,6 +277,15 @@ Deno.serve(async (req: Request) => {
       .getUser();
     if (userError || !userData.user) {
       return json(req, { error: "login_required" }, 401);
+    }
+    // テスト送信は管理アカウントのみ
+    const { data: profile } = await admin
+      .from("profiles")
+      .select("is_admin")
+      .eq("id", userData.user.id)
+      .single();
+    if (!profile || !profile.is_admin) {
+      return json(req, { error: "admin_only" }, 403);
     }
     const { data: subs, error: subsError } = await admin
       .from("push_subscriptions")
