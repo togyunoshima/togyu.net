@@ -2786,3 +2786,16 @@ html, body { overflow-x: clip; }
 body { touch-action: pan-y; }
 footer { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 .vote-match, .vote-btn, .vote-record-link { touch-action: pan-y; }
+
+/* ---------- 2026-12-15 予想ページ下までスクロールできない再発修正（css54） ----------
+   css53の overflow-x:clip を html と body の両方に付けると、
+   iOS Safari/PWAでルートのスクロールが止まることがあるため撤去。
+   固定背景（body::before）がタッチを受けないようにし、
+   フッター下余白をさらに確保する。 */
+html { overflow-x: visible; overflow-y: visible; }
+body { overflow-x: clip; overflow-y: visible; }
+body { touch-action: pan-y pinch-zoom; }
+body::before { pointer-events: none; }
+main { padding-bottom: 64px; }
+footer { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+.vote-match, .vote-btn, .vote-record-link, .vote-cancel { touch-action: pan-y pinch-zoom; }
