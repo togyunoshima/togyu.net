@@ -296,8 +296,8 @@ Deno.serve(async (req: Request) => {
     for (const sub of subs) {
       try {
         const status = await sendPush(sub, {
-          title: "徳之島闘牛サイト",
-          body: "テスト通知だよ。投票締切の1時間前と10分前にこんな感じで届きます。",
+          title: "テスト通知",
+          body: "投票締切の1時間前と10分前に、こんな感じで届きます。",
           url: "/vote.html",
           tag: "togyu-test",
         });
@@ -392,7 +392,7 @@ Deno.serve(async (req: Request) => {
         }
         try {
           const status = await sendPush(sub, {
-            title: "徳之島闘牛サイト 投票締切リマインド",
+            title: "投票締切リマインド",
             body,
             url: "/vote.html",
             tag: `togyu-${deadlineIso}-${kind}`,

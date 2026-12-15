@@ -17,7 +17,7 @@ self.addEventListener("push", function (event) {
   } catch (e) {
     data = { body: event.data ? event.data.text() : "" };
   }
-  var title = data.title || "徳之島闘牛サイト";
+  var title = data.title || "投票締切リマインド";
   var options = {
     body: data.body || "投票締切が近づいています。",
     icon: "/image.png",
