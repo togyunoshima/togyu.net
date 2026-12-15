@@ -49,6 +49,8 @@ create policy "users can delete their own push subscription"
 
 grant select, insert, update, delete on public.push_subscriptions to authenticated;
 grant usage, select on sequence public.push_subscriptions_id_seq to authenticated;
+-- Edge Function（service role）が購読情報を読んで送るため
+grant select, insert, update, delete on public.push_subscriptions to service_role;
 
 -- 送信済み記録（二重送信防止。Edge Function が service role で書く）
 create table if not exists public.push_send_log (
@@ -60,6 +62,11 @@ create table if not exists public.push_send_log (
 
 alter table public.push_send_log enable row level security;
 -- 一般ユーザー向けポリシーは作らない（service role だけが読み書きする）
+grant select, insert, update, delete on public.push_send_log to service_role;
+
+-- Edge Function が締切と投票状況を読むため（service role への明示 grant が必要）
+grant select on public.vote_deadlines to service_role;
+grant select on public.votes to service_role;
 
 -- 5分ごとに Edge Function を呼ぶスケジュール
 create extension if not exists pg_cron;

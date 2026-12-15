@@ -328,7 +328,9 @@ Deno.serve(async (req: Request) => {
     .select("match_key, deadline")
     .gt("deadline", now.toISOString())
     .order("deadline", { ascending: true });
-  if (dlError) return json(req, { error: "deadlines_failed" }, 500);
+  if (dlError) {
+    return json(req, { error: "deadlines_failed", detail: dlError.message }, 500);
+  }
 
   // 同じ締切（同じ大会）の試合をまとめる
   const byDeadline = new Map<string, string[]>();
