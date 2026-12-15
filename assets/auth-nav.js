@@ -6,7 +6,10 @@
 
 // アクセス計測（管理ページ用・自前計測）
 // ページ表示ごとに page_views へ1行 insert する。記録するのはパスと
-// ランダムなセッションID（sessionStorage）、ログイン中なら user_id だけ。
+// ランダムな訪問者ID（localStorageに保存する永続ID）、ログイン中なら
+// user_id だけ。同じ端末・同じブラウザではタブを閉じて開き直しても
+// 同じIDになるので、未会員の訪問人数が実数に近づく（履歴・サイト
+// データの削除や別端末・別ブラウザでは新しいIDになる）。
 // 生データは読めず、統計は管理者（profiles.is_admin）だけが見られる。
 // 管理ページ自体と管理者アカウントの閲覧は計測しない。
 // 失敗しても表示には影響させない。
@@ -14,19 +17,35 @@
   if (!window.togyuSupabase) return;
   var path = window.location.pathname || "/";
   if (/(^|\/)admin\.html$/.test(path)) return;
+  function newId() {
+    return (window.crypto && window.crypto.randomUUID)
+      ? window.crypto.randomUUID()
+      : "s-" + Date.now().toString(36) + "-" +
+        Math.random().toString(36).slice(2, 12);
+  }
   var sessionId = null;
   try {
-    sessionId = window.sessionStorage.getItem("togyu-session-id");
+    sessionId = window.localStorage.getItem("togyu-visitor-id");
     if (!sessionId) {
-      sessionId = (window.crypto && window.crypto.randomUUID)
-        ? window.crypto.randomUUID()
-        : "s-" + Date.now().toString(36) + "-" +
-          Math.random().toString(36).slice(2, 12);
-      window.sessionStorage.setItem("togyu-session-id", sessionId);
+      // 旧sessionStorage方式のIDが残っていれば引き継いで二重計上を減らす
+      try {
+        sessionId = window.sessionStorage.getItem("togyu-session-id");
+      } catch (e2) { sessionId = null; }
+      if (!sessionId) sessionId = newId();
+      window.localStorage.setItem("togyu-visitor-id", sessionId);
     }
   } catch (e) {
-    sessionId = "s-" + Date.now().toString(36) + "-" +
-      Math.random().toString(36).slice(2, 12);
+    // localStorageが使えない環境（プライベートブラウズ等）は
+    // sessionStorage、それも駄目なら毎回ランダムIDにフォールバック
+    try {
+      sessionId = window.sessionStorage.getItem("togyu-session-id");
+      if (!sessionId) {
+        sessionId = newId();
+        window.sessionStorage.setItem("togyu-session-id", sessionId);
+      }
+    } catch (e3) {
+      sessionId = newId();
+    }
   }
   var sb = window.togyuSupabase;
   sb.auth.getSession().then(function (res) {
