@@ -269,7 +269,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20261215-css56">
+<link rel="stylesheet" href="{prefix}style.css?v=20261215-css57">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -500,15 +500,24 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <span class="hm-vs-record">{esc(record)}</span>
 </div>""")
                 vote_link = ""
+                vote_total_html = ""
                 if vote_t and idx < len(vote_t.get("matches", [])):
                     mk = vote_t["matches"][idx]["match_key"]
                     vote_link = (f'<a class="hm-card-link hm-card-vote" '
                                  f'href="vote.html?match={esc(mk)}'
                                  f'#vote-m-{esc(mk)}">この対戦を予想する</a>')
+                    # 合計の投票人数はログインの有無にかかわらず表示
+                    # （ゆぴ希望 2026-12-15。内訳・支持率は出さない）
+                    vote_total_html = (
+                        f'<p class="hm-vote-total" data-vote-total '
+                        f'data-match-key="{esc(mk)}" '
+                        f'data-deadline="{esc(deadline.isoformat())}" '
+                        f'hidden></p>')
                 cards.append(f"""
 <article class="hm-vs-card">
 <p class="hm-vs-banzuke">{esc(pm.get('banzuke') or '対戦')}</p>
 <div class="hm-vs-grid">{sides[0]}<span class="hm-vs-mark">VS</span>{sides[1]}</div>
+{vote_total_html}
 <div class="hm-card-links">
 <a class="hm-card-link" href="{esc(internal_href(nxt))}">プログラムを見る</a>
 {vote_link}
@@ -741,7 +750,8 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 """
     (DIST / output_filename).write_text(
         page(page_title, body, active="index",
-             body_class="top-page hm-page", menu=False), encoding="utf-8")
+             body_class="top-page hm-page", menu=False,
+             extra_scripts=["vote-totals.js"]), encoding="utf-8")
 
 
 def _resolve_vote_name(bull_index, name):
@@ -1593,6 +1603,7 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
   </div>
   <div class="vote-record-links">{record_link(m['east'], debut_label_of(t, match_idx, m, 'east'))}{record_link(m['west'], debut_label_of(t, match_idx, m, 'west'))}</div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="{esc(m['match_key'])}" data-deadline="{esc(deadline)}" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   {result_html}
@@ -1654,7 +1665,7 @@ def build_vote_login(matches=(), bulls=(), programs_by_date=None):
     vote_body = read_template("vote_body.html").replace(
         "<!-- VOTE_MATCHES -->",
         build_vote_matches(matches, bulls, programs_by_date))
-    (DIST / "vote.html").write_text(page("予想ページ", vote_body, active="vote", breadcrumb=["予想ページ"]), encoding="utf-8")
+    (DIST / "vote.html").write_text(page("予想ページ", vote_body, active="vote", breadcrumb=["予想ページ"], extra_scripts=["vote-totals.js"]), encoding="utf-8")
     login_body = read_template("login_body.html")
     (DIST / "login.html").write_text(page("ログイン", login_body, active="login", breadcrumb=["ログイン"]), encoding="utf-8")
 

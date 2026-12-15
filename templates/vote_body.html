@@ -4,7 +4,7 @@
 <ul>
 <li>投票できるのは<strong>ログインした会員</strong>だけです（一人一票、締切までは何度でも変更・取り消しOK）</li>
 <li>締切は各大会の<strong>対戦開始時間</strong>です（大会名の下に表示しています）</li>
-<li>みんなの支持率は、<strong>投票した人だけ</strong>締切前に見られます。投票数は締切後に公開されます</li>
+<li>みんなの支持率は、<strong>投票した人だけ</strong>締切前に見られます。投票している人の合計人数は誰でも見られますが、東西の内訳は締切後に公開されます</li>
 <li>迷ったら、牛名の下の「戦歴を見る」から過去の試合をチェックできます</li>
 <li>終わった大会の予想結果も、下の「大会を選ぶ」から見られます</li>
 <li>締切の1時間前と10分前に通知がほしい人は、<a href="mypage.html">マイページ</a>から「投票締切リマインド通知」をオンにできます</li>
@@ -44,8 +44,10 @@
   }
 
   // 公開ルール：
-  //   締切前・未投票 → 支持率も投票数も出さない
-  //   締切前・投票済み → 支持率（％とバー）のみ、投票数は出さない
+  //   合計の投票人数 → ログインの有無にかかわらず全員に表示
+  //     （assets/vote-totals.js が vote_totals() RPC で表示する）
+  //   締切前・未投票 → 支持率も東西の内訳も出さない
+  //   締切前・投票済み → 支持率（％とバー）のみ、内訳は出さない
   //   締切後 → 支持率と投票数を全員に表示、投票ボタンは無効
   function render() {
     matchEls.forEach(function (el) {
@@ -104,7 +106,7 @@
       } else if (!pctVisible) {
         note.textContent = "支持率は集計準備中です";
       } else {
-        note.textContent = "投票数は締切後に公開されます";
+        note.textContent = "東西の内訳は締切後に公開されます";
       }
     });
   }
@@ -189,6 +191,7 @@
           renderStatus();
           render();
           loadStats();
+          if (window.togyuRefreshVoteTotals) window.togyuRefreshVoteTotals();
         });
       });
     });
@@ -227,6 +230,7 @@
             renderStatus();
             render();
             loadStats();
+            if (window.togyuRefreshVoteTotals) window.togyuRefreshVoteTotals();
           });
       });
     }

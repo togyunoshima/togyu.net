@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="style.css?v=20261215-css56">
+<link rel="stylesheet" href="style.css?v=20261215-css57">
 <style>html,body{overflow-x:visible!important;overflow-y:visible!important}body,.vote-match,.vote-btn{touch-action:auto!important}body::before{pointer-events:none}footer{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}</style>
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -36,7 +36,7 @@
 <ul>
 <li>投票できるのは<strong>ログインした会員</strong>だけです（一人一票、締切までは何度でも変更・取り消しOK）</li>
 <li>締切は各大会の<strong>対戦開始時間</strong>です（大会名の下に表示しています）</li>
-<li>みんなの支持率は、<strong>投票した人だけ</strong>締切前に見られます。投票数は締切後に公開されます</li>
+<li>みんなの支持率は、<strong>投票した人だけ</strong>締切前に見られます。投票している人の合計人数は誰でも見られますが、東西の内訳は締切後に公開されます</li>
 <li>迷ったら、牛名の下の「戦歴を見る」から過去の試合をチェックできます</li>
 <li>終わった大会の予想結果も、下の「大会を選ぶ」から見られます</li>
 <li>締切の1時間前と10分前に通知がほしい人は、<a href="mypage.html">マイページ</a>から「投票締切リマインド通知」をオンにできます</li>
@@ -71,6 +71,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/6261.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8386.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20261230-01" data-deadline="2026-12-30T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -96,6 +97,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/5060.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/1036.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20261230-02" data-deadline="2026-12-30T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -121,6 +123,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/8380.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/1034.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20261230-03" data-deadline="2026-12-30T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -146,6 +149,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/5498.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8373.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20261230-04" data-deadline="2026-12-30T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -171,6 +175,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/5775.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/3979.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20261230-05" data-deadline="2026-12-30T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -196,6 +201,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/7674.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none">デビュー戦</span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20261230-06" data-deadline="2026-12-30T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -221,6 +227,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/2986.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/3535.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20261230-07" data-deadline="2026-12-30T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -246,6 +253,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/8068.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none">デビュー戦</span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20261230-08" data-deadline="2026-12-30T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -277,6 +285,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/717.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/3542.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-01" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -302,6 +311,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/8076.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8367.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-02" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -327,6 +337,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/6198.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-03" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -352,6 +363,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/4152.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8435.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-04" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -377,6 +389,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/5224.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none">デビュー戦</span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-05" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -402,6 +415,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/6971.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/6444.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-06" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -427,6 +441,7 @@
   </div>
   <div class="vote-record-links"><span class="vote-record-link vote-record-none">デビュー戦</span><a class="vote-record-link" href="bulls/3533.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-07" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -452,6 +467,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/3884.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8045.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-08" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -477,6 +493,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/6614.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/7809.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-09" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -508,6 +525,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/791.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/4277.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270102-01" data-deadline="2027-01-02T09:30:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -533,6 +551,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/799.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/6141.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270102-02" data-deadline="2027-01-02T09:30:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -558,6 +577,7 @@
   </div>
   <div class="vote-record-links"><span class="vote-record-link vote-record-none">デビュー戦</span><a class="vote-record-link" href="bulls/8066.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270102-03" data-deadline="2027-01-02T09:30:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -583,6 +603,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/1243.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/6960.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270102-04" data-deadline="2027-01-02T09:30:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -608,6 +629,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/6135.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270102-05" data-deadline="2027-01-02T09:30:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -633,6 +655,7 @@
   </div>
   <div class="vote-record-links"><span class="vote-record-link vote-record-none">デビュー戦</span><span class="vote-record-link vote-record-none">デビュー戦</span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270102-06" data-deadline="2027-01-02T09:30:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -658,6 +681,7 @@
   </div>
   <div class="vote-record-links"><span class="vote-record-link vote-record-none">デビュー戦</span><span class="vote-record-link vote-record-none">デビュー戦</span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270102-07" data-deadline="2027-01-02T09:30:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -683,6 +707,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/990.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/4220.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270102-08" data-deadline="2027-01-02T09:30:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -714,6 +739,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/4213.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/7469.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270103-01" data-deadline="2027-01-03T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -739,6 +765,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/3550.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/4048.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270103-02" data-deadline="2027-01-03T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -764,6 +791,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/7807.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/3012.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270103-03" data-deadline="2027-01-03T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -789,6 +817,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/1026.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/2711.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270103-04" data-deadline="2027-01-03T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -814,6 +843,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/1409.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/2977.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270103-05" data-deadline="2027-01-03T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -839,6 +869,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/7801.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270103-06" data-deadline="2027-01-03T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -864,6 +895,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/6930.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none">デビュー戦</span></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270103-07" data-deadline="2027-01-03T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -889,6 +921,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/8072.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/7485.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270103-08" data-deadline="2027-01-03T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -914,6 +947,7 @@
   </div>
   <div class="vote-record-links"><a class="vote-record-link" href="bulls/6796.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/4737.html">戦歴を見る ›</a></div>
   <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270103-09" data-deadline="2027-01-03T13:00:00+09:00" hidden></p>
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   
@@ -950,8 +984,10 @@
   }
 
   // 公開ルール：
-  //   締切前・未投票 → 支持率も投票数も出さない
-  //   締切前・投票済み → 支持率（％とバー）のみ、投票数は出さない
+  //   合計の投票人数 → ログインの有無にかかわらず全員に表示
+  //     （assets/vote-totals.js が vote_totals() RPC で表示する）
+  //   締切前・未投票 → 支持率も東西の内訳も出さない
+  //   締切前・投票済み → 支持率（％とバー）のみ、内訳は出さない
   //   締切後 → 支持率と投票数を全員に表示、投票ボタンは無効
   function render() {
     matchEls.forEach(function (el) {
@@ -1010,7 +1046,7 @@
       } else if (!pctVisible) {
         note.textContent = "支持率は集計準備中です";
       } else {
-        note.textContent = "投票数は締切後に公開されます";
+        note.textContent = "東西の内訳は締切後に公開されます";
       }
     });
   }
@@ -1095,6 +1131,7 @@
           renderStatus();
           render();
           loadStats();
+          if (window.togyuRefreshVoteTotals) window.togyuRefreshVoteTotals();
         });
       });
     });
@@ -1133,6 +1170,7 @@
             renderStatus();
             render();
             loadStats();
+            if (window.togyuRefreshVoteTotals) window.togyuRefreshVoteTotals();
           });
       });
     }
@@ -1163,5 +1201,6 @@
 </footer>
 <script src="assets/auth-nav.js"></script>
 <script src="assets/theme.js"></script>
+<script src="assets/vote-totals.js"></script>
 </body>
 </html>

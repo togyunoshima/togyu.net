@@ -3,7 +3,9 @@
 --
 -- 公開ルール：
 --   締切前の支持率（％）… 投票済みの人だけ見られる
---   締切前の投票数     … 誰も見られない
+--   締切前の東西の内訳   … 誰も見られない
+--   合計の投票人数       … ログインの有無にかかわらず全員見られる
+--                          （ゆぴ希望 2026-12-15。合計のみで内訳は出さない）
 --   締切後の支持率・投票数 … 全員見られる
 -- 締切は各大会の対戦開始時間（JST）。変更したいときは vote_deadlines を
 -- update し、あわせてサイト側 data/upcoming.json の deadline も直すこと。
@@ -112,3 +114,30 @@ $$;
 
 revoke execute on function public.vote_stats() from public;
 grant execute on function public.vote_stats() to anon, authenticated;
+
+-- 合計の投票人数だけを返すRPC（ゆぴ希望 2026-12-15）
+-- トップページの注目の対戦と予想ページで、ログインの有無にかかわらず
+-- 「現在○人が投票中」と表示するためのもの。東西の内訳・支持率は返さない。
+create or replace function public.vote_totals()
+returns table (
+  match_key text,
+  total bigint
+)
+language sql
+security definer
+set search_path = public
+stable
+as $$
+  select
+    d.match_key,
+    coalesce(c.total, 0)
+  from public.vote_deadlines d
+  left join (
+    select match_key, count(*) as total
+    from public.votes
+    group by match_key
+  ) c on c.match_key = d.match_key;
+$$;
+
+revoke execute on function public.vote_totals() from public;
+grant execute on function public.vote_totals() to anon, authenticated;

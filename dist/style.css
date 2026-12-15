@@ -2816,3 +2816,10 @@ body { touch-action: auto; }
 body::before { pointer-events: none; }
 main { padding-bottom: 64px; }
 footer { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- 2026-12-15 投票の合計人数表示（css57） ----------
+   トップの注目の対戦と予想ページで、ログインの有無にかかわらず
+   「現在○人が投票中」と合計だけ表示（内訳・支持率は従来ルール）。 */
+.vote-total { color: var(--muted); font-size: .85rem; font-weight: 700; margin: 8px 2px 0; }
+.hm-vote-total { margin: 10px 0 0; text-align: center; color: #ffb3ab; font-size: 13px; font-weight: 900; letter-spacing: .06em; }
+html[data-theme="light"] .hm-vote-total { color: #d9261c; }
