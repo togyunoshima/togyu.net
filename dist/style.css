@@ -2808,16 +2808,11 @@ footer { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
    2) body の overflow-x:clip は iOS でルートスクロールを
       止める/短くすることがある → html/body とも overflow visible。
    3) body/vote要素の touch-action:pan-y 制限を外し auto に戻す。
-   フッター末尾に「ページの最後です」マーカーを置き、
-   その下にも余白を確保して到達確認できるようにする。 */
+   フッター下に十分な余白を確保して最下部までスクロールできるようにする。
+   （css56: 末尾マーカーは削除、余白はフッター側で維持） */
 html, body { overflow-x: visible; overflow-y: visible; }
 body { touch-action: auto; }
 .vote-match, .vote-btn, .vote-record-link, .vote-cancel { touch-action: auto; }
 body::before { pointer-events: none; }
 main { padding-bottom: 64px; }
-footer { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
-.page-end-marker {
-  margin: 28px 0 0; padding: 18px 0 calc(120px + env(safe-area-inset-bottom, 0px));
-  text-align: center; font-size: .85rem; color: var(--muted);
-  border-top: 1px solid var(--line);
-}
+footer { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }

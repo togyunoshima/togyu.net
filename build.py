@@ -269,8 +269,8 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20261215-css55">
-<style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}.page-end-marker{{margin:28px 0 0;padding:18px 0 calc(120px + env(safe-area-inset-bottom,0px));text-align:center;font-size:.85rem;border-top:1px solid #d8d8d8}}</style>
+<link rel="stylesheet" href="{prefix}style.css?v=20261215-css56">
+<style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="{prefix}assets/supabase-config.js"></script>
@@ -292,7 +292,6 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
   </nav>
   <p><a href="{prefix}terms/">利用規約</a>　<a href="{prefix}privacy-policy/">プライバシーポリシー</a>　<a href="{prefix}tokushoho/">特定商取引法に基づく表記</a></p>
   <p>徳之島闘牛サイト</p>
-  <p class="page-end-marker">― ページの最後です ―</p>
 </footer>
 <script src="{prefix}assets/auth-nav.js"></script>
 <script src="{prefix}assets/theme.js"></script>
