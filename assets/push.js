@@ -161,9 +161,27 @@
         .then(function (res) {
           testBtn.disabled = false;
           if (res.error) {
-            setStatus(
-              "テスト通知を送れませんでした（設定が終わっていない可能性があります）。",
-            );
+            var detail = "";
+            var ctx = res.error.context;
+            var show = function () {
+              setStatus(
+                "テスト通知を送れませんでした" +
+                  (detail ? "（" + detail + "）" : "（設定が終わっていない可能性があります）") +
+                  "。",
+              );
+            };
+            if (ctx && ctx.json) {
+              ctx.json().then(function (body) {
+                if (body && body.error) {
+                  detail = body.error +
+                    (body.statuses ? " " + body.statuses.join(",") : "") +
+                    (body.detail ? " " + body.detail : "");
+                }
+                show();
+              }, show);
+            } else {
+              show();
+            }
           } else {
             setStatus("テスト通知を送りました。届いたか確認してください。");
           }

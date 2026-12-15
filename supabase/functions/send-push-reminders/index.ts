@@ -72,8 +72,14 @@ function concatBytes(...parts: Uint8Array[]): Uint8Array {
 }
 
 // ---------- VAPID ----------
+function vapidPrivateKeyValue(): string {
+  // Secrets への貼り付けで空白や引用符が混ざっても読めるようにする
+  return (Deno.env.get("VAPID_PRIVATE_KEY") ?? "").trim()
+    .replace(/^["']|["']$/g, "").trim();
+}
+
 async function vapidPrivateKey(): Promise<CryptoKey> {
-  const priv = Deno.env.get("VAPID_PRIVATE_KEY");
+  const priv = vapidPrivateKeyValue();
   if (!priv) throw new Error("VAPID_PRIVATE_KEY is not set");
   const pub = b64urlToBytes(VAPID_PUBLIC_KEY);
   const jwk = {
@@ -244,7 +250,7 @@ Deno.serve(async (req: Request) => {
   if (!supabaseUrl || !anonKey || !serviceRoleKey) {
     return json(req, { error: "server_not_configured" }, 500);
   }
-  if (!Deno.env.get("VAPID_PRIVATE_KEY")) {
+  if (!vapidPrivateKeyValue()) {
     return json(req, { error: "vapid_not_configured" }, 500);
   }
   const admin = createClient(supabaseUrl, serviceRoleKey, {
@@ -271,28 +277,48 @@ Deno.serve(async (req: Request) => {
     if (userError || !userData.user) {
       return json(req, { error: "login_required" }, 401);
     }
-    const { data: subs } = await admin
+    const { data: subs, error: subsError } = await admin
       .from("push_subscriptions")
       .select("endpoint, p256dh, auth")
       .eq("user_id", userData.user.id);
+    if (subsError) {
+      return json(req, {
+        error: "subscriptions_failed",
+        detail: subsError.message,
+      }, 500);
+    }
     if (!subs || subs.length === 0) {
       return json(req, { error: "no_subscription" }, 400);
     }
     let sent = 0;
+    const statuses: number[] = [];
+    let lastError = "";
     for (const sub of subs) {
-      const status = await sendPush(sub, {
-        title: "徳之島闘牛サイト",
-        body: "テスト通知だよ。投票締切の1時間前と10分前にこんな感じで届きます。",
-        url: "/vote.html",
-        tag: "togyu-test",
-      });
-      if (status >= 200 && status < 300) sent++;
-      if (status === 404 || status === 410) {
-        await admin.from("push_subscriptions").delete()
-          .eq("endpoint", sub.endpoint);
+      try {
+        const status = await sendPush(sub, {
+          title: "徳之島闘牛サイト",
+          body: "テスト通知だよ。投票締切の1時間前と10分前にこんな感じで届きます。",
+          url: "/vote.html",
+          tag: "togyu-test",
+        });
+        statuses.push(status);
+        if (status >= 200 && status < 300) sent++;
+        if (status === 404 || status === 410) {
+          await admin.from("push_subscriptions").delete()
+            .eq("endpoint", sub.endpoint);
+        }
+      } catch (e) {
+        lastError = e instanceof Error ? `${e.name}: ${e.message}` : String(e);
       }
     }
-    return json(req, { ok: true, sent });
+    if (sent === 0) {
+      return json(req, {
+        error: "push_send_failed",
+        statuses,
+        detail: lastError,
+      }, 502);
+    }
+    return json(req, { ok: true, sent, statuses });
   }
 
   // 通常チェック: 締切1時間前／10分前を過ぎた未送信分だけ送る
