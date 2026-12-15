@@ -2799,3 +2799,25 @@ body::before { pointer-events: none; }
 main { padding-bottom: 64px; }
 footer { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
 .vote-match, .vote-btn, .vote-record-link, .vote-cancel { touch-action: pan-y pinch-zoom; }
+
+/* ---------- 2026-12-15 予想ページ最下部修正（css55） ----------
+   根本原因候補を全部外す:
+   1) viewport-fit=cover が無いと iOS で env(safe-area-inset-bottom) が
+      0 になり、PWA(black-translucent)/ホームバー分が確保できない
+      → build.py の viewport に viewport-fit=cover を追加。
+   2) body の overflow-x:clip は iOS でルートスクロールを
+      止める/短くすることがある → html/body とも overflow visible。
+   3) body/vote要素の touch-action:pan-y 制限を外し auto に戻す。
+   フッター末尾に「ページの最後です」マーカーを置き、
+   その下にも余白を確保して到達確認できるようにする。 */
+html, body { overflow-x: visible; overflow-y: visible; }
+body { touch-action: auto; }
+.vote-match, .vote-btn, .vote-record-link, .vote-cancel { touch-action: auto; }
+body::before { pointer-events: none; }
+main { padding-bottom: 64px; }
+footer { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+.page-end-marker {
+  margin: 28px 0 0; padding: 18px 0 calc(120px + env(safe-area-inset-bottom, 0px));
+  text-align: center; font-size: .85rem; color: var(--muted);
+  border-top: 1px solid var(--line);
+}
