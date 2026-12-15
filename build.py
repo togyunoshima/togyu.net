@@ -4385,13 +4385,17 @@ margin-bottom:8px}
 .admin-day-title{font-size:18px;font-weight:900}
 .admin-day-num{font-size:14px;opacity:.9}
 .admin-day-num b{font-size:24px;font-weight:900}
-.admin-bar-wrap{position:relative;width:100%;max-width:26px;height:104px;
+.admin-bar-wrap{position:relative;width:100%;max-width:40px;height:104px;
 flex:0 0 104px;overflow:hidden}
 .admin-bar-pv{position:absolute;bottom:0;left:0;width:100%;background:#ff7a5c;
 border-radius:4px 4px 0 0;min-height:2px;max-height:100%}
 .admin-bar-vis{position:absolute;bottom:0;left:0;width:100%;
 background:#d9261c;border-radius:4px 4px 0 0;min-height:0}
-.admin-bar-date{font-size:10px;line-height:14px;height:14px;opacity:.7;margin-top:4px;white-space:nowrap;flex:0 0 14px}
+.admin-bar-date{font-size:11px;line-height:14px;height:14px;opacity:.7;margin-top:4px;white-space:nowrap;flex:0 0 14px}
+.admin-week-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px}
+.admin-week-nav button{border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;border-radius:999px;padding:6px 14px;font-weight:800;cursor:pointer}
+.admin-week-nav button:disabled{opacity:.35;cursor:default}
+.admin-week-range{font-size:12px;font-weight:800;opacity:.8}
 .admin-legend{display:flex;gap:16px;font-size:12px;opacity:.85;margin-top:6px}
 .admin-legend i{display:inline-block;width:12px;height:12px;border-radius:3px;
 margin-right:5px;vertical-align:-1px}
@@ -4432,7 +4436,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <p data-admin-login hidden><a class="button-link" href="login.html">ログインへ</a></p>
 </div>
 <div data-admin-main hidden>
-<p class="ai-note">30秒ごとに自動更新します。（管理ページ 20261215b）
+<p class="ai-note">30秒ごとに自動更新します。（管理ページ 20261215c）
 <button type="button" data-admin-reload>今すぐ更新</button>
 <span data-admin-updated></span></p>
 <div class="admin-hero">
@@ -4440,6 +4444,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <div class="admin-hero-num" data-admin-today-pv>-</div>
 <div class="admin-hero-sub">訪問者 <b data-admin-today-visitors>-</b> 人</div>
 <div class="admin-chart" data-admin-chart></div>
+<div class="admin-week-nav"><button type="button" data-admin-prev-week>‹ 前の週</button><span class="admin-week-range" data-admin-week-range></span><button type="button" data-admin-next-week>次の週 ›</button></div>
 <div class="admin-legend">
 <span><i style="background:#ff7a5c"></i>表示数</span>
 <span><i style="background:#d9261c"></i>訪問者</span>
@@ -4506,6 +4511,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
   var selectedDate = null;
   var dayStats = null;
   var dayShowCount = 10;
+  var weekOffset = 0;
   var dayMoreBtn = document.querySelector("[data-admin-day-more]");
   // タイトル未記録の過去分は、ビルド時に生成した path→title 対応表で補完する
   fetch("assets/page-titles.json").then(function (r) {
@@ -4536,16 +4542,27 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
       (r.path.slice(-1) === "/" ? pageTitles[r.path + "index.html"] : "") ||
       r.path;
   }
+  function allDays() {
+    return (stats && (stats.last_56_days || stats.last_14_days ||
+      stats.last_7_days)) || [];
+  }
+  function weekDays() {
+    var days = allDays();
+    var end = days.length - weekOffset * 7;
+    var start = Math.max(0, end - 7);
+    return days.slice(start, end);
+  }
   function renderChart() {
-    var days = (stats && (stats.last_14_days || stats.last_7_days)) || [];
+    var all = allDays();
+    var maxOffset = Math.max(0, Math.ceil(all.length / 7) - 1);
+    if (weekOffset > maxOffset) weekOffset = maxOffset;
+    var days = weekDays();
     var max = 1;
     days.forEach(function (d) { max = Math.max(max, d.page_views || 0); });
     document.querySelector("[data-admin-chart]").innerHTML =
-      days.map(function (d, i) {
+      days.map(function (d) {
         var pvH = Math.round((d.page_views || 0) / max * 100);
         var visH = Math.round((d.visitors || 0) / max * 100);
-        var label = (i % 2 === days.length % 2 || i === days.length - 1)
-          ? dateLabel(d.date) : "";
         var pressed = selectedDate === d.date ? "true" : "false";
         return '<button type="button" class="admin-bar-col" data-admin-day-btn="' +
           esc(d.date) + '" aria-pressed="' + pressed + '" aria-label="' +
@@ -4555,8 +4572,16 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
           '<div class="admin-bar-wrap">' +
           '<div class="admin-bar-pv" style="height:' + pvH + '%"></div>' +
           '<div class="admin-bar-vis" style="height:' + visH + '%"></div>' +
-          '</div><div class="admin-bar-date">' + esc(label) + "</div></button>";
+          '</div><div class="admin-bar-date">' + esc(dateLabel(d.date)) + "</div></button>";
       }).join("");
+    var range = document.querySelector("[data-admin-week-range]");
+    if (range) range.textContent = days.length
+      ? dateLabel(days[0].date) + " 〜 " + dateLabel(days[days.length - 1].date)
+      : "";
+    var prev = document.querySelector("[data-admin-prev-week]");
+    var next = document.querySelector("[data-admin-next-week]");
+    if (prev) prev.disabled = weekOffset >= maxOffset;
+    if (next) next.disabled = weekOffset <= 0;
   }
   var segmentLabels = {guest: "未会員", free: "無料会員", paid: "有料会員"};
   var segmentColors = {guest: "#8a8a8a", free: "#3a7bd5", paid: "#d9261c"};
@@ -4653,7 +4678,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
           num(stats.today && stats.today.visitors));
       return;
     }
-    var days = stats.last_14_days || stats.last_7_days || [];
+    var days = allDays();
     var day = null;
     days.forEach(function (d) { if (d.date === selectedDate) day = d; });
     var pv = dayStats ? dayStats.page_views : (day && day.page_views);
@@ -4867,6 +4892,15 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
     var btn = e.target.closest
       ? e.target.closest("[data-admin-day-btn]") : null;
     if (btn) selectDay(btn.getAttribute("data-admin-day-btn"));
+  });
+  var prevWeekBtn = document.querySelector("[data-admin-prev-week]");
+  if (prevWeekBtn) prevWeekBtn.addEventListener("click", function () {
+    weekOffset += 1; renderChart();
+  });
+  var nextWeekBtn = document.querySelector("[data-admin-next-week]");
+  if (nextWeekBtn) nextWeekBtn.addEventListener("click", function () {
+    if (weekOffset > 0) weekOffset -= 1;
+    renderChart();
   });
   var reloadBtn = document.querySelector("[data-admin-reload]");
   if (reloadBtn) reloadBtn.addEventListener("click", load);

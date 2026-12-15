@@ -6,7 +6,7 @@
 --   * page_views テーブルにアクセス計測（パス・タイトル・セッション・ログイン中なら user_id）を記録
 --   * profiles.is_admin = true の人だけ admin_stats() で統計を見られる
 --     （今見てる人数／今ログイン中数／今日の訪問者・PV／会員数 無料・有料／
---       過去14日の日別／ページ別PV 今日・過去7日・全期間 各上位50／
+--       過去56日（8週）の日別／ページ別PV 今日・過去7日・全期間 各上位50／
 --       訪問者内訳 未会員・無料会員・有料会員 今日・過去7日・全期間）
 --   * admin_day_stats(日付) で棒グラフを押した日の詳細
 --     （表示数／訪問者／内訳／投稿とページ上位50）も見られる
@@ -171,6 +171,22 @@ begin
                  count(distinct pv.session_id) as visitors,
                  count(pv.id) as page_views
             from generate_series(v_today - 13, v_today, interval '1 day') gs
+            left join public.page_views pv
+              on pv.created_at >= (gs::timestamp at time zone 'Asia/Tokyo')
+             and pv.created_at < ((gs + interval '1 day')::timestamp
+                                  at time zone 'Asia/Tokyo')
+             and (pv.user_id is null or pv.user_id not in
+                    (select id from public.profiles where coalesce(is_admin,false)))
+           group by gs
+        ) d
+    ), '[]'::jsonb),
+    'last_56_days', coalesce((
+      select jsonb_agg(row_to_json(d) order by d.date)
+        from (
+          select gs::date as date,
+                 count(distinct pv.session_id) as visitors,
+                 count(pv.id) as page_views
+            from generate_series(v_today - 55, v_today, interval '1 day') gs
             left join public.page_views pv
               on pv.created_at >= (gs::timestamp at time zone 'Asia/Tokyo')
              and pv.created_at < ((gs + interval '1 day')::timestamp
