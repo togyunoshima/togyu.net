@@ -4339,6 +4339,12 @@ def build_member_pages():
 <button type="button" class="hm-card-link" data-billing-portal hidden>お支払い・解約の管理</button>
 </div>
 <p class="ai-note" data-billing-status hidden></p>
+<div class="ai-accuracy" data-push-box>
+<strong>投票締切リマインド通知</strong>
+<p data-push-status>確認中…</p>
+<p><button type="button" class="member-upgrade-btn" data-push-btn hidden>通知をオンにする</button>
+<button type="button" data-push-test hidden>テスト通知を送る</button></p>
+</div>
 <section class="prediction-accuracy" data-prediction-accuracy hidden></section>
 <p><button type="button" data-mypage-logout>ログアウト</button></p>
 </div>
@@ -4348,7 +4354,7 @@ def build_member_pages():
              breadcrumb=["マイページ"], body_class="ai-page",
              extra_head_scripts=["billing-config.js"],
              extra_scripts=["billing.js", "vote-meta.js",
-                            "prediction-accuracy.js"]),
+                            "prediction-accuracy.js", "push.js"]),
         encoding="utf-8")
 
 
@@ -5076,6 +5082,8 @@ def build_privacy():
 <p class="lead">有料会員の決済は、決済サービス「Stripe」を通じて処理されます。カード情報はStripeが管理し、当サイトがカード情報を取得・保持することはありません。当サイトでは、契約状態の管理に必要な範囲で、Stripeの顧客IDや契約状況等の情報を保持します。</p>
 <h2 class="section-title">投票データについて</h2>
 <p class="lead">勝敗予想の投票内容は、アカウントに紐づけて保持します。投票結果の公開は、締切前は支持率を投票済みの方にのみ表示し、締切後に支持率と投票数を公開する形で行い、個人が特定される形で公開することはありません。</p>
+<h2 class="section-title">通知について</h2>
+<p class="lead">投票締切リマインド通知をオンにした方については、通知の送信に必要な端末の購読情報（通知先を識別する情報）を保持し、締切リマインドの送信にのみ利用します。マイページからいつでもオフにできます。</p>
 <h2 class="section-title">開示請求フォームについて</h2>
 <p class="lead">特定商取引法に基づく表示事項の開示請求フォームで入力いただいたメールアドレスは、開示事項を記載したメールの送信と、不正利用防止のための送信回数の記録にのみ利用します。</p>
 <h2 class="section-title">第三者提供・委託について</h2>
@@ -5158,6 +5166,8 @@ def main():
     shutil.copy(ROOT / "favicon.svg", DIST / "favicon.svg")
     # ホーム画面追加（PWA）用マニフェスト
     shutil.copy(ROOT / "manifest.webmanifest", DIST / "manifest.webmanifest")
+    # Web Push（投票締切リマインド通知）用 Service Worker。ルート直下必須
+    shutil.copy(ROOT / "sw.js", DIST / "sw.js")
     # モックアップ類は公開版では無効化し、トップへのリダイレクトに置き換える
     # （snapshot pushではリポジトリの旧ファイルを削除できないため上書き方式。
     #   元テンプレートは templates/ に残る）

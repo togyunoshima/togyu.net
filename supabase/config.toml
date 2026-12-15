@@ -20,3 +20,9 @@ verify_jwt = true
 # 悪用対策は関数内の honeypot とレート制限で行う。
 [functions.send-tokushoho-disclosure]
 verify_jwt = false
+
+# 投票締切リマインド通知の送信。pg_cron が JWT なしで呼ぶため検証を切る。
+# mode:"check" は送信時刻を過ぎた未送信分だけ送る（二重送信はDBで防止）。
+# mode:"test" は関数内でログイン中ユーザー本人か確認してから送る。
+[functions.send-push-reminders]
+verify_jwt = false
