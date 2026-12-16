@@ -62,6 +62,12 @@ def result_href(date_key, depth=0):
     return "../" * depth + slug(date_key) + "result/"
 
 
+# 徳之島内の闘牛場。戦歴の日付リンクは出場した大会へのリンクなので、
+# 沖縄・八重山など島外の試合には、同じ日に徳之島の大会があっても付けない
+# （ゆぴ指定 2026-12-16）。場所不明の試合も付けない。
+TOKUNOSHIMA_VENUES = {"なくさみ館", "わいど〜む あまぎ", "松原闘牛場", "花徳闘牛場"}
+
+
 def era_date(date_key):
     if not date_key:
         return ""
@@ -919,7 +925,7 @@ def build_bull_pages(bulls, matches):
             opp = (bull_link(m["b_id"], m["b_name"]) if side == "A"
                    else bull_link(m["a_id"], m["a_name"]))
             date_html = esc(m["date"])
-            if m["date_key"]:
+            if m["date_key"] and m["place"] in TOKUNOSHIMA_VENUES:
                 date_html = f'<a href="{result_href(m["date_key"], depth=1)}">{esc(m["date"])}</a>'
             trs.append(
                 f'<tr><td class="senreki-no">{no}</td>'
