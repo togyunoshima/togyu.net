@@ -2825,3 +2825,100 @@ footer { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
 .vote-total { color: var(--muted); font-size: .85rem; font-weight: 700; margin: 8px 2px 0; }
 .hm-vote-total { margin: 10px 0 0; text-align: center; color: #ffb3ab; font-size: 13px; font-weight: 900; letter-spacing: .06em; }
 html[data-theme="light"] .hm-vote-total { color: #d9261c; }
+
+/* ---------- 2026-12-19 PC表示の見直し（css59） ----------
+   PC幅（1024px以上）だけ。スマホ表示は一切変えない。
+   プログラム／結果の対戦表は構成・並び・幅を変えないため、
+   大会ページの本文幅は従来の900pxのままにする。 */
+@media (min-width: 1024px) {
+  main, footer { max-width: 1160px; }
+  main { padding: 22px 36px 72px; }
+  footer { padding: 28px 36px 40px; }
+  body.tournament-page main {
+    max-width: 900px; padding-left: 14px; padding-right: 14px;
+  }
+  body.tournament-page footer { max-width: 900px; }
+  .theme-fab { right: max(16px, calc((100vw - 1160px) / 2 + 16px)); }
+
+  .global-nav { justify-content: center; }
+  .global-nav a { flex: 0 1 190px; font-size: 15px; padding: 14px 8px; }
+  .global-nav a.header-login {
+    flex: 0 0 auto; font-size: 13px; padding: 5px 16px; margin-left: 14px;
+  }
+
+  .breadcrumb { font-size: .82rem; margin-bottom: 18px; }
+  h1 { font-size: 1.75rem; }
+  h2.section-title { font-size: 17px; margin: 34px 0 12px; }
+  .lead, .latest-item p { font-size: 1rem; line-height: 1.85; }
+  .list li { padding: 12px 4px; font-size: 1.02rem; }
+  .dark-row { padding: 15px 18px; font-size: 15px; }
+  .venues p { padding: 15px 18px; }
+
+  .site-header-photo { height: 190px; margin: -22px -36px 0; }
+  body.tournament-page .site-header-photo { margin: -22px -14px 0; }
+  .hero, .bull-hero { margin: -22px -36px 0; }
+  .hero-in { min-height: 400px; padding: 36px 40px 34px; }
+  .bull-hero-in { min-height: 300px; padding: 72px 40px 30px; }
+  .hero-title { font-size: 46px; }
+  .hero-when { font-size: 17px; }
+  .bull-hero-name { font-size: 48px; }
+
+  .menu-tiles { gap: 10px; padding-top: 18px; }
+  .menu-tiles a, .menu-tiles .theme-toggle {
+    font-size: 15px; padding: 15px 4px; border-radius: 12px;
+  }
+  .menu-tiles:has(.js-paid-tile:not([hidden])) a { font-size: 14px; padding: 15px 2px; }
+  .page-menu {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px; padding-bottom: 14px;
+  }
+  .account-links { gap: 10px; max-width: 640px; margin: 0 auto; }
+  .account-links a { font-size: 14px; padding: 10px 4px; }
+  .paid-menu-tiles a { font-size: 14px; }
+
+  .hm-champ-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .hm-vs-card, .hm-champ-card { padding: 18px; }
+  .hm-vs-name { font-size: 26px; }
+  .paid-hub-links, .mypage-links {
+    grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  }
+  .auth-box { margin-left: auto; margin-right: auto; padding: 28px; }
+  input[type="search"], input[type="email"], input[type="password"] {
+    max-width: 640px; padding: 12px 16px;
+  }
+
+  /* 表は余白と文字を少し大きく（対戦表 .program-table は除く） */
+  table:not(.program-table) { font-size: 1rem; }
+  table:not(.program-table) th, table:not(.program-table) td { padding: 10px 10px; }
+  .rekidai-table { font-size: 13px; }
+  .program-list-table { font-size: 14px; }
+  .basho-table { font-size: 13px; }
+
+  /* 予想・AI予想のカードは2列で横幅を活かす */
+  main:has(> .vote-match), main:has(> .ai-card ~ .ai-card) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px; align-items: start;
+  }
+  main:has(> .vote-match) > *, main:has(> .ai-card ~ .ai-card) > * {
+    grid-column: 1 / -1; min-width: 0;
+  }
+  main:has(> .vote-match) > .vote-match,
+  main:has(> .ai-card ~ .ai-card) > .ai-card {
+    grid-column: auto; margin-top: 0; margin-bottom: 16px;
+  }
+  .ai-card, .ai-accuracy { padding: 20px; }
+  .ai-reasons, .ai-accuracy p { font-size: 14px; }
+
+  /* 相性データ：統計4列、相手カード2列 */
+  .aishou-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .aishou-filters { gap: 10px; }
+  .aishou-filter { flex: 0 1 auto; padding: 10px 22px; font-size: 14px; }
+  .graph-card:has(.aishou-row) {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px; align-items: start;
+  }
+  .graph-card:has(.aishou-row) > * { grid-column: 1 / -1; min-width: 0; }
+  .graph-card:has(.aishou-row) > .aishou-row { grid-column: auto; }
+  .aishou-name { font-size: 17px; }
+  .aishou-matches { font-size: 14px; }
+}
