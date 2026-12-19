@@ -275,7 +275,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20261215-css57">
+<link rel="stylesheet" href="{prefix}style.css?v=20261219-css58">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -2920,8 +2920,12 @@ def _elo_entries(bulls, matches):
                     result = "勝"
                 else:
                     result = "敗"
+                # 末尾2つは試合前（同日はその日の開始時点）の
+                # 自分・相手のレーティング（相性データの当時表示用）
+                pre_self, pre_opp = (ra, rb) if side == "a" else (rb, ra)
                 hist[bid].append((m["date_key"], result, m[f"{opp}_id"],
-                                  sec, m["place"], m[f"{opp}_name"], m["time"]))
+                                  sec, m["place"], m[f"{opp}_name"], m["time"],
+                                  pre_self, pre_opp))
                 rating_hist[bid].append(
                     (m["date_key"], result, m[f"{opp}_id"],
                      m[f"{opp}_name"], m["time"], m["place"],
@@ -3985,7 +3989,8 @@ def build_aishou_data(bulls, matches):
     for e in entries:
         opps = {}
         for r in e["hist"]:
-            date_key, result, opp_id, _sec, place, opp_name, time = r
+            (date_key, result, opp_id, _sec, place, opp_name, time,
+             pre_self, pre_opp) = r
             key = ("id:" + opp_id) if opp_id in bull_by_id else "name:" + opp_name
             opp_entry = entry_by_id.get(opp_id) if opp_id else None
             display_name = (bull_by_id[opp_id]["name"]
@@ -3999,7 +4004,8 @@ def build_aishou_data(bulls, matches):
                 "w": 0, "l": 0, "d": 0, "ms": [],
             })
             o[{"勝": "w", "敗": "l"}.get(result, "d")] += 1
-            o["ms"].append([jp_date(date_key), result, time, place])
+            o["ms"].append([jp_date(date_key), result, time, place,
+                            round(pre_self), round(pre_opp)])
         opp_list = sorted(
             opps.values(),
             key=lambda o: (-(o["w"] + o["l"] + o["d"]), o["n"]))
@@ -4023,7 +4029,7 @@ def build_aishou_data(bulls, matches):
 </section>
 <div class="ai-accuracy">
 <strong>相性データの見方</strong>
-<p>選んだ牛が過去に対戦した相手ごとに、勝ち・負け・引き分けをまとめています。相手のレーティングと通算成績は、対戦した当時ではなく現在の値です。</p>
+<p>選んだ牛が過去に対戦した相手ごとに、勝ち・負け・引き分けをまとめています。各対戦には、試合前の両牛のレーティング（当時の値）を載せています。相手の現在のレーティングと通算成績もあわせて表示します。</p>
 <p>{PAID_DATA_NOTE}</p>
 </div>
 {_picker_html("aishou", "牛を選ぶ")}
@@ -4084,7 +4090,9 @@ var AISHOU = {data_json};
         return "<li>" + esc(m[0]) + "　"
           + (m[1] === "勝" ? "勝ち" : m[1] === "敗" ? "負け" : "引き分け")
           + (m[2] ? "・" + esc(m[2]) : "")
-          + (m[3] ? "・" + esc(m[3]) : "") + "</li>";
+          + (m[3] ? "・" + esc(m[3]) : "")
+          + '<br><span class="aishou-elo">当時のレーティング：自分'
+          + m[4] + "・相手" + m[5] + "</span></li>";
       }}).join("");
       return '<article class="aishou-row">'
         + '<div class="aishou-head"><strong class="aishou-name">' + name

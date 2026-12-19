@@ -2290,6 +2290,7 @@ html[data-theme="light"] .ad-slot-label { border-color: #d8cbb8; }
 .aishou-record { margin: 4px 0 0; font-size: 14px; font-weight: 900; }
 .aishou-meta { margin: 2px 0 0; color: #b8ab98; font-size: 12px; font-weight: 700; line-height: 1.6; }
 .aishou-matches { margin: 6px 0 0; padding-left: 1.2em; font-size: 13px; line-height: 1.75; }
+.aishou-elo { color: #b8ab98; font-size: 12px; font-weight: 700; }
 .aishou-empty { margin: 0; text-align: center; color: #b8ab98; font-size: 13px; font-weight: 700; }
 html[data-theme="light"] .graph-name a { color: #222; }
 html[data-theme="light"] .graph-name a:hover { color: #d9261c; }
@@ -2299,6 +2300,7 @@ html[data-theme="light"] .graph-legend,
 html[data-theme="light"] .graph-row-main small,
 html[data-theme="light"] .graph-row-rating small,
 html[data-theme="light"] .sim-count,
+html[data-theme="light"] .aishou-elo,
 html[data-theme="light"] .aishou-meta,
 html[data-theme="light"] .aishou-empty { color: #777; }
 html[data-theme="light"] .graph-stats > div {
