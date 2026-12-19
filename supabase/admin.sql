@@ -7,11 +7,11 @@
 --   * profiles.is_admin = true の人だけ admin_stats() で統計を見られる
 --     （今見てる人数／今ログイン中数／今日の訪問者・PV／会員数 無料・有料／
 --       過去56日（8週）の日別／ページ別PV 今日・過去7日・全期間 各上位50／
---       訪問者内訳 未会員・無料会員・有料会員 今日・過去7日・全期間）
+--       訪問者内訳 未会員・無料会員・有料会員・無料招待 今日・過去7日・全期間）
 --   * admin_day_stats(日付) で棒グラフを押した日の詳細
 --     （表示数／訪問者／内訳／投稿とページ上位50）も見られる
 --   * 会員数は、本人（is_admin）と無料招待（is_complimentary）を除いて数える
---   * 閲覧統計は管理者（is_admin）の閲覧を除く（無料招待の閲覧は含める）
+--   * 閲覧統計は管理者（is_admin）の閲覧を除く（無料招待の閲覧は「無料招待」区分で別に表示）
 --
 -- 実行後、最後の「管理者登録」の update を自分のメールアドレスに書き換えて
 -- もう一度 Run すること（このファイル内ではコメントアウトしてある）。
@@ -21,7 +21,7 @@ alter table public.profiles
   add column if not exists is_admin boolean not null default false;
 
 -- 無料招待（知り合いを支払いなしで有料会員扱いにしたアカウント）フラグ。
--- 会員数の集計から除外するために使う。
+-- 会員数の集計から除外し、閲覧統計では「無料招待」区分に分けるために使う。
 alter table public.profiles
   add column if not exists is_complimentary boolean not null default false;
 
@@ -196,8 +196,8 @@ begin
            group by gs
         ) d
     ), '[]'::jsonb),
-    -- 訪問者内訳: 未会員(user_id null)／無料会員／有料会員。
-    -- 無料招待も plan='paid' のため有料会員に含める。管理者は除外。
+    -- 訪問者内訳: 未会員(user_id null)／無料会員／有料会員／無料招待。
+    -- 無料招待は有料会員に含めず別区分にする。管理者は除外。
     -- 0回の区分は行自体が出ない。
     'breakdown_today', coalesce((
       select jsonb_agg(row_to_json(b) order by b.sort_order)
@@ -208,11 +208,13 @@ begin
             from (
               select case
                        when pv.user_id is null then 'guest'
+                       when coalesce(pr.is_complimentary, false) then 'complimentary'
                        when pr.plan = 'paid' then 'paid'
                        else 'free'
                      end as segment,
                      case
                        when pv.user_id is null then 1
+                       when coalesce(pr.is_complimentary, false) then 4
                        when pr.plan = 'paid' then 3
                        else 2
                      end as sort_order,
@@ -235,11 +237,13 @@ begin
             from (
               select case
                        when pv.user_id is null then 'guest'
+                       when coalesce(pr.is_complimentary, false) then 'complimentary'
                        when pr.plan = 'paid' then 'paid'
                        else 'free'
                      end as segment,
                      case
                        when pv.user_id is null then 1
+                       when coalesce(pr.is_complimentary, false) then 4
                        when pr.plan = 'paid' then 3
                        else 2
                      end as sort_order,
@@ -262,11 +266,13 @@ begin
             from (
               select case
                        when pv.user_id is null then 'guest'
+                       when coalesce(pr.is_complimentary, false) then 'complimentary'
                        when pr.plan = 'paid' then 'paid'
                        else 'free'
                      end as segment,
                      case
                        when pv.user_id is null then 1
+                       when coalesce(pr.is_complimentary, false) then 4
                        when pr.plan = 'paid' then 3
                        else 2
                      end as sort_order,
@@ -293,8 +299,10 @@ begin
                  count(distinct pv.session_id) filter (where pv.user_id is null) as guest_visitors,
                  count(*) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_page_views,
                  count(distinct pv.user_id) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_visitors,
-                 count(*) filter (where pr.plan = 'paid') as paid_page_views,
-                 count(distinct pv.user_id) filter (where pr.plan = 'paid') as paid_visitors
+                 count(*) filter (where pr.plan = 'paid' and not coalesce(pr.is_complimentary, false)) as paid_page_views,
+                 count(distinct pv.user_id) filter (where pr.plan = 'paid' and not coalesce(pr.is_complimentary, false)) as paid_visitors,
+                 count(*) filter (where coalesce(pr.is_complimentary, false)) as complimentary_page_views,
+                 count(distinct pv.user_id) filter (where coalesce(pr.is_complimentary, false)) as complimentary_visitors
             from public.page_views pv
             left join public.profiles pr on pr.id = pv.user_id
            where pv.created_at >= v_today_start
@@ -317,8 +325,10 @@ begin
                  count(distinct pv.session_id) filter (where pv.user_id is null) as guest_visitors,
                  count(*) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_page_views,
                  count(distinct pv.user_id) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_visitors,
-                 count(*) filter (where pr.plan = 'paid') as paid_page_views,
-                 count(distinct pv.user_id) filter (where pr.plan = 'paid') as paid_visitors
+                 count(*) filter (where pr.plan = 'paid' and not coalesce(pr.is_complimentary, false)) as paid_page_views,
+                 count(distinct pv.user_id) filter (where pr.plan = 'paid' and not coalesce(pr.is_complimentary, false)) as paid_visitors,
+                 count(*) filter (where coalesce(pr.is_complimentary, false)) as complimentary_page_views,
+                 count(distinct pv.user_id) filter (where coalesce(pr.is_complimentary, false)) as complimentary_visitors
             from public.page_views pv
             left join public.profiles pr on pr.id = pv.user_id
            where pv.created_at >= v_week_start
@@ -341,8 +351,10 @@ begin
                  count(distinct pv.session_id) filter (where pv.user_id is null) as guest_visitors,
                  count(*) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_page_views,
                  count(distinct pv.user_id) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_visitors,
-                 count(*) filter (where pr.plan = 'paid') as paid_page_views,
-                 count(distinct pv.user_id) filter (where pr.plan = 'paid') as paid_visitors
+                 count(*) filter (where pr.plan = 'paid' and not coalesce(pr.is_complimentary, false)) as paid_page_views,
+                 count(distinct pv.user_id) filter (where pr.plan = 'paid' and not coalesce(pr.is_complimentary, false)) as paid_visitors,
+                 count(*) filter (where coalesce(pr.is_complimentary, false)) as complimentary_page_views,
+                 count(distinct pv.user_id) filter (where coalesce(pr.is_complimentary, false)) as complimentary_visitors
             from public.page_views pv
             left join public.profiles pr on pr.id = pv.user_id
            where true
@@ -366,7 +378,7 @@ grant execute on function public.admin_stats() to authenticated;
 -- 棒グラフの棒を押した日の統計。admin_stats() と同じく
 -- profiles.is_admin = true の呼び出しユーザーだけに返す。
 -- 日付の区切りは日本時間（Asia/Tokyo）。管理者の閲覧は除外し、
--- 無料招待は plan='paid' のため有料会員に含める。0回の区分は行が出ない。
+-- 無料招待は有料会員に含めず「無料招待」区分で別に表示する。0回の区分は行が出ない。
 create or replace function public.admin_day_stats(p_date date)
 returns jsonb
 language plpgsql
@@ -412,11 +424,13 @@ begin
             from (
               select case
                        when pv.user_id is null then 'guest'
+                       when coalesce(pr.is_complimentary, false) then 'complimentary'
                        when pr.plan = 'paid' then 'paid'
                        else 'free'
                      end as segment,
                      case
                        when pv.user_id is null then 1
+                       when coalesce(pr.is_complimentary, false) then 4
                        when pr.plan = 'paid' then 3
                        else 2
                      end as sort_order,
@@ -444,8 +458,10 @@ begin
                  count(distinct pv.session_id) filter (where pv.user_id is null) as guest_visitors,
                  count(*) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_page_views,
                  count(distinct pv.user_id) filter (where pv.user_id is not null and coalesce(pr.plan,'free') <> 'paid') as free_visitors,
-                 count(*) filter (where pr.plan = 'paid') as paid_page_views,
-                 count(distinct pv.user_id) filter (where pr.plan = 'paid') as paid_visitors
+                 count(*) filter (where pr.plan = 'paid' and not coalesce(pr.is_complimentary, false)) as paid_page_views,
+                 count(distinct pv.user_id) filter (where pr.plan = 'paid' and not coalesce(pr.is_complimentary, false)) as paid_visitors,
+                 count(*) filter (where coalesce(pr.is_complimentary, false)) as complimentary_page_views,
+                 count(distinct pv.user_id) filter (where coalesce(pr.is_complimentary, false)) as complimentary_visitors
             from public.page_views pv
             left join public.profiles pr on pr.id = pv.user_id
            where pv.created_at >= v_start
@@ -482,7 +498,7 @@ grant execute on function public.admin_day_stats(date) to authenticated;
 
 -- ---------------------------------------------------------------- 無料招待の登録
 -- 知り合いを支払いなしで有料会員扱いにする時は、plan と一緒に
--- is_complimentary = true も付けること（会員数の集計から除外される）。
+-- is_complimentary = true も付けること（会員数から除外され、閲覧統計では無料招待区分になる）。
 -- 既に無料招待にしたアカウントも、下の文で後から付けられる。
 -- メールアドレスはこのファイルやチャットに残さないこと。1人ずつ実行する。
 --
