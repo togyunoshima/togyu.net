@@ -4001,11 +4001,14 @@ def build_aishou_data(bulls, matches):
                 "r": round(opp_entry["rating"]) if opp_entry else None,
                 "rec": (f"{opp_entry['wins']}勝{opp_entry['losses']}敗"
                         f"{opp_entry['draws']}分" if opp_entry else ""),
-                "w": 0, "l": 0, "d": 0, "ms": [],
+                "w": 0, "l": 0, "d": 0, "ms": [], "last": "",
             })
             o[{"勝": "w", "敗": "l"}.get(result, "d")] += 1
+            date_sort = ("%04d-%02d-%02d" % date_key) if date_key else ""
+            if date_sort > o["last"]:
+                o["last"] = date_sort
             o["ms"].append([jp_date(date_key), result, time, place,
-                            round(pre_self), round(pre_opp)])
+                            round(pre_self), round(pre_opp), date_sort])
         opp_list = sorted(
             opps.values(),
             key=lambda o: (-(o["w"] + o["l"] + o["d"]), o["n"]))
@@ -4044,6 +4047,7 @@ var AISHOU = {data_json};
   var result = document.getElementById("aishou-result");
   var current = null;
   var filter = "all";
+  var sortMode = "rating";
 {_picker_js("aishou", "AISHOU", "selectBull")}
   function category(o) {{
     if (o.w > o.l) return "win";
@@ -4078,6 +4082,16 @@ var AISHOU = {data_json};
       ["even", "引き分け（" + s.even + "頭）"]];
     var shown = b.opps.filter(function (o) {{
       return filter === "all" || category(o) === filter;
+    }}).slice().sort(function (a, c) {{
+      if (sortMode === "history") {{
+        if (a.last !== c.last) return a.last < c.last ? 1 : -1;
+      }} else {{
+        var ar = a.r === null ? -Infinity : a.r;
+        var cr = c.r === null ? -Infinity : c.r;
+        if (ar !== cr) return cr - ar;
+        if (a.last !== c.last) return a.last < c.last ? 1 : -1;
+      }}
+      return a.n < c.n ? -1 : a.n > c.n ? 1 : 0;
     }});
     var rows = shown.map(function (o) {{
       var name = o.i
@@ -4086,7 +4100,9 @@ var AISHOU = {data_json};
       var meta = o.r === null
         ? "現在のレーティング：データなし"
         : "現在のレーティング" + o.r + "・通算" + o.rec;
-      var ms = o.ms.map(function (m) {{
+      var ms = o.ms.slice().sort(function (a, c) {{
+        return a[6] < c[6] ? 1 : a[6] > c[6] ? -1 : 0;
+      }}).map(function (m) {{
         return "<li>" + esc(m[0]) + "　"
           + (m[1] === "勝" ? "勝ち" : m[1] === "敗" ? "負け" : "引き分け")
           + (m[2] ? "・" + esc(m[2]) : "")
@@ -4120,6 +4136,16 @@ var AISHOU = {data_json};
       + '<p class="aishou-note">現在のレーティングが自分より高い相手とは'
       + s.strong + "、低い相手とは" + s.weak
       + "です（相手のレーティングは現在の値で計算）。</p>"
+      + '<div class="cmp-picker" style="max-width:340px;margin:0 0 12px">'
+      + '<label for="aishou-sort">並び順</label>'
+      + '<select id="aishou-sort">'
+      + '<option value="rating"'
+      + (sortMode === "rating" ? " selected" : "")
+      + '>レーティングが高い順</option>'
+      + '<option value="history"'
+      + (sortMode === "history" ? " selected" : "")
+      + '>戦歴順（新しい順）</option>'
+      + "</select></div>"
       + '<div class="aishou-filters" role="group" aria-label="相手の絞り込み">'
       + filters.map(function (f) {{
           return '<button type="button" class="aishou-filter'
@@ -4134,6 +4160,13 @@ var AISHOU = {data_json};
         render();
       }});
     }});
+    var sortSelect = result.querySelector("#aishou-sort");
+    if (sortSelect) {{
+      sortSelect.addEventListener("change", function () {{
+        sortMode = sortSelect.value;
+        render();
+      }});
+    }}
   }}
   function selectBull(id) {{
     current = byId[id];
