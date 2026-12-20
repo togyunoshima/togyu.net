@@ -275,7 +275,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20261219-css59">
+<link rel="stylesheet" href="{prefix}style.css?v=20261220-css60">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1476,7 +1476,7 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
     大会が変わったら upcoming.json を差し替えて再ビルドする。
     過去の予想結果も入れられるよう、終わった大会は data/vote_archive.json
     （upcoming.json と同じ形式）に移すと「過去の予想結果」として
-    ドロップダウンに残り、締切後の投票数・支持率と実際の勝者が表示される。
+    日付ボタンに残り、締切後の投票数・支持率と実際の勝者が表示される。
     upcoming.json 内でも締切を過ぎた大会は自動で過去分として扱う。"""
     data = json.loads((DATA_DIR / "upcoming.json").read_text(encoding="utf-8"))
     archive_path = DATA_DIR / "vote_archive.json"
@@ -1559,12 +1559,23 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
         return program_title_label(programs_by_date, dk, match_idx, m, side)
 
     sections = []
-    opt_upcoming, opt_past = [], []
+    date_buttons = []
     for idx, (t, past_flag) in enumerate(ordered):
         y, mo, d = (int(x) for x in t["date"].split("-"))
         label = f"{y}年{mo}月{d}日 {esc(t['title'])}"
-        (opt_past if past_flag else opt_upcoming).append(
-            f'<option value="vote-t-{idx}">{label}</option>')
+        # 大会選択はドロップ式ではなく日付の横並びボタン（ゆぴ指定 2026-12-20）。
+        # 大会が増えたら横スクロールで対応する。過去分は「結果」表示で区別する
+        weekday = "月火水木金土日"[datetime.date(y, mo, d).weekday()]
+        sub = "結果" if past_flag else f"{weekday}曜"
+        date_buttons.append(
+            f'<button type="button" class="vote-date-btn'
+            f'{" is-active" if idx == 0 else ""}'
+            f'{" is-past" if past_flag else ""}"'
+            f' data-target="vote-t-{idx}"'
+            f' aria-pressed="{"true" if idx == 0 else "false"}"'
+            f' aria-label="{label}" title="{label}">'
+            f'<span class="vote-date-main">{mo}/{d}</span>'
+            f'<span class="vote-date-sub">{sub}</span></button>')
         deadline = deadline_of(t)
         dl_date, _, dl_time = deadline.partition("T")
         dl_y, dl_mo, dl_d = (int(x) for x in dl_date.split("-"))
@@ -1626,29 +1637,28 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
 {past_badge}
 {''.join(cards)}
 </section>""")
-    options = ""
-    if opt_upcoming and opt_past:
-        options = ('<optgroup label="開催予定の大会">' + "".join(opt_upcoming)
-                   + '</optgroup><optgroup label="過去の予想結果">'
-                   + "".join(opt_past) + "</optgroup>")
-    else:
-        options = "".join(opt_upcoming + opt_past)
     select_html = (
         '<div class="vote-select-box">'
-        '<label class="vote-select-label" for="vote-tournament-select">'
-        '📅 予想する大会を選ぶ</label>'
-        '<p class="vote-select-hint">タップして大会を切り替えられます'
+        '<p class="vote-select-label">'
+        '📅 予想する大会を選ぶ</p>'
+        '<p class="vote-select-hint">日付をタップして大会を切り替えられます'
         '（過去の大会の予想結果も見られます）</p>'
-        '<select id="vote-tournament-select" class="vote-select">'
-        + options + "</select></div>"
+        '<div class="vote-date-row" role="group" aria-label="予想する大会を選ぶ">'
+        + "".join(date_buttons) + "</div></div>"
         # このスクリプトは大会セクションより前に置かれるため、
         # 対戦カードを探す処理は DOM 構築完了後に実行する
         # （即時実行だとカードがまだ無く、?match= が空振りする）
         '<script>(function(){function init(){'
-        'var sel=document.getElementById("vote-tournament-select");'
+        'var btns=document.querySelectorAll(".vote-date-btn");'
         'function show(id){document.querySelectorAll(".vote-tournament").forEach(function(sec){'
-        'sec.hidden = sec.id !== id;});}'
-        'sel.addEventListener("change",function(){show(sel.value);});'
+        'sec.hidden = sec.id !== id;});'
+        'btns.forEach(function(btn){var on=btn.getAttribute("data-target")===id;'
+        'btn.classList.toggle("is-active",on);'
+        'btn.setAttribute("aria-pressed",on?"true":"false");'
+        'if(on&&btn.scrollIntoView)'
+        'btn.scrollIntoView({block:"nearest",inline:"nearest"});});}'
+        'btns.forEach(function(btn){btn.addEventListener("click",function(){'
+        'show(btn.getAttribute("data-target"));});});'
         # 戦歴ページから ?match=<match_key>（無ければ #vote-m-<match_key>）で
         # 来たら、その大会を表示して対戦へスクロールし、目印を付ける
         'var key=new URLSearchParams(location.search).get("match");'
@@ -1656,7 +1666,7 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
         'key=decodeURIComponent(location.hash.slice(8));'
         'if(key){var card=document.getElementById("vote-m-"+key);'
         'if(card){var sec=card.closest(".vote-tournament");'
-        'if(sec){sel.value=sec.id;show(sec.id);}'
+        'if(sec){show(sec.id);}'
         'card.classList.add("vote-match-focus");'
         'requestAnimationFrame(function(){setTimeout(function(){'
         'card.scrollIntoView({behavior:"smooth",block:"center"});},50);});}}'

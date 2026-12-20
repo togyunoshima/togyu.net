@@ -2922,3 +2922,30 @@ html[data-theme="light"] .hm-vote-total { color: #d9261c; }
   .aishou-name { font-size: 17px; }
   .aishou-matches { font-size: 14px; }
 }
+
+/* 予想ページ：大会選択は日付の横並びボタン（css60、ゆぴ指定 2026-12-20）。
+   大会が増えたら横スクロールで対応する */
+.vote-date-row {
+  display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px;
+  -webkit-overflow-scrolling: touch; scrollbar-width: thin;
+}
+.vote-date-btn {
+  flex: 1 0 64px; min-height: 56px; padding: 8px 6px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  font: inherit; cursor: pointer;
+  background: #141210; border: 1px solid #574e3f; border-radius: 10px; color: #f5f1e8;
+}
+.vote-date-main { font-size: 18px; font-weight: 900; line-height: 1.2; white-space: nowrap; }
+.vote-date-sub { font-size: 11px; font-weight: 700; line-height: 1.2; opacity: .75; white-space: nowrap; }
+.vote-date-btn.is-past { opacity: .75; }
+.vote-date-btn.is-active {
+  background: #d9261c; border-color: #d9261c; color: #fff; opacity: 1;
+}
+.vote-date-btn.is-active .vote-date-sub { opacity: .9; }
+.vote-date-btn:focus-visible { outline: 2px solid #8ec9ff; outline-offset: 2px; }
+html[data-theme="light"] .vote-date-btn {
+  background: #fff; border-color: #ccc; color: #222;
+}
+html[data-theme="light"] .vote-date-btn.is-active {
+  background: #d9261c; border-color: #d9261c; color: #fff;
+}
