@@ -26,7 +26,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SRC = Path.home() / "workspace" / "togyu-master"
+SRC = Path(os.environ.get("TOGYU_MASTER_DIR") or (Path.home() / "workspace" / "togyu-master"))
 DATA_DIR = ROOT / "data"
 DIST = ROOT / "dist"
 
@@ -2191,8 +2191,9 @@ def load_programs(bulls):
                     })
     # 照合結果はプログラムデータ側に残す（牛マスタは変更しない）
     report = {"stats": dict(stats), "unmatched": unmatched}
-    (SRC / "export" / "programs" / "match-report.json").write_text(
-        json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    if not os.environ.get("TOGYU_SKIP_MATCH_REPORT"):
+        (SRC / "export" / "programs" / "match-report.json").write_text(
+            json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
     return programs, stats, unmatched
 
 
@@ -5407,6 +5408,9 @@ def main():
     # ファイルはsnapshot pushで削除されない）。
     touch_icon = DIST / "image.png"
     touch_icon_bytes = touch_icon.read_bytes() if touch_icon.exists() else None
+    hero_existing = DIST / "image.jpeg"
+    hero_existing_bytes = (hero_existing.read_bytes()
+                           if hero_existing.exists() else None)
     if DIST.exists():
         shutil.rmtree(DIST)
     DIST.mkdir(parents=True)
@@ -5418,6 +5422,10 @@ def main():
     hero_photo = ROOT / "source-assets" / "image.jpeg"
     if hero_photo.exists():
         shutil.copy(hero_photo, DIST / "image.jpeg")
+    elif hero_existing_bytes is not None:
+        # source-assets/ はリポジトリに無いため、CIビルドでは既存distの
+        # 背景写真を引き継ぐ（消すとホーム背景が無くなる）
+        (DIST / "image.jpeg").write_bytes(hero_existing_bytes)
     shutil.copy(ROOT / "style.css", DIST / "style.css")
     # サイトアイコン（闘牛イラスト。バイナリpush不可のためSVG＋data URI埋め込み）
     shutil.copy(ROOT / "favicon.svg", DIST / "favicon.svg")

@@ -1,0 +1,4320 @@
+[
+ {
+  "date": "20240101",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "軽量級 優勝機 争奪戦",
+    "east_district": "下久志",
+    "east_raw": "茉也虎三男坊 5勝1敗(牛主：時 大望)",
+    "west_district": "花津川",
+    "west_raw": "突撃★ヤッチャ (牛主：森哉人)元 花掛友人会栄冠"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "三男坊碧希 2連勝 (牛主：碧希)",
+    "west_district": "亀津",
+    "west_raw": "梵天丸朱雀 1勝(牛主：遠藤智&福山ファミリー)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "与名間",
+    "east_raw": "一番星 (調教師：杉山・徳田・富島)",
+    "west_district": "山口",
+    "west_raw": "小前田グループ 突撃白龍 (牛主 ： 小前田グループ)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "花徳",
+    "east_raw": "成人(真)同志 (牛主：保牛舎)",
+    "west_district": "亀津",
+    "west_raw": "小美剣刀宝 (調教師：ハル)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀津",
+    "east_raw": "伊鵬山 3連勝(牛主：伊駿弥 調教師：大暉・龍樹)",
+    "west_district": "轟木",
+    "west_raw": "美★星 (牛主：徳重久)"
+   },
+   {
+    "banzuke": "成人杯",
+    "east_district": "喜念",
+    "east_raw": "マルゲン 4連勝(牛主：元田徳勇)",
+    "west_district": "牛道",
+    "west_raw": "祝成人 未来&來夢&裕二 来浩桜 (牛主：瑠仁&琉正)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "岡前",
+    "east_raw": "十島魁力 (牛主：小川智美)",
+    "west_district": "長道",
+    "west_raw": "ぱぁーりーぴぃーぽぉ"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "神戸",
+    "east_raw": "千竜トガイ富士 (牛主：徳蓮翔)",
+    "west_district": "亀津",
+    "west_raw": "龍(古)桜 福廣丸 (牛主：古勝勘介)"
+   },
+   {
+    "banzuke": "封切 特別",
+    "east_district": "浅間",
+    "east_raw": "一心悪餓鬼 3連勝(牛主：川口将真)",
+    "west_district": "伊仙",
+    "west_raw": "前心★美乱 1勝(牛主：作田洋)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年1月1日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成15･16年生 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第36回 徳之島軽量級優勝旗争奪戦 平成15･16年生成人記念闘牛大会",
+  "url": "https://togyu.net/20240101program/"
+ },
+ {
+  "date": "20240102",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝機 争奪戦",
+    "east_district": "南原",
+    "east_raw": "閻覇 4連勝(牛主：池山富良・直新吾)",
+    "west_district": "喜念",
+    "west_raw": "秀吉大宝 2連勝(牛主：稲富哲太・元山天雅)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "沖縄",
+    "east_raw": "全勝工業黄金龍 沖縄2連勝 (牛主：日高和希)",
+    "west_district": "上川",
+    "west_raw": "闘魂トラトラ (牛主：徳山美咲)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀津",
+    "east_raw": "伊吹桜 デビュー戦(牛主：伊吹広志)",
+    "west_district": "伊仙",
+    "west_raw": "天龍★輝 (牛主：樺山太志)"
+   },
+   {
+    "banzuke": "大型 特別",
+    "east_district": "川津辺",
+    "east_raw": "祝成人 龍馬・真心 戦闘ニーズ徠凰 1勝(牛主：戦闘会)",
+    "west_district": "目手久",
+    "west_raw": "ヤンバシ会 Kｰ３ デビュー戦(牛主：スーパースターA)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "大阪",
+    "east_raw": "蹴球小僧 極 (牛主：関西三姉妹)",
+    "west_district": "阿三",
+    "west_raw": "鬼虎 (牛主：中山牛舎)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "検福",
+    "east_raw": "104×2会 力斗夢想 デビュー戦(牛主：力斗・翔平)",
+    "west_district": "松原",
+    "west_raw": "晃建設従業員 覇久 デビュー戦(牛主：田平Q太郎・憲吾)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀津",
+    "east_raw": "福田トガイ (牛主：福田力)",
+    "west_district": "上面縄",
+    "west_raw": "一男號 デビュー戦(調教師：はろじ同志会)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀津",
+    "east_raw": "絆翔大蛇王Jr 1勝(牛主：男髪屋・調教師：波田礼和・樹礼・鉄志)",
+    "west_district": "目手久",
+    "west_raw": "松(祝)勝 勇松輝 (牛主：松満久)"
+   },
+   {
+    "banzuke": "厄払い記念 封切 スペシャル マッチ",
+    "east_district": "沖縄南部",
+    "east_raw": "闘魂仲琉正號 沖縄4連勝(牛主：牛兄達・玉江牛舎)",
+    "west_district": "亀津",
+    "west_raw": "海志(寅)天力 2連勝(牛主：東Family)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年1月2日 午前9時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：昭和63･64･平成元年厄払い記念闘牛実行委員 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "厄払い代表挨拶"
+  ],
+  "title": "第36回 徳之島中量級優勝旗争奪戦 昭和63･64･平成元年厄払い記念闘牛大会",
+  "url": "https://togyu.net/20240102program/"
+ },
+ {
+  "date": "20240103",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 優勝機 争奪戦",
+    "east_district": "面縄",
+    "east_raw": "黒龍王 (牛主：永島繁巳)",
+    "west_district": "平土野",
+    "west_raw": "闘’勢琥珀 9連勝(牛主：輝グループ)"
+   },
+   {
+    "banzuke": "ミニ 軽量級 優勝旗 争奪戦",
+    "east_district": "石垣島",
+    "east_raw": "友花形 光ちゃん号 (牛主：玉代勢光子)",
+    "west_district": "古里",
+    "west_raw": "友良牛 2連勝(牛主：友良賢士 調教師：舞花・愛美)"
+   },
+   {
+    "banzuke": "３",
+    "east_district": "浅間",
+    "east_raw": "闘〜Touki〜気 4連勝(調教師：操正之)",
+    "west_district": "真瀬名",
+    "west_raw": "真瀬名ヒーラー"
+   },
+   {
+    "banzuke": "４",
+    "east_district": "下久志",
+    "east_raw": "平成13・14年生 爆隆 2連勝(牛主：時拓夢)",
+    "west_district": "崎原",
+    "west_raw": "壱心嵐 (牛主：心彩&壱大)"
+   },
+   {
+    "banzuke": "５",
+    "east_district": "母間",
+    "east_raw": "勇健天一 デビュー戦(牛主：米澤勇三・健重)",
+    "west_district": "上面縄",
+    "west_raw": "闘将★大力 デビュー戦(牛主：昂勇奨あい和)"
+   },
+   {
+    "banzuke": "６",
+    "east_district": "松原",
+    "east_raw": "闘(必勝)将 黒★宝 1勝(牛主：政誠斗 調教師：りゅう&まさ)",
+    "west_district": "崎原",
+    "west_raw": "東(祈)勝 ゴン デビュー戦(牛主：望・莉瑚・天絃)"
+   },
+   {
+    "banzuke": "７",
+    "east_district": "手々",
+    "east_raw": "林山いとこ会 はる次郎 デビュー戦(調教師：植木太陽)",
+    "west_district": "木之香",
+    "west_raw": "神風パン次郎 (牛主：永岡兄弟)"
+   },
+   {
+    "banzuke": "県対抗封切 スペシャル マッチ",
+    "east_district": "沖縄",
+    "east_raw": "勝山無双 沖縄1勝(牛主：大城章平)",
+    "west_district": "与名間",
+    "west_raw": "翔柊王(しょうしゅうキング) デビュー戦 (牛主：杉山翔一、調教師：政 柊斗)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年1月3日 午前10時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：天城町闘牛協会中部・南部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納/徳之島闘牛連合会挨拶・来賓挨拶"
+  ],
+  "title": "第36回 徳之島全島一&ミニ軽量級優勝旗争奪戦 天城町大会",
+  "url": "https://togyu.net/20240103program/"
+ },
+ {
+  "date": "20240309",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "☆横綱☆",
+    "east_district": "阿三",
+    "east_raw": "天龍はやぶさ (牛主：ぜんこう建設)1,150kg",
+    "west_district": "松原",
+    "west_raw": "るい卒業記念 二代目 力道山 (牛主：竿津脇牛友会)1,170kg"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "大黒天 1勝(牛主：伊つばさ)",
+    "west_district": "花徳",
+    "west_raw": "卒業記念 白真竜 (牛主：保かれん)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "糸木名",
+    "east_raw": "心玖留 (牛主：だいと・こうた) 元沖縄 闘勢心玖留",
+    "west_district": "母間",
+    "west_raw": "期待の大型若手牛いざデビュー戦 兼光白舞"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "うるま市",
+    "east_raw": "桃若 2連勝(牛主：りんこ・まひろ)",
+    "west_district": "亀津",
+    "west_raw": "暴れ無法松 前心☆美乱の兄弟 デビュー戦(牛主：稲富・一颯)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "上面縄",
+    "east_raw": "卒業記念 怒倫坊(おこりんぼう) (牛主：富本倫太)元 二代目赤獣王",
+    "west_district": "崎原",
+    "west_raw": "ここな・和斗・結愛・初妃卒業記念 てんてんパンダ結愛 (牛主：瑛摩・初妃)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "井之川",
+    "east_raw": "卒業記念 龍天龍晴虎 2連勝(牛主：大澤晴也)",
+    "west_district": "崎原",
+    "west_raw": "輝・望卒業記念 東(祈)勝 ゴン 1勝(牛主：輝・望・莉瑚・天絃)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "面縄",
+    "east_raw": "昇(政)龍 むっく (牛主：夢菜)",
+    "west_district": "大阪",
+    "west_raw": "有源紅覇 (牛主：森徹)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "手々",
+    "east_raw": "卒業記念 三将大俐吹 (牛主：林山三兄妹)",
+    "west_district": "井之川",
+    "west_raw": "一番星 (調教師：杉山・徳田・富島)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "浅間",
+    "east_raw": "卒業記念 徳成 (調教師：颯大・勇人)",
+    "west_district": "天城",
+    "west_raw": "香香(シャンシャン)"
+   },
+   {
+    "banzuke": "☆封切☆",
+    "east_district": "阿三",
+    "east_raw": "Superstar ぶちかまし (牛主：吉村海王)",
+    "west_district": "天城",
+    "west_raw": "卒業記念 琉斗花形 (調教師：松山琳太郎・久原舞妃菜)"
+   },
+   {
+    "banzuke": "アトラク ション",
+    "east_district": "喜念",
+    "east_raw": "利加狼(リカオン)",
+    "west_district": "目手久",
+    "west_raw": "悟羽勇トガイ"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年3月9日 午後6時アトラクション開始 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：基山闘牛生産牧場 後援：清興発",
+   "入場料：大人(高校生以上)2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "卒業記念闘牛大会",
+  "url": "https://togyu.net/20240309program/"
+ },
+ {
+  "date": "20240331",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "☆横綱☆",
+    "east_district": "亀津",
+    "east_raw": "亀山兄弟坊ぐわぁ (牛主：亀山修一)",
+    "west_district": "目手久",
+    "west_raw": "がんばれ凜樹・大翔 大砲 デビュー戦 岩手県産"
+   },
+   {
+    "banzuke": "若手 大型特別",
+    "east_district": "南原",
+    "east_raw": "龍弦一花 (牛主：福田弦太)",
+    "west_district": "下久志",
+    "west_raw": "琴櫻 (牛主：池田健久)"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "瀬滝",
+    "east_raw": "宗駿五郎丸 (牛主：政宗・駿樹)",
+    "west_district": "亀津",
+    "west_raw": "二代目 七錻会カイドウ (牛主：ふうま)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "東京",
+    "east_raw": "祥斗卒業記念 IBIS丸 (牛主：(株)IBIS)",
+    "west_district": "岡前",
+    "west_raw": "絆 きずな (牛主：池田海)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "上面縄",
+    "east_raw": "勇希卒業記念蓮心☆力輝 リンダマン (牛主：昴希)",
+    "west_district": "西阿木名",
+    "west_raw": "JIN (牛主：重原仁)"
+   },
+   {
+    "banzuke": "ミニ特番",
+    "east_district": "亀津",
+    "east_raw": "ファイティング日葵 (牛主：玉江晃)",
+    "west_district": "天城",
+    "west_raw": "極神龍 (牛主：平瀬龍神)"
+   },
+   {
+    "banzuke": "県対抗戦",
+    "east_district": "亀津",
+    "east_raw": "珀金龍 (牛主：優心)",
+    "west_district": "山梨",
+    "west_raw": "富士龍 (調教師：福永力斗)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "目手久",
+    "east_raw": "神風暴威大慎号 (牛主：宮永徠慎・大慎・煌慎・愛慎・時々杏珠)",
+    "west_district": "亀津",
+    "west_raw": "常勝ハヤテ"
+   },
+   {
+    "banzuke": "若手 ドリーム マッチ",
+    "east_district": "天城",
+    "east_raw": "天心★トガイ",
+    "west_district": "大阪",
+    "west_raw": "祝入学結芽・芽叶 東和技研龍舞 (牛主：高木正人)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "祝 天音卒業おめでとう 光姫龍 デビュー戦(牛主：きあら)",
+    "west_district": "沖縄",
+    "west_raw": "天水"
+   },
+   {
+    "banzuke": "封切 スペシャル マッチ",
+    "east_district": "目手久",
+    "east_raw": "前心牛 (牛主：前田心愛・結愛)",
+    "west_district": "母間",
+    "west_raw": "勇健天一 (牛主：米澤勇三・健重)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年3月31日 午後13時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：丸正グループ",
+   "入場料：大人(高校生以上)2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "丸正グループ45周年記念若手オールスター闘牛大会",
+  "url": "https://togyu.net/20240331program/"
+ },
+ {
+  "date": "20240502",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "軽量級 優勝機 争奪戦",
+    "east_district": "花津川",
+    "east_raw": "突撃★ヤッチャ (牛主：森哉人)元 花掛友人会栄冠",
+    "west_district": "犬田布岬",
+    "west_raw": "夢玄白虎 (牛主：海舟)元 心愛白雪"
+   },
+   {
+    "banzuke": "大型 特別",
+    "east_district": "中山",
+    "east_raw": "みずき白神鷹 (牛主：児玉瑞希)",
+    "west_district": "浅間",
+    "west_raw": "春蓮"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "浅間",
+    "east_raw": "ダルメシアン (牛主：竿津脇牛友会)",
+    "west_district": "八重山 代表",
+    "west_raw": "絆結心 島虎 (牛主：上地かおり)"
+   },
+   {
+    "banzuke": "指名 特別",
+    "east_district": "亀津",
+    "east_raw": "新橋會 小次郎",
+    "west_district": "松原",
+    "west_raw": "晃建設従業員 覇久 1勝(牛主：田平Q太郎・憲吾)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "松原",
+    "east_raw": "亜蛇魔小僧 デビュー戦(牛主：安本麗生)",
+    "west_district": "福岡",
+    "west_raw": "しゃんしゃん (牛主：愛)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "下久志",
+    "east_raw": "三代目 三虎あやね デビュー戦(牛主：あやね 調教師：ともや)",
+    "west_district": "目手久",
+    "west_raw": "ヤンバシ会 仁恋 デビュー戦(牛主：望・莉瑚・天絃)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "松原",
+    "east_raw": "花掛友人会 カール デビュー戦(牛主：久田龍飛)",
+    "west_district": "伊仙",
+    "west_raw": "一撃つ。 デビュー戦(調教師：らいく。らいち。ようた。)"
+   },
+   {
+    "banzuke": "封切 スペシャル マッチ",
+    "east_district": "浅間",
+    "east_raw": "闘〜Touki〜気 5連勝(調教師：操正之)",
+    "west_district": "上晴",
+    "west_raw": "丸勝MARUMO 4連勝(牛主：田畑寛之)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年5月2日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：天城町闘牛協会 北部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納・あいさつ"
+  ],
+  "title": "第37回 徳之島軽量級優勝旗争奪戦 天城町大会",
+  "url": "https://togyu.net/20240502program/"
+ },
+ {
+  "date": "20240503",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝機 争奪戦",
+    "east_district": "喜念",
+    "east_raw": "秀吉大宝 3連勝(牛主：稲富哲太・元山天雅)",
+    "west_district": "浅間",
+    "west_raw": "照天龍 5連勝(牛主：たくみ・ライキ)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "浅間",
+    "east_raw": "海進山 デビュー戦(牛主：湾屋川牛舎)",
+    "west_district": "目手久",
+    "west_raw": "碧心 デビュー戦(牛主：あいちゅん)"
+   },
+   {
+    "banzuke": "関脇",
+    "east_district": "目手久",
+    "east_raw": "祝 入学徳富友都 闘心ニーズ 2連勝(牛主：當幸太)",
+    "west_district": "亀津",
+    "west_raw": "蓮(ハチス) デビュー戦(牛主：きあら)"
+   },
+   {
+    "banzuke": "小結",
+    "east_district": "喜念",
+    "east_raw": "鬼武将 デビュー戦(牛主：孫一同)",
+    "west_district": "伊仙",
+    "west_raw": "佐平号 デビュー戦"
+   },
+   {
+    "banzuke": "スペシャル マッチ",
+    "east_district": "亀津",
+    "east_raw": "大仁勝龍宮助号 1勝(調教師：裕翔・育仁・勝己・祐輝)",
+    "west_district": "崎原",
+    "west_raw": "摩守進 (牛主：前田和斗)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "大阪",
+    "east_raw": "蹴球小僧 極 (牛主：関西三姉妹)",
+    "west_district": "上面縄",
+    "west_raw": "NAKA友人会 勇磨王 (元 哲松)"
+   },
+   {
+    "banzuke": "指名 特別",
+    "east_district": "目手久",
+    "east_raw": "松(祈)勝 勇松輝(ゆう)(しょう)(き) 1勝(牛主：松満久)",
+    "west_district": "亀津",
+    "west_raw": "闘(将)龍 摩天楼"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "面縄",
+    "east_raw": "(富)同志会縁真(えま)ちゃん 1勝",
+    "west_district": "阿権",
+    "west_raw": "鬼金坊 (牛主：優宝・透羽)"
+   },
+   {
+    "banzuke": "封切 スペシャル マッチ",
+    "east_district": "浅間",
+    "east_raw": "平成13･14年生 武V威 4連勝",
+    "west_district": "目手久",
+    "west_raw": "闘将台風秋子号 2連勝(牛主：山下優斗)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年5月3日 午前10時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：伊仙町闘牛協会 東部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納"
+  ],
+  "title": "第37回 徳之島中量級優勝旗争奪戦 伊仙町大会",
+  "url": "https://togyu.net/20240503program/"
+ },
+ {
+  "date": "20240504",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 優勝機 争奪戦",
+    "east_district": "神戸",
+    "east_raw": "藤野組 闘’勢琥珀 10連勝(牛主：藤野眞男)",
+    "west_district": "亀津",
+    "west_raw": "豊(祈)島 幸輝心 3連勝(牛主：豊島明良)"
+   },
+   {
+    "banzuke": "ミニ軽量級 優勝旗 争奪戦",
+    "east_district": "古里",
+    "east_raw": "友良牛 3連勝 (牛主：友良賢士 調教師：舞花・愛美)",
+    "west_district": "伊仙",
+    "west_raw": "伊仙中41年生号 3勝1敗 (牛主：伊仙中41年生)代表 森一仁"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "亀津",
+    "east_raw": "二代目 友人花形 デビュー戦(牛主：S39・40年生)",
+    "west_district": "大阪",
+    "west_raw": "森組竜芯☆煌輝 デビュー戦(牛主：樺山・杉山)"
+   },
+   {
+    "banzuke": "連勝牛同士の 好一番 スペシャルマッチ",
+    "east_district": "神奈川",
+    "east_raw": "突撃パンダ絆羽(たづな) 2連勝(牛主：(有)森山工業)",
+    "west_district": "花徳",
+    "west_raw": "将真琥鉄 3連勝 (所属：保牛舎)"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "上面縄",
+    "east_raw": "南郷豪龍 祝 中学入学おめでとう GOLD☆萌愛 デビュー戦(調教師：隆二のまぁが達)",
+    "west_district": "名古屋",
+    "west_raw": "丸愛一撃"
+   },
+   {
+    "banzuke": "若手 No.1決定戦",
+    "east_district": "上面縄",
+    "east_raw": "烈⭕️夏 デビュー戦(牛主：久保力琉)",
+    "west_district": "天城",
+    "west_raw": "倖羽獅子(しんば)(ライオン) デビュー戦(牛主：嶺山倖羽 )"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "大阪",
+    "east_raw": "天龍☆輝",
+    "west_district": "西阿木名",
+    "west_raw": "壱☆輝 デビュー戦(牛主：正岡壱将・輝将)"
+   },
+   {
+    "banzuke": "封切特別",
+    "east_district": "母間",
+    "east_raw": "孔潤トガイ 3連勝(牛主：大川孔羽亜・羽潤)",
+    "west_district": "平土野",
+    "west_raw": "マルシン荒鷲 沖縄含む4連勝 (牛主：愛佳・真京 調教師：セナ)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年5月4日 午前10時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島町闘牛協会 北部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納"
+  ],
+  "title": "第37回 徳之島全島一&ミニ軽量級優勝旗争奪戦 徳之島町大会",
+  "url": "https://togyu.net/20240504program/"
+ },
+ {
+  "date": "20240505",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "★横綱★",
+    "east_district": "諸田",
+    "east_raw": "祝1歳♡浜田瑠望華 大三元同志號 (調教師：和久・真七斗・勇希斗・楓・煌雅)",
+    "west_district": "浅間",
+    "west_raw": "闘進 (調教師：海音・力成・湊稀)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "目手久",
+    "east_raw": "GALIBAR (牛主：田中大陸・和空)",
+    "west_district": "木之香",
+    "west_raw": "永太若虎號 デビュー戦(牛主：永岡兄弟)"
+   },
+   {
+    "banzuke": "大型 特別",
+    "east_district": "母間",
+    "east_raw": "むっちむち 隆心力 (牛主：大花友人会)",
+    "west_district": "阿三",
+    "west_raw": "将 大勝同志会 軍 デビュー戦"
+   },
+   {
+    "banzuke": "指名 特別",
+    "east_district": "上面縄",
+    "east_raw": "NBP軍団 怒倫坊(おこりんぼう) (牛主：富本倫太・莉里)",
+    "west_district": "崎原",
+    "west_raw": "壱心嵐 (牛主：心彩&壱大)"
+   },
+   {
+    "banzuke": "若手 特別",
+    "east_district": "小島",
+    "east_raw": "江田幸龍 デビュー戦(牛主：江田幸治)",
+    "west_district": "亀津",
+    "west_raw": "豊 正国号 デビュー戦(牛主：パリ)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "天城",
+    "east_raw": "凰雅 (牛主：政柊斗)",
+    "west_district": "伊仙",
+    "west_raw": "大昇 鉄平 (牛主：たいしん )"
+   },
+   {
+    "banzuke": "若手 特別",
+    "east_district": "亀津",
+    "east_raw": "平成11年生 福龍桜 デビュー戦(牛主：桜陽・愛桜・琉陽)",
+    "west_district": "岡前",
+    "west_raw": "金色(ゴールド)聖也 デビュー戦(牛主：木脇隆三 世話係：聖也・晴大)"
+   },
+   {
+    "banzuke": "封切 スペシャル マッチ",
+    "east_district": "尼崎",
+    "east_raw": "田上宗嗣入学記念 琴莉號 (牛主：(株)KOTORI工業)",
+    "west_district": "瀬田海",
+    "west_raw": "平成12・13年生 白波 (牛主：里龍之介)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年5月5日 午後13時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：昭和58･59年生一同",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第2回 子どもの日フェスティバル",
+  "url": "https://togyu.net/20240505program/"
+ },
+ {
+  "date": "20240512",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "激突",
+    "east_district": "亀津",
+    "east_raw": "企画 島牛楽 元 二代目 大陸王",
+    "west_district": "松原",
+    "west_raw": "二代目 力道山 1勝(牛主：竿津脇牛友会)"
+   },
+   {
+    "banzuke": "大型 特別",
+    "east_district": "目手久",
+    "east_raw": "上昇一角 1勝(牛主：チビ5人組)元 あたり実業",
+    "west_district": "花徳",
+    "west_raw": "豪縁 1引分(牛主：東篤生)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "宇堅",
+    "east_raw": "宇堅アコー (牛主：宇堅グループ) 元 琴櫻",
+    "west_district": "鹿児島",
+    "west_raw": "Bar Shinka 武虎煌 (牛主：武祐介)調教師：光輝"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "松原",
+    "east_raw": "亜蛇魔小僧 (牛主：安本麗生)",
+    "west_district": "大阪",
+    "west_raw": "まっとーばー 元 天水"
+   },
+   {
+    "banzuke": "激突",
+    "east_district": "亀津",
+    "east_raw": "樹礼入学おめでとう 宝緑園花形鉄志號 (牛主：波田樹礼・礼和・鉄志)",
+    "west_district": "大阪",
+    "west_raw": "暴れ邪馬丑"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年5月12日 午後12時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島三町ハーベスター組合・徳之島きびまつり実行委員会",
+   "入場料：1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第9回 徳之島きびまつり 製糖終了なぐさみ大会",
+  "url": "https://togyu.net/20240512program/"
+ },
+ {
+  "date": "20240622",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "うるま市",
+    "east_raw": "桃若 (牛主：まひろ・倫子)",
+    "west_district": "目手久",
+    "west_raw": "ヤンバシ会 驀(まっしぐら) デビュー戦"
+   },
+   {
+    "banzuke": "2",
+    "east_district": "東京",
+    "east_raw": "天雅トガイ 2連勝 元 銭亀",
+    "west_district": "喜念",
+    "west_raw": "鬼金坊"
+   },
+   {
+    "banzuke": "3",
+    "east_district": "浅間",
+    "east_raw": "闘〜Touki〜気 5勝1敗(牛主：操正之)",
+    "west_district": "伊仙",
+    "west_raw": "黒勝瓶"
+   },
+   {
+    "banzuke": "4",
+    "east_district": "亀津",
+    "east_raw": "宝緑園花形鉄志號 (牛主：波田樹礼・礼和・鉄志)",
+    "west_district": "天城",
+    "west_raw": "心樹龍 元 心花紋"
+   },
+   {
+    "banzuke": "県対抗",
+    "east_district": "内間",
+    "east_raw": "友羽総業牙♡鬼(ガッキー) デビュー戦",
+    "west_district": "鹿児島",
+    "west_raw": "ベルアコー"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "母間",
+    "east_raw": "ラーテル",
+    "west_district": "岡前",
+    "west_raw": "二代目 絆 (元 ダルメシアン)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年6月22日 午後6時対戦開始",
+   "場 所：松原闘牛場",
+   "主 催：天城闘牛組合",
+   "入場料：大人(高校生以上)2000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "2024トライアスロンin徳之島 ウエルカム闘牛大会",
+  "url": "https://togyu.net/20240622program/"
+ },
+ {
+  "date": "20240705",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "崎原",
+    "east_raw": "基山結宝 デビュー戦(牛主：基山結愛)",
+    "west_district": "与名間",
+    "west_raw": "王 King orca 鯱 デビュー戦(牛主：杉山重斗)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "目手久",
+    "east_raw": "GALIBAR 4連勝(牛主：田中大陸・和空)",
+    "west_district": "目手久",
+    "west_raw": "八咫烏(やたがらす) (調教師：篤坊)元 豪縁"
+   },
+   {
+    "banzuke": "関脇",
+    "east_district": "山梨",
+    "east_raw": "富士龍 1勝(調教師：福永力斗)",
+    "west_district": "糸木名",
+    "west_raw": "くくる (牛主：チームKO-TA)"
+   },
+   {
+    "banzuke": "小結",
+    "east_district": "伊仙",
+    "east_raw": "咲進龍 (牛主：咲太・獅心・彩嘉)",
+    "west_district": "岡前",
+    "west_raw": "金色(ゴールド)聖也 (牛主：木脇隆三 世話係：聖也・晴大)"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "亀津",
+    "east_raw": "覇武露 (牛主：福島和樹)",
+    "west_district": "平土野",
+    "west_raw": "三幸真琉 デビュー戦(牛主：亀山琉菜)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年7月5日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：セリ市場盛上げ隊",
+   "入場料：大人(高校生以上)2000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "徳之島中央家畜市場購買者歓迎闘牛大会",
+  "url": "https://togyu.net/20240705program/"
+ },
+ {
+  "date": "20240811",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "目手久",
+    "east_raw": "三男坊碧希 3連勝(牛主：碧希)",
+    "west_district": "母間",
+    "west_raw": "兼光白舞 1勝(牛主：兼光総司)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "伊仙",
+    "east_raw": "上木畜産五大力 (牛主：慎二)元 桃若",
+    "west_district": "花徳",
+    "west_raw": "ゆーりーたっちゅう デビュー戦"
+   },
+   {
+    "banzuke": "県対抗",
+    "east_district": "内間",
+    "east_raw": "友羽総業天王鬼 (牛主：勇陽・純平)元沖縄 勝山天王",
+    "west_district": "井之川",
+    "west_raw": "龍天龍晴虎 2勝1敗(牛主：大澤晴也)"
+   },
+   {
+    "banzuke": "若手 特別",
+    "east_district": "鹿児島",
+    "east_raw": "武南 (牛主：ちなつ)",
+    "west_district": "目手久",
+    "west_raw": "福田商店万葉号 デビュー戦"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "花徳",
+    "east_raw": "隠岐爆撃 元 王将",
+    "west_district": "伊仙",
+    "west_raw": "昇龍拳 (牛主：ふりむん同志会)デビュー戦"
+   },
+   {
+    "banzuke": "封切 スペシャル マッチ",
+    "east_district": "平土野",
+    "east_raw": "マルシン荒鷲 沖縄含む5連勝 (牛主：愛佳・真京 調教師：セナ)",
+    "west_district": "崎原",
+    "west_raw": "基山太孫 2連勝(牛主：高志・翔 調教師：∞会)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年8月11日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島闘牛愛好会",
+   "入場料：大人(高校生以上)2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "若手オールスターナイター闘牛大会",
+  "url": "https://togyu.net/20240811program/"
+ },
+ {
+  "date": "20240814",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "瀬田海",
+    "east_raw": "平成12・13年生 白波 2連勝(代表：里龍之介)",
+    "west_district": "亀津",
+    "west_raw": "二代目七錻会 カイドウ 只今2連勝中(牛主：ふうま)元沖縄 永昇斬鉄"
+   },
+   {
+    "banzuke": "スペシャル マッチ",
+    "east_district": "浅間",
+    "east_raw": "徳とくなり成 ３勝1敗(牛主：松岡五代)元 いぶき",
+    "west_district": "伊仙",
+    "west_raw": "誠信パンダ美宝 2勝1敗(牛主：大江智己)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "亀津",
+    "east_raw": "豊島達心宝 デビュー戦(牛主：豊島グループ)",
+    "west_district": "下久志",
+    "west_raw": "三代目 三虎あやね (牛主：あやね)"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "松原",
+    "east_raw": "亜蛇魔小僧 2連勝(牛主：安本麗生)",
+    "west_district": "亀津",
+    "west_raw": "新橋会 小次郎 沖縄含む2勝1敗"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "阿三",
+    "east_raw": "鬼虎 1勝1敗1引分(牛主：中山牛舎)",
+    "west_district": "亀津",
+    "west_raw": "吉田大力 1勝1 敗 (牛主：吉田哲己)"
+   },
+   {
+    "banzuke": "封切 スペシャル マッチ",
+    "east_district": "徳之島",
+    "east_raw": "平成8・9年生 八Hatsuki輝 2連勝(牛主：絆同志会)元 千竜パンダ蓮翔",
+    "west_district": "亀津",
+    "west_raw": "黒天桜輝 1勝(牛主：吉村和幸)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年8月14日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：亀津青年団",
+   "入場料：大人(高校生以上)2500円 中学生以下無料"
+  ],
+  "notes": [],
+  "title": "お盆ナイター闘牛大会",
+  "url": "https://togyu.net/20240814program/"
+ },
+ {
+  "date": "20241005",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝機 争奪戦",
+    "east_district": "喜念",
+    "east_raw": "秀吉大宝 4連勝(牛主：稲富哲太・元山天雅)",
+    "west_district": "崎原",
+    "west_raw": "東(祈)勝 ゴン 2連勝(牛主：輝・望・莉瑚・天絃)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "南原",
+    "east_raw": "ひなみちゃん 閻覇 4勝1敗(牛主：直新吾)",
+    "west_district": "亀津",
+    "west_raw": "角 天一 沖縄含む3勝3敗 元 宗駿五郎丸"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "戦闘シャネル デビュー戦(牛主：勇翔・飛翔)4歳",
+    "west_district": "瀬滝",
+    "west_raw": "友心キング (調教師：吉田友也)"
+   },
+   {
+    "banzuke": "ミニ軽量級 優勝旗 争奪戦",
+    "east_district": "古里",
+    "east_raw": "友良牛 ４連勝 (牛主：友良賢士 調教師：舞花・愛美)",
+    "west_district": "亀津",
+    "west_raw": "宝緑園花形鉄志號 (牛主：波田礼和・鉄志・樹礼)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "内間",
+    "east_raw": "友羽総業牙♡鬼(ガッキー) 1勝",
+    "west_district": "目手久",
+    "west_raw": "蓮-Renshin-心 (牛主：蓮依ちゃん)元八重山 チーズ"
+   },
+   {
+    "banzuke": "封切特別",
+    "east_district": "亀津",
+    "east_raw": "麗和夢のモーモー 覇武露 2勝1敗(牛主：福島和樹)",
+    "west_district": "目手久",
+    "west_raw": "神風蛇鬼徠慎號 デビュー戦 (牛主：宮永徠慎・大慎・煌慎・愛慎)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年10月5日 午後６時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：天城町闘牛協会 中・南部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納"
+  ],
+  "title": "第38回 徳之島中量級・ミニ軽量級優勝旗争奪戦 天城町大会",
+  "url": "https://togyu.net/20241005program/"
+ },
+ {
+  "date": "20241006",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 優勝機 争奪戦",
+    "east_district": "亀津",
+    "east_raw": "豊(祈)島 幸輝心 4連勝(牛主：豊島明良)",
+    "west_district": "上面縄",
+    "west_raw": "纒 2勝1引分(牛主：琥白玖・環希)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "目手久",
+    "east_raw": "遊撃 2勝1敗(牛主：田原禀之芥)",
+    "west_district": "母間",
+    "west_raw": "乾坤一擲浬叶号 1勝(牛主：りと 調教師：かれん・真瑛)"
+   },
+   {
+    "banzuke": "県対抗 スペシャル マッチ",
+    "east_district": "山梨",
+    "east_raw": "富士龍 2連勝(牛主：藤本龍也 調教師：福永力斗)",
+    "west_district": "埼玉",
+    "west_raw": "岡田律希 RIKKUN デビュー戦(牛主：正志・生・史緒利)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "東京",
+    "east_raw": "天雅トガイ 3連勝 元 銭亀",
+    "west_district": "大阪",
+    "west_raw": "蒙武(もうぶ)1勝 元 昇龍拳"
+   },
+   {
+    "banzuke": "ミニ特別",
+    "east_district": "東面縄",
+    "east_raw": "極小龍(きょくしょうりゅう)デビュー戦(牛主：結音・音和)",
+    "west_district": "天城",
+    "west_raw": "極神龍(ごくしんりゅう)(牛主：平瀬龍神)"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "阿三",
+    "east_raw": "将軍 1勝(牛主：大勝同志会)",
+    "west_district": "大阪",
+    "west_raw": "東和技研龍舞 1勝(牛主：高木正人)"
+   },
+   {
+    "banzuke": "軽量級 優勝旗 決定戦",
+    "east_district": "犬田布岬",
+    "east_raw": "夢玄白虎 (牛主：海舟)元 心愛白雪",
+    "west_district": "神奈川",
+    "west_raw": "突撃パンダ絆羽(たづな) 3連勝(牛主：(有)森山工業)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年10月6日 午後６時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：伊仙町闘牛協会 東部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納式・徳之島闘牛連合会会長挨拶"
+  ],
+  "title": "第38回 徳之島全島一・軽量級優勝旗争奪戦 伊仙町大会",
+  "url": "https://togyu.net/20241006program/"
+ },
+ {
+  "date": "20241222",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "南原",
+    "east_raw": "元 中量級チャンピオン 閻 覇 5勝1敗(牛主：直新吾)",
+    "west_district": "轟木",
+    "west_raw": "轟 力 (牛主：徳竜太)"
+   },
+   {
+    "banzuke": "2",
+    "east_district": "花徳",
+    "east_raw": "強襲辛富士 (牛主：福岡陽真)",
+    "west_district": "花徳",
+    "west_raw": "豊風パンダ (牛主：保岡豊人)"
+   },
+   {
+    "banzuke": "3",
+    "east_district": "母間",
+    "east_raw": "ラーテル",
+    "west_district": "亀津",
+    "west_raw": "隠岐爆撃"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "母間",
+    "east_raw": "乾坤一擲浬叶號 1勝1敗(牛主：りと)",
+    "west_district": "亀津",
+    "west_raw": "角天一 元 宗駿五郎丸"
+   },
+   {
+    "banzuke": "稽古",
+    "east_district": "花徳",
+    "east_raw": "楓佳トガイ",
+    "west_district": "母間",
+    "west_raw": "ともやトガイ"
+   },
+   {
+    "banzuke": "稽古",
+    "east_district": "轟木",
+    "east_raw": "パンチ森田号 (牛主：森田ちずる)",
+    "west_district": "轟木",
+    "west_raw": "11号 (牛主：徳竜太)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年12月22日 午後2時対戦開始",
+   "場 所：花徳闘牛場",
+   "主 催：徳之島町闘牛協会 協力：花徳闘牛組合",
+   "入場料：大人(高校生以上)1000円…"
+  ],
+  "notes": [],
+  "title": "道の駅とくのしま オープン記念闘牛大会",
+  "url": "https://togyu.net/20241222program/"
+ },
+ {
+  "date": "20241231",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "年越し杯",
+    "east_district": "母間",
+    "east_raw": "勇健天一 2連勝(牛主：米澤勇三・健重)",
+    "west_district": "沖縄",
+    "west_raw": "Mr.K デビュー戦(牛主：誠徳)"
+   },
+   {
+    "banzuke": "小関",
+    "east_district": "亀津",
+    "east_raw": "小美剣武v威 4勝1敗(牛主：基山幸樹)",
+    "west_district": "上面縄",
+    "west_raw": "闘将♡凛々 八重山含む4勝1敗 元 勇気凛々"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "浅間",
+    "east_raw": "海進山 (牛主：湾屋川牛舎)",
+    "west_district": "木之香",
+    "west_raw": "内舞〆乱 デビュー戦(牛主：内 章哲)"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "天城",
+    "east_raw": "琉斗花形 ２勝1敗(調教師：松山琳太郎・久原舞妃菜)",
+    "west_district": "上面縄",
+    "west_raw": "蓮心★力輝 リンダマン 只今2連勝中(牛主：昴希)元 富岡輪蛇"
+   },
+   {
+    "banzuke": "御指名戦",
+    "east_district": "瀬滝",
+    "east_raw": "一撃マルちゃん デビュー戦(牛主：風絆太牛舎)",
+    "west_district": "亀津",
+    "west_raw": "成人記念 南海王凰 デビュー戦"
+   },
+   {
+    "banzuke": "きのこ カップ",
+    "east_district": "亀津",
+    "east_raw": "姫麗成人記念♡ 覇武露 3勝1敗(牛主：福島和樹)",
+    "west_district": "岡前",
+    "west_raw": "十島魁力 1勝(牛主：小川智美)"
+   },
+   {
+    "banzuke": "封切戦",
+    "east_district": "目手久",
+    "east_raw": "ヤンバシ会驀(まっしぐら) 1勝(牛主：ヤンバシ会)",
+    "west_district": "崎原",
+    "west_raw": "成人記念 虎壱誉 デビュー戦(牛主：重 大誠)"
+   }
+  ],
+  "meta": [
+   "日 時：令和6年12月31日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：伊仙町闘牛愛好会",
+   "入場料：大人(高校生以上)2500円 中学生以下無料"
+  ],
+  "notes": [],
+  "title": "第2回 若手オールスター忘年会 1時だよ全員集合！",
+  "url": "https://togyu.net/20241231program/"
+ },
+ {
+  "date": "20250101",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "軽量級 優勝機 争奪戦",
+    "east_district": "犬田布岬",
+    "east_raw": "夢玄白虎 6勝1敗1引分(牛主：海舟)",
+    "west_district": "上晴",
+    "west_raw": "丸勝MARUMO 5連勝(牛主：田畑寛之)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "沖縄",
+    "east_raw": "知念重機土木☆剛剣 沖縄含む2勝1敗(牛主：知念儀剛)元 亀山兄弟坊ぐわぁ",
+    "west_district": "鹿児島",
+    "west_raw": "祝成人 美空･勇大 BarShinka 武虎煌 1勝(牛主：武祐介 調教師：宮光輝)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀徳",
+    "east_raw": "白闘山 1勝1敗 元 蒙武",
+    "west_district": "徳之島",
+    "west_raw": "頂 デビュー戦(牛主：きいち＆いつき)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "松原",
+    "east_raw": "祝成人 藍海･莉緒斗 覇 晃建設従業員 久 2連勝(牛主：田平Q太郎)",
+    "west_district": "上面縄",
+    "west_raw": "一 虎 (牛主：富 一翔)元 帆船花"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "松原",
+    "east_raw": "鬼達磨",
+    "west_district": "目手久",
+    "west_raw": "森組竜芯☆煌輝 1引分(調教師：樺山･杉山)"
+   },
+   {
+    "banzuke": "成人杯 優勝旗 決定戦",
+    "east_district": "下久志",
+    "east_raw": "茉也虎三男坊 5勝2敗(牛主：時 大望)",
+    "west_district": "徳之島",
+    "west_raw": "平成8･9年生 二代目 八Hatsuki輝 1勝(牛主：絆同志会)元 翔柊王"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "石垣島",
+    "east_raw": "引退記念＆まや･げんと成人記念 友花形 光ちゃん号 八重山含む10勝2敗(牛主：玉代勢光子)",
+    "west_district": "阿三",
+    "west_raw": "赤とら 八重山含む3勝2敗 元 朱闘嵐"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "伊仙",
+    "east_raw": "ダルちゃん 沖縄含む7勝2敗 元 ダルメシアン",
+    "west_district": "松原",
+    "west_raw": "亜蛇魔小僧 2勝1敗(牛主：安本麗生)"
+   },
+   {
+    "banzuke": "2025年幕開け 若手 スペシャルマッチ",
+    "east_district": "崎原",
+    "east_raw": "基山太孫 3連勝(牛主：高志・翔 調教師：∞会)",
+    "west_district": "松原",
+    "west_raw": "祝成人記念 平成16･17年生千寿 3連勝(牛主：平成16･17年生)元 八輝"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年1月1日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成16･17年生成人生 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納/成人生代表挨拶"
+  ],
+  "title": "第39回 徳之島軽量級優勝旗争奪戦 平成16･17年生成人記念闘牛大会",
+  "url": "https://togyu.net/20250101program/"
+ },
+ {
+  "date": "20250102",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝機 争奪戦",
+    "east_district": "喜念",
+    "east_raw": "秀吉大宝 5連勝(牛主：稲富哲太・元山天雅)",
+    "west_district": "犬田布",
+    "west_raw": "美(ちゅらさん)三 4連勝(牛主：寿山太三 調教師：みゆな･さあや)"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "目手久",
+    "east_raw": "戦闘シャネル 1勝(牛主：勇翔・飛翔)",
+    "west_district": "松原",
+    "west_raw": "天神會 闘牙威 デビュー戦(牛主：心美・蓮音)"
+   },
+   {
+    "banzuke": "関脇",
+    "east_district": "伊仙",
+    "east_raw": "咲進龍 (調教師：咲太・獅心・彩嘉)元 昇進龍",
+    "west_district": "亀津",
+    "west_raw": "S56 H11福龍桜 1勝(牛主：桜陽・愛桜・琉陽)"
+   },
+   {
+    "banzuke": "スペシャルマッチ",
+    "east_district": "母間",
+    "east_raw": "兼光白舞 2連勝(牛主：兼光総司)",
+    "west_district": "目手久",
+    "west_raw": "暴れ無法松 1勝 (牛主：稲富 調教師：政屋力斗・嶺本倫太郎)"
+   },
+   {
+    "banzuke": "若手花形",
+    "east_district": "亀津",
+    "east_raw": "与那国牡丹 デビュー戦",
+    "west_district": "上面縄",
+    "west_raw": "輝け☆真龍星 デビュー戦(牛主：米田悠真)"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "面縄",
+    "east_raw": "龍羽輝願夢 沖縄2連勝(牛主：富本美優和)",
+    "west_district": "浅間",
+    "west_raw": "壱〜itsuki〜輝 (牛主：浅間牛友會)"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "天城",
+    "east_raw": "龍英トガイ デビュー戦(牛主：牧 龍英)",
+    "west_district": "指宿",
+    "west_raw": "刀剣乱舞Aka デビュー戦(牛主：山崎琳太郎)"
+   },
+   {
+    "banzuke": "厄払い記念 封切スペシャルマッチ",
+    "east_district": "目手久",
+    "east_raw": "ヤンバシ会 闘心ニーズ 3連勝(牛主：當 幸太)",
+    "west_district": "亀津",
+    "west_raw": "大仁勝龍宮助号 2連勝(調教師：裕翔・育仁・勝己・佑輝)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年1月2日 午前9時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成元･2年厄払い実行委員 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "厄払い実行委員代表挨拶",
+   "優勝旗返納"
+  ],
+  "title": "第39回 徳之島中量級優勝旗争奪戦 平成元･2年厄払い記念闘牛大会",
+  "url": "https://togyu.net/20250102program/"
+ },
+ {
+  "date": "20250103",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 優勝機 争奪戦",
+    "east_district": "亀津",
+    "east_raw": "豊(祈)島 幸輝心 5連勝(牛主：豊島明良)",
+    "west_district": "目手久",
+    "west_raw": "GALIBAR 5連勝(牛主：田中大陸･和空)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "平土野",
+    "east_raw": "重田建設號 デビュー戦(牛主：重田光剛･重田光康)",
+    "west_district": "崎原",
+    "west_raw": "成人記念 優誠アコー 元沖縄 南星朱蘭"
+   },
+   {
+    "banzuke": "ミニ軽量級 優勝旗 争奪戦",
+    "east_district": "古里",
+    "east_raw": "友良牛 5連勝(牛主：友良賢士 調教師：舞花・愛美)",
+    "west_district": "天城",
+    "west_raw": "祝成人 菜々海トガイ来浩桜 沖縄含む3連勝(牛主：西松･資村･琉)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "馬根",
+    "east_raw": "山 嵐 デビュー戦 3歳10ヶ月",
+    "west_district": "山原",
+    "west_raw": "弘健友人会勝南桜 (牛主：健･弘太)"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "諸田",
+    "east_raw": "輝利號 1勝(調教師：米田拳心)元 一男號",
+    "west_district": "阿三",
+    "west_raw": "将 軍 1勝1敗(牛主：大勝同志会)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "阿三",
+    "east_raw": "鬼 虎 2勝1敗1引分(牛主：中山牛舎)",
+    "west_district": "喜念",
+    "west_raw": "爆真丸 デビュー戦(調教師：嶋田翔仁･盛悠也)"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "轟木",
+    "east_raw": "美☆星 沖縄含む5勝3敗(牛主：徳 重久)",
+    "west_district": "伊仙",
+    "west_raw": "一撃つ。 1勝(牛主：らいく。らいち。ようた。)"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "犬田布",
+    "east_raw": "戦闘刃牙實工業 デビュー戦",
+    "west_district": "伊仙",
+    "west_raw": "四強嵐 白 隆 デビュー戦(代表：杉山隆也)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "51 ヒーゲー (牛主：龍遊会)元 昭吉のヒーゲー",
+    "west_district": "上面縄",
+    "west_raw": "祝成人 蓮菜 昇(政)龍 むっく (牛主：夢菜)"
+   },
+   {
+    "banzuke": "特別花形",
+    "east_district": "大阪",
+    "east_raw": "祝成人 健人 有源紅覇 2勝1敗(牛主：盛徹)",
+    "west_district": "亀津",
+    "west_raw": "二代目 ラッキーパンダ航心"
+   },
+   {
+    "banzuke": "封切特別",
+    "east_district": "目手久",
+    "east_raw": "ヤンバシ会 喜 琥士郎 1勝(牛主：ヤンバシ会)元 仁恋",
+    "west_district": "前野",
+    "west_raw": "千 竜 デビュー戦 (牛主：盛田竜生･基山千代 調教師：理羅･咲羅)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年1月3日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：伊仙町闘牛協会中部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納・徳之島闘牛連合会会長・来賓挨拶"
+  ],
+  "title": "第39回 徳之島全島一&ミニ軽量級優勝旗争奪戦 伊仙町大会",
+  "url": "https://togyu.net/20250103program/"
+ },
+ {
+  "date": "20250104",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "亀津",
+    "east_raw": "二代目七錻会 カイドウ 只今3連勝中(牛主：ふうま)元沖縄 永昇斬鉄",
+    "west_district": "浅間",
+    "west_raw": "一心悪餓鬼 沖縄含む3勝1敗(牛主：川口将真)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "花徳",
+    "east_raw": "ゆーりーたっちゅう 1勝",
+    "west_district": "目手久",
+    "west_raw": "碧 心 1勝(牛主：あいちゅん)"
+   },
+   {
+    "banzuke": "３",
+    "east_district": "花徳",
+    "east_raw": "白真竜 2勝2敗(牛主：保かれん)",
+    "west_district": "内間",
+    "west_raw": "友羽総業 天王鬼 (牛主：勇陽・純平)元沖縄 勝山天王"
+   },
+   {
+    "banzuke": "指名特番",
+    "east_district": "小島",
+    "east_raw": "蹴球小僧 極 4勝1引分(牛主：野島建設)",
+    "west_district": "南原",
+    "west_raw": "絆結心 島 虎 3勝1敗(牛主：直 陽海)"
+   },
+   {
+    "banzuke": "5",
+    "east_district": "手々",
+    "east_raw": "三将大俐吹 (牛主：林山三兄妹)",
+    "west_district": "兼久",
+    "west_raw": "兄丸軍団 上野兄弟号 (牛主：上野はると)元 豊正国号"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "上面縄",
+    "east_raw": "怒倫坊 5勝1敗(牛主：富本倫太)",
+    "west_district": "天城",
+    "west_raw": "憲(壽)龍 デビュー戦(牛主：牧 壽)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年1月4日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：昭和40年生",
+   "入場料：大人3000円 小人1000円"
+  ],
+  "notes": [],
+  "title": "昭和40年生還暦記念闘牛大会",
+  "url": "https://togyu.net/20250104program/"
+ },
+ {
+  "date": "20250308",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "花津川",
+    "east_raw": "卒業記念 突撃★ヤッチャ 5勝1引分(牛主：森 哉人)",
+    "west_district": "徳之島",
+    "west_raw": "祝 卒業記念 剛弥･紅･武輝 二代目 八Hatsuki輝 2連勝(牛主：絆同志会)元 翔柊王"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "伊仙",
+    "east_raw": "賞(トロフィー)杯 (牛主：らいち･ようた･らいく)元 勇松輝",
+    "west_district": "崎原",
+    "west_raw": "祝 あんちゃん･えま新しい門出 結 宝 (牛主：基山結愛)"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "亀津",
+    "east_raw": "祝 卒業記念 友良桜陽 S56 H11福龍桜 2連勝(牛主：桜陽･愛桜･琉陽)",
+    "west_district": "手々",
+    "west_raw": "三将大俐吹 2勝1敗(牛主：林山三兄妹)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "徳和瀬",
+    "east_raw": "凪沙卒業おめでとう 松田自動車 優陽王 (調教師：あかね)",
+    "west_district": "目手久",
+    "west_raw": "昊 雅 デビュー戦"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀津",
+    "east_raw": "与那国牡丹",
+    "west_district": "伊仙",
+    "west_raw": "しんりゅう"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "母間",
+    "east_raw": "祝 卒業記念 匠･晴也･龍輝也 勇健天一 3連勝(牛主：米澤勇三･健重)",
+    "west_district": "目手久",
+    "west_raw": "遊 撃 3勝1敗(牛主：田原稟之芥)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年3月8日 午後6時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成18･19年生",
+   "入場料：大人(高校生以上)2000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "平成18･19年生卒業記念闘牛大会",
+  "url": "https://togyu.net/20250308program/"
+ },
+ {
+  "date": "20250309",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "若手 ドリームマッチ",
+    "east_district": "徳之島",
+    "east_raw": "頂 1勝(牛主：きいち･いつき･しょうせい)",
+    "west_district": "松原",
+    "west_raw": "平成19･20年生 闘将☆岩鉄 デビュー戦(牛主：まちゃぴろ)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "馬根",
+    "east_raw": "おうき卒業記念 山 嵐 1勝",
+    "west_district": "与論",
+    "west_raw": "卒業記念 琉ノ介･蓮斗･大珠･洸希 与論拳法 勇トガイ蓮斗 (調教師：海音)元沖縄 昇(マチー大城)龍"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "亀津",
+    "east_raw": "ドンキーコング 大金剛 (牛主：西川三姉妹)",
+    "west_district": "徳之島町",
+    "west_raw": "瑠衣大力"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "喜念",
+    "east_raw": "壱 いつは 覇 デビュー戦(牛主：海藍 調教師：愛瑠)",
+    "west_district": "小島",
+    "west_raw": "卒業記念 夢･琉菜 夢翔龍 デビュー戦(調教師：夢･琉菜･愛陽･成汰)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "亀津",
+    "east_raw": "蹴球小僧 極 5勝1引分",
+    "west_district": "浅間",
+    "west_raw": "平成18･19年生 幸和龍"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "松原",
+    "east_raw": "小林隆樹 卒業記念 亜蛇魔小僧 3勝1敗(牛主：安本麗生)",
+    "west_district": "下久志",
+    "west_raw": "祝 卒業記念 三虎郁音 (牛主：久林郁音)元 三代目 三虎あやね"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "犬田布",
+    "east_raw": "戦闘刃牙實工業 1勝",
+    "west_district": "天城",
+    "west_raw": "サイファ 砕 破"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "崎原",
+    "east_raw": "壱大･明翔･拳正 卒園記念 輝心壱 デビュー戦(牛主：心彩&壱大)",
+    "west_district": "浅間",
+    "west_raw": "卒業記念 悠青煌 デビュー戦(監督：れみな)"
+   },
+   {
+    "banzuke": "ミニ特番",
+    "east_district": "石垣島",
+    "east_raw": "祝 亀山琉菜卒業記念 友花形 光ちゃん号パートII",
+    "west_district": "東面縄",
+    "west_raw": "卒業記念 結音&希竜 極小龍 1勝(牛主：音和･竜蓮)"
+   },
+   {
+    "banzuke": "封切特別",
+    "east_district": "喜念",
+    "east_raw": "祝 卒業記念 翔仁･悠也 爆真丸 1勝(牛主：元田琥大)",
+    "west_district": "亀津",
+    "west_raw": "祝 卒業記念 上原 龍樹 フクシマ建装ポチ デビュー戦(牛主：福島博幸)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年3月9日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：卒業生を祝う会 後援：(株)富士･KYN",
+   "入場料：大人(高校生以上)2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "卒業記念全島若手オールスター闘牛大会",
+  "url": "https://togyu.net/20250309program/"
+ },
+ {
+  "date": "20250420",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "目手久",
+    "east_raw": "大 砲 1勝",
+    "west_district": "崎原",
+    "west_raw": "虎壱誉 1勝(牛主：重大誠)"
+   },
+   {
+    "banzuke": "キビ祭り スペシャルマッチ",
+    "east_district": "西端",
+    "east_raw": "拳 王 (調教師：亀山琉菜)",
+    "west_district": "上面縄",
+    "west_raw": "極 ごくしょう 昇 デビュー戦(牛主：清水優心)"
+   },
+   {
+    "banzuke": "激闘",
+    "east_district": "亀津",
+    "east_raw": "51ヒーゲー 1勝1敗(牛主：龍遊会)",
+    "west_district": "伊仙",
+    "west_raw": "だだ吉二世 (牛主：森世紀)"
+   },
+   {
+    "banzuke": "激突",
+    "east_district": "古仁屋",
+    "east_raw": "雷神桜華キズナ號 (牛主：古仁屋闘牛一家・三原安行)",
+    "west_district": "木之香",
+    "west_raw": "覇琥我(はこわれ)(調教師：翔星・大夢)"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "亀津",
+    "east_raw": "覇武露 4勝1敗(牛主：福島和樹)",
+    "west_district": "上面縄",
+    "west_raw": "(富)同志会縁真(えま)ちゃん 2連勝(調教師：ナービー・倫太)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年4月20日 午前12時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島三町ハーベスターイベント実行委員",
+   "共 催：徳之島サトウキビ生産対策本部",
+   "協 力：JAあまみ徳之島事業本部・天城事業本部",
+   "特別協力：(有)徳之島通信特機",
+   "入場料：1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第10回 きびまつりなくさみ大会",
+  "url": "https://togyu.net/20250420program/"
+ },
+ {
+  "date": "20250502",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "軽量級 優勝機 争奪戦",
+    "east_district": "犬田布岬",
+    "east_raw": "夢玄白虎 7勝1敗1引分(牛主：海舟)",
+    "west_district": "浅間",
+    "west_raw": "徳 とくなり 成 4勝1敗(牛主：松岡五代)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "天城",
+    "east_raw": "憲(壽)龍 1勝(牛主：牧壽)",
+    "west_district": "亀津",
+    "west_raw": "ゆうりブル嵐"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "上面縄",
+    "east_raw": "輝け☆真龍星 1勝(牛主：米田悠真)",
+    "west_district": "目手久",
+    "west_raw": "なんす嵐 1勝1敗 (牛主：闘牛少年団)元 ヤンバシ会 喜琥士郎"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "馬根",
+    "east_raw": "山嵐 1勝1敗",
+    "west_district": "うるま市",
+    "west_raw": "大和撫子 デビュー戦(牛主：TK)"
+   },
+   {
+    "banzuke": "指名 特別",
+    "east_district": "伊仙",
+    "east_raw": "賞(トロフィー)杯 沖縄含む3勝2敗 (牛主：らいち・ようた・らいく)元 勇松輝",
+    "west_district": "糸木名",
+    "west_raw": "森山号 デビュー戦(牛主：森山哲久)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "目手久",
+    "east_raw": "志悟郎會 天昇龍 デビュー戦(調教師：吉田琳)",
+    "west_district": "霧原",
+    "west_raw": "ごうちゃん"
+   },
+   {
+    "banzuke": "★封切★",
+    "east_district": "目手久",
+    "east_raw": "碧 心 2連勝(牛主：あいちゅん)",
+    "west_district": "平土野",
+    "west_raw": "重田建設號 1勝(牛主：重田光則・重田光康)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年5月2日 午後6時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：伊仙町闘牛協会中部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納"
+  ],
+  "title": "第40回 徳之島軽量級優勝旗争奪戦 伊仙町大会",
+  "url": "https://togyu.net/20250502program/"
+ },
+ {
+  "date": "20250503",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝機 争奪戦",
+    "east_district": "喜念",
+    "east_raw": "秀吉大宝 6連勝(牛主：稲富哲太・元山天雅)",
+    "west_district": "轟木",
+    "west_raw": "美☆星 沖縄含む5勝4敗(牛主：徳 重久)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "南原",
+    "east_raw": "龍弦一花 1勝(牛主：福田弦太)",
+    "west_district": "上面縄",
+    "west_raw": "纒まとい 2勝1敗1引分(牛主：琥白玖・環希)"
+   },
+   {
+    "banzuke": "スペシャル マッチ",
+    "east_district": "亀津",
+    "east_raw": "闘(将)龍 摩天楼 1勝1敗(牛主：榮 良作)",
+    "west_district": "母間",
+    "west_raw": "栄心晴 5勝2敗(牛主：吉田友也)元 怒倫坊"
+   },
+   {
+    "banzuke": "大型 特別",
+    "east_district": "天城",
+    "east_raw": "燈進力 デビュー戦(牛主：獣王會)",
+    "west_district": "諸田",
+    "west_raw": "上昇輝龍幸 デビュー戦(牛主：太陽・勝龍)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "亀津",
+    "east_raw": "桓 騎(かんき)",
+    "west_district": "井之川",
+    "west_raw": "祝入学☆頼輝 大心ニーズ デビュー戦(牛主：大澤ひな)"
+   },
+   {
+    "banzuke": "ミニ軽量級 スピード対決",
+    "east_district": "母間",
+    "east_raw": "孔潤トガイ 4勝1敗(牛主：大川孔羽亜・羽潤)",
+    "west_district": "徳之島",
+    "west_raw": "平成18・19年生 侍衛 (牛主：平成18・19年生 調教師：ひとき) 元 侑玄侍英"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "亀津",
+    "east_raw": "二代目 ラッキーパンダ航心 1勝1敗",
+    "west_district": "目手久",
+    "west_raw": "神風蛇鬼徠慎號 (牛主：宮永徠慎・大慎・煌慎・愛慎)"
+   },
+   {
+    "banzuke": "封切り スペシャル マッチ",
+    "east_district": "大阪",
+    "east_raw": "東和技研龍舞 2連勝(牛主：高木正人)",
+    "west_district": "諸田",
+    "west_raw": "祝入学☆立田光輝 祝初節句☆立田輝海 輝利號 2連勝(牛主：池田輝利)元 一男號"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年5月3日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島町闘牛協会 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第40回 徳之島中量級優勝旗争奪戦 徳之島町大会",
+  "url": "https://togyu.net/20250503program/"
+ },
+ {
+  "date": "20250504",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 優勝機 争奪戦",
+    "east_district": "亀津",
+    "east_raw": "豊(祈)島 幸輝心 6連勝(牛主：豊島明良)",
+    "west_district": "松原",
+    "west_raw": "二代目 力道山 2連勝(牛主：竿津脇牛友会)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "浅間",
+    "east_raw": "海進山 1勝1敗(牛主：湾屋川牛舎)",
+    "west_district": "沖縄",
+    "west_raw": "伊波進号 1勝 元 佐平号"
+   },
+   {
+    "banzuke": "関脇",
+    "east_district": "浅間",
+    "east_raw": "悠青煌 1勝(調教師：れみな)",
+    "west_district": "阿伝川",
+    "west_raw": "轟 (とどりき) 力"
+   },
+   {
+    "banzuke": "スペシャル マッチ",
+    "east_district": "崎原",
+    "east_raw": "基山太孫 3勝1敗(牛主：高志・翔 調教師：チーム∞会)",
+    "west_district": "松原",
+    "west_raw": "覇 晃建設従業員 久 2勝1敗(牛主：田平Q太郎)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "伊仙",
+    "east_raw": "Victory 3勝2敗(牛主：義 みゆき)元 伊仙中41年生号",
+    "west_district": "松原",
+    "west_raw": "亜蛇魔小僧 4勝1敗(牛主：安本麗生)"
+   },
+   {
+    "banzuke": "若手 特別",
+    "east_district": "瀬滝",
+    "east_raw": "二代目 吉川実業 デビュー戦(牛主：吉川勝久)",
+    "west_district": "浅間",
+    "west_raw": "凜 道 デビュー戦(牛主：牧園千凜 調教師：芝快盛)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "前野",
+    "east_raw": "たみこ花形 元沖縄 パプリカ光ちゃん",
+    "west_district": "天城町",
+    "west_raw": "武将白嵐"
+   },
+   {
+    "banzuke": "ミニ軽量級 優勝機 争奪戦",
+    "east_district": "古里",
+    "east_raw": "友良牛 6連勝 (牛主：友良賢士 調教師：舞花・愛美)",
+    "west_district": "平土野",
+    "west_raw": "マルシン荒鷲 沖縄含む5勝1敗 (牛主：愛佳・真京 調教師：セナ)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年5月4日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：天城町闘牛協会北部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第40回 徳之島全島一&ミニ軽量級優勝旗争奪戦 天城町大会",
+  "url": "https://togyu.net/20250504program/"
+ },
+ {
+  "date": "20250505",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "亀津",
+    "east_raw": "二代目七錻會 カイドウ 沖縄含む5勝2敗(牛主：ふうま)",
+    "west_district": "伊仙",
+    "west_raw": "晃竜トガイ デビュー戦(牛主：竜愛)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "面縄",
+    "east_raw": "琴龍王 沖縄1勝(牛主：永島繁巳)元沖縄 辺土名大力(志)",
+    "west_district": "名ぶきな",
+    "west_raw": "関天トガイ 元沖縄 角三國"
+   },
+   {
+    "banzuke": "スペシャル マッチ",
+    "east_district": "喜念",
+    "east_raw": "壱 いつは 覇 1勝(牛主：海藍 調教師：愛瑠)",
+    "west_district": "浅間",
+    "west_raw": "壱-itsuki-輝 1勝(牛主：浅間牛友會)"
+   },
+   {
+    "banzuke": "大型 特別",
+    "east_district": "亀津",
+    "east_raw": "大仁勝龍宮助号 2勝1敗(調教師：裕翔・育仁・勝己・祐輝)",
+    "west_district": "沖縄",
+    "west_raw": "剛剣 2勝2敗 元 知念重機土木☆剛剣"
+   },
+   {
+    "banzuke": "指名 特別",
+    "east_district": "犬田布",
+    "east_raw": "戦闘刃牙實工業 2連勝",
+    "west_district": "目手久",
+    "west_raw": "森組竜芯☆煌輝 1勝1引分(牛主：樺山・杉山)"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "喜念",
+    "east_raw": "鬼武将 1勝(牛主：孫一同)",
+    "west_district": "諸田",
+    "west_raw": "大舞伸 デビュー戦(牛主：友良舞歩)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年5月5日 午前10時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：子どもの日フェスティバル実行委員",
+   "入場料：大人2500円 小人1000円",
+   "出場牛の映像はこちらから👈"
+  ],
+  "notes": [],
+  "title": "第3回 子どもの日フェスティバル闘牛大会",
+  "url": "https://togyu.net/20250505program/"
+ },
+ {
+  "date": "20250519",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "ファイナルマッチ",
+    "east_district": "浅間",
+    "east_raw": "MK友人会 千両 4連勝(調教師：富山海音)元 千寿",
+    "west_district": "上面縄",
+    "west_raw": "烈⭕️夏 1勝(牛主：池田均)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "大(勝)力 1勝(牛主：41グループ) 元 強襲大力",
+    "west_district": "伊仙",
+    "west_raw": "結兎覇 デビュー戦(牛主：作田洋)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀津",
+    "east_raw": "与那国牡丹 1勝1敗",
+    "west_district": "東京",
+    "west_raw": "宇良部強王 デビュー戦"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "前野",
+    "east_raw": "銭 亀 4連勝(牛主：優帆)",
+    "west_district": "伊仙",
+    "west_raw": "四強嵐 白 隆 (牛主：杉山隆也)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "三京",
+    "east_raw": "住木野 男梅沢 デビュー戦(牛主：上原重二)",
+    "west_district": "うんのー",
+    "west_raw": "上面縄🍺CROWN デビュー戦(牛主：八華楽夜会)"
+   },
+   {
+    "banzuke": "封切り スペシャルマッチ",
+    "east_district": "花津川",
+    "east_raw": "突撃★Ƶ デビュー戦(牛主：森哉人)",
+    "west_district": "崎原",
+    "west_raw": "一天張 デビュー戦(牛主：伊仙同志会)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年5月19日 午後6時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：伊仙町連合青年団",
+   "後 援：伊仙町闘牛協会",
+   "入場料：大人2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第66回 奄美群島市町村議員大会開催記念闘牛大会",
+  "url": "https://togyu.net/20250519program/"
+ },
+ {
+  "date": "20250628",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "ファイナルマッチ",
+    "east_district": "喜念",
+    "east_raw": "秀吉大宝 7連勝(牛主：稲富哲太・元山天雅)",
+    "west_district": "天城",
+    "west_raw": "赤桜宝"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "大津川",
+    "east_raw": "龍 蛇 デビュー戦(牛主：若竹真壱)",
+    "west_district": "浅間",
+    "west_raw": "茜 デビュー戦(牛主：二木茂輝)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀徳",
+    "east_raw": "虎 凰 デビュー戦(牛主：吉田奏音)",
+    "west_district": "沖縄",
+    "west_raw": "亜華梨 徳之島デビュー戦 (牛主：ときあ)元沖縄 亜華梨豪龍"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "松原",
+    "east_raw": "天神會 闘牙威 (牛主：心美・蓮音)",
+    "west_district": "阿伝川",
+    "west_raw": "轟 (とどりき) 力"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "平土野",
+    "east_raw": "陽莉號 1勝(調教師：亀山琉菜・松田愛陽)元 昊雅",
+    "west_district": "浅間",
+    "west_raw": "幸和龍 (牛主：松岡功志郎)元 円香友力"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀津",
+    "east_raw": "トシマ 1勝1敗(牛主：優香)元 十島魁力",
+    "west_district": "亀津",
+    "west_raw": "突撃心虎 (牛主：島 玲緒奈)元 三虎郁音"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "前野",
+    "east_raw": "栄仁大力 (牛主：田川哉仁)",
+    "west_district": "天城町",
+    "west_raw": "武将白嵐"
+   },
+   {
+    "banzuke": "若手封切 スペシャルマッチ",
+    "east_district": "天城",
+    "east_raw": "サムライ 王鯱の代理出場",
+    "west_district": "崎原",
+    "west_raw": "大麒麟 デビュー戦"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年6月28日 午後6時対戦開始",
+   "場 所：松原闘牛場",
+   "主 催：天城町青年団",
+   "入場料：大人(高校生以上)2500円 中学生以下無料"
+  ],
+  "notes": [],
+  "title": "2025 トライアスロンIN徳之島 WELCOME闘牛大会",
+  "url": "https://togyu.net/20250628program/"
+ },
+ {
+  "date": "20250813",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "ファイナル マッチ",
+    "east_district": "上面縄",
+    "east_raw": "輝け☆真龍星 2連勝(牛主：米田悠真)",
+    "west_district": "西端",
+    "west_raw": "拳 王 1勝(調教師：亀山琉菜)"
+   },
+   {
+    "banzuke": "指名 特別",
+    "east_district": "浅間",
+    "east_raw": "悠青煌 2連勝(社長：れみな 調教師：安本・西元)",
+    "west_district": "母間",
+    "west_raw": "乾坤一擲赤桜号 デビュー戦(牛主：吉田吾桜 調教師：真瑛)"
+   },
+   {
+    "banzuke": "スペシャル マッチ",
+    "east_district": "亀津",
+    "east_raw": "豊島達心宝 1勝(牛主：豊島グループ)",
+    "west_district": "目手久",
+    "west_raw": "志悟郎會 天昇龍 1勝(調教師：幸山悟羽勇)"
+   },
+   {
+    "banzuke": "大型 特別",
+    "east_district": "諸田",
+    "east_raw": "琉球珀愛 沖縄1勝(牛主：謝花愛夢来)",
+    "west_district": "目手久",
+    "west_raw": "鉄 拳 (牛主：ゆいとっくら)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "浅間",
+    "east_raw": "平成13･14年生 Z (牛主：平成13･14年生同志会)元 突撃☆Ƶ",
+    "west_district": "上面縄",
+    "west_raw": "RED BULL(レッドブル)元 刀剣乱舞Aka"
+   },
+   {
+    "banzuke": "封切 スペシャル マッチ",
+    "east_district": "前野",
+    "east_raw": "千 竜 1勝(オーナー：大華 調教師：理羅・咲羅・希乃愛)",
+    "west_district": "目手久",
+    "west_raw": "神風蛇鬼徠慎號 1勝1 敗 (牛主：宮永徠慎・大慎・煌慎・愛慎)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年8月13日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：フクシマ建装",
+   "入場料：大人2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "お盆若手オールスター闘牛大会",
+  "url": "https://togyu.net/20250813program/"
+ },
+ {
+  "date": "20250814",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "大一番 横綱戦",
+    "east_district": "目手久",
+    "east_raw": "碧 心 3連勝(牛主：あいちゅん)",
+    "west_district": "南原",
+    "west_raw": "龍弦一花 1勝1引分(牛主：福田弦太)"
+   },
+   {
+    "banzuke": "若手 特別",
+    "east_district": "喜念",
+    "east_raw": "壱 いつは 覇 1勝1敗(牛主：作岡愛瑠)",
+    "west_district": "亀津",
+    "west_raw": "健 宝 デビュー戦(牛主：宮助ファミリー)"
+   },
+   {
+    "banzuke": "スペシャル マッチ",
+    "east_district": "浅間",
+    "east_raw": "凜 MK友人会 道 1勝(調教師：快盛)",
+    "west_district": "上面縄",
+    "west_raw": "ブルースカイ農園 栄 号 デビュー戦"
+   },
+   {
+    "banzuke": "指名 特別",
+    "east_district": "石垣島",
+    "east_raw": "友花形光ちゃん号パートII 徳之島1勝 元八重山 二代目ガマちゃんパンダ",
+    "west_district": "母間",
+    "west_raw": "千裕畜産 光龍 デビュー戦(牛主：光翔・龍昇)"
+   },
+   {
+    "banzuke": "デビュー 特別",
+    "east_district": "阿三",
+    "east_raw": "龍桜大バチ デビュー戦(牛主：中山牛舎)",
+    "west_district": "亀津",
+    "west_raw": "鮫島パンダ号 デビュー戦(牛主：鮫島文秀)"
+   },
+   {
+    "banzuke": "封切 スペシャル マッチ",
+    "east_district": "母間",
+    "east_raw": "祝 逢 100日 勇健天一 4連勝(牛主：米澤勇三・健重)",
+    "west_district": "埼玉",
+    "west_raw": "志皇&藍 誕生記念 岡田律希 RIKKUN 1勝(牛主：正志・生・史緒利)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年8月14日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：亀津青年団",
+   "入場料：大人2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "お盆ナイター闘牛大会",
+  "url": "https://togyu.net/20250814program/"
+ },
+ {
+  "date": "20250922",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "結びの一番",
+    "east_district": "目手久",
+    "east_raw": "猛 虎 2連勝(牛主：いつき&ゆいと)元 戦闘シャネル",
+    "west_district": "徳之島",
+    "west_raw": "疾 風"
+   },
+   {
+    "banzuke": "弍",
+    "east_district": "前野",
+    "east_raw": "たみこ花形 元沖縄 パプリカ光ちゃん",
+    "west_district": "阿三",
+    "west_raw": "赤とら 八重山含む4勝2敗"
+   },
+   {
+    "banzuke": "参",
+    "east_district": "天城",
+    "east_raw": "菜々海トガイ来浩桜 3勝1敗(世話係：結菜)",
+    "west_district": "大阪",
+    "west_raw": "52(ごっつ)ヒーゲー"
+   },
+   {
+    "banzuke": "四",
+    "east_district": "内間",
+    "east_raw": "友羽総業牙♡鬼 2勝1敗(牛主：宮城勇陽)",
+    "west_district": "木之香",
+    "west_raw": "いつきカキヤー (牛主：和希)元沖縄 下地カキヤー"
+   },
+   {
+    "banzuke": "伍",
+    "east_district": "徳之島",
+    "east_raw": "頂 1勝1敗(牛主：きいち・いつき・しょうせい)",
+    "west_district": "山",
+    "west_raw": "突撃凰志號 デビュー戦(牛主：大介・太陽・凰志)"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "上面縄",
+    "east_raw": "REDBULL 1勝1敗",
+    "west_district": "松原",
+    "west_raw": "亜蛇魔小僧 4勝2敗(牛主：安本麗生)"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年9月22日 午後６時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：目手久青年団",
+   "入場料：大人(高校生以上)2000円 中学生以下無料"
+  ],
+  "notes": [],
+  "title": "秋のナイター闘牛大会",
+  "url": "https://togyu.net/20250922program/"
+ },
+ {
+  "date": "20251004",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝機 争奪戦",
+    "east_district": "喜念",
+    "east_raw": "秀吉大宝 8連勝(牛主：稲富哲太・元山天雅)",
+    "west_district": "木之香",
+    "west_raw": "黄金無双 沖縄含む2連勝 (牛主：日高・岡元)元 亜華梨"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "崎原",
+    "east_raw": "東(祈)勝 ゴ ン 2勝1敗(牛主：輝・望・莉瑚・天絃)",
+    "west_district": "大阪",
+    "west_raw": "東和技研龍舞 2勝1敗(牛主：高木正人)"
+   },
+   {
+    "banzuke": "関脇",
+    "east_district": "小島",
+    "east_raw": "吉村畜産☆美乱 2連勝 元 前心☆美乱",
+    "west_district": "馬根",
+    "west_raw": "恵白竜 (牛主：いつき)元 べるじゃん"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "松原",
+    "east_raw": "澪ちゃん1歳おめでとう 覇 晃建設従業員 久 3勝1敗(牛主：田平Q太郎)",
+    "west_district": "西目手久",
+    "west_raw": "久保商店 1勝(牛主：久保つとみ)"
+   },
+   {
+    "banzuke": "ファン待望若手 スペシャルマッチ",
+    "east_district": "与名間",
+    "east_raw": "王 King orca 鯱 1勝(牛主：杉山重斗 調教師：琉愛&武玄)",
+    "west_district": "崎原",
+    "west_raw": "大麒麟 1勝"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "大阪",
+    "east_raw": "極 心",
+    "west_district": "浅間",
+    "west_raw": "〜爆battou闘〜 (牛主：元山)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "蹴球小僧 極 5勝1敗1引分",
+    "west_district": "古仁屋",
+    "west_raw": "雷神桜華キズナ號 (牛主：古仁屋闘牛一家)"
+   },
+   {
+    "banzuke": "ミニ軽量級 優勝旗 争奪戦",
+    "east_district": "古里",
+    "east_raw": "友良牛 7連勝 (牛主：友良萌愛 調教師：舞花・愛美)",
+    "west_district": "神戸",
+    "west_raw": "結一千 沖縄含む3勝1敗 (牛主：徳蓮翔)元千竜トガイ富士"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年10月4日 午後６時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：伊仙町闘牛協会 西部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第41回 徳之島中量級・ミニ軽量級優勝旗争奪戦 伊仙町大会",
+  "url": "https://togyu.net/20251004program/"
+ },
+ {
+  "date": "20251005",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 優勝機 争奪戦",
+    "east_district": "松原",
+    "east_raw": "二代目 力道山 3連勝(牛主：竿津脇牛友会)",
+    "west_district": "目手久",
+    "west_raw": "風 雅 2連勝(牛主：當日々人)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "川津辺",
+    "east_raw": "戦闘ニーズ徠凰 1勝1敗(牛主：戦闘会)",
+    "west_district": "亀津",
+    "west_raw": "二代目 友人花形 (牛主：S39・40年生)"
+   },
+   {
+    "banzuke": "軽量級 優勝旗 争奪戦",
+    "east_district": "犬田布",
+    "east_raw": "夢玄白虎 8勝1敗1引分(牛主：海舟)",
+    "west_district": "上面縄",
+    "west_raw": "一 虎 3勝1敗(牛主：富一翔)元 帆船花"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "喜念",
+    "east_raw": "3年3組 突撃白嵐 (牛主：森稀恋・稀愛)元沖縄 伊波重機白嵐",
+    "west_district": "亀津",
+    "west_raw": "隠岐爆弾 (調教師：煌心)"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "花徳",
+    "east_raw": "颯荒号 デビュー戦(牛主：お食事処・マイルド)",
+    "west_district": "天城",
+    "west_raw": "龍破打 デビュー戦(牛主：夢華・泰心)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "光姫龍 1勝(牛主：きあら)",
+    "west_district": "亀津",
+    "west_raw": "虎(トラキング)王 (牛主：優陽)元 優陽王"
+   },
+   {
+    "banzuke": "ミニ特別",
+    "east_district": "亀津",
+    "east_raw": "突撃あかり号 デビュー戦(牛主：亀山修一)",
+    "west_district": "佐弁",
+    "west_raw": "ミニ(輝)ミニオン デビュー戦(牛主：米田悠輝)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "海(絆)心天叢雲(カイシンサムライ)剣 デビュー戦(牛主：米田海斗)",
+    "west_district": "鹿児島",
+    "west_raw": "政岡外装 和樹爆弾 デビュー戦(牛主：政岡和樹)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "亀津",
+    "east_raw": "与那国牡丹 2勝1敗(調教師：富山桜晴)",
+    "west_district": "西阿木名",
+    "west_raw": "JOKER 八重山2連勝(牛主：金城大悟)"
+   },
+   {
+    "banzuke": "封切 スペシャル マッチ",
+    "east_district": "崎原",
+    "east_raw": "つばさ丸亀山号 2勝1敗(牛主：亀山武美)元 摩天楼",
+    "west_district": "大阪",
+    "west_raw": "猿會小鉄。 2連勝(牛主：猿會)元 一撃つ。"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年10月5日 午前10時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島町闘牛協会 南部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第41回 徳之島全島一・軽量級優勝旗争奪戦 徳之島町大会",
+  "url": "https://togyu.net/20251005program/"
+ },
+ {
+  "date": "20251019",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "竜美大力",
+    "west_district": "目手久",
+    "west_raw": "しょうかヒーゲー"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "伊仙",
+    "east_raw": "若見崎",
+    "west_district": "上花徳",
+    "west_raw": "大谷翔平"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "覇王",
+    "west_district": "東浜",
+    "west_raw": "突撃 雄進龍"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "大陸王",
+    "west_district": "目手久",
+    "west_raw": "ペコちゃん"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "馬根",
+    "east_raw": "バーキン",
+    "west_district": "蔵腰",
+    "west_raw": "咲大夢 (牛主：スパースター)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "てっぱん",
+    "west_district": "花津川",
+    "west_raw": "太良"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "ザビエル",
+    "west_district": "目手久",
+    "west_raw": "徳之島台風"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "神嶺",
+    "east_raw": "黒天鵬",
+    "west_district": "諸田",
+    "west_raw": "長野"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "弾丸",
+    "west_district": "目手久",
+    "west_raw": "バンビ"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "目手久",
+    "east_raw": "覇撃",
+    "west_district": "井之川",
+    "west_raw": "大澤号"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年10月19日 午後4時対戦開始",
+   "場 所：なくさみ館",
+   "入場料：無料"
+  ],
+  "notes": [],
+  "title": "目手久闘牛稽古大会",
+  "url": "https://togyu.net/20251019program/"
+ },
+ {
+  "date": "20251231",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "千秋楽",
+    "east_district": "徳之島",
+    "east_raw": "頂 2勝1敗(牛主：きいち・いつき・しょうせい)",
+    "west_district": "諸田",
+    "west_raw": "大舞伸 1勝(牛主：友良舞那 調教師：萌愛)"
+   },
+   {
+    "banzuke": "県対抗 スペシャルマッチ",
+    "east_district": "内間",
+    "east_raw": "友羽総業牙♡鬼 3勝1敗(牛主：宮城勇陽)",
+    "west_district": "東天城",
+    "west_raw": "東中60(ろくまる)同志號 (牛主：東中60年生)元沖縄 王駿"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "亀津",
+    "east_raw": "彊寅花姫 (牛主：姫琉・姫蘭)元 森山号",
+    "west_district": "兼久",
+    "west_raw": "福与大力 デビュー戦(調教師：麟太朗・龍神)"
+   },
+   {
+    "banzuke": "指名特別戦",
+    "east_district": "上面縄",
+    "east_raw": "虎 tiger mask 面 デビュー戦(牛主：こうき)",
+    "west_district": "川津辺",
+    "west_raw": "戦闘轟天 デビュー戦(牛主：戦闘会)"
+   },
+   {
+    "banzuke": "小型 スペシャル",
+    "east_district": "亀津",
+    "east_raw": "与那国牡丹 3勝1敗",
+    "west_district": "上面縄",
+    "west_raw": "一閃小力 シロインジャー デビュー戦(牛主：組合)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "覇武露 4勝2敗( 牛主 ：福島和樹)",
+    "west_district": "亀津",
+    "west_raw": "突撃心虎 1勝3敗"
+   },
+   {
+    "banzuke": "特別戦",
+    "east_district": "喜念",
+    "east_raw": "夢乃爆弾 (牛主：政岡夢乃)",
+    "west_district": "亀津",
+    "west_raw": "木偶の坊 デビュー戦(牛主：中区4区)"
+   },
+   {
+    "banzuke": "年越し スペシャルマッチ",
+    "east_district": "伊仙",
+    "east_raw": "VICTORY 4勝2敗(牛主：義みゆき)",
+    "west_district": "前野",
+    "west_raw": "千 竜 2連勝 (オーナー：大華 調教師：理羅・咲羅・希乃愛)"
+   },
+   {
+    "banzuke": "アトラクション",
+    "east_district": "赤組",
+    "east_raw": "大星龍",
+    "west_district": "黒組",
+    "west_raw": "徳富赤トンボ"
+   }
+  ],
+  "meta": [
+   "日 時：令和7年12月31日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：伊仙町闘牛愛好会",
+   "入場料：大人(高校生以上)2500円 中学生以下無料"
+  ],
+  "notes": [],
+  "title": "若手オールスター忘年会2025 1時だよ！全員集合！",
+  "url": "https://togyu.net/20251231program/"
+ },
+ {
+  "date": "20260101",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "軽量級 優勝機 争奪戦",
+    "east_district": "犬田布岬",
+    "east_raw": "チャンピオン 夢玄白虎 (牛主：海舟)",
+    "west_district": "前野",
+    "west_raw": "チャレンジャー 銭 亀 (牛主：優帆)",
+    "east_record": "【9勝1敗1引分】",
+    "west_record": "【5連勝】"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "浅間",
+    "east_raw": "海進山 (牛主：湾屋川牛舎)",
+    "west_district": "犬田布",
+    "west_raw": "輝赤 (牛主：健太)",
+    "east_record": "【2勝1敗】"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "母間",
+    "east_raw": "成人おめでとう 乾坤一擲浬叶号 (牛主：吉田春奈 調教師：保真瑛)",
+    "west_district": "喜念",
+    "west_raw": "祝成人 優愛 3-3突撃白嵐 (牛主：森稀恋・稀愛)",
+    "east_record": "【2勝1敗】",
+    "west_record": "【沖縄含む8勝2敗】"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "伊仙",
+    "east_raw": "祝成人 海王・流星 だだ吉二世 (牛主：森世紀)",
+    "west_district": "前野",
+    "west_raw": "栄仁大力 (牛主：哉仁)",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "スペシャルマッチ",
+    "east_district": "天城",
+    "east_raw": "範ばあちゃん百寿記念 中原牛 (牛主：中原啓充 古希祝い)元 恋真煌",
+    "west_district": "亀津",
+    "west_raw": "祝成人 嘉納ひらり 蓮 GUCCI 捷 (牛主：あらき&あおら)",
+    "east_record": "【4連勝】"
+   },
+   {
+    "banzuke": "成人杯 優勝旗争奪戦",
+    "east_district": "井之川",
+    "east_raw": "祝成人 康誠・壮真 大心ニーズ (牛主：大澤ひな)",
+    "west_district": "上面縄",
+    "west_raw": "彩剣トガイ デビュー戦(牛主：澤村和男)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "南原",
+    "east_raw": "祝成人 蓮虎・光姫 龍星友人 心凰 (牛主：心音・凰翔)",
+    "west_district": "石垣島",
+    "west_raw": "希 燗 (牛主：りゅうと愉快な三姉妹)"
+   },
+   {
+    "banzuke": "ミニミニ対決 デビュー戦",
+    "east_district": "瀬滝",
+    "east_raw": "達 Hiigerr 磨 デビュー戦(牛主：㐂達磨會)",
+    "west_district": "目手久",
+    "west_raw": "翔心皇 デビュー戦(牛主：石原龍翔)"
+   },
+   {
+    "banzuke": "2026開幕 封切スペシャルマッチ",
+    "east_district": "諸田",
+    "east_raw": "祝成人 富本莉桜 輝利號 (牛主：池田輝利)",
+    "west_district": "亀徳",
+    "west_raw": "律 〜RITSUKI〜 希 デビュー戦(牛主：吉岡和馬)",
+    "east_record": "【3連勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年1月1日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成17･18年生成人生 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第42回 徳之島軽量級優勝旗争奪戦 平成17・18年生成人記念闘牛大会",
+  "url": "https://togyu.net/20260101program/"
+ },
+ {
+  "date": "20260102",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝機 争奪戦",
+    "east_district": "喜念",
+    "east_raw": "チャンピオン 秀吉大宝 (牛主：稲富哲太・元山天雅)",
+    "west_district": "崎原",
+    "west_raw": "チャレンジャー 丸亀(愛)同志会 (牛主：丸亀同志)元 つばさ丸亀山号",
+    "east_record": "【9連勝】",
+    "west_record": "【2勝2敗】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "大津川",
+    "east_raw": "龍 蛇 (牛主：富山大)",
+    "west_district": "岡前",
+    "west_raw": "兄丸トガイ デビュー戦(松原・松元産駒・木脇黒岩)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "スペシャルマッチ",
+    "east_district": "浅間",
+    "east_raw": "凜 MK友人会 道 (調教師：快盛)",
+    "west_district": "西端",
+    "west_raw": "拳 王 (調教師：亀山琉菜)",
+    "east_record": "【2連勝】",
+    "west_record": "【2連勝】"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "馬根",
+    "east_raw": "山 嵐 (牛主：常隆貴)",
+    "west_district": "天城",
+    "west_raw": "祝成人 政柊人 燈進力 (牛主：獣王會)",
+    "east_record": "【2勝1敗】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "指名特別 スペシャルマッチ",
+    "east_district": "松原",
+    "east_raw": "祝1周年IZARABI 覇 晃建設従業員 久 (牛主：田平Q太郎)",
+    "west_district": "瀬田海",
+    "west_raw": "平成12.13年生 勝鬨 デビュー戦(代表：重村みなみ)",
+    "east_record": "【4勝1敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "目手久",
+    "east_raw": "森組竜芯☆煌輝 (調教師：樺山・杉山)",
+    "west_district": "崎原",
+    "west_raw": "輝心壱 (牛主：心彩・壱大)",
+    "east_record": "【1勝1敗1引分】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "平土野",
+    "east_raw": "角 信 (応援団：國吉ファミリー)",
+    "west_district": "花徳",
+    "west_raw": "三強大力ひまり號 (牛主：ファイティング会)",
+    "east_record": "【徳之島1勝1敗】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "厄払い記念 封切スペシャルマッチ",
+    "east_district": "目手久",
+    "east_raw": "猛 虎 (牛主：一輝)",
+    "west_district": "鹿児島",
+    "west_raw": "Bar Shinka 武虎煌 (牛主：武裕介 調教師：まなか)",
+    "east_record": "【3連勝】",
+    "west_record": "【2連勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年1月2日 午前9時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成2･3年厄払い実行委員会 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "厄払い実行委員代表挨拶"
+  ],
+  "title": "第42回 徳之島中量級優勝旗争奪戦 平成2・3年生厄払い記念闘牛大会",
+  "url": "https://togyu.net/20260102program/"
+ },
+ {
+  "date": "20260103",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 優勝機 争奪戦",
+    "east_district": "松原",
+    "east_raw": "チャンピオン 二代目 力道山 (牛主：竿津脇牛友会)",
+    "west_district": "目手久",
+    "west_raw": "チャレンジャー ヤンバシ会 凛然 (牛主：福田卓)",
+    "east_record": "【4連勝】",
+    "west_record": "【沖縄含む7勝1敗】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "南原",
+    "east_raw": "龍弦福力 デビュー戦(牛主：福田龍之介)",
+    "west_district": "亀津",
+    "west_raw": "天下一品"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "神奈川",
+    "east_raw": "森山工業突撃パンダ (調教師：上木絆羽)",
+    "west_district": "犬田布岬",
+    "west_raw": "居酒屋ヤドカリ (牛主：砂川ショウゴ)元 久保商店",
+    "east_record": "【3勝1敗】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "指名戦 スペシャルマッチ",
+    "east_district": "亀津",
+    "east_raw": "祝還暦 福岡克郎 大仁勝龍宮助号 (調教師：裕翔・育仁・祐輝)",
+    "west_district": "天城",
+    "west_raw": "晃竜トガイ ",
+    "east_record": "【3勝1敗】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "阿三",
+    "east_raw": "将 軍 (調教：だいむ&しょうせい)",
+    "west_district": "徳和瀬",
+    "west_raw": "祝米寿・進仁 成人・愛海 天神パンダ愛汐 デビュー戦(調教師：晃夢)",
+    "east_record": "【1勝2敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "上面縄",
+    "east_raw": "烈⭕️夏 (牛主：池田均)",
+    "west_district": "木之香",
+    "west_raw": "ゆうちゃんトガイ 元沖縄 紅勝牙",
+    "east_record": "【2連勝】",
+    "west_record": "【沖縄含む4勝3敗】"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "凛 勝 デビュー戦(牛主：佐平勝次)",
+    "west_district": "八重山",
+    "west_raw": "チビパンダ 八重山2連勝",
+    "west_record": "八重山2連勝"
+   },
+   {
+    "banzuke": "ミニ軽量級 優勝機 争奪戦",
+    "east_district": "神戸",
+    "east_raw": "チャンピオン 結一千 (牛主：徳蓮翔)",
+    "west_district": "徳之島",
+    "west_raw": "チャレンジャー 平成18・19年生 侍衛 (牛主：平成18・19年生 調教師：ひとき・しょうだい)",
+    "east_record": "【沖縄含む4勝1敗】",
+    "west_record": "【八重山含む3勝1敗】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年1月3日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島町闘牛協会南部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [
+   "12時30分 優勝旗返納・連合会会長挨拶"
+  ],
+  "title": "第42回 徳之島全島一・ミニ軽量級優勝旗争奪戦 徳之島町大会",
+  "url": "https://togyu.net/20260103program/"
+ },
+ {
+  "date": "20260307",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "古里",
+    "east_raw": "海伸 萌愛 卒業記念 友良牛 (牛主：萌愛)",
+    "west_district": "亀津",
+    "west_raw": "小美剣 武 V 威 (牛主：基山幸樹)",
+    "east_record": "【7勝1敗】",
+    "west_record": "【4勝2敗】"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "西目手久",
+    "east_raw": "竜芯☆煌輝 (調教師：樺山･杉山)",
+    "west_district": "浅間",
+    "west_raw": "花掛友人会 嵐 覇 (牛主：虹河･統海)",
+    "east_record": "【2勝1敗1引分】"
+   },
+   {
+    "banzuke": "若手大型",
+    "east_district": "山",
+    "east_raw": "迫田興産バリザク (牛主：迫田興産)",
+    "west_district": "大阪",
+    "west_raw": "きりん組 ここなちゃん (牛主：ここなちゃん)"
+   },
+   {
+    "banzuke": "ベテラン対決",
+    "east_district": "松原",
+    "east_raw": "西元正大 卒業記念 絆 (牛主：安本麗生)元 パプリカ",
+    "west_district": "亀津",
+    "west_raw": "卒業記念 眞形紅覇 覇武露 (牛主：姫麗･麗和夢)",
+    "west_record": "【5勝2敗】"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "上面縄",
+    "east_raw": "千奈代 祝卒業記念 海帆汐千英孝天一 デビュー戦(調教師：力斗･倫太･ナービー)",
+    "west_district": "花徳",
+    "west_raw": "しぃじゃ白タビ茉也號 デビュー戦(牛主：里田茉也)"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "浅間",
+    "east_raw": "爆(〜battou〜)闘 (牛主：元山･富山)",
+    "west_district": "伊仙",
+    "west_raw": "祝 真汰卒業記念 翔龍皇ゼッツ (牛主：立山翔愛)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "若手花形",
+    "east_district": "亀津",
+    "east_raw": "小(くゎーむん)夢 (牛主：當･竹川)",
+    "west_district": "亀津",
+    "west_raw": "祝 卒業 米田海斗 愛進龍 (牛主：優心)"
+   },
+   {
+    "banzuke": "封切特別",
+    "east_district": "伊仙",
+    "east_raw": "56 赤棟蛇(あかまた) (牛主：昭和56年生)元 一天張",
+    "west_district": "亀津",
+    "west_raw": "二代目 凜勝❤︎珠凜 デビュー戦(牛主：寺本珠凜･凜音)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "アトラクション",
+    "east_district": "花津川",
+    "east_raw": "突撃☆ハチハチ (牛主：突撃グループ)",
+    "west_district": "浅間",
+    "west_raw": "凜 虎 (牛主：勇田大珠)"
+   },
+   {
+    "banzuke": "アトラクション",
+    "east_district": "目手久",
+    "east_raw": "天龍王 (牛主：盛羽葵)",
+    "west_district": "目手久",
+    "west_raw": "大陸王"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年3月7日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：卒業記念ナイター闘牛大会実行委員",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料",
+   "出場牛の映像はこちら"
+  ],
+  "notes": [
+   "チャリティーイベント 島内スポーツ少年団等への寄付イベント"
+  ],
+  "title": "2026 卒業記念ナイター闘牛大会",
+  "url": "https://togyu.net/20260307program/"
+ },
+ {
+  "date": "20260308",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "県対抗 ファイナルマッチ",
+    "east_district": "徳和瀬",
+    "east_raw": "牧山青空･琉輝卒業記念 牛若琉輝丸 デビュー戦(牛主：牧山政則)",
+    "west_district": "沖縄",
+    "west_raw": "耀 ",
+    "west_record": "【沖縄3勝1敗】"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "徳之島",
+    "east_raw": "窪田勇心･郷健太卒業記念 三代目 八Hatsuki輝 デビュー戦 (牛主：平成8･9年生絆同志会)",
+    "west_district": "石垣",
+    "west_raw": "希 爛 "
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "山天願",
+    "east_raw": "あゆら卒業記念 石原大宝 デビュー戦(牛主：石原)3歳12日",
+    "west_district": "前泊",
+    "west_raw": "煌義卒業記念 飛 魚 デビュー戦(牛主：恵子69kg)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "面縄",
+    "east_raw": "ミニハヤテ號 デビュー戦",
+    "west_district": "亀津",
+    "west_raw": "杉 光輝卒業記念 翔隆王 (牛主：小林拓海)"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "小原",
+    "east_raw": "當 虎太朗卒業記念 小原荒波 元沖縄 馬天白冠",
+    "west_district": "上面縄",
+    "west_raw": "祝 力斗卒業記念 力 心 ",
+    "east_record": "【沖縄含む8勝3敗】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年3月8日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成19･20年生卒業生を祝う絆会",
+   "入場料：大人(高校生以上)2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "玉城千春(kiroro)スペシャルミニライブ&平成19･20年生卒業記念ナイター闘牛大会",
+  "url": "https://togyu.net/20260308program/"
+ },
+ {
+  "date": "20260419",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "激突",
+    "east_district": "面縄",
+    "east_raw": "琴龍王 (牛主：永島繁巳)",
+    "west_district": "天城",
+    "west_raw": "頂 ",
+    "east_record": "【沖縄含む2連勝】",
+    "west_record": "【2勝2敗】"
+   },
+   {
+    "banzuke": "激突",
+    "east_district": "与那国",
+    "east_raw": "炎(ほむら)デビュー戦",
+    "west_district": "亀津",
+    "west_raw": "浜心隆(はましんりゅう)"
+   },
+   {
+    "banzuke": "激突",
+    "east_district": "西端",
+    "east_raw": "拳 王 ",
+    "west_district": "中央ビル２F",
+    "west_raw": "ラウンジ 輝 きらり デビュー戦",
+    "east_record": "【2勝1敗】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年4月19日 午後12時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島三町ハーベスターイベント実行委員会 共催：徳之島サトウキビ生産対策本部",
+   "入場料：大人(高校生以上)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第11回 きびまつり 製糖終了なくさみ大会",
+  "url": "https://togyu.net/20260419program/"
+ },
+ {
+  "date": "20260501",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "目手久",
+    "east_raw": "シンバル會赤鷲 (牛主：シンバル會)元沖縄 優力也赤鷲",
+    "west_district": "亀津",
+    "west_raw": "大金剛 (牛主：西川三姉妹 調教師：宮永姉弟)",
+    "east_record": "【沖縄9勝2敗】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "目手久",
+    "east_raw": "拳 桜 (牛主：拳咲牛舎)元 闘心ニーズ",
+    "west_district": "大瀬川",
+    "west_raw": "らいとパンダ (牛主：虎太朗)元 カイドウ",
+    "east_record": "【沖縄含む5連勝】",
+    "west_record": "【沖縄含む6勝5敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "小島",
+    "east_raw": "江田幸龍 (牛主：江田幸治)",
+    "west_district": "喜念",
+    "west_raw": "二代目 夢乃爆弾 (牛主：政岡夢乃)",
+    "east_record": "【1勝】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "亀津",
+    "east_raw": "健 宝 (牛主：宮助ファミリー)",
+    "west_district": "うーばる",
+    "west_raw": "平成20年 はろじ同志会 鼠 元 美★星",
+    "east_record": "【1勝】",
+    "west_record": "【5勝5敗】"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "亀津",
+    "east_raw": "天翔隼凰 デビュー戦(牛主：隼人&莉凰)",
+    "west_district": "伊仙",
+    "west_raw": "二代目 流星美龍 デビュー戦(牛主：勇元一志)"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "沖縄",
+    "east_raw": "闘恩大力 (牛主：闘恩會)",
+    "west_district": "検福",
+    "west_raw": "愛 Aou 桜 デビュー戦",
+    "east_record": "【沖縄1勝】"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "阿三",
+    "east_raw": "龍桜大バチ (牛主：中山牛舎)",
+    "west_district": "亀津",
+    "west_raw": "愛進龍 (牛主：優心)",
+    "east_record": "【1勝】",
+    "west_record": "【1勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年5月1日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：上面縄闘牛組合 後援：(株)琉子商会",
+   "入場料：大人(高校生以上)2500円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "ナイター若手花形闘牛大会",
+  "url": "https://togyu.net/20260501program/"
+ },
+ {
+  "date": "20260502",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "軽量級 優勝旗 争奪戦",
+    "east_district": "前野",
+    "east_raw": "チャンピオン 祝入学優帆・咲羅 銭 亀 (牛主：優帆)",
+    "west_district": "天城",
+    "west_raw": "チャレンジャー 憲(壽)龍 (牛主：牧英応・壽憲一)",
+    "east_record": "【6連勝】",
+    "west_record": "【2連勝】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "南原",
+    "east_raw": "龍弦福力 (牛主：福田龍之介)",
+    "west_district": "花徳",
+    "west_raw": "みどり2号 デビュー戦(牛主：保岡盛寿)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "阿三",
+    "east_raw": "乾坤一擲マサル號 (牛主：大勝同志会)元乾坤一擲浬叶号",
+    "west_district": "前野",
+    "west_raw": "煌 輝 (牛主：富島翼・雄大)元 徳伸ルビー",
+    "east_record": "【2勝2敗】",
+    "west_record": "【沖縄含む3勝2敗】"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "蓮 GUCCI 捷 (牛主：あらき&あおら)",
+    "west_district": "鹿児島",
+    "west_raw": "こうすけ大力",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "亀津",
+    "east_raw": "彊寅花姫 (牛主：姫琉・姫蘭)",
+    "west_district": "目手久",
+    "west_raw": "也 Ya-hho 宝 (牛主：田中大陸・和空)元 天昇龍",
+    "east_record": "【1勝1敗】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "浅間",
+    "east_raw": "壱〜itsuki〜輝 デビュー戦(牛主：望愛)",
+    "west_district": "上面縄",
+    "west_raw": "力拳小鉄 デビュー戦(牛主：田中牛舎 福永力斗)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "大阪",
+    "east_raw": "東和技研光春丸 デビュー戦(牛主：栄心・心春)",
+    "west_district": "佐渡3班",
+    "west_raw": "FK爆弾 デビュー戦(牛主：勇将グループ)"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "天城",
+    "east_raw": "祝入学 資村渚 来浩桜 (牛主：西松・琉・資村 世話係：結菜)",
+    "west_district": "母間",
+    "west_raw": "千裕畜産光龍 (牛主：光翔・龍昇 調教師：桔平)",
+    "east_record": "【4勝1敗】",
+    "west_record": "【1勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年5月2日 午後6時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島町闘牛協会北部支部 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第43回 徳之島軽量級優勝旗争奪戦 徳之島町ナイター闘牛大会",
+  "url": "https://togyu.net/20260502program/"
+ },
+ {
+  "date": "20260503",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝旗 争奪戦",
+    "east_district": "喜念",
+    "east_raw": "チャンピオン 秀吉大宝 (牛主：稲富哲太・元山天雅)",
+    "west_district": "与名間",
+    "west_raw": "チャレンジャー 王King orca鯱 (牛主：杉山重斗)",
+    "east_record": "【10連勝】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "小原海岸",
+    "east_raw": "力戦力おおか デビュー戦(牛主：常純平)",
+    "west_district": "平土野",
+    "west_raw": "三代目 絆 元 賞トロフィー杯",
+    "west_record": "【4勝2敗】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "兼久",
+    "east_raw": "なつき大力 元 ゆうりブル嵐",
+    "west_district": "上面縄",
+    "west_raw": "力心琥白玖 (牛主：琥白玖・環希)",
+    "east_record": "【4勝2敗】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "荒田",
+    "east_raw": "一撃グラタン ",
+    "west_district": "北中校区",
+    "west_raw": "昭和59年生赤とんぼ デビュー戦(牛主：59北中同志)"
+   },
+   {
+    "banzuke": "指名特別戦",
+    "east_district": "南原",
+    "east_raw": "龍星友人心凰 (牛主：心音・凰翔)",
+    "west_district": "天城",
+    "west_raw": "一闘勝 デビュー戦(牛主：イトカツ)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "犬田布",
+    "east_raw": "竜 捷 デビュー戦(調教師：ときあ・はると)",
+    "west_district": "東伊仙",
+    "west_raw": "悠 蜂 (調教師：かずとよ)元 ゆうちゃんトガイ",
+    "west_record": "【4勝4敗】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "岡前",
+    "east_raw": "流星ミニオン (牛主：木脇隆三)元 ミニミニオン",
+    "west_district": "亀津",
+    "west_raw": "ミニエルマッチョ ",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "封切り特別戦",
+    "east_district": "亀津",
+    "east_raw": "光姫龍 (牛主：きあら)",
+    "west_district": "平土野",
+    "west_raw": "陽莉號 (調教師：亀山琉菜・松田愛陽)",
+    "east_record": "【2連勝】",
+    "west_record": "【2連勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年5月3日 午前10時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：天城町闘牛協会 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "第43回 徳之島中量級優勝旗争奪戦 天城町大会",
+  "url": "https://togyu.net/20260503program/"
+ },
+ {
+  "date": "20260504",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 優勝旗 争奪戦",
+    "east_district": "目手久",
+    "east_raw": "チャンピオン ヤンバシ会 凛然 (牛主：福田卓)",
+    "west_district": "亀津",
+    "west_raw": "チャレンジャー 豊(祈)島 幸輝心 (牛主：豊島明良)",
+    "east_record": "【沖縄含む8勝1敗】",
+    "west_record": "【6勝1敗】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "松原",
+    "east_raw": "二代目 力道山 (牛主：竿津脇牛友会)",
+    "west_district": "大津川",
+    "west_raw": "龍 蛇 (牛主：龍太郎)",
+    "east_record": "【4勝1敗】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "若手大型特別",
+    "east_district": "天城",
+    "east_raw": "燈進力 (牛主：獣王會)",
+    "west_district": "亀津",
+    "west_raw": "乾坤一擲赤桜号 (牛主：S39・40年生)",
+    "east_record": "【2連勝】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "浅間",
+    "east_raw": "海進山 (牛主：湾屋川牛舎)",
+    "west_district": "亀津",
+    "west_raw": "二代目 友人花形 (牛主：S39・40年生)",
+    "east_record": "【3勝1敗】",
+    "west_record": "【1勝1引分】"
+   },
+   {
+    "banzuke": "ミニ軽量級 優勝旗 争奪戦",
+    "east_district": "徳之島",
+    "east_raw": "チャンピオン 平成18・19年生 侍衛 (牛主：平成18・19年生 調教師：ひとき・しょうだい)",
+    "west_district": "花徳",
+    "west_raw": "チャレンジャー 三強大力ひまり號 (牛主：ファイティング会)",
+    "east_record": "【八重山含む4勝1敗】",
+    "west_record": "【2連勝】"
+   },
+   {
+    "banzuke": "ミニ軽量級 スペシャルマッチ",
+    "east_district": "徳之島",
+    "east_raw": "三代目 八Hatsuki輝 (牛主：平成8･9年生絆同志会)",
+    "west_district": "天城",
+    "west_raw": "リトルキング MI-MO デビュー戦(牛主：樹山)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "浅間",
+    "east_raw": "爆〜battou〜闘 (牛主：富山いぶき)",
+    "west_district": "徳之島",
+    "west_raw": "鷹 OZAN 山 (牛主：平成14年・15年生)元 フクシマ建装ポチ",
+    "east_record": "【2連勝】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "天城",
+    "east_raw": "幸 隼 デビュー戦",
+    "west_district": "目手久",
+    "west_raw": "永里工務店剛城号 デビュー戦(牛主：永里剛城)"
+   },
+   {
+    "banzuke": "柿落とし封切り スペシャルマッチ",
+    "east_district": "花津川",
+    "east_raw": "突撃☆ヤッチャ (牛主：森 哉人)",
+    "west_district": "上面縄",
+    "west_raw": "祝高校入学 力琉くん 烈⭕️夏 (牛主：池田均)",
+    "east_record": "【沖縄含む7勝1引分】",
+    "west_record": "【3連勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年5月4日 午前10時対戦開始",
+   "場 所：わいど〜む あまぎ",
+   "主 催：天城町闘牛協会 後援：徳之島闘牛連合会",
+   "入場料：大人(高校生以上)3000円 小人(中学生)1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "わいど〜む あまぎ落成記念 第43回 徳之島全島一・ミニ軽量級優勝旗争奪戦 天城町大会",
+  "url": "https://togyu.net/20260504program/"
+ },
+ {
+  "date": "20260607",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "鹿児島",
+    "east_raw": "Bar Shinka 武虎煌 (牛主：武裕介 調教師：まなか)",
+    "west_district": "崎原",
+    "west_raw": "虎壱誉 (牛主：重大誠)",
+    "east_record": "【3連勝】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "小原海岸",
+    "east_raw": "小原闘神会 大輔 (牛主：美島陸人･常純平) 元 大仁勝龍宮助号",
+    "west_district": "阿三",
+    "west_raw": "前の誉 天進 デビュー戦(牛主：前一八)",
+    "east_record": "【3勝2敗】"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "糸木名",
+    "east_raw": "突撃パンダ(勇) (牛主：森山勇)",
+    "west_district": "亀津",
+    "west_raw": "豊島達心宝 (牛主：豊島グループ)",
+    "east_record": "【4勝1敗】",
+    "west_record": "【2連勝】"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "岡前",
+    "east_raw": "兄丸トガイ (牛主：木脇隆三)",
+    "west_district": "亀津",
+    "west_raw": "福住建 獅虎 デビュー戦",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "上晴",
+    "east_raw": "丸勝MARUMO (牛主：田畑寛之)",
+    "west_district": "大阪",
+    "west_raw": "天 龍 (牛主：福岡やひろ)",
+    "east_record": "【5勝1敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "喜念",
+    "east_raw": "突撃白嵐 (牛主：森稀愛)",
+    "west_district": "崎原",
+    "west_raw": "壱心嵐 (牛主：心彩&壱大)",
+    "east_record": "【沖縄含む9勝2敗】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "ファン待望の封切 スペシャルマッチ",
+    "east_district": "犬田布",
+    "east_raw": "戦闘刃牙實工業 ",
+    "west_district": "天城",
+    "west_raw": "龍英トガイ (牛主：牧龍英)",
+    "east_record": "【3連勝】",
+    "west_record": "【1勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年6月7日 午後1時対戦開始",
+   "場 所：なくさみ館",
+   "主 催：西部青年會",
+   "入場料：大人3000円 小人1000円…"
+  ],
+  "notes": [
+   "本文に日時・場所・主催・入場料の行が表示されなかったため、metaはページ説明文（Description）から取得。入場料は説明文が途中で切れている"
+  ],
+  "title": "畜産農家感謝闘牛大会",
+  "url": "https://togyu.net/20260607program/"
+ },
+ {
+  "date": "20260704",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "松原",
+    "east_raw": "天神會 闘牙威 (牛主：心美・蓮音)",
+    "west_district": "沖縄",
+    "west_raw": "闘恩大力 (牛主：闘恩會)",
+    "east_record": "【1勝1敗】",
+    "west_record": "【沖縄含む2連勝】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "崎原",
+    "east_raw": "まさみ号 (牛主：迫田政美) 元沖縄 馬天運送まさみ号",
+    "west_district": "沖縄",
+    "west_raw": "荒岩王 ",
+    "east_record": "【沖縄3連勝】",
+    "west_record": "【沖縄含む3勝2敗】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "内間",
+    "east_raw": "樹 鬼 元沖縄 友羽総業覇鬼",
+    "west_district": "天城",
+    "west_raw": "闘神煌希 元 中原牛",
+    "east_record": "【沖縄6勝3敗】",
+    "west_record": "【4勝1敗】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀津",
+    "east_raw": "福龍桜 ",
+    "west_district": "亀津",
+    "west_raw": "クロミちゃん ",
+    "east_record": "【3連勝】",
+    "west_record": "【沖縄3勝2敗】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "沖縄",
+    "east_raw": "小くゎ〜りき力 ",
+    "west_district": "亀津",
+    "west_raw": "翔隆王 ",
+    "east_record": "【沖縄2勝1敗】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "封切",
+    "east_district": "浅間",
+    "east_raw": "パプリカ",
+    "west_district": "浅間",
+    "west_raw": "Mr.剛力 デビュー戦"
+   },
+   {
+    "banzuke": "アトラクション",
+    "east_district": "亀津",
+    "east_raw": "猿年天萌",
+    "west_district": "浅間",
+    "west_raw": "無手王"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年7月4日 午後5時30分対戦開始",
+   "場 所：わいど〜む あまぎ",
+   "主 催：天城闘牛組合",
+   "入場料：大人2000円(高校生以上)"
+  ],
+  "notes": [],
+  "title": "2026 トライアスロンin徳之島 ウエルカム闘牛大会",
+  "url": "https://togyu.net/20260704program/"
+ },
+ {
+  "date": "20260813",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "古里",
+    "east_raw": "くれいじ〜 デビュー戦(牛主：田原稟之芥)",
+    "west_district": "尾母",
+    "west_raw": "琉 秀 デビュー戦(牛主：仲秀吉)"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "喜念",
+    "east_raw": "鬼武将 (牛主：孫一同)",
+    "west_district": "上面縄",
+    "west_raw": "彩剣トガイ (牛主：澤村和男)",
+    "east_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "前野",
+    "east_raw": "流星ミニオン (牛主：木脇隆三)",
+    "west_district": "喜念",
+    "west_raw": "強慎皇 デビュー戦(牛主：大慎・強優)",
+    "east_record": "【2連勝】"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "犬田布",
+    "east_raw": "戦闘刃牙實工業 (牛主：實勝太)",
+    "west_district": "諸田",
+    "west_raw": "輝利號 (牛主：池田輝利)",
+    "east_record": "【4連勝】",
+    "west_record": "【3勝1敗】"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "亀津",
+    "east_raw": "愛進龍 (牛主：優心)",
+    "west_district": "喜念",
+    "west_raw": "マルゲン赤獅子 デビュー戦(牛主：元田琥大)",
+    "east_record": "【2連勝】"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "浅間",
+    "east_raw": "昭和56年生 栄勝 (調教師：前田瑛生)",
+    "west_district": "母間",
+    "west_raw": "信長翔力 (牛主：木場翔誠)"
+   },
+   {
+    "banzuke": "スペシャルマッチ",
+    "east_district": "伊仙",
+    "east_raw": "56赤棟蛇 (牛主：昭和56年生)",
+    "west_district": "宜野湾",
+    "west_raw": "ジェイソン デビュー戦(牛主：喜屋武盛勝)",
+    "east_record": "【2連勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年8月13日 午後6時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：喜念青年団",
+   "入場料：大人2500円(高校生以上) 小人1000円 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "お盆ナイター闘牛大会",
+  "url": "https://togyu.net/20260813program/"
+ },
+ {
+  "date": "20260814",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "横綱",
+    "east_district": "川津辺",
+    "east_raw": "戦闘轟天 (牛主：戦闘会)",
+    "west_district": "あがれ",
+    "west_raw": "18･19年生 勝-KachiDoki-鬨 (牛主：愉快な青年ぐゎー達!!)",
+    "east_record": "【1勝】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "天城",
+    "east_raw": "燈進力 (牛主：獣王會)",
+    "west_district": "内間",
+    "west_raw": "友羽総業牙♡鬼 (牛主：宮城勇陽)",
+    "east_record": "【3連勝】",
+    "west_record": "【4勝1敗】"
+   },
+   {
+    "banzuke": "関脇",
+    "east_district": "瀬滝",
+    "east_raw": "達 Hiigerr 磨 (牛主：㐂達磨會)",
+    "west_district": "中央ビル2F",
+    "west_raw": "ラウンジ 輝 きらり ",
+    "east_record": "【1勝】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "大阪",
+    "east_raw": "祝誕生!豊田綺月 赤虎綺月 デビュー戦",
+    "west_district": "山口",
+    "west_raw": "小前田 KARASU デビュー戦(牛主：小田・前田)"
+   },
+   {
+    "banzuke": "県対抗 スペシャルマッチ",
+    "east_district": "南部",
+    "east_raw": "覇 久 (牛主：獣王會 彪仁・心康・愛咲莉)",
+    "west_district": "亀津",
+    "west_raw": "猛 者 (牛主：福田こよみ)元沖縄 清風羅旺",
+    "east_record": "【沖縄含む5勝2敗】",
+    "west_record": "【沖縄含む7勝2敗】"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "(夢) (牛主：猿羊会)元 千裕畜産光龍",
+    "west_district": "大阪",
+    "west_raw": "カイリ花形 (牛主：和幸)元 ",
+    "east_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "花徳",
+    "east_raw": "白龍喰 デビュー戦 (牛主：保真瑛・名越駿杜)",
+    "west_district": "川津辺",
+    "west_raw": "愛武花形 デビュー戦(牛主：川村友太)"
+   },
+   {
+    "banzuke": "封切特別",
+    "east_district": "北中校区",
+    "east_raw": "昭和59年生 赤とんぼ (牛主：56北中同志)",
+    "west_district": "沖縄",
+    "west_raw": "あがりやま デビュー戦(牛主：みーちゃん)",
+    "east_record": "【1勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年8月14日 午後6時30分対戦開始",
+   "場 所：わいど〜む あまぎ",
+   "主 催：徳之島青年組合",
+   "入場料：大人2500円(高校生以上) 小人1000円(中学生) 小学生以下無料"
+  ],
+  "notes": [],
+  "title": "お盆若手花形ナイター闘牛大会",
+  "url": "https://togyu.net/20260814program/"
+ },
+ {
+  "date": "20260919",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "期待の 若手大型牛決戦！！",
+    "east_district": "徳和瀬",
+    "east_raw": "牛若琉輝丸 (牛主：牧山政則)",
+    "west_district": "目手久",
+    "west_raw": "(遊)焰バンビ デビュー戦(調教師：咲華)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "崎原",
+    "east_raw": "瑛 宝 デビュー戦(牛主：前盛瑛摩)",
+    "west_district": "和歌山",
+    "west_raw": "王 駕 (牛主：末吉海人)元 龍蛇",
+    "west_record": "【1勝2敗】"
+   },
+   {
+    "banzuke": "関脇",
+    "east_district": "上花徳",
+    "east_raw": "闘魂☆Lovely デビュー戦(牛主：おう君＆いろちゃん＆龍誠)",
+    "west_district": "喜念",
+    "west_raw": "森建装爆撃 (牛主：しーげー)元 "
+   },
+   {
+    "banzuke": "中量級 トップランカー対決",
+    "east_district": "埼玉",
+    "east_raw": "空萌誕生記念 岡田律希 RIKKUN (牛主：正志･生･史緒利 調教師：友良琉陽)",
+    "west_district": "前野",
+    "west_raw": "煌 輝 (牛主：華子)",
+    "east_record": "【2連勝】",
+    "west_record": "【沖縄含む4勝2敗】"
+   },
+   {
+    "banzuke": "小型特別",
+    "east_district": "亀津",
+    "east_raw": "凜 勝 (牛主：Bar Cattleya)",
+    "west_district": "沖縄",
+    "west_raw": "小 (くゎりき) 力 (勢子士：作田晃冴)",
+    "east_record": "【1勝】",
+    "west_record": "【沖縄含む3勝1敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "沖縄",
+    "east_raw": "セブンスター カズ KAZU (牛主：(和)グループ)",
+    "west_district": "小島",
+    "west_raw": "ゆかり雷電 デビュー戦"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "浜心隆 ",
+    "west_district": "伊仙",
+    "west_raw": "だだ吉☆二世 (牛主：海琉)",
+    "east_record": "【1勝2敗】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "スペシャルマッチ",
+    "east_district": "前野",
+    "east_raw": "千 竜 (オーナー：大華)",
+    "west_district": "徳之島",
+    "west_raw": "鷹 Ozan 山 (牛主：平成14･15年生)",
+    "east_record": "【3連勝】",
+    "west_record": "【2連勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年9月19日 午後6時00分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成八・九年生絆同志会",
+   "入場料：大人2500円(高校生以上) 小人1000円(中学生) 小学生以下無料"
+  ],
+  "notes": [
+   "※台風接近の影響により、開催日が9月20日(日)から9月19日(土)に変更になりました。"
+  ],
+  "title": "平成八・九年生 三十路記念ナイター闘牛大会",
+  "url": "https://togyu.net/20260919program/"
+ },
+ {
+  "date": "20261003",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝旗争奪戦",
+    "east_district": "喜念",
+    "east_raw": "秀吉大宝 (牛主：稲富哲太･元山天雅)",
+    "west_district": "亀津",
+    "west_raw": "S56 H11 福龍桜 (牛主：桜陽･愛桜･琉陽)",
+    "east_record": "【11連勝】",
+    "west_record": "【4連勝】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "岡前",
+    "east_raw": "兄丸軍団 サウザー (牛主：隆三･崚絆)",
+    "west_district": "亀津",
+    "west_raw": "ゆうま誕生記念 盛商会 夢天八竜 デビュー戦(牛主：兼田克博･稲村浩次)"
+   },
+   {
+    "banzuke": "軽量級特番",
+    "east_district": "上晴",
+    "east_raw": "丸勝MARUMO (牛主：田畑勝雄)",
+    "west_district": "上面縄",
+    "west_raw": "力心琥白玖 (牛主：琥白玖･環希)",
+    "east_record": "【6勝1敗】",
+    "west_record": "【2勝1敗】"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "大阪",
+    "east_raw": "大勝同志会 RYOMA (牛主：大勝同志会)元 新垣ミィーズ",
+    "west_district": "岡前",
+    "west_raw": "王〜キング〜 (牛主：T･M)",
+    "east_record": "【沖縄含む3勝1敗】"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "小島",
+    "east_raw": "江田幸龍 (牛主：江田幸治)",
+    "west_district": "手々",
+    "west_raw": "はる次郎 (牛主：林山堤)",
+    "east_record": "【2連勝】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "上面縄",
+    "east_raw": "力拳小鉄 (牛主：田中牛舎 福永力斗)",
+    "west_district": "畦",
+    "west_raw": "眞喜屋産業 岩 bull fighting performer 鶴 デビュー戦(牛主：眞喜屋一家)",
+    "east_record": "【1引分】"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "亀津",
+    "east_raw": "絆紅大力 デビュー戦(牛主：姫琉･姫蘭･琉葵･桜愛)",
+    "west_district": "上面縄",
+    "west_raw": "四強嵐 宝 Houryu 劉 デビュー戦(代表：芳倉匡)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "目手久",
+    "east_raw": "荒天真優葉 デビュー戦(牛主：幸山悟羽勇)",
+    "west_district": "母間",
+    "west_raw": "一文字 元 ラウンジ 輝",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "ミニ軽量級 優勝旗争奪戦",
+    "east_district": "徳之島",
+    "east_raw": "チャンピオン 平成18・19年生 侍衛 (牛主：平成18・19年生 調教師：ひとき・しょうだい)",
+    "west_district": "あがれ",
+    "west_raw": "チャレンジャー Tyson (牛主：律輝･輝皇･裕來)元 基山太孫",
+    "east_record": "【八重山含む5勝1敗】",
+    "west_record": "【沖縄含む5勝2敗】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年10月3日 午後6時00分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：徳之島町闘牛協会神嶺支部",
+   "入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納"
+  ],
+  "title": "第44回 徳之島中量級･ミニ軽量級優勝旗争奪戦 徳之島町大会",
+  "url": "https://togyu.net/20261003program/"
+ },
+ {
+  "date": "20261004",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 王者決定戦",
+    "east_district": "松原",
+    "east_raw": "二代目 力道山 (牛主：竿津脇牛友会)",
+    "west_district": "面縄",
+    "west_raw": "琴龍王 (牛主：永島繁巳)",
+    "east_record": "【5勝1敗】",
+    "west_record": "【沖縄含む3連勝】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "岡前",
+    "east_raw": "兄丸トガイ (牛主：木脇隆三)",
+    "west_district": "平土野",
+    "west_raw": "大翔王 デビュー戦(調教師：武輝)",
+    "east_record": "【2連勝】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "犬田布",
+    "east_raw": "竜 捷 (調教師：ときあ･はると)",
+    "west_district": "亀徳",
+    "west_raw": "ホワイトウルフ 元 東和技研光春丸",
+    "east_record": "【1勝】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "小型特別",
+    "east_district": "花徳",
+    "east_raw": "三強大力ひまり号 (牛主：ファイティング会)",
+    "west_district": "亀津",
+    "west_raw": "小美剣 武V威 (牛主：基山幸樹)",
+    "east_record": "【2勝1敗】",
+    "west_record": "【4勝3敗】"
+   },
+   {
+    "banzuke": "指名特別",
+    "east_district": "神戸",
+    "east_raw": "結一千 (牛主：徳蓮翔)",
+    "west_district": "古仁屋",
+    "west_raw": "雷神桜華キズナ號 (牛主：古仁屋闘牛一家･三原安行)",
+    "east_record": "【沖縄含む4勝2敗】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "沖縄",
+    "east_raw": "小(くゎりき)力 (勢子士：作田晃牙)",
+    "west_district": "浅間",
+    "west_raw": "栄 昭和56年生 勝 (調教師：前田瑛生)",
+    "east_record": "【沖縄含む3勝1敗】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "若手花形",
+    "east_district": "阿権",
+    "east_raw": "それいけ!!真平 デビュー戦 祝1歳茉莉",
+    "west_district": "浅間",
+    "west_raw": "富山牛 デビュー戦(牛主：山田琉ノ介)"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "亀津",
+    "east_raw": "しろがね 珀 銀 八重山1勝(牛主：想萌･想紅)",
+    "west_district": "石垣島",
+    "west_raw": "酒呑童子べる (代表：嘉手川亜紀子)"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "亀津",
+    "east_raw": "三代目七錻会 華 七 デビュー戦(牛主：仲悪い7人組)",
+    "west_district": "松原",
+    "west_raw": "レオ☆キング デビュー戦(牛主：安本麗生)"
+   },
+   {
+    "banzuke": "軽量級 優勝旗争奪戦",
+    "east_district": "天城",
+    "east_raw": "チャンピオン 憲(壽)龍 (牛主：牧英応･壽憲一)",
+    "west_district": "浅間",
+    "west_raw": "チャレンジャー 突撃 ヤッチャうよ (牛主：富山将也･海音)",
+    "east_record": "【3連勝】",
+    "west_record": "【沖縄含む7勝1敗1引分】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年10月4日 午前10時00分対戦開始",
+   "場 所：わいど〜む あまぎ",
+   "主 催：天城町闘牛協会北部支部",
+   "入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納／徳之島闘牛連合会会長挨拶"
+  ],
+  "title": "第44回 徳之島全島一決定戦・軽量級優勝旗争奪戦 天城町大会",
+  "url": "https://togyu.net/20261004program/"
+ },
+ {
+  "date": "20261230",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "結びの大一番",
+    "east_district": "南原",
+    "east_raw": "龍弦福力 (牛主：福田龍之介)",
+    "west_district": "亀津",
+    "west_raw": "BIG(勝)大神 元沖縄 それいけ大神",
+    "east_record": "【2連勝】",
+    "west_record": "【2勝1敗】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "亀津",
+    "east_raw": "健 宝 (牛主：宮助ファミリー)",
+    "west_district": "西目手久",
+    "west_raw": "竜芯☆煌輝 (調教師：樺山・杉山)",
+    "east_record": "【2連勝】",
+    "west_record": "【3勝1敗1引分】"
+   },
+   {
+    "banzuke": "大型特別",
+    "east_district": "石垣",
+    "east_raw": "与那国大力 (牛主：嘉那原敞)元沖縄 バブル",
+    "west_district": "亀津",
+    "west_raw": "二代目 友心花形 (牛主：S39・40年生)",
+    "east_record": "【5勝1敗】",
+    "west_record": "【1勝1敗1引分】"
+   },
+   {
+    "banzuke": "スペシャルマッチ",
+    "east_district": "亀津",
+    "east_raw": "海心☆天叢雲剣 (牛主：白山牛舎)",
+    "west_district": "浅間",
+    "west_raw": "成人記念 神三郎 (牛主：光牛舎のゆかいな仲間達)元沖縄 幹三郎",
+    "east_record": "【1勝】",
+    "west_record": "【沖縄7勝1敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "天城",
+    "east_raw": "闘神煌希 (牛主：中原希志朗)",
+    "west_district": "亀津",
+    "west_raw": "彊寅花姫 (牛主：姫琉・姫蘭)",
+    "east_record": "【5勝1敗】",
+    "west_record": "【2勝1敗】"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "喜念",
+    "east_raw": "強慎皇 (牛主：大慎・強優)",
+    "west_district": "天城",
+    "west_raw": "HOPE KIZAMI デビュー戦(調教師：芦田大士)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "上面縄",
+    "east_raw": "進撃 赤荒嵐 (牛主：田中牛舎 福永力斗)元 RED BULL",
+    "west_district": "平土野",
+    "west_raw": "陽莉號 (調教師：亀山琉菜・松田愛陽)",
+    "east_record": "【2勝1敗】",
+    "west_record": "【2勝1敗】"
+   },
+   {
+    "banzuke": "封切特別",
+    "east_district": "亀津",
+    "east_raw": "珀 銀 (牛主：想萌・想紅)",
+    "west_district": "井之川",
+    "west_raw": "靁 Raihou 宝 デビュー戦(牛主：大澤康誠)",
+    "east_record": "【八重山含む2連勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和8年12月30日 午後1時00分対戦開始予定",
+   "場 所：なくさみ館",
+   "主 催：昭和42.43年生有志一同"
+  ],
+  "notes": [],
+  "title": "昭和42.43年生還暦記念大抽選会付闘牛大会",
+  "url": "https://togyu.net/20261230program/"
+ },
+ {
+  "date": "20270101",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "軽量級 優勝旗争奪戦",
+    "east_district": "面縄",
+    "east_raw": "突撃☆ヤッチャ ",
+    "west_district": "徳之島",
+    "west_raw": "鷹 Ozan 山 (牛主：平成14・15年生)",
+    "east_record": "【8勝1敗1引分】",
+    "west_record": "【3連勝】"
+   },
+   {
+    "banzuke": "県対抗",
+    "east_district": "平土野",
+    "east_raw": "祝成人 咲希 大翔王 (調教師：武輝)",
+    "west_district": "沖縄",
+    "west_raw": "大来真ジョリー (調教師：上面縄青年団)",
+    "east_record": "【1勝】",
+    "west_record": "【沖縄含む4勝3敗】"
+   },
+   {
+    "banzuke": "関脇",
+    "east_district": "あがれ",
+    "east_raw": "平成18・19年生 勝 -KachiDoki- 鬨 (牛主：平成18・19年生)",
+    "west_district": "なんす",
+    "west_raw": "成人記念ライト (牛主：トキ)",
+    "east_record": "【2連勝】"
+   },
+   {
+    "banzuke": "小結",
+    "east_district": "浅間",
+    "east_raw": "祝成人 篤伸・幸伸・剛弥 凜 MK友人会 道 (牛主：快盛)",
+    "west_district": "伊仙",
+    "west_raw": "祝成人 きら・りん 寿 覇 (牛主：ゆうは・あいは)元沖縄 闘剣",
+    "east_record": "【3連勝】",
+    "west_record": "【沖縄4勝1敗】"
+   },
+   {
+    "banzuke": "指名特番",
+    "east_district": "喜念",
+    "east_raw": "突撃白嵐 (牛主：森稀愛)",
+    "west_district": "母間",
+    "west_raw": "友心トガイ デビュー戦(牛主：吉田友樹)",
+    "east_record": "【沖縄含む10勝2敗】"
+   },
+   {
+    "banzuke": "成人杯 優勝旗争奪戦",
+    "east_district": "犬田布",
+    "east_raw": "優亜依祝成人記念 竜 捷 (牛主：ときあ・はると)",
+    "west_district": "花徳",
+    "west_raw": "祝成人 里田茉也 しぃじゃ白タビ茉也號 (牛主：里田茉也)",
+    "east_record": "【2連勝】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "犬田布",
+    "east_raw": "天海地 デビュー戦(牛主：吉見一成)",
+    "west_district": "牧原",
+    "west_raw": "輝赤(キセキ)"
+   },
+   {
+    "banzuke": "特番",
+    "east_district": "伊仙",
+    "east_raw": "だだ吉☆二世 (牛主：海琉)",
+    "west_district": "目手久",
+    "west_raw": "祝成人記念 真優葉・拳心 荒天真優葉 (牛主：幸山悟羽勇)",
+    "east_record": "【2勝1敗】",
+    "west_record": "【1勝】"
+   },
+   {
+    "banzuke": "2027年開幕 大型ドリームマッチ",
+    "east_district": "徳和瀬",
+    "east_raw": "祝成人 由羽亜 牛若琉輝丸 (牛主：牧山政則)",
+    "west_district": "目手久",
+    "west_raw": "(遊)焰バンビ (調教師：咲華)",
+    "east_record": "【1勝】",
+    "west_record": "【1勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和9年1月1日 午後1時00分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成18・19年生 後援：徳之島闘牛連合会",
+   "入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納/成人生代表挨拶"
+  ],
+  "title": "第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会",
+  "url": "https://togyu.net/20270101program/"
+ },
+ {
+  "date": "20270102",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "中量級 優勝旗争奪戦",
+    "east_district": "喜念",
+    "east_raw": "秀吉大宝 (牛主：稲富哲太･元山天雅)",
+    "west_district": "徳之島",
+    "west_raw": "56赤棟蛇 元 一天張",
+    "east_record": "【12連勝】",
+    "west_record": "【3連勝】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "手々",
+    "east_raw": "はる次郎 (牛主：林山堤)",
+    "west_district": "上面縄",
+    "west_raw": "彩剣トガイ (牛主：澤村和男)",
+    "east_record": "【2連勝】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "花徳",
+    "east_raw": "祝還暦 豊田照夫 楓佳トガイ彪雅 デビュー戦",
+    "west_district": "松原",
+    "west_raw": "レオ☆キング (牛主：安本麗生)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "亀津",
+    "east_raw": "猛 者 元沖縄 清風羅旺",
+    "west_district": "上面縄",
+    "west_raw": "力拳心鉄 (牛主：田中牛舎 福永力斗)",
+    "east_record": "【沖縄含む8勝2敗】",
+    "west_record": "【1勝1引分】"
+   },
+   {
+    "banzuke": "",
+    "east_district": "亀津",
+    "east_raw": "祝成人 西川笑美香 芝穂佳 川畑凪紗 平成3.4年 心凰 元 龍星友人 心凰",
+    "west_district": "池間",
+    "west_raw": "かずゆき ホワイトドラゴン",
+    "east_record": "【2連勝】"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "あきちゅ",
+    "east_raw": "祝成人 米田拳心 心四兄弟 デビュー戦(牛主：米田颯心)",
+    "west_district": "前野",
+    "west_raw": "祝成人 吉野翔 北天バンビ デビュー戦(牛主：吉田畜産)"
+   },
+   {
+    "banzuke": "VS",
+    "east_district": "崎原",
+    "east_raw": "祝還暦 基山すみえ 戦勝白虎 デビュー戦(調教師：福山煌琥･福山叶翔)",
+    "west_district": "花徳",
+    "west_raw": "祝還暦 嶺山明 昇力号 デビュー戦(牛主：真瑛)"
+   },
+   {
+    "banzuke": "封切り特別",
+    "east_district": "沖縄",
+    "east_raw": "ぎのわんニーズ (牛主：知念善政)元 闘心ニーズ",
+    "west_district": "天城",
+    "west_raw": "晃竜トガイ ",
+    "east_record": "【沖縄含む6連勝】",
+    "west_record": "【2連勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和9年1月2日 9時30分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：平成3･4年厄払い実行委員会 後援：徳之島闘牛連合会",
+   "入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納"
+  ],
+  "title": "第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会",
+  "url": "https://togyu.net/20270102program/"
+ },
+ {
+  "date": "20270103",
+  "error": null,
+  "matches": [
+   {
+    "banzuke": "全島一 優勝旗争奪戦",
+    "east_district": "面縄",
+    "east_raw": "琴龍王 (牛主： 永島繁巳)",
+    "west_district": "崎原",
+    "west_raw": "まさみ号 (牛主：迫田政美)",
+    "east_record": "【沖縄含む4連勝】",
+    "west_record": "【沖縄含む4連勝】"
+   },
+   {
+    "banzuke": "大関",
+    "east_district": "大阪",
+    "east_raw": "大勝同志会 RYOMA (牛主：大勝同志会)",
+    "west_district": "井之川",
+    "west_raw": "祝成人 高峰匠 大心ニーズ (牛主：大澤ひな)",
+    "east_record": "【沖縄含む4勝1敗】",
+    "west_record": "【2連勝】"
+   },
+   {
+    "banzuke": "関脇",
+    "east_district": "崎原",
+    "east_raw": "祝成人 基山あんり 瑛 宝 (牛主：前盛瑛摩)",
+    "west_district": "平土野",
+    "west_raw": "重田建設號 (牛主：重田光則・重田光康)",
+    "east_record": "【1勝】",
+    "west_record": "【1勝1敗】"
+   },
+   {
+    "banzuke": "小結",
+    "east_district": "上面縄",
+    "east_raw": "篤伸成人記念 GOLD☆萌愛 (牛主：おうのすけ)",
+    "west_district": "犬田布",
+    "west_raw": "旭天砲 元 頂",
+    "east_record": "【1勝】",
+    "west_record": "【2勝3敗】"
+   },
+   {
+    "banzuke": "ミニ軽量級 優勝旗争奪戦",
+    "east_district": "あがれば",
+    "east_raw": "チャンピオン TYSON (牛主：龍和・一輝)",
+    "west_district": "徳之島",
+    "west_raw": "チャレンジャー 平成16・17年生 千寿 元沖縄 琉〜Ryuto〜翔",
+    "east_record": "【沖縄含む6勝2敗】",
+    "west_record": "【沖縄含む9勝1敗】"
+   },
+   {
+    "banzuke": "特別",
+    "east_district": "小島",
+    "east_raw": "ゆかり雷電 ",
+    "west_district": "沖縄",
+    "west_raw": "闘天山 (牛主：恵子)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "若手特別",
+    "east_district": "伊仙",
+    "east_raw": "二代目 流星美龍 (牛主：勇元一志)",
+    "west_district": "埼玉",
+    "west_raw": "黒 砲 デビュー戦(牛主：響熙&旭陽&莉凰)",
+    "east_record": "【1勝】"
+   },
+   {
+    "banzuke": "花形",
+    "east_district": "阿権",
+    "east_raw": "祝成人 それいけ!!真平 (オーナー：茉莉 調教師：満天)",
+    "west_district": "沖縄",
+    "west_raw": "祝成人 真央 小(くゎりき)力 (牛主：作田晃牙)",
+    "east_record": "【1勝】",
+    "west_record": "【沖縄含む4勝2敗】"
+   },
+   {
+    "banzuke": "封切 スペシャルマッチ",
+    "east_district": "目手久",
+    "east_raw": "シンバル會 赤鷲 (牛主：シンバル會)",
+    "west_district": "東京",
+    "west_raw": "協同 大麒麟 ",
+    "east_record": "【沖縄含む10勝2敗】",
+    "west_record": "【2連勝】"
+   }
+  ],
+  "meta": [
+   "日 時：令和9年1月3日 午後1時00分対戦開始",
+   "場 所：なくさみ館",
+   "主 催：伊仙町闘牛協会西部支部 後援：徳之島闘牛連合会",
+   "入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料"
+  ],
+  "notes": [
+   "優勝旗返納/徳之島闘牛連合会 会長挨拶"
+  ],
+  "title": "第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会",
+  "url": "https://togyu.net/20270103program/"
+ }
+]
