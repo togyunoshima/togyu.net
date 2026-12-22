@@ -6,12 +6,13 @@
 // 集計は vote_totals() RPC 経由。追加SQL（supabase/vote_rules.sql）
 // 未実行の間はエラーになるが、その場合は表示を出さず画面を壊さない。
 (function () {
-  var els = Array.prototype.slice.call(
-    document.querySelectorAll("[data-vote-total]"));
-  if (!els.length || !window.togyuSupabase) return;
+  if (!window.togyuSupabase) return;
   var sb = window.togyuSupabase;
 
   function render(totals) {
+    // NEXT FIGHT切り替えで差し替わった要素も拾えるよう毎回探し直す
+    var els = Array.prototype.slice.call(
+      document.querySelectorAll("[data-vote-total]"));
     els.forEach(function (el) {
       var total = totals[el.dataset.matchKey];
       if (total === null || total === undefined) {
