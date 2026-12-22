@@ -15,13 +15,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="style.css?v=20261219-css59">
+<link rel="stylesheet" href="style.css?v=20261223-css61">
 <style>html,body{overflow-x:visible!important;overflow-y:visible!important}body,.vote-match,.vote-btn{touch-action:auto!important}body::before{pointer-events:none}footer{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}</style>
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="assets/supabase-config.js"></script>
-<script src="assets/billing-config.js"></script>
-<script src="assets/paid-gate.js"></script>
+<script src="assets/supabase-config.js?v=b3e37d690b"></script>
+<script src="assets/billing-config.js?v=23d41be15a"></script>
+<script src="assets/paid-gate.js?v=b62e2d5951"></script>
 </head>
 <body class="ai-page">
 <!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
@@ -49,7 +49,6 @@
 <p>※この数字は、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。</p>
 </div>
 <h2 class="section-title">優勝旗争奪戦の勝敗確率</h2>
-
 <article class="ai-card">
 <p class="ai-banzuke">1月1日（金）　成人杯 優勝旗争奪戦</p>
 <div class="ai-grid">
@@ -185,14 +184,8 @@
 <a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-01#vote-m-20270103-01">自分の予想を投票する</a>
 </div>
 </article>
-<h2 class="section-title">1万回シミュレーション</h2>
-<div class="ai-accuracy">
-<strong>何度も大会をやり直したら</strong>
-<p>上の勝敗確率を使って、優勝旗争奪戦5試合を1万回くり返しシミュレーションします。各カードの下に「1万回中○回勝ち」と出ます。回すたびに数字は少し変わります。</p>
-</div>
-<button type="button" class="sim-run" id="sim-run">もう一度1万回シミュレーションする</button>
-<p class="sim-status" id="sim-status" aria-live="polite"></p>
-<h2 class="section-title">全体の見通し</h2>
+<h2 class="section-title">1万回シミュレーション</h2><div class="ai-accuracy"><strong>何度も大会をやり直したら</strong><p>上の勝敗確率を使って、優勝旗争奪戦5試合を1万回くり返しシミュレーションします。各カードの下に「1万回中○回勝ち」と出ます。回すたびに数字は少し変わります。</p></div>
+<button type="button" class="sim-run" id="sim-run">もう一度1万回シミュレーションする</button><p class="sim-status" id="sim-status" aria-live="polite"></p><h2 class="section-title">全体の見通し</h2>
 <div class="graph-stats sim-stats">
 <div><span>勝率が高い方が全部勝つ確率</span><strong>5.0%</strong></div>
 <div><span>勝率が低い方が勝つ試合が1つ以上</span><strong>95.0%</strong></div>
@@ -226,10 +219,12 @@ var SIM = [{"east": "竜捷", "west": "しぃじゃ白タビ茉也號", "p": 0.5
       document.getElementById("sim-count-" + i + "-west").textContent =
         "1万回中" + c[1].toLocaleString("ja-JP") + "回勝ち";
     });
+    if (!status) return;
     status.textContent = "シミュレーション完了：勝率が低い方が勝つ試合は、優勝旗争奪戦" + SIM.length + "試合あたり平均"
       + (upsets / 10000).toFixed(2) + "試合でした。";
   }
-  document.getElementById("sim-run").addEventListener("click", run);
+  var simBtn = document.getElementById("sim-run");
+  if (simBtn) simBtn.addEventListener("click", run);
   run();
 })();
 </script>
@@ -246,7 +241,7 @@ var SIM = [{"east": "竜捷", "west": "しぃじゃ白タビ茉也號", "p": 0.5
   <p><a href="terms/">利用規約</a>　<a href="privacy-policy/">プライバシーポリシー</a>　<a href="tokushoho/">特定商取引法に基づく表記</a></p>
   <p>徳之島闘牛サイト</p>
 </footer>
-<script src="assets/auth-nav.js"></script>
-<script src="assets/theme.js"></script>
+<script src="assets/auth-nav.js?v=93a539ffdf"></script>
+<script src="assets/theme.js?v=9a25416073"></script>
 </body>
 </html>
