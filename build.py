@@ -346,7 +346,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20261223-css61">
+<link rel="stylesheet" href="{prefix}style.css?v=20261223-css62">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -491,16 +491,18 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
         # ビルド時点で開催中なら、JSなしでも開催中表示になるよう
         # 初期表示に反映する。テンプレート分はJSが時刻で切り替える。
         live_now = initial and deadline <= now < switch_at
+        # 枠全体がプログラムページへのリンク（ゆぴ指定 2026-12-23）。
+        # 開催中は「開催中」だけを中央に表示する。
         countdown_html = f"""
-<div class="hm-countdown" data-countdown-to="{esc(deadline.isoformat())}">
-<span class="hm-countdown-label">{'開催中' if live_now else '対戦開始まで'}</span>
-<strong class="hm-countdown-value">{NEXT_FIGHT_LIVE_LABEL if live_now else 'あと計算中…'}</strong>
-</div>"""
+<a class="hm-countdown{' is-live' if live_now else ''}" href="{esc(internal_href(t))}" data-countdown-to="{esc(deadline.isoformat())}">
+<span class="hm-countdown-label">対戦開始まで</span>
+<strong class="hm-countdown-value">{'開催中' if live_now else 'あと計算中…'}</strong>
+</a>"""
         hero_html = f"""
 <section class="hero hm-hero" data-nf-hero data-nf-current="{esc(date_iso)}" data-nf-start="{esc(deadline.isoformat())}" data-nf-switch-at="{esc(switch_at.isoformat())}" data-nf-live-label="{esc(NEXT_FIGHT_LIVE_LABEL)}">
 <div class="hero-shade"></div>
 <div class="hero-in">
-<p class="hero-kicker">NEXT FIGHT<span class="hm-now-badge" data-nf-now-badge{'' if live_now else ' hidden'}>{esc(NEXT_FIGHT_LIVE_LABEL)}</span></p>
+<p class="hero-kicker" data-nf-kicker>{esc(NEXT_FIGHT_LIVE_LABEL) if live_now else 'NEXT FIGHT'}</p>
 <h1 class="hero-title"><a href="{esc(internal_href(t))}">{esc(t['title'])}</a></h1>
 <p class="hero-when">{dk[1]}月{dk[2]}日（{weekday}）{('　' + meta_line) if meta_line else ''}</p>
 {countdown_html}
@@ -689,24 +691,27 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
         }
       }
     }
-    // 開催中表示：開始〜開始+2時間の間だけバッジと開催中表示。
+    // 開催中表示：開始〜開始+2時間の間、上部は TODAY'S FIGHT、
+    // 下の枠は「開催中」だけを中央に表示（ゆぴ指定 2026-12-23）。
     if (hero) {
       var start = Date.parse(hero.getAttribute("data-nf-start") || "");
       var sw2 = Date.parse(hero.getAttribute("data-nf-switch-at") || "");
       var live = !isNaN(start) && !isNaN(sw2)
         && nowMs >= start && nowMs < sw2;
-      var badge = hero.querySelector("[data-nf-now-badge]");
-      if (badge) badge.hidden = !live;
+      var kicker = hero.querySelector("[data-nf-kicker]");
+      if (kicker) {
+        kicker.textContent = live
+          ? (hero.getAttribute("data-nf-live-label") || "TODAY'S FIGHT")
+          : "NEXT FIGHT";
+      }
       var box = hero.querySelector("[data-countdown-to]");
       if (box) {
         var label = box.querySelector(".hm-countdown-label");
         var value = box.querySelector(".hm-countdown-value");
         var diff = start - nowMs;
+        box.classList.toggle("is-live", live);
         if (live) {
-          if (label) label.textContent = "開催中";
-          if (value) value.textContent =
-            hero.getAttribute("data-nf-live-label")
-            || (badge ? badge.textContent : "");
+          if (value) value.textContent = "開催中";
         } else if (diff > 0) {
           if (label) label.textContent = "対戦開始まで";
           var s = Math.floor(diff / 1000);
