@@ -16,8 +16,10 @@
 # 全ページ共通で supabase-js（CDN）＋ assets/supabase-config.js ＋ assets/auth-nav.js を読み込む
 import csv
 import datetime
+import hashlib
 import html
 import json
+import os
 import re
 import shutil
 from collections import defaultdict
@@ -27,6 +29,66 @@ ROOT = Path(__file__).resolve().parent
 SRC = Path.home() / "workspace" / "togyu-master"
 DATA_DIR = ROOT / "data"
 DIST = ROOT / "dist"
+
+JST = datetime.timezone(datetime.timedelta(hours=9))
+
+# 開催中（対戦開始〜開始+2時間）の表示文言。ゆぴ確定待ちの仮文言で、
+# 確定したらここだけ差し替える（バッジ・カウントダウン・JS共通）。
+NEXT_FIGHT_LIVE_LABEL = "TODAY'S FIGHT"
+
+
+def _now_jst():
+    """現在時刻（JST）。検証時だけ環境変数 TOGYU_BUILD_NOW（ISO形式）で
+    大会当日の夜などを再現できる。通常ビルドでは未設定で実時刻を使う。"""
+    raw = os.environ.get("TOGYU_BUILD_NOW", "").strip()
+    if raw:
+        dt = datetime.datetime.fromisoformat(raw)
+        return dt if dt.tzinfo else dt.replace(tzinfo=JST)
+    return datetime.datetime.now(JST)
+
+
+def _deadline_of(t):
+    try:
+        return datetime.datetime.fromisoformat(
+            t.get("deadline") or f"{t['date']}T00:00:00+09:00")
+    except (ValueError, KeyError, TypeError):
+        return None
+
+
+def _load_upcoming_tournaments(include_past=False):
+    """data/upcoming.json の大会。既定では投票締切（対戦開始）を過ぎた大会を
+    除く。大会当日の夜に結果を公開しても、終わった大会をAI予想等が
+    再予想しないため（2026-12-23 リハーサル指摘）。"""
+    path = DATA_DIR / "upcoming.json"
+    if not path.exists():
+        return []
+    tournaments = sorted(
+        json.loads(path.read_text(encoding="utf-8")).get("tournaments", []),
+        key=lambda t: t["date"])
+    if include_past:
+        return tournaments
+    now = _now_jst()
+    return [t for t in tournaments
+            if (_deadline_of(t) is None or now < _deadline_of(t))]
+
+
+_ASSET_HASH_CACHE = {}
+
+
+def _asset_url(prefix, name):
+    """assets配下のJS等に内容ハッシュの版クエリを付ける（キャッシュ対策）。
+    内容が変わった時だけURLが変わるので、公開のたびに手で版を上げる必要がない。"""
+    if name not in _ASSET_HASH_CACHE:
+        digest = ""
+        for base in (DIST / "assets", ROOT / "assets"):
+            f = base / name
+            if f.exists():
+                digest = hashlib.sha256(f.read_bytes()).hexdigest()[:10]
+                break
+        _ASSET_HASH_CACHE[name] = digest
+    digest = _ASSET_HASH_CACHE[name]
+    return f"{prefix}assets/{name}" + (f"?v={digest}" if digest else "")
+
 
 # テスト投稿（戦歴ページではないため除外）
 EXCLUDE_BULL_IDS = {"8510"}
@@ -106,10 +168,19 @@ def load_bulls():
                 "title": row["戦歴タイトル（フル）"].strip(),
                 "name": row["現在名"].strip(),
                 "former": former,
+                # 検索だけに使う別表記（戦歴ページの元名チップには出さない）。
+                # プログラム表記で検索する人向け。現在名／元名の確定はゆぴ判断待ちのものも含む。
+                "aliases": SEARCH_ALIASES.get(bid, []),
                 "old_url": row["戦歴ページURL"].strip(),
             })
     return bulls
 
+
+# 検索専用の別表記（投稿ID -> プログラム等で使われた表記）
+SEARCH_ALIASES = {
+    "1034": ["二代目 友心花形"],   # 現在名は二代目 友人花形（改名の可能性、ゆぴ推定）
+    "2986": ["進撃 赤荒嵐"],       # 現在名は赤荒嵐
+}
 
 # 戦歴表記 -> 投稿ID の別名（ID未紐付け行の補完。ゆぴ確認済みのみ）
 MATCH_NAME_ALIASES = {
@@ -206,10 +277,10 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
     # 追加スクリプト（assets/ 配下のファイル名）。有料ページのゲートや
     # 会員ページの決済ボタンなど、特定ページだけに読み込ませるもの。
     head_scripts_html = "".join(
-        f'<script src="{prefix}assets/{name}"></script>\n'
+        f'<script src="{_asset_url(prefix, name)}"></script>\n'
         for name in (extra_head_scripts or []))
     extra_scripts_html = "".join(
-        f'<script src="{prefix}assets/{name}"></script>\n'
+        f'<script src="{_asset_url(prefix, name)}"></script>\n'
         for name in (extra_scripts or []))
     nav = "\n    ".join(
         f'<a href="{prefix}{href}"'
@@ -275,11 +346,11 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20261220-css60">
+<link rel="stylesheet" href="{prefix}style.css?v=20261223-css61">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="{prefix}assets/supabase-config.js"></script>
+<script src="{_asset_url(prefix, 'supabase-config.js')}"></script>
 {head_scripts_html}</head>
 <body{(" class=\"" + body_class + "\"") if body_class else ""}>
 <!-- ライト／ナイト切替は右上にアイコンで（写真に被ってよい、ゆぴ指定 2026-12-12）。
@@ -299,8 +370,8 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
   <p><a href="{prefix}terms/">利用規約</a>　<a href="{prefix}privacy-policy/">プライバシーポリシー</a>　<a href="{prefix}tokushoho/">特定商取引法に基づく表記</a></p>
   <p>徳之島闘牛サイト</p>
 </footer>
-<script src="{prefix}assets/auth-nav.js"></script>
-<script src="{prefix}assets/theme.js"></script>
+<script src="{_asset_url(prefix, 'auth-nav.js')}"></script>
+<script src="{_asset_url(prefix, 'theme.js')}"></script>
 {extra_scripts_html}</body>
 </html>
 """
@@ -349,10 +420,9 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
     現チャンピオン／連勝牛（5位まで）／闘牛大会日程／闘牛場。ヒーローには
     次の大会までの「あと何日」カウントダウンを置く。"""
     import urllib.parse
-    today = datetime.date.today()
-    today_key = (today.year, today.month, today.day)
-    jst = datetime.timezone(datetime.timedelta(hours=9))
-    now = datetime.datetime.now(jst)
+    jst = JST
+    now = _now_jst()
+    today_key = (now.year, now.month, now.day)
     bull_by_id = {b["id"]: b for b in bulls}
     bull_index = _bull_name_index(bulls)
 
@@ -364,96 +434,90 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
             return result_href(dk)
         return t["url"]
 
-    # 予想対象大会（締切前）
+    # 予想対象大会（締切前）と、大会日 -> 締切時刻の対応表。
+    # 締切は upcoming.json だけでなく vote_archive.json（終わって移した大会）
+    # からも引く。結果公開時に大会をarchiveへ移した後でも、ホームの
+    # 次大会判定が締切を見られるようにするため（2026-12-23）。
     vote_tournaments = []
-    upcoming_path = DATA_DIR / "upcoming.json"
-    if upcoming_path.exists():
-        data = json.loads(upcoming_path.read_text(encoding="utf-8"))
+    deadline_by_date = {}
+    all_vote_by_date = {}
+    for fname in ("upcoming.json", "vote_archive.json"):
+        path = DATA_DIR / fname
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
         for t in sorted(data.get("tournaments", []), key=lambda x: x["date"]):
-            try:
-                deadline = datetime.datetime.fromisoformat(
-                    t.get("deadline") or f"{t['date']}T00:00:00+09:00")
-            except ValueError:
+            deadline = _deadline_of(t)
+            if deadline is None:
                 continue
-            if now < deadline:
+            deadline_by_date[t["date"]] = deadline
+            all_vote_by_date.setdefault(t["date"], t)
+            if fname == "upcoming.json" and now < deadline:
                 vote_tournaments.append((t, deadline))
-    vote_by_date = {t["date"]: t for t, _ in vote_tournaments}
 
-    # 今後の大会とヒーロー（カウントダウン付き）
-    upcoming = [t for t in tournaments
-                if t["kind"] == "プログラム" and t["date_key"]
-                and t["date_key"] >= today_key]
-    upcoming.sort(key=lambda t: t["date_key"])
-    nxt = upcoming[0] if upcoming else None
-    countdown_html = ""
-    countdown_script = ""
-    featured_html = ""
-    schedule_html = ""
-    if nxt:
-        dk = nxt["date_key"]
+    # 今後の大会とヒーロー（カウントダウン付き）。
+    # NEXT FIGHT／注目の対戦／大会日程の切り替えは対戦開始の2時間後
+    # （ゆぴ指定 2026-12-23。大会自体が2〜2時間半位で終わるため）。
+    # 開始〜+2時間は開催中表示（NEXT_FIGHT_LIVE_LABEL）にする。投票締切は開始時刻のままで、
+    # ここでは変えない。静的サイトでも開始・+2時間を跨いで自動で
+    # 切り替わるよう、次の大会分の表示を <template> に埋め込んで
+    # クライアントJSが時刻で差し替える（再公開なしで切り替わる）。
+    def _start_of(t):
+        dk = t["date_key"]
+        return deadline_by_date.get(
+            f"{dk[0]:04d}-{dk[1]:02d}-{dk[2]:02d}",
+            datetime.datetime(dk[0], dk[1], dk[2], 13, 0, tzinfo=jst))
+
+    def _switch_at(t):
+        return _start_of(t) + datetime.timedelta(hours=2)
+
+    candidates = [t for t in tournaments
+                  if t["kind"] == "プログラム" and t["date_key"]
+                  and now < _switch_at(t)]
+    candidates.sort(key=lambda t: (_start_of(t), t["date_key"]))
+
+    def render_next(t, rest, initial=False):
+        """大会tをNEXT FIGHTとして表示する hero／注目の対戦／日程 を作る。"""
+        dk = t["date_key"]
+        date_iso = f"{dk[0]:04d}-{dk[1]:02d}-{dk[2]:02d}"
         weekday = "月火水木金土日"[datetime.date(*dk).weekday()]
         prog = programs_by_date.get(dk)
         meta_line = ""
         if prog and prog.get("meta"):
             meta_line = esc(re.sub(r"^日\s*時：.*?日\s*", "", prog["meta"][0]))
-        vote_t = vote_by_date.get(slug(dk)[:4] + "-" + slug(dk)[4:6]
-                                  + "-" + slug(dk)[6:8])
-        deadline = None
-        for t, dl in vote_tournaments:
-            if t["date"] == f"{dk[0]:04d}-{dk[1]:02d}-{dk[2]:02d}":
-                deadline = dl
-                break
-        if deadline is None:
-            deadline = datetime.datetime(dk[0], dk[1], dk[2], 13, 0, tzinfo=jst)
+        vote_t = all_vote_by_date.get(date_iso)
+        deadline = _start_of(t)
+        switch_at = _switch_at(t)
+        # ビルド時点で開催中なら、JSなしでも開催中表示になるよう
+        # 初期表示に反映する。テンプレート分はJSが時刻で切り替える。
+        live_now = initial and deadline <= now < switch_at
         countdown_html = f"""
 <div class="hm-countdown" data-countdown-to="{esc(deadline.isoformat())}">
-<span class="hm-countdown-label">対戦開始まで</span>
-<strong class="hm-countdown-value">あと計算中…</strong>
+<span class="hm-countdown-label">{'開催中' if live_now else '対戦開始まで'}</span>
+<strong class="hm-countdown-value">{NEXT_FIGHT_LIVE_LABEL if live_now else 'あと計算中…'}</strong>
 </div>"""
-        countdown_script = """
-<script>
-(function () {
-  var box = document.querySelector("[data-countdown-to]");
-  if (!box) return;
-  var target = new Date(box.getAttribute("data-countdown-to")).getTime();
-  var value = box.querySelector(".hm-countdown-value");
-  function pad(n) { return (n < 10 ? "0" : "") + n; }
-  function tick() {
-    var diff = target - Date.now();
-    if (diff <= 0) { value.textContent = "対戦開始！"; return; }
-    var s = Math.floor(diff / 1000);
-    var d = Math.floor(s / 86400);
-    var h = Math.floor((s % 86400) / 3600);
-    var m = Math.floor((s % 3600) / 60);
-    var sec = s % 60;
-    value.textContent = "あと" + d + "日 " + pad(h) + "時間"
-      + pad(m) + "分" + pad(sec) + "秒";
-  }
-  tick();
-  setInterval(tick, 1000);
-})();
-</script>"""
         hero_html = f"""
-<section class="hero hm-hero">
+<section class="hero hm-hero" data-nf-hero data-nf-current="{esc(date_iso)}" data-nf-start="{esc(deadline.isoformat())}" data-nf-switch-at="{esc(switch_at.isoformat())}" data-nf-live-label="{esc(NEXT_FIGHT_LIVE_LABEL)}">
 <div class="hero-shade"></div>
 <div class="hero-in">
-<p class="hero-kicker">NEXT FIGHT</p>
-<h1 class="hero-title"><a href="{esc(internal_href(nxt))}">{esc(nxt['title'])}</a></h1>
+<p class="hero-kicker">NEXT FIGHT<span class="hm-now-badge" data-nf-now-badge{'' if live_now else ' hidden'}>{esc(NEXT_FIGHT_LIVE_LABEL)}</span></p>
+<h1 class="hero-title"><a href="{esc(internal_href(t))}">{esc(t['title'])}</a></h1>
 <p class="hero-when">{dk[1]}月{dk[2]}日（{weekday}）{('　' + meta_line) if meta_line else ''}</p>
 {countdown_html}
 </div>
 </section>"""
         rows = "\n".join(
-            f'<a class="dark-row" href="{esc(internal_href(t))}">'
-            f'<span class="dark-row-main">{esc(t["title"])}</span>'
-            f'<span class="dark-row-date">{t["date_key"][1]}/{t["date_key"][2]}</span></a>'
-            for t in upcoming)
-        schedule_html = f"""
+            f'<a class="dark-row" href="{esc(internal_href(r))}">'
+            f'<span class="dark-row-main">{esc(r["title"])}</span>'
+            f'<span class="dark-row-date">{r["date_key"][1]}/{r["date_key"][2]}</span></a>'
+            for r in rest)
+        schedule_html = f"""<div data-nf-schedule>
 <h2 class="section-title">闘牛大会日程</h2>
-{rows}"""
+{rows}</div>"""
 
         # 注目の対戦（ゆぴ指定 2026-12-12）：1番上と一番下の試合と、
         # 番付に指名特別・スペシャルマッチ・争奪戦等を含む試合を入れる
+        featured_inner = ""
         if prog and prog.get("matches"):
             last_idx = len(prog["matches"]) - 1
             picked = [(idx, pm) for idx, pm in enumerate(prog["matches"])
@@ -509,9 +573,16 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
                 vote_total_html = ""
                 if vote_t and idx < len(vote_t.get("matches", [])):
                     mk = vote_t["matches"][idx]["match_key"]
-                    vote_link = (f'<a class="hm-card-link hm-card-vote" '
-                                 f'href="vote.html?match={esc(mk)}'
-                                 f'#vote-m-{esc(mk)}">この対戦を予想する</a>')
+                    # 締切（対戦開始）後は「予想する」リンクを出さない。
+                    # ビルド時点で締切後なら初期表示から外し、テンプレート分は
+                    # JSが締切時刻で隠す。投票合計は締切後も表示する。
+                    if not (initial and now >= deadline):
+                        vote_link = (
+                            f'<a class="hm-card-link hm-card-vote" '
+                            f'href="vote.html?match={esc(mk)}'
+                            f'#vote-m-{esc(mk)}" '
+                            f'data-vote-link-deadline="{esc(deadline.isoformat())}">'
+                            f'この対戦を予想する</a>')
                     # 合計の投票人数はログインの有無にかかわらず表示
                     # （ゆぴ希望 2026-12-15。内訳・支持率は出さない）
                     vote_total_html = (
@@ -525,18 +596,21 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <div class="hm-vs-grid">{sides[0]}<span class="hm-vs-mark">VS</span>{sides[1]}</div>
 {vote_total_html}
 <div class="hm-card-links">
-<a class="hm-card-link" href="{esc(internal_href(nxt))}">プログラムを見る</a>
+<a class="hm-card-link" href="{esc(internal_href(t))}">プログラムを見る</a>
 {vote_link}
 </div>
 </article>""")
             if cards:
-                featured_html = f"""
+                featured_inner = f"""
 <h2 class="section-title">注目の対戦</h2>
 <p class="hm-section-lead">{dk[1]}月{dk[2]}日大会の見どころをピックアップ</p>
 {''.join(cards)}"""
-    else:
+        featured_html = f'<div data-nf-featured>{featured_inner}</div>'
+        return hero_html, featured_html, schedule_html
+
+    def render_none():
         hero_html = """
-<section class="hero hm-hero">
+<section class="hero hm-hero" data-nf-hero data-nf-current="none">
 <div class="hero-shade"></div>
 <div class="hero-in">
 <p class="hero-kicker">TOKNOSHIMA BULLFIGHTING</p>
@@ -544,6 +618,133 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <p class="hero-when">対戦表・結果と、各牛の戦歴</p>
 </div>
 </section>"""
+        return (hero_html, '<div data-nf-featured></div>',
+                '<div data-nf-schedule></div>')
+
+    if candidates:
+        hero_html, featured_html, schedule_html = render_next(
+            candidates[0], candidates, initial=True)
+        templates = []
+        for i, t in enumerate(candidates[1:], start=1):
+            dk = t["date_key"]
+            date_iso = f"{dk[0]:04d}-{dk[1]:02d}-{dk[2]:02d}"
+            h, f, s = render_next(t, candidates[i:])
+            templates.append(
+                f'<template data-nf-variant="{esc(date_iso)}" '
+                f'data-nf-switch-at="{esc(_switch_at(t).isoformat())}">'
+                f'{h}{f}{s}</template>')
+        h, f, s = render_none()
+        templates.append(
+            f'<template data-nf-variant="none">{h}{f}{s}</template>')
+        next_fight_templates_html = "\n".join(templates)
+    else:
+        hero_html, featured_html, schedule_html = render_none()
+        next_fight_templates_html = ""
+
+    # NEXT FIGHTの自動切り替え＋カウントダウン＋締切後の投票導線隠し。
+    # 1秒ごとに判定するので、ページを開いたまま開始・開始+2時間を
+    # 跨いでも開催中表示→次の大会へ切り替わる。
+    countdown_script = next_fight_templates_html + """
+<script>
+(function () {
+  var templates = Array.prototype.slice.call(
+    document.querySelectorAll("template[data-nf-variant]"));
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function swapTo(tpl) {
+    var frag = tpl.content;
+    var pairs = [["[data-nf-hero]", "[data-nf-hero]"],
+                 ["[data-nf-featured]", "[data-nf-featured]"],
+                 ["[data-nf-schedule]", "[data-nf-schedule]"]];
+    pairs.forEach(function (pair) {
+      var cur = document.querySelector(pair[0]);
+      var next = frag.querySelector(pair[1]);
+      if (cur && next) cur.replaceWith(next.cloneNode(true));
+    });
+    if (window.togyuRefreshVoteTotals) window.togyuRefreshVoteTotals();
+  }
+  function tick() {
+    var nowMs = Date.now();
+    // 切り替え判定：現在の大会の開始+2時間を過ぎたら、
+    // まだ切り替え時刻が来ていない最初の大会（無ければ通常表示）へ。
+    var hero = document.querySelector("[data-nf-hero]");
+    if (hero && templates.length) {
+      var curSwitch = Date.parse(hero.getAttribute("data-nf-switch-at") || "");
+      if (!isNaN(curSwitch) && nowMs >= curSwitch) {
+        var chosen = null;
+        templates.forEach(function (tpl) {
+          if (chosen) return;
+          var sw = Date.parse(tpl.getAttribute("data-nf-switch-at") || "");
+          if (!isNaN(sw) && nowMs < sw) chosen = tpl;
+        });
+        if (!chosen) {
+          templates.forEach(function (tpl) {
+            if (tpl.getAttribute("data-nf-variant") === "none") chosen = tpl;
+          });
+        }
+        if (chosen
+            && chosen.getAttribute("data-nf-variant")
+               !== hero.getAttribute("data-nf-current")) {
+          swapTo(chosen);
+          hero = document.querySelector("[data-nf-hero]");
+        }
+      }
+    }
+    // 開催中表示：開始〜開始+2時間の間だけバッジと開催中表示。
+    if (hero) {
+      var start = Date.parse(hero.getAttribute("data-nf-start") || "");
+      var sw2 = Date.parse(hero.getAttribute("data-nf-switch-at") || "");
+      var live = !isNaN(start) && !isNaN(sw2)
+        && nowMs >= start && nowMs < sw2;
+      var badge = hero.querySelector("[data-nf-now-badge]");
+      if (badge) badge.hidden = !live;
+      var box = hero.querySelector("[data-countdown-to]");
+      if (box) {
+        var label = box.querySelector(".hm-countdown-label");
+        var value = box.querySelector(".hm-countdown-value");
+        var diff = start - nowMs;
+        if (live) {
+          if (label) label.textContent = "開催中";
+          if (value) value.textContent =
+            hero.getAttribute("data-nf-live-label")
+            || (badge ? badge.textContent : "");
+        } else if (diff > 0) {
+          if (label) label.textContent = "対戦開始まで";
+          var s = Math.floor(diff / 1000);
+          var d = Math.floor(s / 86400);
+          var h = Math.floor((s % 86400) / 3600);
+          var m = Math.floor((s % 3600) / 60);
+          var sec = s % 60;
+          if (value) {
+            value.textContent = "あと" + d + "日 " + pad(h) + "時間"
+              + pad(m) + "分" + pad(sec) + "秒";
+          }
+        }
+      }
+    }
+    // 投票締切（対戦開始）を過ぎた「予想する」導線は隠す。
+    document.querySelectorAll("[data-vote-link-deadline]").forEach(
+      function (el) {
+        if (nowMs >= Date.parse(el.getAttribute("data-vote-link-deadline"))) {
+          el.hidden = true;
+        }
+      });
+    var voteSection = document.querySelector("[data-vote-section]");
+    if (voteSection) {
+      var anyOpen = false;
+      voteSection.querySelectorAll("[data-vote-row-deadline]").forEach(
+        function (el) {
+          var closed = nowMs
+            >= Date.parse(el.getAttribute("data-vote-row-deadline"));
+          el.hidden = closed;
+          if (!closed) anyOpen = true;
+        });
+      voteSection.hidden = !anyOpen;
+    }
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>"""
 
     # 予想の盛り上がり（投票受付中大会への導線）
     vote_html = ""
@@ -557,17 +758,17 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
             href = (f"vote.html?match={esc(first_key)}#vote-m-{esc(first_key)}"
                     if first_key else "vote.html")
             vote_rows.append(f"""
-<a class="hm-vote-row" href="{href}">
+<a class="hm-vote-row" href="{href}" data-vote-row-deadline="{esc(deadline.isoformat())}">
 <span class="hm-vote-date">{mo}/{d}<small>（{weekday}）</small></span>
 <span class="hm-vote-main"><strong>{esc(t['title'])}</strong>
 <small>全{len(t.get('matches', []))}試合・投票締切 {mo}月{d}日 {deadline:%H:%M}</small></span>
 <span class="hm-vote-go">予想する ›</span>
 </a>""")
-        vote_html = f"""
+        vote_html = f"""<div data-vote-section>
 <h2 class="section-title">勝敗予想 受付中</h2>
 <p class="hm-section-lead">勝つと思う牛をタップして予想しよう。締切までは変更・取り消しOK</p>
 {''.join(vote_rows)}
-<a class="vote-cta" href="vote.html">予想ページで投票する</a>"""
+<a class="vote-cta" href="vote.html">予想ページで投票する</a></div>"""
 
     # 連勝中の牛ランキング（直近2年以内に試合がある牛）
     results_by_bull = defaultdict(list)
@@ -584,7 +785,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
                 result = "敗"
             results_by_bull[bid].append((m["date_key"] or (0, 0, 0), result, m))
     streak_rows = []
-    cutoff = (today - datetime.timedelta(days=730))
+    cutoff = (now.date() - datetime.timedelta(days=730))
     cutoff_key = (cutoff.year, cutoff.month, cutoff.day)
     for bid, rows in results_by_bull.items():
         rows.sort(key=lambda x: x[0], reverse=True)
@@ -786,7 +987,7 @@ def _upcoming_vote_entries(bulls):
     if not path.exists():
         return {}
     data = json.loads(path.read_text(encoding="utf-8"))
-    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+    now = _now_jst()
     bull_index = _bull_name_index(bulls)
     entries = {}
     for t in sorted(data.get("tournaments", []), key=lambda x: x["date"]):
@@ -1308,6 +1509,11 @@ def read_template(name):
 
 def build_search():
     body = read_template("search_body.html")
+    bulls_json = DATA_DIR / "bulls.json"
+    if bulls_json.exists():
+        digest = hashlib.sha256(bulls_json.read_bytes()).hexdigest()[:10]
+        body = body.replace("fetch('data/bulls.json')",
+                            f"fetch('data/bulls.json?v={digest}')")
     (DIST / "search.html").write_text(page("戦歴検索", body, active="search", breadcrumb=["戦歴検索"]), encoding="utf-8")
 
 
@@ -1482,7 +1688,7 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
     archive_path = DATA_DIR / "vote_archive.json"
     archive = (json.loads(archive_path.read_text(encoding="utf-8"))
                if archive_path.exists() else {"tournaments": []})
-    now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+    now = _now_jst()
 
     def deadline_of(t):
         return t.get("deadline") or f"{t['date']}T00:00:00+09:00"
@@ -2694,12 +2900,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
     if weighin_path.exists():
         weighin = json.loads(weighin_path.read_text(encoding="utf-8")).get("matches", {})
 
-    upcoming_path = DATA_DIR / "upcoming.json"
-    tournaments = []
-    if upcoming_path.exists():
-        tournaments = sorted(
-            json.loads(upcoming_path.read_text(encoding="utf-8")).get("tournaments", []),
-            key=lambda t: t["date"])
+    tournaments = _load_upcoming_tournaments()
 
     sections = []
     total = 0
@@ -2870,7 +3071,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 <div class="hero-in">
 <p class="hero-kicker">AI PREDICTION</p>
 <h1 class="hero-title">AI予想</h1>
-<p class="hero-when">全{total}試合の勝率と根拠</p>
+<p class="hero-when">{'全' + str(total) + '試合の勝率と根拠' if total else '次の大会のプログラム公開をお待ちください'}</p>
 </div>
 </section>
 <div class="ai-accuracy">
@@ -2879,7 +3080,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 <p>勝率は戦歴データ{len(matches)}試合から計算したレーティングで出しています。計量があるタイトルマッチだけ、体重差も少し加味しています。連勝・タイプ・会場適性などは根拠表示に使っています。</p>
 <p>※レーティングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。</p>
 </div>
-{''.join(sections)}
+{''.join(sections) if sections else '<div class="ai-accuracy"><p>現在、予想対象の大会はありません。次の大会のプログラムが公開されたら、ここにAI予想が出ます。</p></div>'}
 <p class="ai-note">※戦歴データがない牛は基準値1500で計算しています。予想は的中を保証するものではありません。</p>
 """
     (DIST / "ai-yosou.html").write_text(
@@ -3297,13 +3498,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
         weighin = json.loads(
             weighin_path.read_text(encoding="utf-8")).get("matches", {})
 
-    tournaments = []
-    upcoming_path = DATA_DIR / "upcoming.json"
-    if upcoming_path.exists():
-        tournaments = sorted(
-            json.loads(upcoming_path.read_text(encoding="utf-8"))
-            .get("tournaments", []),
-            key=lambda t: t["date"])
+    tournaments = _load_upcoming_tournaments()
 
     def type_label(e):
         if not e or e["avg_win_t"] is None:
@@ -3502,14 +3697,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
 <p>通算成績、勝率、レーティング、直近3試合の調子（○が勝ち、✕が負け、△が引き分け）、対戦タイムの傾向、長期戦と最長対戦タイム、対戦相手の強さ、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
 <p>※この比較は、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。</p>
 </div>
-<div class="cmp-picker">
-<label for="cmp-select">大会を選ぶ</label>
-<select id="cmp-select">
-<option value="all">すべての大会</option>
-{''.join(options)}
-</select>
-</div>
-{''.join(sections)}
+{('<div class="cmp-picker"><label for="cmp-select">大会を選ぶ</label><select id="cmp-select"><option value="all">すべての大会</option>' + ''.join(options) + '</select></div>' + ''.join(sections)) if sections else '<div class="ai-accuracy"><p>現在、比較対象の大会はありません。次の大会のプログラムが公開されたら、ここに対戦カードの詳細比較が出ます。</p></div>'}
 <p class="ai-note">※戦歴データがない牛は「戦歴データなし」と表示しています。比較は勝敗を保証するものではありません。</p>
 {_paid_trial_links("taisen-hikaku.html")}
 <script>
@@ -3795,13 +3983,7 @@ def build_taikai_simulation(bulls, matches, programs_by_date=None):
     if weighin_path.exists():
         weighin = json.loads(
             weighin_path.read_text(encoding="utf-8")).get("matches", {})
-    tournaments = []
-    upcoming_path = DATA_DIR / "upcoming.json"
-    if upcoming_path.exists():
-        tournaments = sorted(
-            json.loads(upcoming_path.read_text(encoding="utf-8"))
-            .get("tournaments", []),
-            key=lambda t: t["date"])
+    tournaments = _load_upcoming_tournaments()
 
     def side(name):
         bid = _resolve_vote_name(bull_index, name)
@@ -3917,7 +4099,7 @@ def build_taikai_simulation(bulls, matches, programs_by_date=None):
 <div class="hero-in">
 <p class="hero-kicker">TOURNAMENT SIMULATION</p>
 <h1 class="hero-title">大会シミュレーション</h1>
-<p class="hero-when">優勝旗争奪戦{len(title_matches)}試合の勝敗確率</p>
+<p class="hero-when">{'優勝旗争奪戦' + str(len(title_matches)) + '試合の勝敗確率' if title_matches else '次の大会のプログラム公開をお待ちください'}</p>
 </div>
 </section>
 <div class="ai-accuracy">
@@ -3927,17 +4109,10 @@ def build_taikai_simulation(bulls, matches, programs_by_date=None):
 <p>※引き分けは計算に入れておらず、勝敗が決まる前提の確率です。</p>
 <p>{PAID_DATA_NOTE}</p>
 </div>
-<h2 class="section-title">優勝旗争奪戦の勝敗確率</h2>
-{''.join(cards)}
-<h2 class="section-title">1万回シミュレーション</h2>
-<div class="ai-accuracy">
-<strong>何度も大会をやり直したら</strong>
-<p>上の勝敗確率を使って、優勝旗争奪戦{len(title_matches)}試合を1万回くり返しシミュレーションします。各カードの下に「1万回中○回勝ち」と出ます。回すたびに数字は少し変わります。</p>
-</div>
-<button type="button" class="sim-run" id="sim-run">もう一度1万回シミュレーションする</button>
-<p class="sim-status" id="sim-status" aria-live="polite"></p>
-<h2 class="section-title">全体の見通し</h2>
-<div class="graph-stats sim-stats">
+{('<h2 class="section-title">優勝旗争奪戦の勝敗確率</h2>' + ''.join(cards)) if cards else '<div class="ai-accuracy"><p>現在、シミュレーション対象の優勝旗争奪戦はありません。次の大会のプログラムが公開されたら、ここに勝敗確率が出ます。</p></div>'}
+{(f'<h2 class="section-title">1万回シミュレーション</h2><div class="ai-accuracy"><strong>何度も大会をやり直したら</strong><p>上の勝敗確率を使って、優勝旗争奪戦{len(title_matches)}試合を1万回くり返しシミュレーションします。各カードの下に「1万回中○回勝ち」と出ます。回すたびに数字は少し変わります。</p></div>') if cards else ''}
+{('<button type="button" class="sim-run" id="sim-run">もう一度1万回シミュレーションする</button><p class="sim-status" id="sim-status" aria-live="polite"></p><h2 class="section-title">全体の見通し</h2>') if cards else ''}
+{(f'''<div class="graph-stats sim-stats">
 <div><span>勝率が高い方が全部勝つ確率</span><strong>{all_fav * 100:.1f}%</strong></div>
 <div><span>勝率が低い方が勝つ試合が1つ以上</span><strong>{at_least_one * 100:.1f}%</strong></div>
 <div><span>勝率が低い方が勝つ試合が2つ以上</span><strong>{at_least_two * 100:.1f}%</strong></div>
@@ -3946,7 +4121,7 @@ def build_taikai_simulation(bulls, matches, programs_by_date=None):
 <div class="ai-accuracy">
 <strong>全{total_matches}試合全体では</strong>
 <p>全{total_matches}試合の勝率を合計すると、勝率が高い方が勝つ見込みは約{fav_expected:.1f}試合、勝率が低い方が勝つ見込みは約{total_matches - fav_expected:.1f}試合です。各試合が互いに影響しない前提で計算しています。戦歴データがない牛は基準値1500で計算しているため、その試合の確率は特に不確かです。</p>
-</div>
+</div>''') if cards else ''}
 <p class="ai-note">※予想は的中を保証するものではありません。</p>
 {_paid_trial_links("taikai-simulation.html")}
 <script>
@@ -3970,10 +4145,12 @@ var SIM = {sim_json};
       document.getElementById("sim-count-" + i + "-west").textContent =
         "1万回中" + c[1].toLocaleString("ja-JP") + "回勝ち";
     }});
+    if (!status) return;
     status.textContent = "シミュレーション完了：勝率が低い方が勝つ試合は、優勝旗争奪戦" + SIM.length + "試合あたり平均"
       + (upsets / 10000).toFixed(2) + "試合でした。";
   }}
-  document.getElementById("sim-run").addEventListener("click", run);
+  var simBtn = document.getElementById("sim-run");
+  if (simBtn) simBtn.addEventListener("click", run);
   run();
 }})();
 </script>
