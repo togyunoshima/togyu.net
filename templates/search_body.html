@@ -21,9 +21,13 @@ document.getElementById('q').addEventListener('input', e => {
     count.textContent = '名前を入力すると候補が表示されます。';
     return;
   }
+  // 大文字小文字とスペースの有無を区別しない（TYSON／かずゆき ホワイトドラゴン等）
+  const norm = s => (s || '').toLowerCase().replace(/[\s　]+/g, '');
+  const nq = norm(q);
   const hits = bulls.filter(b =>
-    b.name.includes(q) || b.title.includes(q) ||
-    b.former.some(f => f.includes(q))
+    norm(b.name).includes(nq) || norm(b.title).includes(nq) ||
+    b.former.some(f => norm(f).includes(nq)) ||
+    (b.aliases || []).some(f => norm(f).includes(nq))
   );
   count.textContent = hits.length
     ? hits.length + '頭見つかりました' + (hits.length > 50 ? '（先頭50頭を表示）' : '')
