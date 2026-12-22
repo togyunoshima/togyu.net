@@ -6,6 +6,7 @@
   "former": [
    "元沖縄 闘剣"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%af%bf%e8%a6%87%e5%85%83%e6%b2%96%e7%b8%84-%e9%97%98%e5%89%a3/"
  },
  {
@@ -15,6 +16,7 @@
   "former": [
    "元沖縄 それいけ大神"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/big%e5%8b%9d%e5%a4%a7%e7%a5%9e%e5%85%83%e6%b2%96%e7%b8%84-%e3%81%9d%e3%82%8c%e3%81%84%e3%81%91%e5%a4%a7%e7%a5%9e/"
  },
  {
@@ -24,6 +26,7 @@
   "former": [
    "元沖縄 バブル"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%8e%e9%82%a3%e5%9b%bd%e5%a4%a7%e5%8a%9b%e5%85%83%e6%b2%96%e7%b8%84-%e3%83%90%e3%83%96%e3%83%ab/"
  },
  {
@@ -33,6 +36,7 @@
   "former": [
    "元沖縄 幹三郎"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%a5%9e%e4%b8%89%e9%83%8e%e5%85%83%e6%b2%96%e7%b8%84-%e5%b9%b9%e4%b8%89%e9%83%8e/"
  },
  {
@@ -42,6 +46,7 @@
   "former": [
    "元 将太朗"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a7%e6%9d%a5%e7%9c%9f%e3%82%b8%e3%83%a7%e3%83%aa%e3%83%bc%e5%85%83-%e5%b0%86%e5%a4%aa%e6%9c%97/"
  },
  {
@@ -49,6 +54,7 @@
   "title": "大翔王",
   "name": "大翔王",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a7%e7%bf%94%e7%8e%8b/"
  },
  {
@@ -56,6 +62,7 @@
   "title": "富山牛",
   "name": "富山牛",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%af%8c%e5%b1%b1%e7%89%9b/"
  },
  {
@@ -63,6 +70,7 @@
   "title": "それいけ!!真平",
   "name": "それいけ!!真平",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%9d%e3%82%8c%e3%81%84%e3%81%91%e7%9c%9f%e5%b9%b3/"
  },
  {
@@ -70,13 +78,17 @@
   "title": "酒呑童子べる",
   "name": "酒呑童子べる",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%85%92%e5%91%91%e7%ab%a5%e5%ad%90%e3%81%b9%e3%82%8b/"
  },
  {
   "id": "8068",
-  "title": "珀銀",
+  "title": "珀銀(元八重山 サーバル白金)",
   "name": "珀銀",
-  "former": [],
+  "former": [
+   "元八重山 サーバル白金"
+  ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%8f%80%e9%8a%80/"
  },
  {
@@ -84,6 +96,7 @@
   "title": "レオ☆キング",
   "name": "レオ☆キング",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%ac%e3%82%aa%e2%98%86%e3%82%ad%e3%83%b3%e3%82%b0/"
  },
  {
@@ -91,6 +104,7 @@
   "title": "三代目七錻会 華七",
   "name": "三代目七錻会 華七",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%89%e4%bb%a3%e7%9b%ae%e4%b8%83%e9%8c%bb%e4%bc%9a-%e8%8f%af%e4%b8%83/"
  },
  {
@@ -98,6 +112,7 @@
   "title": "盛商会 夢天八竜",
   "name": "盛商会 夢天八竜",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%9b%9b%e5%95%86%e4%bc%9a-%e5%a4%a2%e5%a4%a9%e5%85%ab%e7%ab%9c/"
  },
  {
@@ -105,6 +120,7 @@
   "title": "兄丸軍団 サウザー",
   "name": "兄丸軍団 サウザー",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%85%84%e4%b8%b8%e8%bb%8d%e5%9b%a3-%e3%82%b5%e3%82%a6%e3%82%b6%e3%83%bc/"
  },
  {
@@ -112,6 +128,7 @@
   "title": "王〜キング〜",
   "name": "王〜キング〜",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%8e%8b%e3%80%9c%e3%82%ad%e3%83%b3%e3%82%b0%e3%80%9c/"
  },
  {
@@ -119,6 +136,7 @@
   "title": "眞喜屋産業 岩鶴",
   "name": "眞喜屋産業 岩鶴",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%9c%9e%e5%96%9c%e5%b1%8b%e7%94%a3%e6%a5%ad-%e5%b2%a9%e9%b6%b4/"
  },
  {
@@ -126,6 +144,7 @@
   "title": "四強嵐 宝劉",
   "name": "四強嵐 宝劉",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%9b%9b%e5%bc%b7%e5%b5%90-%e5%ae%9d%e5%8a%89/"
  },
  {
@@ -133,6 +152,7 @@
   "title": "絆紅大力",
   "name": "絆紅大力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%b5%86%e7%b4%85%e5%a4%a7%e5%8a%9b/"
  },
  {
@@ -140,6 +160,7 @@
   "title": "荒天真優葉",
   "name": "荒天真優葉",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%8d%92%e5%a4%a9%e7%9c%9f%e5%84%aa%e8%91%89/"
  },
  {
@@ -147,6 +168,7 @@
   "title": "代打",
   "name": "代打",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%bb%a3%e6%89%93/"
  },
  {
@@ -154,6 +176,7 @@
   "title": "(遊)焰バンビ",
   "name": "(遊)焰バンビ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%81%8a%e7%84%b0%e3%83%90%e3%83%b3%e3%83%93/"
  },
  {
@@ -161,6 +184,7 @@
   "title": "瑛宝",
   "name": "瑛宝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%91%9b%e5%ae%9d/"
  },
  {
@@ -168,6 +192,7 @@
   "title": "闘魂☆Lovely",
   "name": "闘魂☆Lovely",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%97%98%e9%ad%82%e2%98%86lovely/"
  },
  {
@@ -175,6 +200,7 @@
   "title": "ゆかり雷電",
   "name": "ゆかり雷電",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%82%86%e3%81%8b%e3%82%8a%e9%9b%b7%e9%9b%bb/"
  },
  {
@@ -182,6 +208,7 @@
   "title": "セブンスター KAZU",
   "name": "セブンスター KAZU",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%82%bb%e3%83%96%e3%83%b3%e3%82%b9%e3%82%bf%e3%83%bc-kazu/"
  },
  {
@@ -191,6 +218,7 @@
   "former": [
    "元 爆斗市力"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%a3%ae%e5%bb%ba%e8%a3%85%e7%88%86%e6%92%83%e5%85%83-%e7%88%86%e6%96%97%e5%b8%82%e5%8a%9b/"
  },
  {
@@ -198,6 +226,7 @@
   "title": "小前田 KARASU",
   "name": "小前田 KARASU",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b0%8f%e5%89%8d%e7%94%b0-karasu/"
  },
  {
@@ -205,6 +234,7 @@
   "title": "赤虎綺月",
   "name": "赤虎綺月",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%b5%a4%e8%99%8e%e7%b6%ba%e6%9c%88/"
  },
  {
@@ -212,6 +242,7 @@
   "title": "愛武花形",
   "name": "愛武花形",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%84%9b%e6%ad%a6%e8%8a%b1%e5%bd%a2/"
  },
  {
@@ -219,6 +250,7 @@
   "title": "白龍喰",
   "name": "白龍喰",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%99%bd%e9%be%8d%e5%96%b0/"
  },
  {
@@ -226,6 +258,7 @@
   "title": "あがりやま",
   "name": "あがりやま",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%82%e3%81%8c%e3%82%8a%e3%82%84%e3%81%be/"
  },
  {
@@ -233,6 +266,7 @@
   "title": "琉秀",
   "name": "琉秀",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%90%89%e7%a7%80/"
  },
  {
@@ -240,6 +274,7 @@
   "title": "くれいじ〜",
   "name": "くれいじ〜",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%8f%e3%82%8c%e3%81%84%e3%81%98%e3%80%9c/"
  },
  {
@@ -247,6 +282,7 @@
   "title": "強慎皇",
   "name": "強慎皇",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%bc%b7%e6%85%8e%e7%9a%87/"
  },
  {
@@ -254,6 +290,7 @@
   "title": "マルゲン赤獅子",
   "name": "マルゲン赤獅子",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%9e%e3%83%ab%e3%82%b2%e3%83%b3%e8%b5%a4%e7%8d%85%e5%ad%90/"
  },
  {
@@ -261,6 +298,7 @@
   "title": "ジェイソン",
   "name": "ジェイソン",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%82%b8%e3%82%a7%e3%82%a4%e3%82%bd%e3%83%b3/"
  },
  {
@@ -268,6 +306,7 @@
   "title": "パプリカ",
   "name": "パプリカ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%91%e3%83%97%e3%83%aa%e3%82%ab/"
  },
  {
@@ -275,6 +314,7 @@
   "title": "Mr.剛力",
   "name": "Mr.剛力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/mr-%e5%89%9b%e5%8a%9b/"
  },
  {
@@ -282,6 +322,7 @@
   "title": "荒岩王",
   "name": "荒岩王",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/7489-2/"
  },
  {
@@ -292,6 +333,7 @@
    "元沖縄 小力",
    "元 小 くゎ〜りき 力"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b0%8f-%e3%81%8f%e3%82%8e%e3%80%9c%e3%82%8a%e3%81%8d-%e5%8a%9b%e5%85%83%e6%b2%96%e7%b8%84-%e5%b0%8f%e5%8a%9b/"
  },
  {
@@ -301,6 +343,7 @@
   "former": [
    "元沖縄 馬天運送まさみ号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%be%e3%81%95%e3%81%bf%e5%8f%b7%e5%85%83%e6%b2%96%e7%b8%84-%e9%a6%ac%e5%a4%a9%e9%81%8b%e9%80%81%e3%81%be%e3%81%95%e3%81%bf%e5%8f%b7/"
  },
  {
@@ -308,6 +351,7 @@
   "title": "クロミちゃん",
   "name": "クロミちゃん",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/7465-2/"
  },
  {
@@ -317,6 +361,7 @@
   "former": [
    "元沖縄 友羽総業覇鬼"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%a8%b9%e9%ac%bc%e5%85%83%e6%b2%96%e7%b8%84-%e5%8f%8b%e7%be%bd%e7%b7%8f%e6%a5%ad%e8%a6%87%e9%ac%bc/"
  },
  {
@@ -324,6 +369,7 @@
   "title": "前の誉 天進",
   "name": "前の誉 天進",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%89%8d%e3%81%ae%e8%aa%89-%e5%a4%a9%e9%80%b2/"
  },
  {
@@ -331,6 +377,7 @@
   "title": "福住建 獅虎",
   "name": "福住建 獅虎",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%a6%8f%e4%bd%8f%e5%bb%ba-%e7%8d%85%e8%99%8e/"
  },
  {
@@ -338,6 +385,7 @@
   "title": "天龍",
   "name": "天龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a9%e9%be%8d/"
  },
  {
@@ -345,6 +393,7 @@
   "title": "リトルキング MI-MO",
   "name": "リトルキング MI-MO",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%aa%e3%83%88%e3%83%ab%e3%82%ad%e3%83%b3%e3%82%b0-mi-mo/"
  },
  {
@@ -354,6 +403,7 @@
   "former": [
    "元 永里工務店剛城号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%b0%b8%e9%87%8c%e5%b7%a5%e5%8b%99%e5%ba%97%e5%89%9b%e5%9f%8e%e5%8f%b7/"
  },
  {
@@ -361,6 +411,7 @@
   "title": "幸隼",
   "name": "幸隼",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b9%b8%e9%9a%bc/"
  },
  {
@@ -368,6 +419,7 @@
   "title": "力戦力おおか",
   "name": "力戦力おおか",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%8a%9b%e6%88%a6%e5%8a%9b%e3%81%8a%e3%81%8a%e3%81%8b/"
  },
  {
@@ -375,6 +427,7 @@
   "title": "昭和59年生 赤とんぼ",
   "name": "昭和59年生 赤とんぼ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%98%ad%e5%92%8c59%e5%b9%b4%e7%94%9f-%e8%b5%a4%e3%81%a8%e3%82%93%e3%81%bc/"
  },
  {
@@ -384,6 +437,7 @@
   "former": [
    "元 一闘勝"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%80%e9%97%98%e5%8b%9d/"
  },
  {
@@ -391,6 +445,7 @@
   "title": "竜捷",
   "name": "竜捷",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%ab%9c%e6%8d%b7/"
  },
  {
@@ -398,6 +453,7 @@
   "title": "みどり2号",
   "name": "みどり2号",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%bf%e3%81%a9%e3%82%8a2%e5%8f%b7/"
  },
  {
@@ -405,6 +461,7 @@
   "title": "こうすけ大力",
   "name": "こうすけ大力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%93%e3%81%86%e3%81%99%e3%81%91%e5%a4%a7%e5%8a%9b/"
  },
  {
@@ -414,6 +471,7 @@
   "former": [
    "元 力拳小鉄"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%8a%9b%e6%8b%b3%e5%b0%8f%e9%89%84/"
  },
  {
@@ -421,6 +479,7 @@
   "title": "壱～itsuki～輝",
   "name": "壱～itsuki～輝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a3%b1%ef%bd%9eitsuki%ef%bd%9e%e8%bc%9d/"
  },
  {
@@ -428,6 +487,7 @@
   "title": "FK爆弾",
   "name": "FK爆弾",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/fk%e7%88%86%e5%bc%be/"
  },
  {
@@ -437,6 +497,7 @@
   "former": [
    "元 東和技研光春丸"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%9d%b1%e5%92%8c%e6%8a%80%e7%a0%94%e5%85%89%e6%98%a5%e4%b8%b8/"
  },
  {
@@ -444,6 +505,7 @@
   "title": "二代目 流星美龍",
   "name": "二代目 流星美龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%ba%8c%e4%bb%a3%e7%9b%ae-%e6%b5%81%e6%98%9f%e7%be%8e%e9%be%8d/"
  },
  {
@@ -451,6 +513,7 @@
   "title": "天翔隼凰",
   "name": "天翔隼凰",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a9%e7%bf%94%e9%9a%bc%e5%87%b0/"
  },
  {
@@ -458,6 +521,7 @@
   "title": "愛 Aou 桜",
   "name": "愛 Aou 桜",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%84%9b-aou-%e6%a1%9c/"
  },
  {
@@ -465,6 +529,7 @@
   "title": "炎",
   "name": "炎",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%82%8e/"
  },
  {
@@ -474,6 +539,7 @@
   "former": [
    "元 ラウンジ 輝 きらり"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%a9%e3%82%a6%e3%83%b3%e3%82%b8-%e8%bc%9d-%e3%81%8d%e3%82%89%e3%82%8a/"
  },
  {
@@ -485,6 +551,7 @@
    "元沖縄 馬天オーヤー",
    "馬天オーヤー莉希愛"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%85%8c%e8%bc%9d%e5%85%83-%e5%be%b3%e4%bc%b8%e3%83%ab%e3%83%93%e3%83%bc%e5%8b%9d%e5%85%83%e6%b2%96%e7%b8%84-%e9%a6%ac%e5%a4%a9%e3%82%aa%e3%83%bc%e3%83%a4%e3%83%bc%e9%a6%ac%e5%a4%a9%e3%82%aa/"
  },
  {
@@ -495,6 +562,7 @@
    "元沖縄 おおやまトガイー赤鷲",
    "優力也赤鷲"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%82%b7%e3%83%b3%e3%83%90%e3%83%ab%e6%9c%83%e8%b5%a4%e9%b7%b2%e5%85%83%e6%b2%96%e7%b8%84-%e3%81%8a%e3%81%8a%e3%82%84%e3%81%be%e3%83%88%e3%82%ac%e3%82%a4%e3%83%bc%e8%b5%a4%e9%b7%b2%e5%84%aa/"
  },
  {
@@ -502,6 +570,7 @@
   "title": "闘恩大力",
   "name": "闘恩大力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%97%98%e6%81%a9%e5%a4%a7%e5%8a%9b/"
  },
  {
@@ -509,6 +578,7 @@
   "title": "牛若琉輝丸",
   "name": "牛若琉輝丸",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%89%9b%e8%8b%a5%e7%90%89%e8%bc%9d%e4%b8%b8/"
  },
  {
@@ -516,6 +586,7 @@
   "title": "三代目 八Hatsuki輝",
   "name": "三代目 八Hatsuki輝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/6608-2/"
  },
  {
@@ -523,6 +594,7 @@
   "title": "飛魚",
   "name": "飛魚",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%a3%9b%e9%ad%9a/"
  },
  {
@@ -530,6 +602,7 @@
   "title": "石原大宝",
   "name": "石原大宝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%9f%b3%e5%8e%9f%e5%a4%a7%e5%ae%9d/"
  },
  {
@@ -539,6 +612,7 @@
   "former": [
    "元 ミニハヤテ號"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%9f%e3%83%8b%e3%83%8f%e3%83%a4%e3%83%86%e8%99%9f/"
  },
  {
@@ -546,6 +620,7 @@
   "title": "花掛友人会 嵐覇",
   "name": "花掛友人会 嵐覇",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%8a%b1%e6%8e%9b%e5%8f%8b%e4%ba%ba%e4%bc%9a-%e5%b5%90%e8%a6%87/"
  },
  {
@@ -553,6 +628,7 @@
   "title": "きりん組 ここなちゃん",
   "name": "きりん組 ここなちゃん",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%8d%e3%82%8a%e3%82%93%e7%b5%84-%e3%81%93%e3%81%93%e3%81%aa%e3%81%a1%e3%82%83%e3%82%93/"
  },
  {
@@ -560,6 +636,7 @@
   "title": "迫田興産バリザク",
   "name": "迫田興産バリザク",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%bf%ab%e7%94%b0%e8%88%88%e7%94%a3%e3%83%90%e3%83%aa%e3%82%b6%e3%82%af/"
  },
  {
@@ -569,6 +646,7 @@
   "former": [
    "元 パプリカ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%b5%86%e5%85%83-%e3%83%91%e3%83%97%e3%83%aa%e3%82%ab/"
  },
  {
@@ -576,6 +654,7 @@
   "title": "しぃじゃ白タビ茉也號",
   "name": "しぃじゃ白タビ茉也號",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%97%e3%81%83%e3%81%98%e3%82%83%e7%99%bd%e3%82%bf%e3%83%93%e8%8c%89%e4%b9%9f%e8%99%9f/"
  },
  {
@@ -583,6 +662,7 @@
   "title": "海帆汐千英孝天一",
   "name": "海帆汐千英孝天一",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%b5%b7%e5%b8%86%e6%b1%90%e5%8d%83%e8%8b%b1%e5%ad%9d%e5%a4%a9%e4%b8%80/"
  },
  {
@@ -590,6 +670,7 @@
   "title": "翔龍皇ゼッツ",
   "name": "翔龍皇ゼッツ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%bf%94%e9%be%8d%e7%9a%87%e3%82%bc%e3%83%83%e3%83%84/"
  },
  {
@@ -597,6 +678,7 @@
   "title": "愛進龍",
   "name": "愛進龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%84%9b%e9%80%b2%e9%be%8d/"
  },
  {
@@ -604,6 +686,7 @@
   "title": "小(くゎーむん)夢",
   "name": "小(くゎーむん)夢",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b0%8f%e3%81%8f%e3%82%8e%e3%83%bc%e3%82%80%e3%82%93%e5%a4%a2/"
  },
  {
@@ -611,6 +694,7 @@
   "title": "二代目 凜勝❤︎珠凜",
   "name": "二代目 凜勝❤︎珠凜",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%ba%8c%e4%bb%a3%e7%9b%ae-%e5%87%9c%e5%8b%9d%e2%9d%a4%ef%b8%8e%e7%8f%a0%e5%87%9c/"
  },
  {
@@ -620,6 +704,7 @@
   "former": [
    "元沖縄 熊元陸心"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%ba%8d%e5%85%83%e6%b2%96%e7%b8%84-%e8%80%80%e7%86%8a%e5%85%83%e9%99%b8%e5%bf%83/"
  },
  {
@@ -631,6 +716,7 @@
    "元沖縄 朝貴",
    "馬天白冠"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b0%8f%e5%8e%9f%e8%8d%92%e6%b3%a2%e5%85%83-%e6%88%a6%e9%97%98%e9%af%b1%e5%85%83%e6%b2%96%e7%b8%84-%e6%9c%9d%e8%b2%b4%e9%a6%ac%e5%a4%a9%e7%99%bd%e5%86%a0/"
  },
  {
@@ -638,6 +724,7 @@
   "title": "天下一品",
   "name": "天下一品",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a9%e4%b8%8b%e4%b8%80%e5%93%81/"
  },
  {
@@ -645,6 +732,7 @@
   "title": "龍弦福力",
   "name": "龍弦福力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%be%8d%e5%bc%a6%e7%a6%8f%e5%8a%9b/"
  },
  {
@@ -652,6 +740,7 @@
   "title": "天神パンダ愛汐",
   "name": "天神パンダ愛汐",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a9%e7%a5%9e%e3%83%91%e3%83%b3%e3%83%80%e6%84%9b%e6%b1%90/"
  },
  {
@@ -659,6 +748,7 @@
   "title": "チビパンダ",
   "name": "チビパンダ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%81%e3%83%93%e3%83%91%e3%83%b3%e3%83%80/"
  },
  {
@@ -666,6 +756,7 @@
   "title": "凛勝",
   "name": "凛勝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%87%9b%e5%8b%9d/"
  },
  {
@@ -673,6 +764,7 @@
   "title": "兄丸トガイ",
   "name": "兄丸トガイ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%85%84%e4%b8%b8%e3%83%88%e3%82%ac%e3%82%a4/"
  },
  {
@@ -682,6 +774,7 @@
   "former": [
    "元 平成12･13年生 勝鬨"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b9%b3%e6%88%9012%ef%bd%a513%e5%b9%b4%e7%94%9f-%e5%8b%9d%e9%ac%a8/"
  },
  {
@@ -689,6 +782,7 @@
   "title": "蓮 GUCCI 捷",
   "name": "蓮 GUCCI 捷",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%93%ae%e6%8d%b7/"
  },
  {
@@ -696,6 +790,7 @@
   "title": "彩剣トガイ",
   "name": "彩剣トガイ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%bd%a9%e5%89%a3%e3%83%88%e3%82%ac%e3%82%a4/"
  },
  {
@@ -705,6 +800,7 @@
   "former": [
    "元 希燗"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b8%8c%e7%87%97/"
  },
  {
@@ -714,6 +810,7 @@
   "former": [
    "元 龍星友人 心凰"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%be%8d%e6%98%9f%e5%8f%8b%e4%ba%ba-%e5%bf%83%e5%87%b0/"
  },
  {
@@ -721,6 +818,7 @@
   "title": "翔心皇",
   "name": "翔心皇",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%bf%94%e5%bf%83%e7%9a%87/"
  },
  {
@@ -728,6 +826,7 @@
   "title": "達 Hiigerr 磨",
   "name": "達 Hiigerr 磨",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%81%94-hiigerr-%e7%a3%a8/"
  },
  {
@@ -735,6 +834,7 @@
   "title": "律〜RITSUKI〜希",
   "name": "律〜RITSUKI〜希",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/6125-2/"
  },
  {
@@ -742,6 +842,7 @@
   "title": "福与大力",
   "name": "福与大力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%a6%8f%e4%b8%8e%e5%a4%a7%e5%8a%9b/"
  },
  {
@@ -749,6 +850,7 @@
   "title": "戦闘轟天",
   "name": "戦闘轟天",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%88%a6%e9%97%98%e8%bd%9f%e5%a4%a9/"
  },
  {
@@ -756,6 +858,7 @@
   "title": "虎 tiger mask 面",
   "name": "虎 tiger mask 面",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%99%8e-tiger-mask-%e9%9d%a2/"
  },
  {
@@ -766,6 +869,7 @@
    "元 一閃小力 シロインジャー",
    "一撃グラタン"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%80%e9%96%83%e5%b0%8f%e5%8a%9b-%e3%82%b7%e3%83%ad%e3%82%a4%e3%83%b3%e3%82%b8%e3%83%a3%e3%83%bc/"
  },
  {
@@ -773,6 +877,7 @@
   "title": "木偶の坊",
   "name": "木偶の坊",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%9c%a8%e5%81%b6%e3%81%ae%e5%9d%8a/"
  },
  {
@@ -780,6 +885,7 @@
   "title": "夢乃爆弾",
   "name": "夢乃爆弾",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a2%e4%b9%83%e7%88%86%e5%bc%be/"
  },
  {
@@ -790,6 +896,7 @@
    "元 恋真煌",
    "中原牛"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%81%8b%e7%9c%9f%e7%85%8c/"
  },
  {
@@ -799,6 +906,7 @@
   "former": [
    "元沖縄 王駿"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%9d%b1%e4%b8%ad60%e5%90%8c%e5%bf%97%e8%99%9f%e5%85%83%e6%b2%96%e7%b8%84-%e7%8e%8b%e9%a7%bf/"
  },
  {
@@ -808,6 +916,7 @@
   "former": [
    "元 拳心"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%8b%b3%e5%bf%83/"
  },
  {
@@ -815,6 +924,7 @@
   "title": "隠岐爆弾",
   "name": "隠岐爆弾",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%9a%a0%e5%b2%90%e7%88%86%e5%bc%be/"
  },
  {
@@ -822,6 +932,7 @@
   "title": "龍破打",
   "name": "龍破打",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%be%8d%e7%a0%b4%e6%89%93/"
  },
  {
@@ -829,6 +940,7 @@
   "title": "颯荒号",
   "name": "颯荒号",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%a2%af%e8%8d%92%e5%8f%b7/"
  },
  {
@@ -838,6 +950,7 @@
   "former": [
    "元 ミニ(輝)ミニオン"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%9f%e3%83%8b%e8%bc%9d%e3%83%9f%e3%83%8b%e3%82%aa%e3%83%b3/"
  },
  {
@@ -847,6 +960,7 @@
   "former": [
    "元 突撃あかり号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%aa%81%e6%92%83%e3%81%82%e3%81%8b%e3%82%8a%e5%8f%b7/"
  },
  {
@@ -854,6 +968,7 @@
   "title": "政岡塗装 和樹爆弾",
   "name": "政岡塗装 和樹爆弾",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%94%bf%e5%b2%a1%e5%a1%97%e8%a3%85-%e5%92%8c%e6%a8%b9%e7%88%86%e5%bc%be/"
  },
  {
@@ -861,6 +976,7 @@
   "title": "海(絆)心天叢雲剣",
   "name": "海(絆)心天叢雲剣",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%b5%b7%e7%b5%86%e5%bf%83%e5%a4%a9%e5%8f%a2%e9%9b%b2%e5%89%a3/"
  },
  {
@@ -868,6 +984,7 @@
   "title": "JOKER",
   "name": "JOKER",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/joker/"
  },
  {
@@ -877,6 +994,7 @@
   "former": [
    "元沖縄 べるじゃん"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%81%b5%e7%99%bd%e7%ab%9c%e5%85%83%e6%b2%96%e7%b8%84-%e3%81%b9%e3%82%8b%e3%81%98%e3%82%83%e3%82%93/"
  },
  {
@@ -884,6 +1002,7 @@
   "title": "爆〜battou〜闘",
   "name": "爆〜battou〜闘",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%88%86%e9%97%98/"
  },
  {
@@ -894,6 +1013,7 @@
    "元沖縄 下地カキヤー",
    "全勝工業カキヤー"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%84%e3%81%a4%e3%81%8d%e3%82%ab%e3%82%ad%e3%83%a4%e3%83%bc%e5%85%83%e6%b2%96%e7%b8%84-%e4%b8%8b%e5%9c%b0%e3%82%ab%e3%82%ad%e3%83%a4%e3%83%bc%e5%85%a8%e5%8b%9d%e5%b7%a5%e6%a5%ad%e3%82%ab/"
  },
  {
@@ -901,6 +1021,7 @@
   "title": "突撃凰志號",
   "name": "突撃凰志號",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%aa%81%e6%92%83%e5%87%b0%e5%bf%97%e8%99%9f/"
  },
  {
@@ -913,6 +1034,7 @@
    "突撃白嵐",
    "伊波重機☆白嵐"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%aa%81%e6%92%83%e7%99%bd%e5%b5%90%e5%85%83%e6%b2%96%e7%b8%84-%e7%8d%a3%e7%8e%8b%e3%83%91%e3%83%b3%e3%83%80%e7%aa%81%e6%92%83%e7%99%bd%e5%b5%90%e4%bc%8a%e6%b3%a2%e9%87%8d%e6%a9%9f%e2%98%86/"
  },
  {
@@ -920,6 +1042,7 @@
   "title": "風雅",
   "name": "風雅",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%a2%a8%e9%9b%85/"
  },
  {
@@ -927,6 +1050,7 @@
   "title": "健宝",
   "name": "健宝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%81%a5%e5%ae%9d/"
  },
  {
@@ -937,6 +1061,7 @@
    "元 ブルースカイ農園 栄号",
    "力心"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%a0%84%e5%8f%b7/"
  },
  {
@@ -946,6 +1071,7 @@
   "former": [
    "元 千裕畜産 光龍"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%8d%83%e8%a3%95%e7%95%9c%e7%94%a3-%e5%85%89%e9%be%8d/"
  },
  {
@@ -953,6 +1079,7 @@
   "title": "鮫島パンダ",
   "name": "鮫島パンダ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%ae%ab%e5%b3%b6%e3%83%91%e3%83%b3%e3%83%80/"
  },
  {
@@ -960,6 +1087,7 @@
   "title": "龍桜大バチ",
   "name": "龍桜大バチ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%be%8d%e6%a1%9c%e5%a4%a7%e3%83%90%e3%83%81/"
  },
  {
@@ -967,6 +1095,7 @@
   "title": "乾坤一擲赤桜号",
   "name": "乾坤一擲赤桜号",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b9%be%e5%9d%a4%e4%b8%80%e6%93%b2%e8%b5%a4%e6%a1%9c%e5%8f%b7/"
  },
  {
@@ -974,6 +1103,7 @@
   "title": "琉球珀愛",
   "name": "琉球珀愛",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%90%89%e7%90%83%e7%8f%80%e6%84%9b/"
  },
  {
@@ -981,6 +1111,7 @@
   "title": "赤桜宝",
   "name": "赤桜宝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%b5%a4%e6%a1%9c%e5%ae%9d/"
  },
  {
@@ -988,6 +1119,7 @@
   "title": "茜",
   "name": "茜",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/__trashed/"
  },
  {
@@ -997,6 +1129,7 @@
   "former": [
    "元 龍蛇"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%be%8d%e8%9b%87/"
  },
  {
@@ -1007,6 +1140,7 @@
    "元 亜華梨",
    "元沖縄 亜華梨豪龍"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%ba%9c%e8%8f%af%e6%a2%a8%e5%85%83%e6%b2%96%e7%b8%84-%e4%ba%9c%e8%8f%af%e6%a2%a8%e8%b1%aa%e9%be%8d/"
  },
  {
@@ -1014,6 +1148,7 @@
   "title": "虎凰",
   "name": "虎凰",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%99%8e%e5%87%b0/"
  },
  {
@@ -1021,6 +1156,7 @@
   "title": "栄仁大力",
   "name": "栄仁大力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%a0%84%e4%bb%81%e5%a4%a7%e5%8a%9b/"
  },
  {
@@ -1028,6 +1164,7 @@
   "title": "大麒麟",
   "name": "大麒麟",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a7%e9%ba%92%e9%ba%9f/"
  },
  {
@@ -1038,6 +1175,7 @@
    "元沖縄 新力武士",
    "武士"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%82%b5%e3%83%a0%e3%83%a9%e3%82%a4%e5%85%83%e6%b2%96%e7%b8%84-%e6%96%b0%e5%8a%9b%e6%ad%a6%e5%a3%ab%e6%ad%a6%e5%a3%ab/"
  },
  {
@@ -1047,6 +1185,7 @@
   "former": [
    "元 強襲大力"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a7%e5%8b%9d%e5%8a%9b%e5%85%83-%e5%bc%b7%e8%a5%b2%e5%a4%a7%e5%8a%9b/"
  },
  {
@@ -1054,6 +1193,7 @@
   "title": "結兎覇",
   "name": "結兎覇",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%b5%90%e5%85%8e%e8%a6%87/"
  },
  {
@@ -1061,6 +1201,7 @@
   "title": "宇良部強王",
   "name": "宇良部強王",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%ae%87%e8%89%af%e9%83%a8%e5%bc%b7%e7%8e%8b/"
  },
  {
@@ -1068,6 +1209,7 @@
   "title": "上面縄🍺CROWN",
   "name": "上面縄🍺CROWN",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%8a%e9%9d%a2%e7%b8%84%f0%9f%8d%bacrown/"
  },
  {
@@ -1075,6 +1217,7 @@
   "title": "住木野 男梅沢",
   "name": "住木野 男梅沢",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%bd%8f%e6%9c%a8%e9%87%8e-%e7%94%b7%e6%a2%85%e6%b2%a2/"
  },
  {
@@ -1084,6 +1227,7 @@
   "former": [
    "元 一天張"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%80%e5%a4%a9%e5%bc%b5/"
  },
  {
@@ -1094,6 +1238,7 @@
    "元 突撃★Ƶ",
    "平成13･14年生 Z"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%aa%81%e6%92%83%e2%98%85%c6%b6/"
  },
  {
@@ -1101,6 +1246,7 @@
   "title": "晃竜トガイ",
   "name": "晃竜トガイ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%99%83%e7%ab%9c%e3%83%88%e3%82%ac%e3%82%a4/"
  },
  {
@@ -1108,6 +1254,7 @@
   "title": "関天トガイ",
   "name": "関天トガイ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%96%a2%e5%a4%a9%e3%83%88%e3%82%ac%e3%82%a4/"
  },
  {
@@ -1117,6 +1264,7 @@
   "former": [
    "元沖縄 辺土名大力(志)"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%90%b4%e9%be%8d%e7%8e%8b/"
  },
  {
@@ -1124,6 +1272,7 @@
   "title": "大舞伸",
   "name": "大舞伸",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a7%e8%88%9e%e4%bc%b8/"
  },
  {
@@ -1131,6 +1280,7 @@
   "title": "凜道",
   "name": "凜道",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/?p=4152"
  },
  {
@@ -1138,6 +1288,7 @@
   "title": "二代目 吉川実業",
   "name": "二代目 吉川実業",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%ba%8c%e4%bb%a3%e7%9b%ae-%e5%90%89%e5%b7%9d%e5%ae%9f%e6%a5%ad/"
  },
  {
@@ -1145,6 +1296,7 @@
   "title": "武将白嵐",
   "name": "武将白嵐",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%ad%a6%e5%b0%86%e7%99%bd%e5%b5%90/"
  },
  {
@@ -1154,6 +1306,7 @@
   "former": [
    "元八重山 パプリカ光ちゃん"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%9f%e3%81%bf%e3%81%93%e8%8a%b1%e5%bd%a2/"
  },
  {
@@ -1161,6 +1314,7 @@
   "title": "上昇輝龍幸",
   "name": "上昇輝龍幸",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%8a%e6%98%87%e8%bc%9d%e9%be%8d%e5%b9%b8/"
  },
  {
@@ -1168,6 +1322,7 @@
   "title": "燈進力",
   "name": "燈進力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%87%88%e9%80%b2%e5%8a%9b/"
  },
  {
@@ -1175,6 +1330,7 @@
   "title": "大心ニーズ",
   "name": "大心ニーズ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a7%e5%bf%83%e3%83%8b%e3%83%bc%e3%82%ba/"
  },
  {
@@ -1182,6 +1338,7 @@
   "title": "桓騎",
   "name": "桓騎",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%a1%93%e9%a8%8e/"
  },
  {
@@ -1193,6 +1350,7 @@
    "侑玄侍英",
    "元八重山 ジェイ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b9%b3%e6%88%9018%e3%83%bb19%e5%b9%b4%e7%94%9f-%e4%be%8d%e8%a1%9b%e5%85%83-%e6%85%88%e8%8b%b1%e4%be%91%e7%8e%84%e4%be%8d%e8%8b%b1/"
  },
  {
@@ -1203,6 +1361,7 @@
    "元 ゆうりブル嵐",
    "元沖縄 天心ブル嵐"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%82%86%e3%81%86%e3%82%8a%e3%83%96%e3%83%ab%e5%b5%90/"
  },
  {
@@ -1210,6 +1369,7 @@
   "title": "大和撫子",
   "name": "大和撫子",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a7%e5%92%8c%e6%92%ab%e5%ad%90/"
  },
  {
@@ -1219,6 +1379,7 @@
   "former": [
    "元 森山号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%a3%ae%e5%b1%b1%e5%8f%b7/"
  },
  {
@@ -1226,6 +1387,7 @@
   "title": "ごうちゃん",
   "name": "ごうちゃん",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%94%e3%81%86%e3%81%a1%e3%82%83%e3%82%93/"
  },
  {
@@ -1235,6 +1397,7 @@
   "former": [
    "元 志悟郎會 天昇龍"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%bf%97%e6%82%9f%e9%83%8e%e6%9c%83-%e5%a4%a9%e6%98%87%e9%be%8d/"
  },
  {
@@ -1244,6 +1407,7 @@
   "former": [
    "元 極昇"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%a5%b5%e6%98%87/"
  },
  {
@@ -1251,6 +1415,7 @@
   "title": "拳王",
   "name": "拳王",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%8b%b3%e7%8e%8b/"
  },
  {
@@ -1260,6 +1425,7 @@
   "former": [
    "元 だだ吉二世"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%a0%e3%81%a0%e5%90%89%e4%ba%8c%e4%b8%96/"
  },
  {
@@ -1267,6 +1433,7 @@
   "title": "覇琥我",
   "name": "覇琥我",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%a6%87%e7%90%a5%e6%88%91/"
  },
  {
@@ -1274,6 +1441,7 @@
   "title": "雷神桜華キズナ號",
   "name": "雷神桜華キズナ號",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/?p=3878"
  },
  {
@@ -1281,6 +1449,7 @@
   "title": "闘将☆岩鉄",
   "name": "闘将☆岩鉄",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%97%98%e5%b0%86%e2%98%86%e5%b2%a9%e9%89%84/"
  },
  {
@@ -1290,6 +1459,7 @@
   "former": [
    "元沖縄 マチー大城 昇龍"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%8e%e8%ab%96%e6%8b%b3%e6%b3%95-%e5%8b%87%e3%83%88%e3%82%ac%e3%82%a4%e8%93%ae%e6%96%97/"
  },
  {
@@ -1297,6 +1467,7 @@
   "title": "瑠衣大力",
   "name": "瑠衣大力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%91%a0%e8%a1%a3%e5%a4%a7%e5%8a%9b/"
  },
  {
@@ -1304,6 +1475,7 @@
   "title": "大金剛",
   "name": "大金剛",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a7%e9%87%91%e5%89%9b/"
  },
  {
@@ -1311,6 +1483,7 @@
   "title": "夢翔龍",
   "name": "夢翔龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a2%e7%bf%94%e9%be%8d/"
  },
  {
@@ -1318,6 +1491,7 @@
   "title": "壱 いつは 覇",
   "name": "壱 いつは 覇",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a3%b1%e8%a6%87/"
  },
  {
@@ -1327,6 +1501,7 @@
   "former": [
    "元 円香友力號"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b9%b8%e5%92%8c%e9%be%8d%e5%85%83-%e5%86%86%e9%a6%99%e5%8f%8b%e5%8a%9b%e8%99%9f/"
  },
  {
@@ -1337,6 +1512,7 @@
    "元 悠青煌",
    "元沖縄 新垣ミィーズ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%82%a0%e9%9d%92%e7%85%8c/"
  },
  {
@@ -1344,6 +1520,7 @@
   "title": "輝心壱",
   "name": "輝心壱",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%bc%9d%e5%bf%83%e5%a3%b1/"
  },
  {
@@ -1354,6 +1531,7 @@
    "元 友花形 光ちゃん号パートII",
    "元八重山 二代目ガマちゃんパンダ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%8f%8b%e8%8a%b1%e5%bd%a2-%e5%85%89%e3%81%a1%e3%82%83%e3%82%93%e5%8f%b7%e3%83%91%e3%83%bc%e3%83%88ii%e5%85%83%e5%85%ab%e9%87%8d%e5%b1%b1-%e4%ba%8c%e4%bb%a3%e7%9b%ae%e3%82%ac%e3%83%9e%e3%81%a1/"
  },
  {
@@ -1363,6 +1541,7 @@
   "former": [
    "元 フクシマ建装 ポチ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%95%e3%82%af%e3%82%b7%e3%83%9e%e5%bb%ba%e8%a3%85-%e3%83%9d%e3%83%81/"
  },
  {
@@ -1372,6 +1551,7 @@
   "former": [
    "元 昊雅"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%98%8a%e9%9b%85/"
  },
  {
@@ -1382,6 +1562,7 @@
    "元 松田自動車 優陽王",
    "虎王"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%9d%be%e7%94%b0%e8%87%aa%e5%8b%95%e8%bb%8a-%e5%84%aa%e9%99%bd%e7%8e%8b/"
  },
  {
@@ -1389,6 +1570,7 @@
   "title": "しんりゅう",
   "name": "しんりゅう",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%81%97%e3%82%93%e3%82%8a%e3%82%85%e3%81%86/"
  },
  {
@@ -1396,6 +1578,7 @@
   "title": "憲(壽)龍",
   "name": "憲(壽)龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%86%b2%e5%a3%bd%e9%be%8d/"
  },
  {
@@ -1406,6 +1589,7 @@
    "元 天心さくら",
    "元沖縄 南星朱蘭"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%84%aa%e8%aa%a0%e3%82%a2%e3%82%b3%e3%83%bc%e5%85%83-%e5%a4%a9%e5%bf%83%e3%81%95%e3%81%8f%e3%82%89%e5%85%83%e6%b2%96%e7%b8%84-%e5%8d%97%e6%98%9f%e6%9c%b1%e8%98%ad/"
  },
  {
@@ -1413,6 +1597,7 @@
   "title": "重田建設號",
   "name": "重田建設號",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%87%8d%e7%94%b0%e5%bb%ba%e8%a8%ad%e8%99%9f/"
  },
  {
@@ -1420,6 +1605,7 @@
   "title": "弘健友人会勝南桜",
   "name": "弘健友人会勝南桜",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%bc%98%e5%81%a5%e5%8f%8b%e4%ba%ba%e4%bc%9a%e5%8b%9d%e5%8d%97%e6%a1%9c/"
  },
  {
@@ -1429,6 +1615,7 @@
   "former": [
    "元 山嵐"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%b1%b1%e5%b5%90/"
  },
  {
@@ -1436,6 +1623,7 @@
   "title": "爆真丸",
   "name": "爆真丸",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%88%86%e7%9c%9f%e4%b8%b8/"
  },
  {
@@ -1443,6 +1631,7 @@
   "title": "四強嵐 白隆",
   "name": "四強嵐 白隆",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%9b%9b%e5%bc%b7%e5%b5%90-%e7%99%bd%e9%9a%86/"
  },
  {
@@ -1450,6 +1639,7 @@
   "title": "戦闘刃牙實工業",
   "name": "戦闘刃牙實工業",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%88%a6%e9%97%98%e5%88%83%e7%89%99%e5%af%a6%e5%b7%a5%e6%a5%ad/"
  },
  {
@@ -1460,6 +1650,7 @@
    "元 昭吉のヒーゲー",
    "51ヒーゲー"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/51%e3%83%92%e3%83%bc%e3%82%b2%e3%83%bc%e5%85%83-%e6%98%ad%e5%90%89%e3%81%ae%e3%83%92%e3%83%bc%e3%82%b2%e3%83%bc/"
  },
  {
@@ -1467,6 +1658,7 @@
   "title": "千竜",
   "name": "千竜",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%8d%83%e7%ab%9c/"
  },
  {
@@ -1474,6 +1666,7 @@
   "title": "天神會 闘牙威",
   "name": "天神會 闘牙威",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%a4%a9%e7%a5%9e%e6%9c%83-%e9%97%98%e7%89%99%e5%a8%81/"
  },
  {
@@ -1481,6 +1674,7 @@
   "title": "輝け☆真龍星",
   "name": "輝け☆真龍星",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%bc%9d%e3%81%91%e2%98%86%e7%9c%9f%e9%be%8d%e6%98%9f/"
  },
  {
@@ -1488,6 +1682,7 @@
   "title": "与那国牡丹",
   "name": "与那国牡丹",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%8e%e9%82%a3%e5%9b%bd%e7%89%a1%e4%b8%b9/"
  },
  {
@@ -1498,6 +1693,7 @@
    "元沖縄 みゆわの願夢",
    "優力也願夢"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%be%8d%e7%be%bd%e8%bc%9d%e9%a1%98%e5%a4%a2/"
  },
  {
@@ -1508,6 +1704,9 @@
    "元 刀剣乱舞Aka",
    "RED BULL"
   ],
+  "aliases": [
+   "進撃 赤荒嵐"
+  ],
   "old_url": "https://togyu.net/%e5%88%80%e5%89%a3%e4%b9%b1%e8%88%9eaka/"
  },
  {
@@ -1515,6 +1714,7 @@
   "title": "龍英トガイ",
   "name": "龍英トガイ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%be%8d%e8%8b%b1%e3%83%88%e3%82%ac%e3%82%a4/"
  },
  {
@@ -1526,6 +1726,7 @@
    "闘将♡凛々",
    "元沖縄 琉〜Ryuto〜翔"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e9%97%98%e5%b0%86%e2%99%a1%e5%87%9b%e3%80%85%e5%85%83-%e5%8b%87%e6%b0%97%e5%87%9b%e3%80%85/"
  },
  {
@@ -1533,6 +1734,7 @@
   "title": "内舞〆乱",
   "name": "内舞〆乱",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%86%85%e8%88%9e%e3%80%86%e4%b9%b1/"
  },
  {
@@ -1540,6 +1742,7 @@
   "title": "一撃マルちゃん",
   "name": "一撃マルちゃん",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%80%e6%92%83%e3%83%9e%e3%83%ab%e3%81%a1%e3%82%83%e3%82%93/"
  },
  {
@@ -1549,6 +1752,7 @@
   "former": [
    "元 帆船花"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%80%e8%99%8e%e5%85%83-%e5%b8%86%e8%88%b9%e8%8a%b1/"
  },
  {
@@ -1556,6 +1760,7 @@
   "title": "轟力",
   "name": "轟力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%bd%9f%e5%8a%9b/"
  },
  {
@@ -1563,6 +1768,7 @@
   "title": "豊風パンダ",
   "name": "豊風パンダ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%b1%8a%e9%a2%a8%e3%83%91%e3%83%b3%e3%83%80/"
  },
  {
@@ -1570,6 +1776,7 @@
   "title": "強襲辛富士",
   "name": "強襲辛富士",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%bc%b7%e8%a5%b2%e8%be%9b%e5%af%8c%e5%a3%ab/"
  },
  {
@@ -1577,6 +1784,7 @@
   "title": "二代目 ラッキーパンダ航心",
   "name": "二代目 ラッキーパンダ航心",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/nidaime-raltukipandakoshin/"
  },
  {
@@ -1584,6 +1792,7 @@
   "title": "壱~itsuki~輝",
   "name": "壱~itsuki~輝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/itsuki-2/"
  },
  {
@@ -1593,6 +1802,7 @@
   "former": [
    "頂"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/itadaki/"
  },
  {
@@ -1600,6 +1810,7 @@
   "title": "鬼達磨",
   "name": "鬼達磨",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/onidaruma/"
  },
  {
@@ -1610,6 +1821,7 @@
    "元 美王",
    "朱闘嵐"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/akatora/"
  },
  {
@@ -1617,6 +1829,7 @@
   "title": "Mr.K",
   "name": "Mr.K",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/mr-k/"
  },
  {
@@ -1624,6 +1837,7 @@
   "title": "南海王凰",
   "name": "南海王凰",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%8d%97%e6%b5%b7%e7%8e%8b%e5%87%b0/"
  },
  {
@@ -1631,6 +1845,7 @@
   "title": "虎壱誉",
   "name": "虎壱誉",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%99%8e%e5%a3%b1%e8%aa%89/"
  },
  {
@@ -1640,6 +1855,7 @@
   "former": [
    "元 大勝金龍"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/tyurasan/"
  },
  {
@@ -1647,6 +1863,7 @@
   "title": "纒",
   "name": "纒",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/matoi/"
  },
  {
@@ -1656,6 +1873,7 @@
   "former": [
    "元 乾坤一擲浬叶号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b9%be%e5%9d%a4%e4%b8%80%e6%93%b2%e6%b5%ac%e5%8f%b6%e5%8f%b7/"
  },
  {
@@ -1663,6 +1881,7 @@
   "title": "遊撃",
   "name": "遊撃",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/yugeki/"
  },
  {
@@ -1670,6 +1889,7 @@
   "title": "岡田律希 RIKKUN",
   "name": "岡田律希 RIKKUN",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/rikkun/"
  },
  {
@@ -1677,6 +1897,7 @@
   "title": "極小龍",
   "name": "極小龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kyokusyoryu/"
  },
  {
@@ -1684,6 +1905,7 @@
   "title": "友心キング",
   "name": "友心キング",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/yushinking/"
  },
  {
@@ -1693,6 +1915,7 @@
   "former": [
    "元 戦闘シャネル"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/sentosyaneru/"
  },
  {
@@ -1702,6 +1925,7 @@
   "former": [
    "元八重山 チーズ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/renshin/"
  },
  {
@@ -1709,6 +1933,7 @@
   "title": "神風蛇鬼徠慎號",
   "name": "神風蛇鬼徠慎號",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/mamikazeraishin/"
  },
  {
@@ -1716,6 +1941,7 @@
   "title": "ゆーりーたっちゅう",
   "name": "ゆーりーたっちゅう",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/yuritataltsutyu/"
  },
  {
@@ -1726,6 +1952,7 @@
    "元沖縄 南星神刃",
    "勝山天王"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/yuhasogyutennouou/"
  },
  {
@@ -1733,6 +1960,7 @@
   "title": "福田商店万葉号",
   "name": "福田商店万葉号",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/hukudasyouten/"
  },
  {
@@ -1740,6 +1968,7 @@
   "title": "武南",
   "name": "武南",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/bunan/"
  },
  {
@@ -1750,6 +1979,7 @@
    "元 昇龍拳",
    "蒙武"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/syoryuken/"
  },
  {
@@ -1759,6 +1989,7 @@
   "former": [
    "元 王将"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/okibakugeki/"
  },
  {
@@ -1769,6 +2000,7 @@
    "元 基山太孫",
    "元沖縄 闘将☆Tyson"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/motoyamataison/"
  },
  {
@@ -1776,6 +2008,7 @@
   "title": "王King orca鯱",
   "name": "王King orca鯱",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kingorca/"
  },
  {
@@ -1785,6 +2018,7 @@
   "former": [
    "元 基山結宝"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/motoyamayuihou/"
  },
  {
@@ -1794,6 +2028,7 @@
   "former": [
    "元 昭和62年生 昇進龍"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/sakishinryu/"
  },
  {
@@ -1801,6 +2036,7 @@
   "title": "三幸真琉",
   "name": "三幸真琉",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/sankoushinryu/"
  },
  {
@@ -1808,6 +2044,7 @@
   "title": "覇武露",
   "name": "覇武露",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/paburo/"
  },
  {
@@ -1815,6 +2052,7 @@
   "title": "海進山",
   "name": "海進山",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kaishinzan/"
  },
  {
@@ -1824,6 +2062,7 @@
   "former": [
    "元 佐平号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/sahiragou/"
  },
  {
@@ -1831,6 +2070,7 @@
   "title": "誠信パンダ美宝",
   "name": "誠信パンダ美宝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/seishinpandamihou/"
  },
  {
@@ -1838,6 +2078,7 @@
   "title": "豊島達心宝",
   "name": "豊島達心宝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/toyoshimatatsushinhou/"
  },
  {
@@ -1845,6 +2086,7 @@
   "title": "吉田大力",
   "name": "吉田大力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/yoshidadairiki/"
  },
  {
@@ -1855,6 +2097,7 @@
    "元 黒天桜輝",
    "元沖縄 清風羅旺"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/kokutenouki/"
  },
  {
@@ -1866,6 +2109,7 @@
    "八輝",
    "千寿"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/hatsuki/"
  },
  {
@@ -1876,6 +2120,7 @@
    "元 ヤンバシ会 驀",
    "元沖縄 驀(まっしぐら)宜野王"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/yanbashikai-maltsushigura/"
  },
  {
@@ -1885,6 +2130,7 @@
   "former": [
    "元 桃若"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/uekitikusangodairiki/"
  },
  {
@@ -1894,6 +2140,7 @@
   "former": [
    "元 天雅トガイ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/tengatogai/"
  },
  {
@@ -1901,6 +2148,7 @@
   "title": "黒勝瓶",
   "name": "黒勝瓶",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kokusyobin/"
  },
  {
@@ -1910,6 +2158,7 @@
   "former": [
    "元 心花紋"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/shinkiryu/"
  },
  {
@@ -1917,6 +2166,7 @@
   "title": "ベルアコー",
   "name": "ベルアコー",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/beruako/"
  },
  {
@@ -1924,6 +2174,7 @@
   "title": "友羽総業牙♡鬼",
   "name": "友羽総業牙♡鬼",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/yuhasogyogaltsuki/"
  },
  {
@@ -1933,6 +2184,7 @@
   "former": [
    "元 突弾ラーテル"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/rateru/"
  },
  {
@@ -1942,6 +2194,7 @@
   "former": [
    "元 二代目 大陸王"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/kikaku-shimadoraku/"
  },
  {
@@ -1951,6 +2204,7 @@
   "former": [
    "元 豪縁"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/yatagarasu/"
  },
  {
@@ -1960,6 +2214,7 @@
   "former": [
    "元 あたり実業"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/jyosyoiltsukaku/"
  },
  {
@@ -1967,6 +2222,7 @@
   "title": "Bar Shinka 武虎煌",
   "name": "Bar Shinka 武虎煌",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/bar-sinka-taketoraou/"
  },
  {
@@ -1974,6 +2230,7 @@
   "title": "暴れ邪馬丑",
   "name": "暴れ邪馬丑",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/abareyamaushi/"
  },
  {
@@ -1984,6 +2241,7 @@
    "元 一千映",
    "二代目 おゆき號"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/houryokuenhanagatateltsushigou/"
  },
  {
@@ -1993,6 +2251,7 @@
   "former": [
    "元 蒼龍"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/toushin/"
  },
  {
@@ -2000,6 +2259,7 @@
   "title": "大三元同志號",
   "name": "大三元同志號",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/daisangendoushigou/"
  },
  {
@@ -2007,6 +2267,7 @@
   "title": "永太若虎號",
   "name": "永太若虎號",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/eitawakatoragou/"
  },
  {
@@ -2014,6 +2275,7 @@
   "title": "GALIBAR",
   "name": "GALIBAR",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/galibar/"
  },
  {
@@ -2021,6 +2283,7 @@
   "title": "大勝同志会 将軍",
   "name": "大勝同志会 将軍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/okatudoushikai-syogun/"
  },
  {
@@ -2028,6 +2291,7 @@
   "title": "むっちむち 隆心力",
   "name": "むっちむち 隆心力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/multsutimuti-ryushinriki/"
  },
  {
@@ -2037,6 +2301,7 @@
   "former": [
    "元 豊 正国号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/toyomasakunigou/"
  },
  {
@@ -2044,6 +2309,7 @@
   "title": "江田幸龍",
   "name": "江田幸龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/edakoryu/"
  },
  {
@@ -2053,6 +2319,7 @@
   "former": [
    "元 炭治郎"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/taisyo-teltsupei/"
  },
  {
@@ -2063,6 +2330,7 @@
    "元 海均将",
    "力進夏渚"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/ouga/"
  },
  {
@@ -2072,6 +2340,7 @@
   "former": [
    "元 金色聖也"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/goldseiya/"
  },
  {
@@ -2081,6 +2350,7 @@
   "former": [
    "元 平成11年生 福龍桜"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/hukuryuou/"
  },
  {
@@ -2088,6 +2358,7 @@
   "title": "平成12・13年生 白波",
   "name": "平成12・13年生 白波",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/shiranami/"
  },
  {
@@ -2097,6 +2368,7 @@
   "former": [
    "元 池田牛昇進王"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/kotorigou/"
  },
  {
@@ -2104,6 +2376,7 @@
   "title": "豊(祈)島 幸輝心",
   "name": "豊(祈)島 幸輝心",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kokishin/"
  },
  {
@@ -2114,6 +2387,7 @@
    "元 白松昇天山",
    "伊仙中41年生号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/isentyu41nenseigou/"
  },
  {
@@ -2121,6 +2395,7 @@
   "title": "森組竜芯☆煌輝",
   "name": "森組竜芯☆煌輝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/morigumiryushinouki/"
  },
  {
@@ -2128,6 +2403,9 @@
   "title": "二代目 友人花形",
   "name": "二代目 友人花形",
   "former": [],
+  "aliases": [
+   "二代目 友心花形"
+  ],
   "old_url": "https://togyu.net/nidaime-yuzinhanagata/"
  },
  {
@@ -2137,6 +2415,7 @@
   "former": [
    "元 将真琥"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/syoshinkotetu/"
  },
  {
@@ -2148,6 +2427,7 @@
    "突撃パンダ絆羽",
    "森山工業突撃パンダ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/totugekipandatazuna/"
  },
  {
@@ -2155,6 +2435,7 @@
   "title": "丸愛一撃",
   "name": "丸愛一撃",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/maruaiitigeki/"
  },
  {
@@ -2162,6 +2443,7 @@
   "title": "GOLD☆萌愛",
   "name": "GOLD☆萌愛",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/goldmoa/"
  },
  {
@@ -2169,6 +2451,7 @@
   "title": "倖羽獅子",
   "name": "倖羽獅子",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/shinbaraion/"
  },
  {
@@ -2176,6 +2459,7 @@
   "title": "烈⭕️夏",
   "name": "烈⭕️夏",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/reltsuka/"
  },
  {
@@ -2183,6 +2467,7 @@
   "title": "壱☆輝",
   "name": "壱☆輝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/itsuki/"
  },
  {
@@ -2190,6 +2475,7 @@
   "title": "マルシン荒鷲",
   "name": "マルシン荒鷲",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/marushinarawashi/"
  },
  {
@@ -2199,6 +2485,7 @@
   "former": [
    "元 悟羽勇トガイ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/kuurutogai/"
  },
  {
@@ -2206,6 +2493,7 @@
   "title": "照天龍",
   "name": "照天龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/syotenryu/"
  },
  {
@@ -2213,6 +2501,7 @@
   "title": "碧心",
   "name": "碧心",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%a2%a7%e5%bf%83/"
  },
  {
@@ -2220,6 +2509,7 @@
   "title": "蓮",
   "name": "蓮",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/hatisu/"
  },
  {
@@ -2230,6 +2520,7 @@
    "元 闘心ニーズ",
    "拳桜"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/toshinnizu/"
  },
  {
@@ -2237,6 +2528,7 @@
   "title": "鬼武将",
   "name": "鬼武将",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/onibusyo/"
  },
  {
@@ -2244,6 +2536,7 @@
   "title": "摩守進",
   "name": "摩守進",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/mamoshin/"
  },
  {
@@ -2253,6 +2546,7 @@
   "former": [
    "元 大仁勝龍宮助号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/daishinsyoryumiyasukegou/"
  },
  {
@@ -2262,6 +2556,7 @@
   "former": [
    "元 哲松"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/nakayuzinkai-yumaou/"
  },
  {
@@ -2272,6 +2567,7 @@
    "元 闘(将)龍 摩天楼",
    "つばさ丸亀山号"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/tosyoryu-matenro/"
  },
  {
@@ -2279,6 +2575,7 @@
   "title": "鬼金坊",
   "name": "鬼金坊",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kikanbo/"
  },
  {
@@ -2286,6 +2583,7 @@
   "title": "(富)同志会縁真ちゃん",
   "name": "(富)同志会縁真ちゃん",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/marutomidoushikaiematyan/"
  },
  {
@@ -2293,6 +2591,7 @@
   "title": "闘将台風秋子号",
   "name": "闘将台風秋子号",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/tosyotaihuakikogou/"
  },
  {
@@ -2302,6 +2601,7 @@
   "former": [
    "元 武V威"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/bui/"
  },
  {
@@ -2312,6 +2612,7 @@
    "元 侑玄白虎",
    "心愛白雪"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/mugenbyaltsuko/"
  },
  {
@@ -2319,6 +2620,7 @@
   "title": "みずき白神鷹",
   "name": "みずき白神鷹",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/mizukihakushinou/"
  },
  {
@@ -2326,6 +2628,7 @@
   "title": "絆結心 島虎",
   "name": "絆結心 島虎",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kiyushin-shimatora/"
  },
  {
@@ -2336,6 +2639,7 @@
    "元 ダルメシアン",
    "二代目 絆"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/nidaime-kizuna/"
  },
  {
@@ -2345,6 +2649,7 @@
   "former": [
    "元沖縄 小次郎"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/shinbashikai-koziro/"
  },
  {
@@ -2352,6 +2657,7 @@
   "title": "亜蛇魔小僧",
   "name": "亜蛇魔小僧",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/ajyamakozo/"
  },
  {
@@ -2362,6 +2668,7 @@
    "元 ヤンバシ会 仁恋",
    "ヤンバシ会 喜 琥士郎"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e3%83%a4%e3%83%b3%e3%83%90%e3%82%b7%e4%bc%9a-%e4%bb%81%e6%81%8b/"
  },
  {
@@ -2372,6 +2679,7 @@
    "元 三代目 三虎あやね",
    "三虎郁音"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/sandaime-santoraayane/"
  },
  {
@@ -2381,6 +2689,7 @@
   "former": [
    "元 一撃つ。"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/itigekitsu/"
  },
  {
@@ -2388,6 +2697,7 @@
   "title": "花掛友人会 カール",
   "name": "花掛友人会 カール",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/hanakakeyuzinkai-karu/"
  },
  {
@@ -2397,6 +2707,7 @@
   "former": [
    "元 友心MARUMO"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/marukatsumarumo/"
  },
  {
@@ -2404,6 +2715,7 @@
   "title": "大砲",
   "name": "大砲",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/taiho/"
  },
  {
@@ -2414,6 +2726,7 @@
    "元 亀山三兄弟坊ぐわぁ",
    "知念重機土木☆剛剣"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/kameyamakyodaiboguwala/"
  },
  {
@@ -2423,6 +2736,7 @@
   "former": [
    "元 琴櫻"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/ukenako/"
  },
  {
@@ -2430,6 +2744,7 @@
   "title": "龍弦一花",
   "name": "龍弦一花",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/ryugenitika/"
  },
  {
@@ -2445,6 +2760,7 @@
    "カイドウ",
    "乱暴瑠儀2"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/nidaimesitibukai-kaido/"
  },
  {
@@ -2455,6 +2771,7 @@
    "元 真牛虎",
    "宗駿五郎丸"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/munesyungoromaru/"
  },
  {
@@ -2462,6 +2779,7 @@
   "title": "絆",
   "name": "絆",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kizuna/"
  },
  {
@@ -2469,6 +2787,7 @@
   "title": "IBIS丸",
   "name": "IBIS丸",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/ibismaru/"
  },
  {
@@ -2476,6 +2795,7 @@
   "title": "JIN",
   "name": "JIN",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/jin/"
  },
  {
@@ -2485,6 +2805,7 @@
   "former": [
    "元 富岡輪蛇"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/rindaman/"
  },
  {
@@ -2492,6 +2813,7 @@
   "title": "極神龍",
   "name": "極神龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kyokushinryu/"
  },
  {
@@ -2501,6 +2823,7 @@
   "former": [
    "元 ファイティング日葵"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/fightinghinata/"
  },
  {
@@ -2508,6 +2831,7 @@
   "title": "富士龍",
   "name": "富士龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/huzitatsu/"
  },
  {
@@ -2515,6 +2839,7 @@
   "title": "珀金龍",
   "name": "珀金龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e7%8f%80%e9%87%91%e9%be%8d/"
  },
  {
@@ -2526,6 +2851,7 @@
    "砕破",
    "桓騎"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/jyosyohayate/"
  },
  {
@@ -2536,6 +2862,7 @@
    "元 神風暴威大慎号",
    "久保商店"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/kamikazeboitaisingou/"
  },
  {
@@ -2543,6 +2870,7 @@
   "title": "東和技研龍舞",
   "name": "東和技研龍舞",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e6%9d%b1%e5%92%8c%e6%8a%80%e7%a0%94%e9%be%8d%e8%88%9e/"
  },
  {
@@ -2550,6 +2878,7 @@
   "title": "天心★トガイ",
   "name": "天心★トガイ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/tensintogai/"
  },
  {
@@ -2559,6 +2888,7 @@
   "former": [
    "元 天水"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/maltsutoba/"
  },
  {
@@ -2566,6 +2896,7 @@
   "title": "光姫龍",
   "name": "光姫龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e5%85%89%e5%a7%ab%e9%be%8d/"
  },
  {
@@ -2573,6 +2904,7 @@
   "title": "前心牛",
   "name": "前心牛",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/zenshingyu/"
  },
  {
@@ -2580,6 +2912,7 @@
   "title": "二代目 力道山",
   "name": "二代目 力道山",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/nidaime-rikidozan/"
  },
  {
@@ -2587,6 +2920,7 @@
   "title": "天龍はやぶさ",
   "name": "天龍はやぶさ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/tenryuhayabusa/"
  },
  {
@@ -2597,6 +2931,7 @@
    "元 白神煌龍",
    "白神龍"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/hakushinryu/"
  },
  {
@@ -2604,6 +2939,7 @@
   "title": "大黒天",
   "name": "大黒天",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/daikokuten/"
  },
  {
@@ -2611,6 +2947,7 @@
   "title": "兼光白舞",
   "name": "兼光白舞",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kanemitsuhakumai/"
  },
  {
@@ -2622,6 +2959,7 @@
    "元沖縄 保乃奨",
    "闘勢心玖留"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/kukuru/"
  },
  {
@@ -2629,6 +2967,7 @@
   "title": "暴れ無法松",
   "name": "暴れ無法松",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/abaremuhomatsu/"
  },
  {
@@ -2638,6 +2977,7 @@
   "former": [
    "元 カンフーパンダ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/tentenpandayua/"
  },
  {
@@ -2649,6 +2989,7 @@
    "二代目赤獣王",
    "怒倫坊"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/okorinbo/"
  },
  {
@@ -2656,6 +2997,7 @@
   "title": "龍天龍晴虎",
   "name": "龍天龍晴虎",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/ryutenryuharutora/"
  },
  {
@@ -2668,6 +3010,7 @@
    "ゆうちゃんトガイ",
    "元沖縄 紅勝牙"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/yugenkouha/"
  },
  {
@@ -2675,6 +3018,7 @@
   "title": "昇(政)龍 むっく",
   "name": "昇(政)龍 むっく",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/multsuku/"
  },
  {
@@ -2682,6 +3026,7 @@
   "title": "三将大俐吹",
   "name": "三将大俐吹",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/%e4%b8%89%e5%b0%86%e5%a4%a7%e4%bf%90%e5%90%b9/"
  },
  {
@@ -2693,6 +3038,7 @@
    "三八会",
    "香香"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/syansyan/"
  },
  {
@@ -2702,6 +3048,7 @@
   "former": [
    "元 いぶき"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/tokunari/"
  },
  {
@@ -2709,6 +3056,7 @@
   "title": "琉斗花形",
   "name": "琉斗花形",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/ritohanagata/"
  },
  {
@@ -2719,6 +3067,7 @@
    "元 永岡牛",
    "元沖縄 琉仁ぶちかまし"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/butikamasi/"
  },
  {
@@ -2728,6 +3077,7 @@
   "former": [
    "元沖縄 闘勢琥珀"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/toseikohaku/"
  },
  {
@@ -2735,6 +3085,7 @@
   "title": "黒龍王",
   "name": "黒龍王",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kokuryuou/"
  },
  {
@@ -2742,6 +3093,7 @@
   "title": "真瀬名ヒーラー",
   "name": "真瀬名ヒーラー",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/masenahira/"
  },
  {
@@ -2749,6 +3101,7 @@
   "title": "友良牛",
   "name": "友良牛",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/tomoragyu/"
  },
  {
@@ -2756,6 +3109,7 @@
   "title": "友花形 光ちゃん号",
   "name": "友花形 光ちゃん号",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/tomohanagata-miltsutyangou/"
  },
  {
@@ -2763,6 +3117,7 @@
   "title": "壱心嵐",
   "name": "壱心嵐",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/iltsushinarashi/"
  },
  {
@@ -2770,6 +3125,7 @@
   "title": "平成13・14年生 爆隆",
   "name": "平成13・14年生 爆隆",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/bakuryu/"
  },
  {
@@ -2777,6 +3133,7 @@
   "title": "闘将★大力",
   "name": "闘将★大力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/tosyodairiki/"
  },
  {
@@ -2784,6 +3141,7 @@
   "title": "勇健天一",
   "name": "勇健天一",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/yukenteniti/"
  },
  {
@@ -2791,6 +3149,7 @@
   "title": "東(祈)勝 ゴン",
   "name": "東(祈)勝 ゴン",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/gon/"
  },
  {
@@ -2798,6 +3157,7 @@
   "title": "闘(必勝)将 黒★宝",
   "name": "闘(必勝)将 黒★宝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kokuhou/"
  },
  {
@@ -2805,6 +3165,7 @@
   "title": "神風パン次郎",
   "name": "神風パン次郎",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kamikazepanzirou/"
  },
  {
@@ -2812,6 +3173,7 @@
   "title": "林山いとこ会 はる次郎",
   "name": "林山いとこ会 はる次郎",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/haruzirou/"
  },
  {
@@ -2821,6 +3183,7 @@
   "former": [
    "元 翔柊王"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/syousyuking/"
  },
  {
@@ -2828,6 +3191,7 @@
   "title": "勝山無双",
   "name": "勝山無双",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/katuyamamusou/"
  },
  {
@@ -2835,6 +3199,7 @@
   "title": "秀吉大宝",
   "name": "秀吉大宝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/hideyoshitaihou/"
  },
  {
@@ -2842,6 +3207,7 @@
   "title": "閻覇",
   "name": "閻覇",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/enha/"
  },
  {
@@ -2849,6 +3215,7 @@
   "title": "闘魂トラトラ",
   "name": "闘魂トラトラ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/tokontoratora/"
  },
  {
@@ -2856,6 +3223,7 @@
   "title": "全勝工業黄金龍",
   "name": "全勝工業黄金龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/zensyokogyoogonryu/"
  },
  {
@@ -2863,6 +3231,7 @@
   "title": "天龍☆輝",
   "name": "天龍☆輝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/tenryukagayaki/"
  },
  {
@@ -2870,6 +3239,7 @@
   "title": "伊吹桜",
   "name": "伊吹桜",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/ibukisakura/"
  },
  {
@@ -2879,6 +3249,7 @@
   "former": [
    "元 ヤンバシ会 Kｰ3"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/haruren/"
  },
  {
@@ -2886,6 +3257,7 @@
   "title": "戦闘ニーズ徠凰",
   "name": "戦闘ニーズ徠凰",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/sentounizuraiou/"
  },
  {
@@ -2893,6 +3265,7 @@
   "title": "鬼虎",
   "name": "鬼虎",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/onitora/"
  },
  {
@@ -2903,6 +3276,7 @@
    "元 大來心",
    "極"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/saltsukakozou-kiwami/"
  },
  {
@@ -2912,6 +3286,7 @@
   "former": [
    "元 晃建設従業員 覇久"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/haku/"
  },
  {
@@ -2919,6 +3294,7 @@
   "title": "104×2会 力斗夢想",
   "name": "104×2会 力斗夢想",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/rikitomuso/"
  },
  {
@@ -2928,6 +3304,7 @@
   "former": [
    "元 一男號"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/%e8%bc%9d%e5%88%a9%e8%99%9f%e5%85%83-%e4%b8%80%e7%94%b7%e8%99%9f/"
  },
  {
@@ -2937,6 +3314,7 @@
   "former": [
    "元 楓佳トガイ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/hukudatogai/"
  },
  {
@@ -2948,6 +3326,7 @@
    "賞 トロフィー 杯",
    "元沖縄 剛毅花形"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/yusyoki/"
  },
  {
@@ -2955,6 +3334,7 @@
   "title": "絆翔大蛇王Jr",
   "name": "絆翔大蛇王Jr",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kisyodaijyaojr/"
  },
  {
@@ -2962,6 +3342,7 @@
   "title": "海志(寅)天力",
   "name": "海志(寅)天力",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/kaishitenriki/"
  },
  {
@@ -2971,6 +3352,7 @@
   "former": [
    "元沖縄 仲琉正"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/tokonnakaryusyogou/"
  },
  {
@@ -2982,6 +3364,7 @@
    "突撃★ヤッチャ",
    "突撃 ヤッチャうよ"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/totugekiyaltsutya/"
  },
  {
@@ -2989,6 +3372,7 @@
   "title": "茉也虎三男坊",
   "name": "茉也虎三男坊",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/mayatorasannanbo/"
  },
  {
@@ -2996,6 +3380,7 @@
   "title": "梵天丸朱雀",
   "name": "梵天丸朱雀",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/bontenmarukujyaku/"
  },
  {
@@ -3003,6 +3388,7 @@
   "title": "三男坊碧希",
   "name": "三男坊碧希",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/sannanboaoki/"
  },
  {
@@ -3010,6 +3396,7 @@
   "title": "小前田グループ 突撃白龍",
   "name": "小前田グループ 突撃白龍",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/totugekihakuryu/"
  },
  {
@@ -3017,6 +3404,7 @@
   "title": "一番星",
   "name": "一番星",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/itibanbosi/"
  },
  {
@@ -3024,6 +3412,7 @@
   "title": "小美剣刀宝",
   "name": "小美剣刀宝",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/tibiken/"
  },
  {
@@ -3031,6 +3420,7 @@
   "title": "成人(真)同志",
   "name": "成人(真)同志",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/seizindousi/"
  },
  {
@@ -3041,6 +3431,7 @@
    "元 美☆星",
    "元沖縄 華☆丸"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/tyurabosi/"
  },
  {
@@ -3048,6 +3439,7 @@
   "title": "伊鵬山",
   "name": "伊鵬山",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/ihouzan/"
  },
  {
@@ -3058,6 +3450,7 @@
    "元 菜々海トガイ来浩桜",
    "元沖縄 伊良皆圧送来浩桜"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/raikouou/"
  },
  {
@@ -3065,6 +3458,7 @@
   "title": "マルゲン",
   "name": "マルゲン",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/marugen/"
  },
  {
@@ -3072,6 +3466,7 @@
   "title": "ぱぁーりーぴぃーぽぉ",
   "name": "ぱぁーりーぴぃーぽぉ",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/paripipo/"
  },
  {
@@ -3081,6 +3476,7 @@
   "former": [
    "元 十島魁力"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/toshimakairiki/"
  },
  {
@@ -3092,6 +3488,7 @@
    "大王丸",
    "(真)大王丸"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/hukuhiromaru/"
  },
  {
@@ -3102,6 +3499,7 @@
    "元 千竜トガイ富士",
    "元沖縄 天下一"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/senryutogaihuzi/"
  },
  {
@@ -3111,6 +3509,7 @@
   "former": [
    "元 前心★美乱"
   ],
+  "aliases": [],
   "old_url": "https://togyu.net/zenshinbiran/"
  },
  {
@@ -3118,6 +3517,7 @@
   "title": "一心悪餓鬼",
   "name": "一心悪餓鬼",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/iltsushinwarugaki/"
  },
  {
@@ -3125,6 +3525,7 @@
   "title": "闘〜Touki〜気",
   "name": "闘〜Touki〜気",
   "former": [],
+  "aliases": [],
   "old_url": "https://togyu.net/touki/"
  }
 ]
