@@ -1,0 +1,74 @@
+# 年末年始4大会の結果自動更新（2026-12-30〜2027-01-03）
+# ゆぴが結果入力スプレッドシートへ入れた瞬間、シート側 Apps Script が
+# repository_dispatch（event_type: togyu-results）でシート現在値
+# （勝敗・タイムだけ）を payload にしてこのワークフローを起動する。
+# 戦歴・ELO・結果ページ等を再導出してコミットし、承認カードなしで
+# 公開される（コミットを契機に deploy-pages.yml が公開）。
+# 稼働窓（12/30 00:00〜1/5 00:00 JST）の判定は tools/auto_update.py 側。
+# 全34試合完了後も窓内なら訂正を受け付けるため自己無効化はしない。
+name: Auto update results
+
+on:
+  repository_dispatch:
+    types: [togyu-results]
+  workflow_dispatch:
+    inputs:
+      payload:
+        description: "payload JSON（既定は接続テスト用）"
+        required: false
+        default: '{"v":1,"test":true}'
+
+permissions:
+  contents: write
+
+# 連続dispatchでも同時実行しない。payload はシート全体の現在値なので、
+# 待機中が最新に置き換わっても取りこぼしにならない。
+concurrency:
+  group: auto-results
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Derive data from dispatch payload
+        env:
+          TOGYU_PAYLOAD_JSON: ${{ github.event_name == 'repository_dispatch' && toJson(github.event.client_payload) || inputs.payload }}
+        run: |
+          python3 tools/auto_update.py --site-dir . \
+            --master-out "$RUNNER_TEMP/togyu-master-derived"
+
+      - name: Build site
+        env:
+          TOGYU_MASTER_DIR: ${{ runner.temp }}/togyu-master-derived
+          TOGYU_SKIP_MATCH_REPORT: "1"
+        run: |
+          # 接続テスト・稼働窓外は auto_update.py が state を作らない
+          if [ -f automation/.state.json ]; then
+            python3 build.py
+          else
+            echo "no state; skip build"
+          fi
+
+      - name: Commit if changed
+        run: |
+          rm -f automation/.state.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/upcoming.json data/vote_archive.json data/rekidai \
+                  data/bulls.json data/matches.json data/programs.json dist
+          if git diff --cached --quiet; then
+            echo "no changes"
+          else
+            git commit -m "結果自動更新 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+            git push
+          fi
