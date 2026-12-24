@@ -399,6 +399,24 @@ def former_chip(f):
     return f"元名：{former_display(f)}"
 
 
+def former_groups(former):
+    """元名を場所ごとにまとめた表示文字列のリスト（ゆぴ指定 2026-12-25）。
+
+    「元」だけ・前置きなし＝徳之島（島）、「元沖縄」「元八重山」＝その場所。
+    同じ場所が複数あればラベル1回＋名前を半角「,」区切り、場所が混在すれば
+    グループごとに分ける。グループの並びは元名リストで最初に出た順。"""
+    groups = {}
+    for f in former or []:
+        label, name = "元名", former_display(f)
+        for prefix in ("元沖縄", "元八重山"):
+            if (f or "").startswith(prefix):
+                label, name = f"{prefix}名", f[len(prefix):].strip()
+                break
+        if name:
+            groups.setdefault(label, []).append(name)
+    return [f"{label}：{','.join(names)}" for label, names in groups.items()]
+
+
 def result_badge(result):
     cls = {"勝ち": "result-win", "負け": "result-lose"}.get(result, "result-draw")
     return f'<span class="{cls}">{esc(result)}</span>'
@@ -1141,7 +1159,7 @@ def build_bull_pages(bulls, matches):
             )
         former_html = ""
         if b["former"]:
-            chips = "".join(f'<span class="chip">{esc(former_chip(f))}</span>' for f in b["former"])
+            chips = "".join(f'<span class="chip">{esc(g)}</span>' for g in former_groups(b["former"]))
             former_html = f'<div class="chips">{chips}</div>'
         total = len(mine)
         win_rate = f"{win / total * 100:.0f}%" if total else "—"
@@ -3765,7 +3783,10 @@ def _picker_js(prefix, data_var, on_select):
     pickerList.innerHTML = hits.length ? hits.map(function (b) {{
       return '<button type="button" class="moshi-item" data-id="' + b.i + '">'
         + "<strong>" + esc(b.n) + "</strong>"
-        + "<small>レーティング" + b.r + "・" + record(b) + "</small></button>";
+        + "<small>レーティング" + b.r + "・" + record(b) + "</small>"
+        + (b.fm && b.fm.length
+           ? "<small>" + esc(b.fm.join("・")) + "</small>" : "")
+        + "</button>";
     }}).join("") : '<p class="moshi-none">見つかりませんでした</p>';
     pickerList.hidden = false;
   }}
@@ -3792,6 +3813,7 @@ def build_choushi_graph(bulls, matches):
     entries, _pairs = _elo_entries(bulls, matches)
     data = {"bulls": [{
         "i": e["id"], "n": e["name"], "f": " ".join(e["former"]),
+        "fm": former_groups(e["former"]),
         "r": round(e["rating"]), "w": e["wins"], "l": e["losses"],
         "d": e["draws"], "g": e["n"], "s": e["streak"],
         "recent": e["recent"],
@@ -3922,7 +3944,9 @@ var GRAPH = {data_json};
       + '<p class="ai-banzuke">レーティング推移</p>'
       + '<h2 class="graph-name"><a href="bulls/' + b.i + '.html">'
       + esc(b.n) + "</a></h2>"
-      + '<p class="graph-sub">' + record(b) + "・" + b.g + "試合"
+      + '<p class="graph-sub">'
+      + (b.fm && b.fm.length ? esc(b.fm.join("・")) + "<br>" : "")
+      + record(b) + "・" + b.g + "試合"
       + (b.s >= 3 ? "・" + b.s + "連勝中" : "") + "</p>"
       + '<div class="graph-stats">'
       + '<div><span>現在</span><strong>' + b.r + "</strong></div>"
