@@ -14,6 +14,7 @@
 #   vote.html             予想・投票（data/upcoming.json の対戦に Supabase で投票）
 #   login.html            ログイン／会員登録（Supabase Auth）
 # 全ページ共通で supabase-js（CDN）＋ assets/supabase-config.js ＋ assets/auth-nav.js を読み込む
+# 注意: 分割push時は最後のコミットのPagesデプロイが届いたか実サイトで確認する（2026-12-25、2分割目が未反映だった）
 import csv
 import datetime
 import hashlib
