@@ -2018,6 +2018,42 @@ def weighin_bashos():
     return sorted(bashos, key=lambda w: w["ym"], reverse=True)
 
 
+def _weighin_name_html(name):
+    """牛名をプログラムページ（render_program_cell）と同じ描画にする。
+
+    代目・生年・英字読み・読み仮名の括弧は小さい文字（0.62em）にして
+    実効幅を割り引く。これをしないと「平成16.17年生 千寿」のような
+    牛名がプログラムより小さく縮んでしまう（ゆぴ指摘 2026-12-25）。
+    戻り値は (html, 実効幅units)。"""
+    small = lambda t: (f'<span style="font-size:.62em;font-weight:700">'
+                       f'{esc(t)}</span>')
+    parts, eff_units = [], 0.0
+    m = re.match(r"^(初代|二代目|三代目|四代目|五代目)\s+(.+)$", name)
+    if m:
+        parts.append(small(m.group(1)))
+        eff_units += _text_units(m.group(1)) * 0.68 + 0.3
+        name = m.group(2)
+    ntokens = name.split(" ")
+    for t in ntokens:
+        if re.fullmatch(r"(昭和|平成|令和)[0-9０-９・･.]+年生?", t) or \
+                re.fullmatch(r"[SHR][0-9０-９]{1,2}", t) or \
+                t in LATIN_READING_TOKENS:
+            parts.append(small(t))
+            eff_units += _text_units(t) * 0.68
+        else:
+            for seg in re.split(r"([(（][ぁ-んァ-ヶー〜]+[)）])", t):
+                if not seg:
+                    continue
+                if re.fullmatch(r"[(（][ぁ-んァ-ヶー〜]+[)）]", seg):
+                    parts.append(small(seg))
+                    eff_units += _text_units(seg) * 0.68
+                else:
+                    parts.append(esc(seg))
+                    eff_units += _text_units(seg)
+    eff_units += 0.35 * max(len(ntokens) - 1, 0)
+    return " ".join(parts), eff_units
+
+
 def build_weighin_pages(tournaments=(), by_date=None, program_dates=()):
     """計量結果ページ（場所ごと）と過去の計量結果一覧を生成する。
 
@@ -2093,14 +2129,15 @@ def build_weighin_pages(tournaments=(), by_date=None, program_dates=()):
                 kg_html = (f'<span class="weighin-kg">{kg}kg</span>'
                            if kg else "")
                 # 牛名はプログラムページと同じ大きさ・同じ計算
-                # （上限21.5px、列幅35.8vwで1行に収める。ゆぴ指定
-                # 2026-12-25）
+                # （上限21.5px、東・西38%列＝列幅35.8vwで1行に収める。
+                # 代目・生年等の小さい文字もプログラムと同じ扱い。
+                # ゆぴ指定 2026-12-25）
+                name_html, eff_units = _weighin_name_html(entry[side])
                 name_style = _vw_font_style(
-                    max(_text_units(entry[side]), 1.0),
-                    COL_VW_PROGRAM_SIDE, 21.5)
+                    max(eff_units, 1.0), COL_VW_PROGRAM_SIDE, 21.5)
                 return (f'<td>{label_html}'
                         f'<span class="weighin-name" style="{name_style}">'
-                        f'{esc(entry[side])}</span>{kg_html}</td>')
+                        f'{name_html}</span>{kg_html}</td>')
 
             # 階級欄は正式名称を改行して書く（ゆぴ指定 2026-12-25）。
             # 争奪戦／決定戦はプログラム番付由来の decision フラグと
@@ -2174,7 +2211,7 @@ def build_weighin_pages(tournaments=(), by_date=None, program_dates=()):
         body = f"""
 <h1>{esc(w["basho"])} 計量結果</h1>
 {note_html}<div class="table-wrap"><table class="program-list-table weighin-list-table">
-<thead><tr><th class="prog-date">階級</th><th>東方</th><th>西方</th></tr></thead>
+<thead><tr><th class="prog-date" style="width:24%">階級</th><th style="width:38%">東方</th><th style="width:38%">西方</th></tr></thead>
 <tbody>
 {chr(10).join(rows)}
 </tbody>
