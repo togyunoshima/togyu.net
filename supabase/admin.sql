@@ -506,3 +506,117 @@ grant execute on function public.admin_day_stats(date) to authenticated;
 --    set plan = 'paid', is_complimentary = true
 --  where id = (select id from auth.users
 --               where email = 'ここに知り合いのメールアドレス');
+
+-- ---------------------------------------------------------------- 登録者数（日別）
+-- 管理ページの「登録者数（日別）」用。単体で貼って実行する場合は
+-- 登録者数-20261225.sql と同じ内容。何度実行しても大丈夫（冪等）。
+-- 無料登録は profiles.created_at、有料登録は paid_started_at で数える。
+-- 本人（is_admin）と無料招待（is_complimentary）は数えず、
+-- 同じ日に有料登録した人は有料登録だけに数える。日付は日本時間。
+alter table public.profiles
+  add column if not exists paid_started_at timestamptz;
+
+create or replace function public.record_paid_started_at()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if new.plan = 'paid'
+     and coalesce(old.plan, 'free') <> 'paid'
+     and new.paid_started_at is null then
+    new.paid_started_at := now();
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists profiles_record_paid_started_at on public.profiles;
+create trigger profiles_record_paid_started_at
+  before update of plan on public.profiles
+  for each row
+  execute function public.record_paid_started_at();
+
+-- 無料期間中（trialing、30日）の既存有料会員は期間終了日から逆算して埋める
+update public.profiles
+   set paid_started_at = current_period_end - interval '30 days'
+ where plan = 'paid'
+   and subscription_status = 'trialing'
+   and current_period_end is not null
+   and paid_started_at is null;
+
+create or replace function public.admin_signup_stats()
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_is_admin boolean;
+  v_today date := (now() at time zone 'Asia/Tokyo')::date;
+  v_result jsonb;
+begin
+  select coalesce(p.is_admin, false) into v_is_admin
+    from public.profiles p
+   where p.id = auth.uid();
+
+  if auth.uid() is null or not coalesce(v_is_admin, false) then
+    raise exception 'not admin' using errcode = '42501';
+  end if;
+
+  select jsonb_build_object(
+    'today', jsonb_build_object(
+      'date', v_today,
+      'free', (select count(*) from public.profiles p
+                where p.created_at >= (v_today::timestamp
+                                       at time zone 'Asia/Tokyo')
+                  and p.created_at < ((v_today + 1)::timestamp
+                                      at time zone 'Asia/Tokyo')
+                  and not coalesce(p.is_admin, false)
+                  and not coalesce(p.is_complimentary, false)
+                  and (p.paid_started_at is null
+                       or p.paid_started_at >= ((v_today + 1)::timestamp
+                                                at time zone 'Asia/Tokyo'))),
+      'paid', (select count(*) from public.profiles p
+                where p.paid_started_at >= (v_today::timestamp
+                                            at time zone 'Asia/Tokyo')
+                  and p.paid_started_at < ((v_today + 1)::timestamp
+                                           at time zone 'Asia/Tokyo')
+                  and not coalesce(p.is_admin, false)
+                  and not coalesce(p.is_complimentary, false))
+    ),
+    'last_7_days', coalesce((
+      select jsonb_agg(row_to_json(d) order by d.date)
+        from (
+          select gs::date as date,
+                 (select count(*) from public.profiles p
+                   where p.created_at >= (gs::timestamp
+                                          at time zone 'Asia/Tokyo')
+                     and p.created_at < ((gs + interval '1 day')::timestamp
+                                         at time zone 'Asia/Tokyo')
+                     and not coalesce(p.is_admin, false)
+                     and not coalesce(p.is_complimentary, false)
+                     and (p.paid_started_at is null
+                          or p.paid_started_at >=
+                               ((gs + interval '1 day')::timestamp
+                                at time zone 'Asia/Tokyo'))) as free,
+                 (select count(*) from public.profiles p
+                   where p.paid_started_at >= (gs::timestamp
+                                               at time zone 'Asia/Tokyo')
+                     and p.paid_started_at < ((gs + interval '1 day')::timestamp
+                                              at time zone 'Asia/Tokyo')
+                     and not coalesce(p.is_admin, false)
+                     and not coalesce(p.is_complimentary, false)) as paid
+            from generate_series(v_today - 6, v_today, interval '1 day') gs
+        ) d
+    ), '[]'::jsonb)
+  ) into v_result;
+
+  return v_result;
+end;
+$$;
+
+revoke execute on function public.admin_signup_stats() from public;
+revoke execute on function public.admin_signup_stats() from anon;
+grant execute on function public.admin_signup_stats() to authenticated;

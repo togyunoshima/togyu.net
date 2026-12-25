@@ -5019,6 +5019,9 @@ align-items:flex-start}
 .admin-page-bar{height:6px;border-radius:3px;background:rgba(128,128,128,.25);
 margin-top:7px;overflow:hidden}
 .admin-page-bar i{display:block;height:100%;background:#d9261c;border-radius:3px}
+.admin-signup-bar{display:flex;height:6px;border-radius:3px;
+background:rgba(128,128,128,.25);margin-top:7px;overflow:hidden}
+.admin-signup-bar i{display:block;height:100%}
 .admin-more{display:block;width:100%;padding:12px;border-radius:999px;
 border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;
 font-weight:800;cursor:pointer;margin-bottom:20px}
@@ -5028,7 +5031,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <p data-admin-login hidden><a class="button-link" href="login.html">ログインへ</a></p>
 </div>
 <div data-admin-main hidden>
-<p class="ai-note">30秒ごとに自動更新します。（管理ページ 20261219b）
+<p class="ai-note">30秒ごとに自動更新します。（管理ページ 20261225a）
 <button type="button" data-admin-reload>今すぐ更新</button>
 <span data-admin-updated></span></p>
 <div class="admin-hero">
@@ -5072,6 +5075,18 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <div class="admin-sub">本人・無料招待を除く</div></div>
 </div>
 <p class="ai-note" data-admin-members-excluded></p>
+<h2 class="section-title">登録者数（日別）</h2>
+<div class="admin-grid">
+<div class="admin-card"><div class="admin-label">今日の無料登録</div>
+<div class="admin-num" data-admin-signup-today-free>-</div>
+<div class="admin-sub">本人・無料招待を除く</div></div>
+<div class="admin-card"><div class="admin-label">今日の有料登録</div>
+<div class="admin-num" data-admin-signup-today-paid>-</div>
+<div class="admin-sub">本人・無料招待を除く</div></div>
+</div>
+<div class="admin-pages" data-admin-signups></div>
+<p class="ai-note">無料登録はアカウントを作った日、有料登録は有料会員になった日で数えます。
+同じ日に有料登録した人は有料登録だけに数えます。本人と無料招待は数に入りません。</p>
 <h2 class="section-title">訪問者の内訳</h2>
 <div class="admin-tabs" role="group" aria-label="期間">
 <button type="button" data-admin-period="popular_today" aria-pressed="true">今日</button>
@@ -5403,6 +5418,40 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
         "読み込めませんでした。もう一度棒を押してください</div>";
     });
   }
+  function renderSignups(signups) {
+    var box = document.querySelector("[data-admin-signups]");
+    if (!box) return;
+    if (!signups) {
+      set("[data-admin-signup-today-free]", "-");
+      set("[data-admin-signup-today-paid]", "-");
+      box.innerHTML = '<div class="admin-page-row">' +
+        "登録者数はSQL（登録者数-20261225.sql）実行後に表示されます</div>";
+      return;
+    }
+    set("[data-admin-signup-today-free]",
+        num(signups.today && signups.today.free));
+    set("[data-admin-signup-today-paid]",
+        num(signups.today && signups.today.paid));
+    var rows = (signups.last_7_days || []).slice().reverse();
+    var max = 1;
+    rows.forEach(function (r) {
+      max = Math.max(max, (r.free || 0) + (r.paid || 0));
+    });
+    box.innerHTML = rows.map(function (r) {
+      var freePct = Math.round((r.free || 0) / max * 100);
+      var paidPct = Math.round((r.paid || 0) / max * 100);
+      var isToday = signups.today && r.date === signups.today.date;
+      return '<div class="admin-page-row"><div class="admin-page-top">' +
+        '<div class="admin-page-title">' + esc(dateLabel(r.date)) +
+        (isToday ? "（今日）" : "") + "</div>" +
+        '<div class="admin-page-count"><b>無料 ' + num(r.free) +
+        "人／有料 " + num(r.paid) + "人</b></div></div>" +
+        '<div class="admin-signup-bar">' +
+        '<i style="width:' + freePct + '%;background:#3a7bd5"></i>' +
+        '<i style="width:' + paidPct + '%;background:#d9261c"></i>' +
+        "</div></div>";
+    }).join("");
+  }
   function render() {
     if (!stats) return;
     set("[data-admin-now-visitors]", num(stats.now && stats.now.visitors));
@@ -5450,6 +5499,9 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
       messageEl.hidden = true;
       mainEl.hidden = false;
       render();
+      sb.rpc("admin_signup_stats").then(function (sr) {
+        renderSignups(!sr.error && sr.data ? sr.data : null);
+      }, function () { renderSignups(null); });
       if (selectedDate && sb) {
         var d = selectedDate;
         sb.rpc("admin_day_stats", {p_date: d}).then(function (dr) {
