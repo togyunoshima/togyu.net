@@ -2028,6 +2028,40 @@ def build_weighin_pages(tournaments=(), by_date=None, program_dates=()):
     bashos = weighin_bashos()
     if not bashos:
         return
+    # その場所のタイトル戦の日ごとのプログラム／結果リンク。
+    # 各計量結果ページと過去の計量結果一覧で同じ形を使う
+    # （ゆぴ指定 2026-12-25）。結果が無い日は文字だけ
+    by_date = by_date or {}
+    result_posts = {t["date_key"]: t for t in tournaments
+                    if t.get("kind") == "結果" and t.get("date_key")}
+    prog_posts = {t["date_key"]: t for t in tournaments
+                  if t.get("kind") == "プログラム" and t.get("date_key")}
+
+    def day_links(w):
+        days = sorted({tuple(int(x) for x in e["date"].split("-"))
+                       for e in w["entries"]})
+        prog_links, result_links = [], []
+        for dk in days:
+            label = f"{dk[1]}月{dk[2]}日"
+            if dk in program_dates:
+                prog_links.append(
+                    f'<a href="../{program_href(dk)}">{label}</a>')
+            elif dk in prog_posts:
+                prog_links.append(
+                    f'<a href="{esc(prog_posts[dk]["url"])}">{label}</a>')
+            else:
+                prog_links.append(f'<span>{label}</span>')
+            if dk in by_date:
+                result_links.append(
+                    f'<a href="../{result_href(dk)}">{label}</a>')
+            elif dk in result_posts:
+                result_links.append(
+                    f'<a href="{esc(result_posts[dk]["url"])}">{label}</a>')
+            else:
+                result_links.append(
+                    f'<span class="basho-noresult">{label}</span>')
+        return "".join(prog_links), "".join(result_links)
+
     for i, w in enumerate(bashos):
         rows = []
         for entry in w["entries"]:
@@ -2128,6 +2162,15 @@ def build_weighin_pages(tournaments=(), by_date=None, program_dates=()):
                              f'<span class="weighin-note-chunk">'
                              f'{esc(c)}</span>' for c in chunks)
                          + '</p>\n')
+        prog_links, result_links = day_links(w)
+        related_html = f"""
+<div class="table-wrap"><table class="program-list-table weighin-list-table keiryo-list-table">
+<thead><tr><th class="prog-result" style="width:50%">プログラム</th><th class="prog-result" style="width:50%">結果</th></tr></thead>
+<tbody>
+<tr><td class="prog-result weighin-day-links" style="width:50%">{prog_links}</td><td class="prog-result weighin-day-links" style="width:50%">{result_links}</td></tr>
+</tbody>
+</table></div>
+"""
         body = f"""
 <h1>{esc(w["basho"])} 計量結果</h1>
 {note_html}<div class="table-wrap"><table class="program-list-table weighin-list-table">
@@ -2136,7 +2179,7 @@ def build_weighin_pages(tournaments=(), by_date=None, program_dates=()):
 {chr(10).join(rows)}
 </tbody>
 </table></div>
-{nav_html}
+{related_html}{nav_html}
 """
         out = DIST / w["slug"]
         out.mkdir(parents=True, exist_ok=True)
@@ -2149,42 +2192,16 @@ def build_weighin_pages(tournaments=(), by_date=None, program_dates=()):
     # 列は 計量結果／プログラム／結果（場所列は無し、ゆぴ指定
     # 2026-12-25）。プログラム・結果はその場所のタイトル戦の日ごとに
     # 日付リンクを並べ、結果が無い日は対戦表一覧と同じく文字だけ
-    by_date = by_date or {}
-    result_posts = {t["date_key"]: t for t in tournaments
-                    if t.get("kind") == "結果" and t.get("date_key")}
-    prog_posts = {t["date_key"]: t for t in tournaments
-                  if t.get("kind") == "プログラム" and t.get("date_key")}
     rows = []
     for w in bashos:
-        days = sorted({tuple(int(x) for x in e["date"].split("-"))
-                       for e in w["entries"]})
-        prog_links, result_links = [], []
-        for dk in days:
-            label = f"{dk[1]}月{dk[2]}日"
-            if dk in program_dates:
-                prog_links.append(
-                    f'<a href="../{program_href(dk)}">{label}</a>')
-            elif dk in prog_posts:
-                prog_links.append(
-                    f'<a href="{esc(prog_posts[dk]["url"])}">{label}</a>')
-            else:
-                prog_links.append(f'<span>{label}</span>')
-            if dk in by_date:
-                result_links.append(
-                    f'<a href="../{result_href(dk)}">{label}</a>')
-            elif dk in result_posts:
-                result_links.append(
-                    f'<a href="{esc(result_posts[dk]["url"])}">{label}</a>')
-            else:
-                result_links.append(
-                    f'<span class="basho-noresult">{label}</span>')
+        prog_links, result_links = day_links(w)
         rows.append(
             f'<tr><td class="prog-title"><a href="../{w["slug"]}/">'
             f'{esc(w["basho"])} 計量結果</a></td>'
             f'<td class="prog-result weighin-day-links">'
-            f'{"".join(prog_links)}</td>'
+            f'{prog_links}</td>'
             f'<td class="prog-result weighin-day-links">'
-            f'{"".join(result_links)}</td></tr>')
+            f'{result_links}</td></tr>')
     body = f"""
 <h1>計量結果</h1>
 <div class="table-wrap"><table class="program-list-table weighin-list-table keiryo-list-table">
