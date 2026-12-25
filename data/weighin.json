@@ -1,1 +1,338 @@
-{"matches":{"20270101-01":{"class":"軽量級","east_kg":787,"west_kg":794},"20270102-01":{"class":"中量級","east_kg":884,"west_kg":877},"20270103-05":{"class":"ミニ軽量級","east_kg":679,"west_kg":676}},"note":"タイトルマッチ計量（現行サイト計量投稿から取得、2026-12-12）。全島一は体重記載なし。match_keyはdata/upcoming.jsonの対戦に対応。"}
+{
+ "matches": {
+  "20270101-01": {
+   "class": "軽量級",
+   "east_kg": 787,
+   "west_kg": 794
+  },
+  "20270102-01": {
+   "class": "中量級",
+   "east_kg": 884,
+   "west_kg": 877
+  },
+  "20270103-05": {
+   "class": "ミニ軽量級",
+   "east_kg": 679,
+   "west_kg": 676
+  }
+ },
+ "note": "タイトルマッチ計量（旧サイト計量投稿8件から取得、2024年10月場所〜2027年正月場所）。全島一は体重記載なしで、旧計量ページの文言（見出し・前付け）をそのまま収録。matchesはdata/upcoming.jsonの対戦に対応（AI予想・詳細比較用）、historyはプログラム・結果・戦歴・対戦表一覧の計量表示用。",
+ "history": [
+  {
+   "basho": "2024年10月場所",
+   "class": "中量級",
+   "date": "2024-10-05",
+   "champion": "秀吉大宝",
+   "champion_kg": 894,
+   "challenger": "ゴン",
+   "challenger_kg": 874
+  },
+  {
+   "basho": "2024年10月場所",
+   "class": "軽量級",
+   "date": "2024-10-06",
+   "champion": "夢玄白虎",
+   "champion_kg": 774,
+   "challenger": "突撃パンダ絆羽",
+   "challenger_kg": 780,
+   "decision": true
+  },
+  {
+   "basho": "2024年10月場所",
+   "class": "ミニ軽量級",
+   "date": "2024-10-05",
+   "champion": "友良牛",
+   "champion_kg": 689,
+   "challenger": "宝緑園花形鉄志號",
+   "challenger_kg": 686
+  },
+  {
+   "basho": "2025年正月場所",
+   "class": "中量級",
+   "date": "2025-01-02",
+   "champion": "秀吉大宝",
+   "champion_kg": 876,
+   "challenger": "美(ちゅらさん)三",
+   "challenger_kg": 845
+  },
+  {
+   "basho": "2025年正月場所",
+   "class": "軽量級",
+   "date": "2025-01-01",
+   "champion": "夢玄白虎",
+   "champion_kg": 793,
+   "challenger": "丸勝MARUMO",
+   "challenger_kg": 787
+  },
+  {
+   "basho": "2025年正月場所",
+   "class": "ミニ軽量級",
+   "date": "2025-01-03",
+   "champion": "友良牛",
+   "champion_kg": 697,
+   "challenger": "菜々海トガイ来浩桜",
+   "challenger_kg": 693
+  },
+  {
+   "basho": "2025年5月場所",
+   "class": "中量級",
+   "date": "2025-05-03",
+   "champion": "秀吉大宝",
+   "champion_kg": 883,
+   "challenger": "美☆星",
+   "challenger_kg": 892
+  },
+  {
+   "basho": "2025年5月場所",
+   "class": "軽量級",
+   "date": "2025-05-02",
+   "champion": "夢玄白虎",
+   "champion_kg": 793,
+   "challenger": "徳成",
+   "challenger_kg": 782
+  },
+  {
+   "basho": "2025年5月場所",
+   "class": "ミニ軽量級",
+   "date": "2025-05-04",
+   "champion": "友良牛",
+   "champion_kg": 700,
+   "challenger": "マルシン荒鷲",
+   "challenger_kg": 691
+  },
+  {
+   "basho": "2025年10月場所",
+   "class": "中量級",
+   "date": "2025-10-04",
+   "champion": "秀吉大宝",
+   "champion_kg": 867,
+   "challenger": "黄金無双",
+   "challenger_kg": 891
+  },
+  {
+   "basho": "2025年10月場所",
+   "class": "軽量級",
+   "date": "2025-10-05",
+   "champion": "夢玄白虎",
+   "champion_kg": 788,
+   "challenger": "一虎",
+   "challenger_kg": 787
+  },
+  {
+   "basho": "2025年10月場所",
+   "class": "ミニ軽量級",
+   "date": "2025-10-04",
+   "champion": "友良牛",
+   "champion_kg": 666,
+   "challenger": "結一千",
+   "challenger_kg": 681
+  },
+  {
+   "basho": "2026年正月場所",
+   "class": "中量級",
+   "date": "2026-01-02",
+   "champion": "秀吉大宝",
+   "champion_kg": 891,
+   "challenger": "丸亀(愛)同志会",
+   "challenger_kg": 858
+  },
+  {
+   "basho": "2026年正月場所",
+   "class": "軽量級",
+   "date": "2026-01-01",
+   "champion": "夢玄白虎",
+   "champion_kg": 791,
+   "challenger": "銭亀",
+   "challenger_kg": 775
+  },
+  {
+   "basho": "2026年正月場所",
+   "class": "ミニ軽量級",
+   "date": "2026-01-03",
+   "champion": "結一千",
+   "champion_kg": 687,
+   "challenger": "平成18･19年生 侍衛",
+   "challenger_kg": 685
+  },
+  {
+   "basho": "2026年5月場所",
+   "class": "中量級",
+   "date": "2026-05-03",
+   "champion": "秀吉大宝",
+   "champion_kg": 884,
+   "challenger": "王 鯱",
+   "challenger_kg": 880
+  },
+  {
+   "basho": "2026年5月場所",
+   "class": "軽量級",
+   "date": "2026-05-02",
+   "champion": "銭 亀",
+   "champion_kg": 774,
+   "challenger": "憲 龍",
+   "challenger_kg": 787
+  },
+  {
+   "basho": "2026年5月場所",
+   "class": "ミニ軽量級",
+   "date": "2026-05-04",
+   "champion": "平成18･19年生 侍衛",
+   "champion_kg": 693,
+   "challenger": "三強大力ひまり號",
+   "challenger_kg": 686
+  },
+  {
+   "basho": "2026年10月場所",
+   "class": "中量級",
+   "date": "2026-10-03",
+   "champion": "秀吉大宝",
+   "champion_kg": 893,
+   "challenger": "S56 H11 福龍桜",
+   "challenger_kg": 863
+  },
+  {
+   "basho": "2026年10月場所",
+   "class": "軽量級",
+   "date": "2026-10-04",
+   "champion": "憲 龍",
+   "champion_kg": 777,
+   "challenger": "突撃 ヤッチャうよ",
+   "challenger_kg": 772
+  },
+  {
+   "basho": "2026年10月場所",
+   "class": "ミニ軽量級",
+   "date": "2026-10-03",
+   "champion": "平成18･19年生 侍衛",
+   "champion_kg": 657,
+   "challenger": "Tyson",
+   "challenger_kg": 684
+  },
+  {
+   "basho": "2027年正月場所",
+   "class": "中量級",
+   "date": "2027-01-02",
+   "champion": "秀吉大宝",
+   "champion_kg": 884,
+   "challenger": "56赤棟蛇",
+   "challenger_kg": 877
+  },
+  {
+   "basho": "2027年正月場所",
+   "class": "軽量級",
+   "date": "2027-01-01",
+   "champion": "突撃☆ヤッチャ",
+   "champion_kg": 787,
+   "challenger": "鷹Ozan山",
+   "challenger_kg": 794
+  },
+  {
+   "basho": "2027年正月場所",
+   "class": "ミニ軽量級",
+   "date": "2027-01-03",
+   "champion": "TYSON",
+   "champion_kg": 679,
+   "challenger": "平成16.17年生 千寿",
+   "challenger_kg": 676
+  },
+  {
+   "basho": "2024年10月場所",
+   "class": "全島一",
+   "date": "2024-10-06",
+   "champion": "豊(祈)島 幸輝心",
+   "champion_kg": null,
+   "challenger": "纒",
+   "challenger_kg": null,
+   "heading": "全島一優勝旗争奪戦(無差別級)",
+   "intro": "全島一優勝旗争奪戦では以下の対戦が決定しております。"
+  },
+  {
+   "basho": "2025年正月場所",
+   "class": "全島一",
+   "date": "2025-01-03",
+   "champion": "豊(祈)島 幸輝心",
+   "champion_kg": null,
+   "challenger": "GALIBAR",
+   "challenger_kg": null,
+   "heading": "全島一優勝旗争奪戦(無差別級)",
+   "intro": "全島一優勝旗争奪戦では以下の対戦が決定しております。"
+  },
+  {
+   "basho": "2025年5月場所",
+   "class": "全島一",
+   "date": "2025-05-04",
+   "champion": "豊(祈)島 幸輝心",
+   "champion_kg": null,
+   "challenger": "二代目 力道山",
+   "challenger_kg": null,
+   "heading": "全島一優勝旗争奪戦(無差別級)",
+   "intro": "全島一優勝旗争奪戦では以下の対戦が決定しております。"
+  },
+  {
+   "basho": "2025年10月場所",
+   "class": "全島一",
+   "date": "2025-10-05",
+   "champion": "二代目 力道山",
+   "champion_kg": null,
+   "challenger": "風雅",
+   "challenger_kg": null,
+   "heading": "全島一優勝旗争奪戦(無差別級)",
+   "intro": "全島一優勝旗争奪戦では以下の対戦が決定しております。"
+  },
+  {
+   "basho": "2026年正月場所",
+   "class": "全島一",
+   "date": "2026-01-03",
+   "champion": "二代目 力道山",
+   "champion_kg": null,
+   "challenger": "ヤンバシ会 凛然",
+   "challenger_kg": null,
+   "heading": "全島一優勝旗争奪戦(無差別級)",
+   "intro": "全島一優勝旗争奪戦では以下の対戦が決定しております。"
+  },
+  {
+   "basho": "2026年5月場所",
+   "class": "全島一",
+   "date": "2026-05-04",
+   "champion": "ヤンバシ会 凛然",
+   "champion_kg": null,
+   "challenger": "豊(祈)島 幸輝心",
+   "challenger_kg": null,
+   "heading": "全島一優勝旗争奪戦(無差別級)",
+   "intro": "全島一優勝旗争奪戦では以下の対戦が決定しております。"
+  },
+  {
+   "basho": "2026年10月場所",
+   "class": "全島一",
+   "date": "2026-10-04",
+   "champion": "二代目 力道山",
+   "champion_kg": null,
+   "challenger": "琴龍王",
+   "challenger_kg": null,
+   "heading": "全島一王者決定戦(無差別級)",
+   "intro": "全島一優勝旗争奪戦では以下の対戦が決定しております。",
+   "champion_label": "元 全島一チャンピオン",
+   "challenger_label": "只今3連勝中",
+   "decision": true
+  },
+  {
+   "basho": "2027年正月場所",
+   "class": "全島一",
+   "date": "2027-01-03",
+   "champion": "琴龍王",
+   "champion_kg": null,
+   "challenger": "まさみ号",
+   "challenger_kg": null,
+   "heading": "全島一王者決定戦(無差別級)",
+   "intro": "全島一優勝旗争奪戦では以下の対戦が決定しております。"
+  }
+ ],
+ "basho_notes": {
+  "2025年5月場所": "2025年4月4日(金) 徳之島中央家畜市場にて計量が行われました。",
+  "2025年10月場所": "2025年9月6日(金) 徳之島中央家畜市場にて計量が行われました。",
+  "2026年正月場所": "2025年12月4日(木) 徳之島中央家畜市場にて計量が行われました。",
+  "2026年5月場所": "2026年4月4日(土) 徳之島中央家畜市場にて計量が行われました。",
+  "2026年10月場所": "2026年9月3日(土) 徳之島中央家畜市場にて計量が行われました。",
+  "2027年正月場所": "2026年12月3日(木) 徳之島中央家畜市場にて計量が行われました。"
+ }
+}

@@ -347,7 +347,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20261223-css62">
+<link rel="stylesheet" href="{prefix}style.css?v=20261225-css63">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1556,10 +1556,21 @@ def build_tournaments(tournaments, by_date, program_dates):
     ordered = sorted(groups.items(),
                      key=lambda kv: max(t["date_key"] for t in kv[1]),
                      reverse=True)
+    # 計量結果がある場所は、場所見出しの隣にその場所の計量結果ページへの
+    # リンクを出す（ゆぴ案 2026-12-25）。新しい入口（タイル）は増やさない。
+    weighin_slugs = {w["basho"]: w["slug"] for w in weighin_bashos()}
     rows = []
     for basho, items in ordered:
         label = basho.replace("1月場所", "正月場所")
-        rows.append(f'<tr class="basho-sep"><td colspan="3">{esc(label)}</td></tr>')
+        weighin_link = ""
+        if label in weighin_slugs:
+            weighin_link = (
+                f'<a class="basho-weighin-link" '
+                f'href="../{weighin_slugs[label]}/">計量結果</a>')
+        rows.append(
+            f'<tr class="basho-sep"><td colspan="3">'
+            f'<span class="basho-sep-label">{esc(label)}</span>'
+            f'{weighin_link}</td></tr>')
         for t in sorted(items, key=lambda x: x["date_key"], reverse=True):
             dk = t["date_key"]
             if dk in program_dates:
@@ -1953,6 +1964,245 @@ def _norm_name(s):
     s = re.sub(r"(?<=[^\x00-\x7f])[-a-z]+(?=[^\x00-\x7f])", "", s)
     s = re.sub(r"[\s　☆★・･\-~〜「」『』:：/／&＆.．,、!！?？❤︎♥♡]", "", s)
     return s
+
+
+# 計量結果（タイトルマッチのみ。全島一は体重記載なし）。
+# data/weighin.json の history（2024年10月場所〜）を計量結果ページと
+# 対戦表一覧のリンク表示に使う（プログラム・結果・戦歴には出さない、
+# ゆぴ指定 2026-12-25 C案のみ）。matches はAI予想等が使う。
+_WEIGHIN_HISTORY = None
+
+
+def load_weighin_history():
+    global _WEIGHIN_HISTORY
+    if _WEIGHIN_HISTORY is None:
+        path = DATA_DIR / "weighin.json"
+        history = []
+        if path.exists():
+            history = json.loads(
+                path.read_text(encoding="utf-8")).get("history", [])
+        _WEIGHIN_HISTORY = history
+    return _WEIGHIN_HISTORY
+
+
+
+def weighin_bashos():
+    """計量結果を場所ごとにまとめたリスト（新しい場所順）。
+
+    各要素: basho（例「2027年正月場所」）/ slug（旧サイトの計量ページと
+    同じ YYYYMMweihing 形式）/ entries（階級順の計量データ）。
+    対戦表一覧の場所見出しリンクと、計量結果ページ生成の両方で使う。"""
+    # 階級は上からミニ軽量級・軽量級・中量級・全島一（ゆぴ指定 2026-12-25）
+    class_order = {"ミニ軽量級": 0, "軽量級": 1, "中量級": 2, "全島一": 3}
+    # 旧サイト計量ページ冒頭の計量日文言（場所ごと。未確認の場所は無し）
+    notes = {}
+    weighin_path = DATA_DIR / "weighin.json"
+    if weighin_path.exists():
+        notes = json.loads(
+            weighin_path.read_text(encoding="utf-8")).get("basho_notes", {})
+    by_basho = {}
+    for entry in load_weighin_history():
+        by_basho.setdefault(entry["basho"], []).append(entry)
+    bashos = []
+    for basho, entries in by_basho.items():
+        entries = sorted(entries,
+                         key=lambda e: class_order.get(e["class"], 9))
+        y, mo, _d = (int(x) for x in entries[0]["date"].split("-"))
+        bashos.append({
+            "basho": basho,
+            "slug": f"{y:04d}{mo:02d}weihing",
+            "ym": (y, mo),
+            "entries": entries,
+            "note": notes.get(basho, ""),
+        })
+    return sorted(bashos, key=lambda w: w["ym"], reverse=True)
+
+
+def build_weighin_pages(tournaments=(), by_date=None, program_dates=()):
+    """計量結果ページ（場所ごと）と過去の計量結果一覧を生成する。
+
+    入口は対戦表一覧の場所見出し隣の「計量結果」リンク（新しいタイルは
+    作らない。ゆぴ案 2026-12-25）。場所ごとのURLは旧サイトの計量ページ
+    と同じ /YYYYMMweihing/、一覧は対戦表一覧（programitiran）に合わせ
+    /keiryoitiran/。前／次の場所ナビはプログラムページと同じ形。"""
+    bashos = weighin_bashos()
+    if not bashos:
+        return
+    for i, w in enumerate(bashos):
+        rows = []
+        for entry in w["entries"]:
+            # 全島一は体重記載なし。旧サイト計量ページの文言
+            # （intro・heading・前付けラベル）をそのまま使う
+            if entry.get("intro"):
+                # 見出し（全島一王者決定戦(無差別級)等）は階級欄へ入れる
+                # ので、ここは「決定しております。」の文だけ残す
+                # （ゆぴ指定 2026-12-25）
+                rows.append(
+                    '<tr class="basho-sep"><td colspan="3">'
+                    f'{esc(entry["intro"])}</td></tr>')
+
+            def cell(side, cls):
+                # 牛名の上にプログラムと同様の前付け（チャンピオン赤／
+                # チャレンジャー青）。チャンピオン不在の決定戦は入れず、
+                # 旧計量ページの前付けラベルだけそのまま出す
+                # （ゆぴ指定 2026-12-25）。牛名自体は通常の文字色。
+                if entry.get("decision"):
+                    label = entry.get(side + "_label")
+                    label_html = (f'<span class="weighin-label">'
+                                  f'{esc(label)}</span>' if label else "")
+                else:
+                    label = ("チャンピオン" if side == "champion"
+                             else "チャレンジャー")
+                    label_html = (f'<span class="weighin-label {cls}">'
+                                  f'{esc(label)}</span>')
+                kg = entry.get(side + "_kg")
+                kg_html = (f'<span class="weighin-kg">{kg}kg</span>'
+                           if kg else "")
+                # 牛名はプログラムページと同じ大きさ・同じ計算
+                # （上限21.5px、列幅35.8vwで1行に収める。ゆぴ指定
+                # 2026-12-25）
+                name_style = _vw_font_style(
+                    max(_text_units(entry[side]), 1.0),
+                    COL_VW_PROGRAM_SIDE, 21.5)
+                return (f'<td>{label_html}'
+                        f'<span class="weighin-name" style="{name_style}">'
+                        f'{esc(entry[side])}</span>{kg_html}</td>')
+
+            # 階級欄は正式名称を改行して書く（ゆぴ指定 2026-12-25）。
+            # 争奪戦／決定戦はプログラム番付由来の decision フラグと
+            # 全島一の旧見出しで判定する
+            heading = entry.get("heading", "")
+            if heading.startswith(entry["class"]):
+                rest = heading[len(entry["class"]):]
+                m = re.match(r"^(.*?)\((.*)\)$", rest)
+                class_lines = [entry["class"]]
+                if m:
+                    class_lines += [m.group(1), f"({m.group(2)})"]
+                elif rest:
+                    class_lines.append(rest)
+            else:
+                kind = "優勝旗決定戦" if entry.get("decision") \
+                    else "優勝旗争奪戦"
+                class_lines = [entry["class"], kind]
+            class_html = "<br>".join(esc(x) for x in class_lines)
+            rows.append(
+                f'<tr><td class="prog-date weighin-class">{class_html}</td>'
+                + cell("champion", "champion")
+                + cell("challenger", "challenger") + '</tr>')
+        # 前の場所＝古い方、次の場所＝新しい方（プログラムページと同じ向き）
+        older = bashos[i + 1] if i + 1 < len(bashos) else None
+        newer = bashos[i - 1] if i > 0 else None
+
+        def side(other, label, cls):
+            if other is None:
+                return ""
+            return (f'<a class="tournament-nav-side {cls}" '
+                    f'href="../{other["slug"]}/">'
+                    f'<span>{label}</span>'
+                    f'<strong>{esc(other["basho"])}</strong></a>')
+
+        nav_html = (
+            '<nav class="tournament-nav" aria-label="前後の場所の計量結果">'
+            + side(older, "← 前の場所", "is-prev")
+            + '<a class="tournament-nav-list" href="../keiryoitiran/">'
+              '過去の計量結果を見る</a>'
+            + side(newer, "次の場所 →", "is-next")
+            + '</nav>')
+        # 計量日の文言は旧サイトそのまま。スマホでも区切りよく
+        # 改行できるよう、日付・会場・文末の境目を折り返し単位に
+        # する（ゆぴ指定 2026-12-25）
+        note_html = ""
+        if w.get("note"):
+            note_parts = re.split(r"(?<=\)) |(?<=市場)にて",
+                                  w["note"])
+            # 分割で消えた接続語を戻す。「計量が行われました。」は
+            # 一つの単位にして途中で切れないようにする
+            chunks = []
+            for part in note_parts:
+                if part.endswith("市場"):
+                    chunks.append(part + "にて")
+                elif part:
+                    chunks.append(part)
+            note_html = ('<p class="weighin-note">'
+                         + " ".join(
+                             f'<span class="weighin-note-chunk">'
+                             f'{esc(c)}</span>' for c in chunks)
+                         + '</p>\n')
+        body = f"""
+<h1>{esc(w["basho"])} 計量結果</h1>
+{note_html}<div class="table-wrap"><table class="program-list-table weighin-list-table">
+<thead><tr><th class="prog-date">階級</th><th>東方</th><th>西方</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+</table></div>
+{nav_html}
+"""
+        out = DIST / w["slug"]
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "index.html").write_text(
+            page(f"{w['basho']} 計量結果", body, depth=1,
+                 active="tournaments",
+                 breadcrumb=["対戦表", f"{w['basho']} 計量結果"]),
+            encoding="utf-8")
+    # 過去の計量結果一覧：対戦表一覧と同じ表の形で場所ごとに並べる。
+    # 列は 計量結果／プログラム／結果（場所列は無し、ゆぴ指定
+    # 2026-12-25）。プログラム・結果はその場所のタイトル戦の日ごとに
+    # 日付リンクを並べ、結果が無い日は対戦表一覧と同じく文字だけ
+    by_date = by_date or {}
+    result_posts = {t["date_key"]: t for t in tournaments
+                    if t.get("kind") == "結果" and t.get("date_key")}
+    prog_posts = {t["date_key"]: t for t in tournaments
+                  if t.get("kind") == "プログラム" and t.get("date_key")}
+    rows = []
+    for w in bashos:
+        days = sorted({tuple(int(x) for x in e["date"].split("-"))
+                       for e in w["entries"]})
+        prog_links, result_links = [], []
+        for dk in days:
+            label = f"{dk[1]}月{dk[2]}日"
+            if dk in program_dates:
+                prog_links.append(
+                    f'<a href="../{program_href(dk)}">{label}</a>')
+            elif dk in prog_posts:
+                prog_links.append(
+                    f'<a href="{esc(prog_posts[dk]["url"])}">{label}</a>')
+            else:
+                prog_links.append(f'<span>{label}</span>')
+            if dk in by_date:
+                result_links.append(
+                    f'<a href="../{result_href(dk)}">{label}</a>')
+            elif dk in result_posts:
+                result_links.append(
+                    f'<a href="{esc(result_posts[dk]["url"])}">{label}</a>')
+            else:
+                result_links.append(
+                    f'<span class="basho-noresult">{label}</span>')
+        rows.append(
+            f'<tr><td class="prog-title"><a href="../{w["slug"]}/">'
+            f'{esc(w["basho"])} 計量結果</a></td>'
+            f'<td class="prog-result weighin-day-links">'
+            f'{"".join(prog_links)}</td>'
+            f'<td class="prog-result weighin-day-links">'
+            f'{"".join(result_links)}</td></tr>')
+    body = f"""
+<h1>計量結果</h1>
+<div class="table-wrap"><table class="program-list-table weighin-list-table keiryo-list-table">
+<thead><tr><th>計量結果</th><th class="prog-result">プログラム</th><th class="prog-result">結果</th></tr></thead>
+<tbody>
+{chr(10).join(rows)}
+</tbody>
+</table></div>
+<nav class="tournament-nav" aria-label="対戦表へ戻る">
+<a class="tournament-nav-list" href="../programitiran/">対戦表・結果の一覧に戻る</a>
+</nav>
+"""
+    out = DIST / "keiryoitiran"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(
+        page("計量結果", body, depth=1, active="tournaments",
+             breadcrumb=["対戦表", "計量結果"]),
+        encoding="utf-8")
 
 
 def program_title_label(programs_by_date, dk, match_idx, match, side):
@@ -5477,7 +5727,7 @@ def main():
         "category/結果": "/programitiran/",
         "category/予想ページ": "/vote.html",
         "category/歴代チャンピオン": "/rekidai.html",
-        "category/計量結果": "/programitiran/",
+        "category/計量結果": "/keiryoitiran/",
         "category/program": "/programitiran/",
         "category/result": "/programitiran/",
         "program": "/programitiran/",
@@ -5518,6 +5768,7 @@ def main():
     build_bull_pages(bulls, matches)
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
+    build_weighin_pages(tournaments, by_date, program_dates)
     build_vote_login(matches, bulls, programs_by_date)
     build_ai_yosou(bulls, matches, programs_by_date)
     build_elo_ranking(bulls, matches)

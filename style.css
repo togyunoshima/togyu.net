@@ -2955,3 +2955,90 @@ html[data-theme="light"] .vote-date-btn {
 html[data-theme="light"] .vote-date-btn.is-active {
   background: #d9261c; border-color: #d9261c; color: #fff;
 }
+
+/* 計量結果ページ（場所ごと）の体重表示 */
+.weighin-list-table .weighin-kg {
+  display: block; font-size: .92em; opacity: .78;
+}
+/* 対戦表一覧の場所見出し隣の「計量結果」リンク：
+   見出しの中央揃えと行の高さは変えず、右端に置く */
+.program-list-table tr.basho-sep td { position: relative; }
+.program-list-table .basho-weighin-link {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: .92em; font-weight: 700; white-space: nowrap;
+  color: #8ec9ff; text-decoration: underline;
+}
+html[data-theme="light"] .program-list-table .basho-weighin-link {
+  color: #1a5fb4;
+}
+
+/* 計量結果ページ・一覧の表は、プログラム表と同じ色・フォント
+   （クリーム地・明朝体）に揃える（ゆぴ指定 2026-12-25）。
+   ライト／ナイトともプログラム表と同じ見た目にする。 */
+.program-list-table.weighin-list-table {
+  font-family: "Hiragino Mincho ProN", "Hiragino Mincho Pro", "Yu Mincho",
+    "YuMincho", "MS PMincho", "MS Mincho", serif;
+  background: linear-gradient(rgba(250, 244, 233, .80), rgba(241, 231, 214, .76));
+  color: #241d16;
+}
+html[data-theme="light"] .program-list-table.weighin-list-table {
+  background: linear-gradient(rgba(250, 244, 233, .80), rgba(241, 231, 214, .76));
+  color: #241d16;
+}
+.program-list-table.weighin-list-table th,
+.program-list-table.weighin-list-table td { border-color: #d8d8d8; }
+.program-list-table.weighin-list-table thead th {
+  background: rgba(243, 234, 218, .9); color: #241d16;
+}
+html[data-theme="light"] .program-list-table.weighin-list-table thead th {
+  background: rgba(243, 234, 218, .9); color: #241d16;
+}
+.program-list-table.weighin-list-table tbody tr:nth-child(even) {
+  background: rgba(122, 90, 56, .09);
+}
+.program-list-table.weighin-list-table tr.basho-sep td {
+  background: rgba(241, 231, 214, .84); color: #241d16;
+}
+html[data-theme="light"] .program-list-table.weighin-list-table tr.basho-sep td {
+  background: rgba(241, 231, 214, .84); color: #241d16;
+}
+.program-list-table.weighin-list-table .prog-title a,
+.program-list-table.weighin-list-table .prog-result a { color: #14559c; }
+/* 牛名は通常の文字色。前付け（チャンピオン赤／チャレンジャー青）は
+   プログラムページと同じ色・斜体・太字（ゆぴ指定 2026-12-25） */
+.weighin-list-table .weighin-name { font-weight: 700; }
+.weighin-list-table .weighin-label.champion { color: #c41812; }
+.weighin-list-table .weighin-label.challenger { color: #1668a8; }
+.weighin-list-table .weighin-label {
+  display: block; font-size: .92em; font-weight: 700; font-style: italic;
+  line-height: 1.3;
+}
+.weighin-list-table .weighin-kg { display: block; font-size: 1em; opacity: 1; }
+/* 旧サイト計量ページ冒頭の計量日文言 */
+.weighin-note { margin: 4px 2px 10px; text-align: center; }
+
+/* 計量結果ページの直し（ゆぴ指定 2026-12-25）：
+   牛名はプログラムページと同じ大きさ（生成時インライン指定）、
+   階級欄は正式名称を改行、計量日の文言は区切りよく改行 */
+.weighin-list-table td { vertical-align: middle; }
+.weighin-list-table .weighin-name {
+  display: block; font-weight: 800; line-height: 1.25;
+  white-space: nowrap; color: #1d1712;
+}
+.weighin-list-table .weighin-label { font-size: min(13px, 3.3vw); }
+.weighin-list-table .weighin-class {
+  white-space: nowrap; line-height: 1.5; font-weight: 700;
+}
+.weighin-note {
+  font-size: clamp(12.5px, 3.6vw, 15px); line-height: 1.65;
+}
+.weighin-note-chunk { display: inline-block; white-space: nowrap; }
+/* 過去の計量結果一覧：計量結果／プログラム／結果。
+   プログラム・結果はタイトル戦の日付リンクを縦に並べる */
+.keiryo-list-table .prog-result { width: 19%; }
+.keiryo-list-table .weighin-day-links a,
+.keiryo-list-table .weighin-day-links span {
+  display: block; white-space: nowrap; line-height: 1.75;
+}
+.keiryo-list-table .weighin-day-links { font-size: 1.15em; }
+.program-list-table.weighin-list-table .basho-noresult { color: #8a7a63; }
