@@ -106,6 +106,7 @@ margin-top:7px;overflow:hidden}
 .admin-signup-bar{display:flex;height:6px;border-radius:3px;
 background:rgba(128,128,128,.25);margin-top:7px;overflow:hidden}
 .admin-signup-bar i{display:block;height:100%}
+.admin-more[hidden]{display:none}
 .admin-more{display:block;width:100%;padding:12px;border-radius:999px;
 border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;
 font-weight:800;cursor:pointer;margin-bottom:20px}
@@ -115,7 +116,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <p data-admin-login hidden><a class="button-link" href="login.html">ログインへ</a></p>
 </div>
 <div data-admin-main hidden>
-<p class="ai-note">30秒ごとに自動更新します。（管理ページ 20261225a）
+<p class="ai-note">30秒ごとに自動更新します。（管理ページ 20261226a）
 <button type="button" data-admin-reload>今すぐ更新</button>
 <span data-admin-updated></span></p>
 <div class="admin-hero">
@@ -168,7 +169,13 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <div class="admin-num" data-admin-signup-today-paid>-</div>
 <div class="admin-sub">本人・無料招待を除く</div></div>
 </div>
+<div class="admin-tabs" role="group" aria-label="登録者数の期間">
+<button type="button" data-admin-signup-period="7" aria-pressed="true">7日</button>
+<button type="button" data-admin-signup-period="30" aria-pressed="false">30日</button>
+<button type="button" data-admin-signup-period="0" aria-pressed="false">全期間</button>
+</div>
 <div class="admin-pages" data-admin-signups></div>
+<button type="button" class="admin-more" data-admin-signup-more hidden>さらに表示</button>
 <p class="ai-note">無料登録はアカウントを作った日、有料登録は有料会員になった日で数えます。
 同じ日に有料登録した人は有料登録だけに数えます。本人と無料招待は数に入りません。</p>
 <h2 class="section-title">訪問者の内訳</h2>
@@ -204,6 +211,10 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
   var dayShowCount = 10;
   var weekOffset = 0;
   var dayMoreBtn = document.querySelector("[data-admin-day-more]");
+  var signupStats = null;
+  var signupPeriod = 7;
+  var signupShowCount = 30;
+  var signupMoreBtn = document.querySelector("[data-admin-signup-more]");
   // タイトル未記録の過去分は、ビルド時に生成した path→title 対応表で補完する
   fetch("assets/page-titles.json").then(function (r) {
     return r.ok ? r.json() : {};
@@ -505,26 +516,36 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
   function renderSignups(signups) {
     var box = document.querySelector("[data-admin-signups]");
     if (!box) return;
-    if (!signups) {
+    if (signups) signupStats = signups;
+    if (!signupStats) {
       set("[data-admin-signup-today-free]", "-");
       set("[data-admin-signup-today-paid]", "-");
       box.innerHTML = '<div class="admin-page-row">' +
         "登録者数はSQL（登録者数-20261225.sql）実行後に表示されます</div>";
+      if (signupMoreBtn) signupMoreBtn.hidden = true;
       return;
     }
     set("[data-admin-signup-today-free]",
-        num(signups.today && signups.today.free));
+        num(signupStats.today && signupStats.today.free));
     set("[data-admin-signup-today-paid]",
-        num(signups.today && signups.today.paid));
-    var rows = (signups.last_7_days || []).slice().reverse();
+        num(signupStats.today && signupStats.today.paid));
+    var allRows = (signupStats.days || signupStats.last_7_days || [])
+      .slice().reverse();
+    if (signupPeriod !== 7 && !signupStats.days) {
+      box.innerHTML = '<div class="admin-page-row">' +
+        "30日・全期間はSQL（登録者数-20261226.sql）実行後に表示されます</div>";
+      if (signupMoreBtn) signupMoreBtn.hidden = true;
+      return;
+    }
+    var rows = allRows.slice(0, signupShowCount);
     var max = 1;
-    rows.forEach(function (r) {
+    allRows.forEach(function (r) {
       max = Math.max(max, (r.free || 0) + (r.paid || 0));
     });
     box.innerHTML = rows.map(function (r) {
       var freePct = Math.round((r.free || 0) / max * 100);
       var paidPct = Math.round((r.paid || 0) / max * 100);
-      var isToday = signups.today && r.date === signups.today.date;
+      var isToday = signupStats.today && r.date === signupStats.today.date;
       return '<div class="admin-page-row"><div class="admin-page-top">' +
         '<div class="admin-page-title">' + esc(dateLabel(r.date)) +
         (isToday ? "（今日）" : "") + "</div>" +
@@ -535,6 +556,20 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
         '<i style="width:' + paidPct + '%;background:#d9261c"></i>' +
         "</div></div>";
     }).join("");
+    if (signupMoreBtn) signupMoreBtn.hidden = allRows.length <= signupShowCount;
+  }
+  function loadSignups() {
+    if (!sb) return;
+    var periodAtLoad = signupPeriod;
+    sb.rpc("admin_signup_stats", {p_days: periodAtLoad}).then(function (sr) {
+      if (periodAtLoad !== signupPeriod) return;
+      if (!sr.error && sr.data) { renderSignups(sr.data); return; }
+      // SQL未実行（引数なし旧RPCのみ）の場合は従来の7日表示に落とす
+      sb.rpc("admin_signup_stats").then(function (fr) {
+        if (periodAtLoad !== signupPeriod) return;
+        renderSignups(!fr.error && fr.data ? fr.data : null);
+      }, function () { renderSignups(null); });
+    }, function () { renderSignups(null); });
   }
   function render() {
     if (!stats) return;
@@ -583,9 +618,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
       messageEl.hidden = true;
       mainEl.hidden = false;
       render();
-      sb.rpc("admin_signup_stats").then(function (sr) {
-        renderSignups(!sr.error && sr.data ? sr.data : null);
-      }, function () { renderSignups(null); });
+      loadSignups();
       if (selectedDate && sb) {
         var d = selectedDate;
         sb.rpc("admin_day_stats", {p_date: d}).then(function (dr) {
@@ -618,6 +651,20 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
   if (dayMoreBtn) dayMoreBtn.addEventListener("click", function () {
     dayShowCount += 20;
     renderDayPopular();
+  });
+  document.querySelectorAll("[data-admin-signup-period]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      signupPeriod = Number(btn.getAttribute("data-admin-signup-period"));
+      signupShowCount = 30;
+      document.querySelectorAll("[data-admin-signup-period]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
+      loadSignups();
+    });
+  });
+  if (signupMoreBtn) signupMoreBtn.addEventListener("click", function () {
+    signupShowCount += 30;
+    renderSignups(null);
   });
   var chartEl = document.querySelector("[data-admin-chart]");
   if (chartEl) chartEl.addEventListener("click", function (e) {

@@ -509,7 +509,8 @@ grant execute on function public.admin_day_stats(date) to authenticated;
 
 -- ---------------------------------------------------------------- 登録者数（日別）
 -- 管理ページの「登録者数（日別）」用。単体で貼って実行する場合は
--- 登録者数-20261225.sql と同じ内容。何度実行しても大丈夫（冪等）。
+-- 登録者数-20261225.sql／登録者数-20261226.sql（期間指定版）と
+-- 同じ内容。何度実行しても大丈夫（冪等）。
 -- 無料登録は profiles.created_at、有料登録は paid_started_at で数える。
 -- 本人（is_admin）と無料招待（is_complimentary）は数えず、
 -- 同じ日に有料登録した人は有料登録だけに数える。日付は日本時間。
@@ -546,7 +547,13 @@ update public.profiles
    and current_period_end is not null
    and paid_started_at is null;
 
-create or replace function public.admin_signup_stats()
+-- 期間指定版（2026-12-26追加）。p_days=7/30 は直近その日数、
+-- p_days=0（または null）は最初の登録日から今日までの全期間。
+-- 引数なしで呼ぶと従来通り直近7日（旧管理ページ互換）。
+-- 単体で貼って実行する場合は 登録者数-20261226.sql と同じ内容。
+drop function if exists public.admin_signup_stats();
+
+create or replace function public.admin_signup_stats(p_days integer default 7)
 returns jsonb
 language plpgsql
 security definer
@@ -555,6 +562,7 @@ as $$
 declare
   v_is_admin boolean;
   v_today date := (now() at time zone 'Asia/Tokyo')::date;
+  v_start date;
   v_result jsonb;
 begin
   select coalesce(p.is_admin, false) into v_is_admin
@@ -565,51 +573,53 @@ begin
     raise exception 'not admin' using errcode = '42501';
   end if;
 
+  if p_days is null or p_days <= 0 then
+    select least(
+             coalesce(min((p.created_at at time zone 'Asia/Tokyo')::date),
+                      v_today),
+             coalesce(min((p.paid_started_at at time zone 'Asia/Tokyo')::date),
+                      v_today))
+      into v_start
+      from public.profiles p
+     where not coalesce(p.is_admin, false)
+       and not coalesce(p.is_complimentary, false);
+    v_start := coalesce(v_start, v_today);
+  else
+    v_start := v_today - (least(p_days, 3660) - 1);
+  end if;
+
+  with days as (
+    select gs::date as date
+      from generate_series(v_start, v_today, interval '1 day') gs
+  ),
+  counted as (
+    select d.date,
+           (select count(*) from public.profiles p
+             where (p.created_at at time zone 'Asia/Tokyo')::date = d.date
+               and not coalesce(p.is_admin, false)
+               and not coalesce(p.is_complimentary, false)
+               and (p.paid_started_at is null
+                    or (p.paid_started_at at time zone 'Asia/Tokyo')::date
+                         > d.date)) as free,
+           (select count(*) from public.profiles p
+             where (p.paid_started_at at time zone 'Asia/Tokyo')::date = d.date
+               and not coalesce(p.is_admin, false)
+               and not coalesce(p.is_complimentary, false)) as paid
+      from days d
+  )
   select jsonb_build_object(
     'today', jsonb_build_object(
       'date', v_today,
-      'free', (select count(*) from public.profiles p
-                where p.created_at >= (v_today::timestamp
-                                       at time zone 'Asia/Tokyo')
-                  and p.created_at < ((v_today + 1)::timestamp
-                                      at time zone 'Asia/Tokyo')
-                  and not coalesce(p.is_admin, false)
-                  and not coalesce(p.is_complimentary, false)
-                  and (p.paid_started_at is null
-                       or p.paid_started_at >= ((v_today + 1)::timestamp
-                                                at time zone 'Asia/Tokyo'))),
-      'paid', (select count(*) from public.profiles p
-                where p.paid_started_at >= (v_today::timestamp
-                                            at time zone 'Asia/Tokyo')
-                  and p.paid_started_at < ((v_today + 1)::timestamp
-                                           at time zone 'Asia/Tokyo')
-                  and not coalesce(p.is_admin, false)
-                  and not coalesce(p.is_complimentary, false))
+      'free', coalesce((select free from counted where date = v_today), 0),
+      'paid', coalesce((select paid from counted where date = v_today), 0)
     ),
+    'days', coalesce((
+      select jsonb_agg(row_to_json(c) order by c.date) from counted c
+    ), '[]'::jsonb),
     'last_7_days', coalesce((
-      select jsonb_agg(row_to_json(d) order by d.date)
-        from (
-          select gs::date as date,
-                 (select count(*) from public.profiles p
-                   where p.created_at >= (gs::timestamp
-                                          at time zone 'Asia/Tokyo')
-                     and p.created_at < ((gs + interval '1 day')::timestamp
-                                         at time zone 'Asia/Tokyo')
-                     and not coalesce(p.is_admin, false)
-                     and not coalesce(p.is_complimentary, false)
-                     and (p.paid_started_at is null
-                          or p.paid_started_at >=
-                               ((gs + interval '1 day')::timestamp
-                                at time zone 'Asia/Tokyo'))) as free,
-                 (select count(*) from public.profiles p
-                   where p.paid_started_at >= (gs::timestamp
-                                               at time zone 'Asia/Tokyo')
-                     and p.paid_started_at < ((gs + interval '1 day')::timestamp
-                                              at time zone 'Asia/Tokyo')
-                     and not coalesce(p.is_admin, false)
-                     and not coalesce(p.is_complimentary, false)) as paid
-            from generate_series(v_today - 6, v_today, interval '1 day') gs
-        ) d
+      select jsonb_agg(row_to_json(c) order by c.date)
+        from counted c
+       where c.date > v_today - 7
     ), '[]'::jsonb)
   ) into v_result;
 
@@ -617,6 +627,6 @@ begin
 end;
 $$;
 
-revoke execute on function public.admin_signup_stats() from public;
-revoke execute on function public.admin_signup_stats() from anon;
-grant execute on function public.admin_signup_stats() to authenticated;
+revoke execute on function public.admin_signup_stats(integer) from public;
+revoke execute on function public.admin_signup_stats(integer) from anon;
+grant execute on function public.admin_signup_stats(integer) to authenticated;
