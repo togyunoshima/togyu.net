@@ -630,3 +630,250 @@ $$;
 revoke execute on function public.admin_signup_stats(integer) from public;
 revoke execute on function public.admin_signup_stats(integer) from anon;
 grant execute on function public.admin_signup_stats(integer) to authenticated;
+
+-- ---------------------------------------------------------------- 退会数（2026-12-27追加）
+-- 管理ページ「会員の増減（日別）」の退会数用。単体で貼って実行する場合は
+-- 退会数-20261227.sql と同じ内容（member_events テーブル＋記録トリガー＋
+-- admin_signup_stats の退会数入り版）。何度実行しても大丈夫（冪等）。
+-- 有料退会は解約手続きをした日、無料退会はアカウント削除の日で数える。
+-- 本人と無料招待は数えない。日付は日本時間。
+-- togyu.net 管理ページ「会員の増減（日別）」退会数追加（2026-12-27）
+-- Supabase の SQL Editor にそのまま貼って Run するだけ。
+-- メール入力不要。何度実行しても大丈夫（冪等）。
+--
+-- 退会の数え方:
+--   有料退会 = 有料会員の解約手続きをした日
+--     （解約予約が入った時点で記録。請求期間の終わりまで
+--       有料表示のままなのは今まで通り）
+--     解約手続きなしで有料が終わった場合（支払い失敗など）は
+--     有料が終わった日に記録します。
+--   無料退会 = 無料会員のアカウントが削除された日
+--     （今のサイトに退会ボタンは無いので、Supabase側で
+--       アカウントを消した時だけ記録されます）
+-- 本人（is_admin）と無料招待（is_complimentary）は数えません。
+-- 日付は日本時間です。
+--
+-- 過去分の扱い:
+--   既に有料が終わっている人は、期間終了日を退会日として埋めます。
+--   解約予約済みでまだ有料期間中の人は、手続きした日が
+--   DBに残っていないため埋められず、有料が終わった日に数えます。
+
+-- ---------------------------------------------------------------- 退会イベント記録
+create table if not exists public.member_events (
+  id bigint generated always as identity primary key,
+  user_id uuid not null,
+  kind text not null check (kind in ('free_cancel', 'paid_cancel')),
+  is_admin boolean not null default false,
+  is_complimentary boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+create index if not exists member_events_created_at_idx
+  on public.member_events (created_at);
+create index if not exists member_events_user_idx
+  on public.member_events (user_id, kind, created_at);
+
+alter table public.member_events enable row level security;
+-- ポリシーは作らない = anon / authenticated からは読めない・書けない。
+-- 管理ページは admin_signup_stats（security definer）経由で集計だけ受け取る。
+revoke all on public.member_events from anon, authenticated;
+grant select, insert, update, delete on public.member_events to service_role;
+
+-- 有料会員の解約を記録する
+create or replace function public.record_paid_cancel()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  -- 解約手続き（解約予約）が入った時
+  if new.plan = 'paid'
+     and coalesce(old.cancel_at_period_end, false) = false
+     and coalesce(new.cancel_at_period_end, false) = true then
+    insert into public.member_events
+      (user_id, kind, is_admin, is_complimentary)
+    values (new.id, 'paid_cancel',
+            coalesce(new.is_admin, false),
+            coalesce(new.is_complimentary, false));
+  -- 解約手続きの記録が無いまま有料が終わった時
+  -- （支払い失敗や、このSQL実行前から解約予約済みだった人）
+  elsif coalesce(old.plan, 'free') = 'paid'
+     and new.plan = 'free'
+     and coalesce(new.subscription_status, '') in
+         ('canceled', 'unpaid', 'incomplete_expired')
+     and not exists (
+       select 1 from public.member_events e
+        where e.user_id = new.id
+          and e.kind = 'paid_cancel'
+          and e.created_at > now() - interval '40 days') then
+    insert into public.member_events
+      (user_id, kind, is_admin, is_complimentary)
+    values (new.id, 'paid_cancel',
+            coalesce(new.is_admin, false),
+            coalesce(new.is_complimentary, false));
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists profiles_record_paid_cancel on public.profiles;
+create trigger profiles_record_paid_cancel
+  before update of plan, cancel_at_period_end, subscription_status
+  on public.profiles
+  for each row
+  execute function public.record_paid_cancel();
+
+-- アカウント削除を記録する（無料退会／有料退会）
+create or replace function public.record_account_delete()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if old.plan = 'paid' then
+    -- 解約手続き済みで既に数えた人は二重に数えない
+    if not exists (
+      select 1 from public.member_events e
+       where e.user_id = old.id
+         and e.kind = 'paid_cancel'
+         and e.created_at > now() - interval '40 days') then
+      insert into public.member_events
+        (user_id, kind, is_admin, is_complimentary)
+      values (old.id, 'paid_cancel',
+              coalesce(old.is_admin, false),
+              coalesce(old.is_complimentary, false));
+    end if;
+  else
+    insert into public.member_events
+      (user_id, kind, is_admin, is_complimentary)
+    values (old.id, 'free_cancel',
+            coalesce(old.is_admin, false),
+            coalesce(old.is_complimentary, false));
+  end if;
+  return old;
+end;
+$$;
+
+drop trigger if exists profiles_record_account_delete on public.profiles;
+create trigger profiles_record_account_delete
+  before delete on public.profiles
+  for each row
+  execute function public.record_account_delete();
+
+-- 既に有料が終わっている人は期間終了日を退会日として埋める
+insert into public.member_events
+  (user_id, kind, is_admin, is_complimentary, created_at)
+select p.id, 'paid_cancel',
+       coalesce(p.is_admin, false),
+       coalesce(p.is_complimentary, false),
+       p.current_period_end
+  from public.profiles p
+ where p.plan = 'free'
+   and p.paid_started_at is not null
+   and coalesce(p.subscription_status, '') in
+       ('canceled', 'unpaid', 'incomplete_expired')
+   and p.current_period_end is not null
+   and not exists (
+     select 1 from public.member_events e
+      where e.user_id = p.id and e.kind = 'paid_cancel');
+
+-- ---------------------------------------------------------------- 集計RPC（退会数入り）
+-- p_days=7/30 は直近その日数、p_days=0（または null）は全期間。
+-- 引数なしで呼ぶと直近7日。
+create or replace function public.admin_signup_stats(p_days integer default 7)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_is_admin boolean;
+  v_today date := (now() at time zone 'Asia/Tokyo')::date;
+  v_start date;
+  v_result jsonb;
+begin
+  select coalesce(p.is_admin, false) into v_is_admin
+    from public.profiles p
+   where p.id = auth.uid();
+
+  if auth.uid() is null or not coalesce(v_is_admin, false) then
+    raise exception 'not admin' using errcode = '42501';
+  end if;
+
+  if p_days is null or p_days <= 0 then
+    select least(
+             coalesce(min((p.created_at at time zone 'Asia/Tokyo')::date),
+                      v_today),
+             coalesce(min((p.paid_started_at at time zone 'Asia/Tokyo')::date),
+                      v_today))
+      into v_start
+      from public.profiles p
+     where not coalesce(p.is_admin, false)
+       and not coalesce(p.is_complimentary, false);
+    select least(coalesce(v_start, v_today),
+                 coalesce(min((e.created_at at time zone 'Asia/Tokyo')::date),
+                          v_today))
+      into v_start
+      from public.member_events e
+     where not e.is_admin and not e.is_complimentary;
+    v_start := coalesce(v_start, v_today);
+  else
+    v_start := v_today - (least(p_days, 3660) - 1);
+  end if;
+
+  with days as (
+    select gs::date as date
+      from generate_series(v_start, v_today, interval '1 day') gs
+  ),
+  counted as (
+    select d.date,
+           (select count(*) from public.profiles p
+             where (p.created_at at time zone 'Asia/Tokyo')::date = d.date
+               and not coalesce(p.is_admin, false)
+               and not coalesce(p.is_complimentary, false)
+               and (p.paid_started_at is null
+                    or (p.paid_started_at at time zone 'Asia/Tokyo')::date
+                         > d.date)) as free,
+           (select count(*) from public.profiles p
+             where (p.paid_started_at at time zone 'Asia/Tokyo')::date = d.date
+               and not coalesce(p.is_admin, false)
+               and not coalesce(p.is_complimentary, false)) as paid,
+           (select count(*) from public.member_events e
+             where e.kind = 'free_cancel'
+               and (e.created_at at time zone 'Asia/Tokyo')::date = d.date
+               and not e.is_admin and not e.is_complimentary) as free_cancel,
+           (select count(*) from public.member_events e
+             where e.kind = 'paid_cancel'
+               and (e.created_at at time zone 'Asia/Tokyo')::date = d.date
+               and not e.is_admin and not e.is_complimentary) as paid_cancel
+      from days d
+  )
+  select jsonb_build_object(
+    'today', jsonb_build_object(
+      'date', v_today,
+      'free', coalesce((select free from counted where date = v_today), 0),
+      'paid', coalesce((select paid from counted where date = v_today), 0),
+      'free_cancel',
+        coalesce((select free_cancel from counted where date = v_today), 0),
+      'paid_cancel',
+        coalesce((select paid_cancel from counted where date = v_today), 0)
+    ),
+    'days', coalesce((
+      select jsonb_agg(row_to_json(c) order by c.date) from counted c
+    ), '[]'::jsonb),
+    'last_7_days', coalesce((
+      select jsonb_agg(row_to_json(c) order by c.date)
+        from counted c
+       where c.date > v_today - 7
+    ), '[]'::jsonb)
+  ) into v_result;
+
+  return v_result;
+end;
+$$;
+
+revoke execute on function public.admin_signup_stats(integer) from public;
+revoke execute on function public.admin_signup_stats(integer) from anon;
+grant execute on function public.admin_signup_stats(integer) to authenticated;

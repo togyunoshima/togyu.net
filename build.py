@@ -5022,6 +5022,31 @@ margin-top:7px;overflow:hidden}
 .admin-signup-bar{display:flex;height:6px;border-radius:3px;
 background:rgba(128,128,128,.25);margin-top:7px;overflow:hidden}
 .admin-signup-bar i{display:block;height:100%}
+.admin-member-chart{display:flex;align-items:stretch;gap:2px;overflow-x:auto;
+padding:6px 2px 2px;-webkit-overflow-scrolling:touch}
+.admin-member-col{flex:1 0 34px;display:flex;flex-direction:column;
+align-items:center;border:none;background:none;color:inherit;font:inherit;
+padding:4px 0 2px;margin:0;-webkit-appearance:none;appearance:none;
+cursor:pointer;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.admin-member-col:active{background:rgba(128,128,128,.18)}
+.admin-member-col[aria-pressed="true"]{background:rgba(128,128,128,.18)}
+.admin-member-col[aria-pressed="true"] .admin-bar-date{opacity:1;
+font-weight:900}
+.admin-member-up{width:100%;max-width:26px;height:96px;display:flex;
+flex-direction:column;justify-content:flex-end}
+.admin-member-up i{display:block;width:100%}
+.admin-member-up i:first-child{border-radius:4px 4px 0 0}
+.admin-member-axis{width:100%;max-width:30px;height:1px;
+background:rgba(128,128,128,.65)}
+.admin-member-down{width:100%;max-width:26px;height:48px;display:flex;
+flex-direction:column;justify-content:flex-start}
+.admin-member-down i{display:block;width:100%}
+.admin-member-down i:last-child{border-radius:0 0 4px 4px}
+.admin-member-detail{font-size:14px;font-weight:800;padding:8px 2px 4px}
+.admin-member-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;
+opacity:.85;margin-top:6px}
+.admin-member-legend i{display:inline-block;width:12px;height:12px;
+border-radius:3px;margin-right:5px;vertical-align:-1px}
 .admin-more[hidden]{display:none}
 .admin-more{display:block;width:100%;padding:12px;border-radius:999px;
 border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;
@@ -5076,7 +5101,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <div class="admin-sub">本人・無料招待を除く</div></div>
 </div>
 <p class="ai-note" data-admin-members-excluded></p>
-<h2 class="section-title">登録者数（日別）</h2>
+<h2 class="section-title">会員の増減（日別）</h2>
 <div class="admin-grid">
 <div class="admin-card"><div class="admin-label">今日の無料登録</div>
 <div class="admin-num" data-admin-signup-today-free>-</div>
@@ -5084,15 +5109,28 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <div class="admin-card"><div class="admin-label">今日の有料登録</div>
 <div class="admin-num" data-admin-signup-today-paid>-</div>
 <div class="admin-sub">本人・無料招待を除く</div></div>
+<div class="admin-card"><div class="admin-label">今日の無料退会</div>
+<div class="admin-num" data-admin-signup-today-free-cancel>-</div>
+<div class="admin-sub">本人・無料招待を除く</div></div>
+<div class="admin-card"><div class="admin-label">今日の有料退会</div>
+<div class="admin-num" data-admin-signup-today-paid-cancel>-</div>
+<div class="admin-sub">本人・無料招待を除く</div></div>
 </div>
-<div class="admin-tabs" role="group" aria-label="登録者数の期間">
+<div class="admin-tabs" role="group" aria-label="会員の増減の期間">
 <button type="button" data-admin-signup-period="7" aria-pressed="true">7日</button>
 <button type="button" data-admin-signup-period="30" aria-pressed="false">30日</button>
 <button type="button" data-admin-signup-period="0" aria-pressed="false">全期間</button>
 </div>
 <div class="admin-pages" data-admin-signups></div>
-<button type="button" class="admin-more" data-admin-signup-more hidden>さらに表示</button>
-<p class="ai-note">無料登録はアカウントを作った日、有料登録は有料会員になった日で数えます。
+<div class="admin-member-legend">
+<span><i style="background:#3a7bd5"></i>無料登録</span>
+<span><i style="background:#e08a00"></i>有料登録</span>
+<span><i style="background:#8a8a8a"></i>無料退会</span>
+<span><i style="background:#d9261c"></i>有料退会</span>
+<span>棒を押すとその日の内訳が見られます</span>
+</div>
+<p class="ai-note">無料登録はアカウントを作った日、有料登録は有料会員になった日、
+有料退会は解約手続きをした日、無料退会はアカウントが削除された日で数えます。
 同じ日に有料登録した人は有料登録だけに数えます。本人と無料招待は数に入りません。</p>
 <h2 class="section-title">訪問者の内訳</h2>
 <div class="admin-tabs" role="group" aria-label="期間">
@@ -5129,8 +5167,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
   var dayMoreBtn = document.querySelector("[data-admin-day-more]");
   var signupStats = null;
   var signupPeriod = 7;
-  var signupShowCount = 30;
-  var signupMoreBtn = document.querySelector("[data-admin-signup-more]");
+  var signupSelectedDate = null;
   // タイトル未記録の過去分は、ビルド時に生成した path→title 対応表で補完する
   fetch("assets/page-titles.json").then(function (r) {
     return r.ok ? r.json() : {};
@@ -5436,43 +5473,80 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
     if (!signupStats) {
       set("[data-admin-signup-today-free]", "-");
       set("[data-admin-signup-today-paid]", "-");
+      set("[data-admin-signup-today-free-cancel]", "-");
+      set("[data-admin-signup-today-paid-cancel]", "-");
       box.innerHTML = '<div class="admin-page-row">' +
-        "登録者数はSQL（登録者数-20261225.sql）実行後に表示されます</div>";
-      if (signupMoreBtn) signupMoreBtn.hidden = true;
+        "会員の増減はSQL（退会数-20261227.sql）実行後に表示されます</div>";
       return;
     }
-    set("[data-admin-signup-today-free]",
-        num(signupStats.today && signupStats.today.free));
-    set("[data-admin-signup-today-paid]",
-        num(signupStats.today && signupStats.today.paid));
-    var allRows = (signupStats.days || signupStats.last_7_days || [])
-      .slice().reverse();
+    var today = signupStats.today || {};
+    var hasCancel = today.free_cancel != null || today.paid_cancel != null;
+    set("[data-admin-signup-today-free]", num(today.free));
+    set("[data-admin-signup-today-paid]", num(today.paid));
+    set("[data-admin-signup-today-free-cancel]",
+        hasCancel ? num(today.free_cancel) : "-");
+    set("[data-admin-signup-today-paid-cancel]",
+        hasCancel ? num(today.paid_cancel) : "-");
+    var rows = (signupStats.days || signupStats.last_7_days || []).slice();
     if (signupPeriod !== 7 && !signupStats.days) {
       box.innerHTML = '<div class="admin-page-row">' +
-        "30日・全期間はSQL（登録者数-20261226.sql）実行後に表示されます</div>";
-      if (signupMoreBtn) signupMoreBtn.hidden = true;
+        "30日・全期間はSQL（退会数-20261227.sql）実行後に表示されます</div>";
       return;
     }
-    var rows = allRows.slice(0, signupShowCount);
-    var max = 1;
-    allRows.forEach(function (r) {
-      max = Math.max(max, (r.free || 0) + (r.paid || 0));
+    if (!rows.length) {
+      box.innerHTML = '<div class="admin-page-row">まだ記録がありません</div>';
+      return;
+    }
+    if (!signupSelectedDate ||
+        !rows.some(function (r) { return r.date === signupSelectedDate; })) {
+      signupSelectedDate = rows[rows.length - 1].date;
+    }
+    var maxUp = 1, maxDown = 1;
+    rows.forEach(function (r) {
+      maxUp = Math.max(maxUp, (r.free || 0) + (r.paid || 0));
+      maxDown = Math.max(maxDown,
+        (r.free_cancel || 0) + (r.paid_cancel || 0));
     });
-    box.innerHTML = rows.map(function (r) {
-      var freePct = Math.round((r.free || 0) / max * 100);
-      var paidPct = Math.round((r.paid || 0) / max * 100);
-      var isToday = signupStats.today && r.date === signupStats.today.date;
-      return '<div class="admin-page-row"><div class="admin-page-top">' +
-        '<div class="admin-page-title">' + esc(dateLabel(r.date)) +
-        (isToday ? "（今日）" : "") + "</div>" +
-        '<div class="admin-page-count"><b>無料 ' + num(r.free) +
-        "人／有料 " + num(r.paid) + "人</b></div></div>" +
-        '<div class="admin-signup-bar">' +
-        '<i style="width:' + freePct + '%;background:#3a7bd5"></i>' +
-        '<i style="width:' + paidPct + '%;background:#d9261c"></i>' +
-        "</div></div>";
-    }).join("");
-    if (signupMoreBtn) signupMoreBtn.hidden = allRows.length <= signupShowCount;
+    var sel = null;
+    rows.forEach(function (r) {
+      if (r.date === signupSelectedDate) sel = r;
+    });
+    function seg(v, max, h, color) {
+      var px = v ? Math.max(3, Math.round(v / max * h)) : 0;
+      return '<i style="height:' + px + "px;background:" + color + '"></i>';
+    }
+    box.innerHTML =
+      '<div class="admin-member-detail">' +
+      esc(dateLabel(sel.date)) +
+      (today.date === sel.date ? "（今日）" : "") +
+      "　無料登録 " + num(sel.free) + "人／有料登録 " + num(sel.paid) +
+      "人／無料退会 " + num(sel.free_cancel) +
+      "人／有料退会 " + num(sel.paid_cancel) + "人</div>" +
+      '<div class="admin-member-chart" data-admin-member-chart>' +
+      rows.map(function (r) {
+        var pressed = r.date === signupSelectedDate ? "true" : "false";
+        return '<button type="button" class="admin-member-col" ' +
+          'data-admin-member-btn="' + esc(r.date) +
+          '" aria-pressed="' + pressed + '" aria-label="' +
+          esc(dateLabel(r.date)) + "の内訳を見る" + '" title="' +
+          esc(dateLabel(r.date)) + " 無料登録" + num(r.free) +
+          " 有料登録" + num(r.paid) + " 無料退会" + num(r.free_cancel) +
+          " 有料退会" + num(r.paid_cancel) + '">' +
+          '<span class="admin-member-up">' +
+          seg(r.paid || 0, maxUp, 96, "#e08a00") +
+          seg(r.free || 0, maxUp, 96, "#3a7bd5") + "</span>" +
+          '<span class="admin-member-axis"></span>' +
+          '<span class="admin-member-down">' +
+          seg(r.free_cancel || 0, maxDown, 48, "#8a8a8a") +
+          seg(r.paid_cancel || 0, maxDown, 48, "#d9261c") + "</span>" +
+          '<span class="admin-bar-date">' + esc(dateLabel(r.date)) +
+          "</span></button>";
+      }).join("") + "</div>" +
+      (hasCancel ? "" :
+        '<div class="admin-page-row">' +
+        "退会数はSQL（退会数-20261227.sql）実行後に表示されます</div>");
+    var chart = box.querySelector("[data-admin-member-chart]");
+    if (chart) chart.scrollLeft = chart.scrollWidth;
   }
   function loadSignups() {
     if (!sb) return;
@@ -5571,16 +5645,21 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
   document.querySelectorAll("[data-admin-signup-period]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       signupPeriod = Number(btn.getAttribute("data-admin-signup-period"));
-      signupShowCount = 30;
+      signupSelectedDate = null;
       document.querySelectorAll("[data-admin-signup-period]").forEach(function (b) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false");
       });
       loadSignups();
     });
   });
-  if (signupMoreBtn) signupMoreBtn.addEventListener("click", function () {
-    signupShowCount += 30;
-    renderSignups(null);
+  var signupsEl = document.querySelector("[data-admin-signups]");
+  if (signupsEl) signupsEl.addEventListener("click", function (e) {
+    var btn = e.target.closest
+      ? e.target.closest("[data-admin-member-btn]") : null;
+    if (btn) {
+      signupSelectedDate = btn.getAttribute("data-admin-member-btn");
+      renderSignups(null);
+    }
   });
   var chartEl = document.querySelector("[data-admin-chart]");
   if (chartEl) chartEl.addEventListener("click", function (e) {
