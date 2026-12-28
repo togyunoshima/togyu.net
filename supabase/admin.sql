@@ -877,3 +877,132 @@ $$;
 revoke execute on function public.admin_signup_stats(integer) from public;
 revoke execute on function public.admin_signup_stats(integer) from anon;
 grant execute on function public.admin_signup_stats(integer) to authenticated;
+
+-- ---------------------------------------------------------------- 時刻表示（2026-12-29追加）
+-- 管理ページ「会員の増減（日別）」で日を押した時に、その日の
+-- 登録・退会を時刻順一覧で出す用。単体で貼って実行する場合は
+-- 時刻表示-20261229.sql と同じ内容（admin_signup_stats に
+-- events: 時刻と種類だけ、を追加）。何度実行しても大丈夫（冪等）。
+create or replace function public.admin_signup_stats(p_days integer default 7)
+returns jsonb
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_is_admin boolean;
+  v_today date := (now() at time zone 'Asia/Tokyo')::date;
+  v_start date;
+  v_result jsonb;
+begin
+  select coalesce(p.is_admin, false) into v_is_admin
+    from public.profiles p
+   where p.id = auth.uid();
+
+  if auth.uid() is null or not coalesce(v_is_admin, false) then
+    raise exception 'not admin' using errcode = '42501';
+  end if;
+
+  if p_days is null or p_days <= 0 then
+    select least(
+             coalesce(min((p.created_at at time zone 'Asia/Tokyo')::date),
+                      v_today),
+             coalesce(min((p.paid_started_at at time zone 'Asia/Tokyo')::date),
+                      v_today))
+      into v_start
+      from public.profiles p
+     where not coalesce(p.is_admin, false)
+       and not coalesce(p.is_complimentary, false);
+    select least(coalesce(v_start, v_today),
+                 coalesce(min((e.created_at at time zone 'Asia/Tokyo')::date),
+                          v_today))
+      into v_start
+      from public.member_events e
+     where not e.is_admin and not e.is_complimentary;
+    v_start := coalesce(v_start, v_today);
+  else
+    v_start := v_today - (least(p_days, 3660) - 1);
+  end if;
+
+  with days as (
+    select gs::date as date
+      from generate_series(v_start, v_today, interval '1 day') gs
+  ),
+  counted as (
+    select d.date,
+           (select count(*) from public.profiles p
+             where (p.created_at at time zone 'Asia/Tokyo')::date = d.date
+               and not coalesce(p.is_admin, false)
+               and not coalesce(p.is_complimentary, false)
+               and (p.paid_started_at is null
+                    or (p.paid_started_at at time zone 'Asia/Tokyo')::date
+                         > d.date)) as free,
+           (select count(*) from public.profiles p
+             where (p.paid_started_at at time zone 'Asia/Tokyo')::date = d.date
+               and not coalesce(p.is_admin, false)
+               and not coalesce(p.is_complimentary, false)) as paid,
+           (select count(*) from public.member_events e
+             where e.kind = 'free_cancel'
+               and (e.created_at at time zone 'Asia/Tokyo')::date = d.date
+               and not e.is_admin and not e.is_complimentary) as free_cancel,
+           (select count(*) from public.member_events e
+             where e.kind = 'paid_cancel'
+               and (e.created_at at time zone 'Asia/Tokyo')::date = d.date
+               and not e.is_admin and not e.is_complimentary) as paid_cancel,
+           (select coalesce(jsonb_agg(
+                      jsonb_build_object(
+                        'time', to_char(ev.at at time zone 'Asia/Tokyo',
+                                        'HH24:MI'),
+                        'kind', ev.kind)
+                      order by ev.at), '[]'::jsonb)
+              from (
+                select p.created_at as at, 'free'::text as kind
+                  from public.profiles p
+                 where (p.created_at at time zone 'Asia/Tokyo')::date = d.date
+                   and not coalesce(p.is_admin, false)
+                   and not coalesce(p.is_complimentary, false)
+                   and (p.paid_started_at is null
+                        or (p.paid_started_at at time zone 'Asia/Tokyo')::date
+                             > d.date)
+                union all
+                select p.paid_started_at, 'paid'
+                  from public.profiles p
+                 where (p.paid_started_at at time zone 'Asia/Tokyo')::date
+                         = d.date
+                   and not coalesce(p.is_admin, false)
+                   and not coalesce(p.is_complimentary, false)
+                union all
+                select e.created_at, e.kind
+                  from public.member_events e
+                 where (e.created_at at time zone 'Asia/Tokyo')::date = d.date
+                   and not e.is_admin and not e.is_complimentary
+              ) ev) as events
+      from days d
+  )
+  select jsonb_build_object(
+    'today', jsonb_build_object(
+      'date', v_today,
+      'free', coalesce((select free from counted where date = v_today), 0),
+      'paid', coalesce((select paid from counted where date = v_today), 0),
+      'free_cancel',
+        coalesce((select free_cancel from counted where date = v_today), 0),
+      'paid_cancel',
+        coalesce((select paid_cancel from counted where date = v_today), 0)
+    ),
+    'days', coalesce((
+      select jsonb_agg(row_to_json(c) order by c.date) from counted c
+    ), '[]'::jsonb),
+    'last_7_days', coalesce((
+      select jsonb_agg(row_to_json(c) order by c.date)
+        from counted c
+       where c.date > v_today - 7
+    ), '[]'::jsonb)
+  ) into v_result;
+
+  return v_result;
+end;
+$$;
+
+revoke execute on function public.admin_signup_stats(integer) from public;
+revoke execute on function public.admin_signup_stats(integer) from anon;
+grant execute on function public.admin_signup_stats(integer) to authenticated;

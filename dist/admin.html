@@ -131,6 +131,13 @@ flex-direction:column;justify-content:flex-start}
 opacity:.85;margin-top:6px}
 .admin-member-legend i{display:inline-block;width:12px;height:12px;
 border-radius:3px;margin-right:5px;vertical-align:-1px}
+.admin-member-events{padding:6px 2px 10px}
+.admin-member-event{display:flex;align-items:center;gap:8px;
+padding:5px 0;border-bottom:1px solid rgba(128,128,128,.2);font-size:14px}
+.admin-member-event:last-child{border-bottom:none}
+.admin-member-event i{display:inline-block;width:12px;height:12px;
+border-radius:3px;flex:none}
+.admin-member-event-time{font-weight:800;font-variant-numeric:tabular-nums}
 .admin-more[hidden]{display:none}
 .admin-more{display:block;width:100%;padding:12px;border-radius:999px;
 border:1px solid rgba(128,128,128,.55);background:transparent;color:inherit;
@@ -213,9 +220,6 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
 <span><i style="background:#d9261c"></i>有料退会</span>
 <span>棒を押すとその日の内訳が見られます</span>
 </div>
-<p class="ai-note">無料登録はアカウントを作った日、有料登録は有料会員になった日、
-有料退会は解約手続きをした日、無料退会はアカウントが削除された日で数えます。
-同じ日に有料登録した人は有料登録だけに数えます。本人と無料招待は数に入りません。</p>
 <h2 class="section-title">訪問者の内訳</h2>
 <div class="admin-tabs" role="group" aria-label="期間">
 <button type="button" data-admin-period="popular_today" aria-pressed="true">今日</button>
@@ -599,6 +603,25 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
       var px = v ? Math.max(3, Math.round(v / max * h)) : 0;
       return '<i style="height:' + px + "px;background:" + color + '"></i>';
     }
+    var eventKinds = {free: ["無料登録", "#3a7bd5"],
+      paid: ["有料登録", "#e08a00"], free_cancel: ["無料退会", "#8a8a8a"],
+      paid_cancel: ["有料退会", "#d9261c"]};
+    var eventsHtml;
+    if (Array.isArray(sel.events)) {
+      eventsHtml = '<div class="admin-member-events">' +
+        (sel.events.length ? sel.events.map(function (ev) {
+          var k = eventKinds[ev.kind] || [ev.kind, "#8a8a8a"];
+          return '<div class="admin-member-event">' +
+            '<span class="admin-member-event-time">' + esc(ev.time) +
+            '</span><i style="background:' + k[1] + '"></i><span>' +
+            esc(k[0]) + "</span></div>";
+        }).join("") :
+          '<div class="admin-member-event">この日の登録・退会はありません</div>') +
+        "</div>";
+    } else {
+      eventsHtml = '<div class="admin-page-row">' +
+        "時刻はSQL（時刻表示-20261229.sql）実行後に表示されます</div>";
+    }
     box.innerHTML =
       '<div class="admin-member-detail">' +
       esc(dateLabel(sel.date)) +
@@ -625,7 +648,7 @@ font-weight:800;cursor:pointer;margin-bottom:20px}
           seg(r.paid_cancel || 0, maxDown, 48, "#d9261c") + "</span>" +
           '<span class="admin-bar-date">' + esc(dateLabel(r.date)) +
           "</span></button>";
-      }).join("") + "</div>" +
+      }).join("") + "</div>" + eventsHtml +
       (hasCancel ? "" :
         '<div class="admin-page-row">' +
         "退会数はSQL（退会数-20261227.sql）実行後に表示されます</div>");
