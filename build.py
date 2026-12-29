@@ -354,7 +354,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20261230-css64">
+<link rel="stylesheet" href="{prefix}style.css?v=20261230-css66">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -562,6 +562,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
             cards = []
             for idx, pm in picked:
                 sides = []
+                side_names = {}
                 for side_key in ("east", "west"):
                     cell = pm.get(side_key) or {}
                     name = cell.get("name") or cell.get("head") or ""
@@ -579,6 +580,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
                                     name = val["name"]
                                 if val.get("no_record_link"):
                                     bid = ""
+                    side_names[side_key] = name
                     name_html = (f'<a href="bulls/{esc(bid)}.html">{esc(name)}</a>'
                                  if bid in bull_by_id else esc(name))
                     district = cell.get("district") or pm.get(
@@ -606,6 +608,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 </div>""")
                 vote_link = ""
                 vote_total_html = ""
+                my_vote_html = ""
                 if vote_t and idx < len(vote_t.get("matches", [])):
                     mk = vote_t["matches"][idx]["match_key"]
                     # 締切（対戦開始）後は「予想する」リンクを出さない。
@@ -625,10 +628,22 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
                         f'data-match-key="{esc(mk)}" '
                         f'data-deadline="{esc(deadline.isoformat())}" '
                         f'hidden></p>')
+                    # ログイン中の本人が投票済みなら「あなたは○○を予想中」を
+                    # 出す（ゆぴ希望 2026-12-30）。表示は vote-totals.js が
+                    # 本人の投票行を読んで行う。未投票・未ログインでは出ない。
+                    # 管理者の投票も本人の画面では出す（集計除外とは別）。
+                    my_vote_html = (
+                        f'<p class="hm-my-vote" data-my-vote '
+                        f'data-match-key="{esc(mk)}" '
+                        f'data-deadline="{esc(deadline.isoformat())}" '
+                        f'data-east-name="{esc(side_names.get("east", ""))}" '
+                        f'data-west-name="{esc(side_names.get("west", ""))}" '
+                        f'hidden></p>')
                 cards.append(f"""
 <article class="hm-vs-card">
 <p class="hm-vs-banzuke">{esc(pm.get('banzuke') or '対戦')}</p>
 <div class="hm-vs-grid">{sides[0]}<span class="hm-vs-mark">VS</span>{sides[1]}</div>
+{my_vote_html}
 {vote_total_html}
 <div class="hm-card-links">
 <a class="hm-card-link" href="{esc(internal_href(t))}">プログラムを見る</a>
@@ -1968,28 +1983,40 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
 {past_badge}
 {''.join(cards)}
 </section>""")
+    # 大会切り替えボタンは上だけでなく全試合カードの下にも置く
+    # （ゆぴ希望 2026-12-30）。上下は同じクラス・同じ data-target で
+    # 下のスクリプトが両方を連動させる
+    def select_box(extra_class=""):
+        return (
+            f'<div class="vote-select-box{extra_class}">'
+            '<p class="vote-select-label">'
+            '📅 予想する大会を選ぶ</p>'
+            '<p class="vote-select-hint">日付をタップして大会を切り替えられます'
+            '（過去の大会の予想結果も見られます）</p>'
+            '<div class="vote-date-row" role="group" aria-label="予想する大会を選ぶ">'
+            + "".join(date_buttons) + "</div></div>")
+
     select_html = (
-        '<div class="vote-select-box">'
-        '<p class="vote-select-label">'
-        '📅 予想する大会を選ぶ</p>'
-        '<p class="vote-select-hint">日付をタップして大会を切り替えられます'
-        '（過去の大会の予想結果も見られます）</p>'
-        '<div class="vote-date-row" role="group" aria-label="予想する大会を選ぶ">'
-        + "".join(date_buttons) + "</div></div>"
+        select_box()
         # このスクリプトは大会セクションより前に置かれるため、
         # 対戦カードを探す処理は DOM 構築完了後に実行する
         # （即時実行だとカードがまだ無く、?match= が空振りする）
-        '<script>(function(){function init(){'
+        + '<script>(function(){function init(){'
         'var btns=document.querySelectorAll(".vote-date-btn");'
-        'function show(id){document.querySelectorAll(".vote-tournament").forEach(function(sec){'
+        'function show(id,clicked){document.querySelectorAll(".vote-tournament").forEach(function(sec){'
         'sec.hidden = sec.id !== id;});'
         'btns.forEach(function(btn){var on=btn.getAttribute("data-target")===id;'
         'btn.classList.toggle("is-active",on);'
         'btn.setAttribute("aria-pressed",on?"true":"false");'
-        'if(on&&btn.scrollIntoView)'
-        'btn.scrollIntoView({block:"nearest",inline:"nearest"});});}'
+        # 上下どちらの行も、ページを上下に動かさず行内だけ横スクロールする
+        'if(on){var row=btn.parentElement;'
+        'row.scrollLeft=btn.offsetLeft-row.clientWidth/2+btn.clientWidth/2;}});'
+        # 下のボタンで切り替えたら、新しい大会のカード先頭へ戻る
+        'if(clicked&&clicked.closest(".vote-select-box-bottom")){'
+        'var sec=document.getElementById(id);'
+        'if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});}}'
         'btns.forEach(function(btn){btn.addEventListener("click",function(){'
-        'show(btn.getAttribute("data-target"));});});'
+        'show(btn.getAttribute("data-target"),btn);});});'
         # 戦歴ページから ?match=<match_key>（無ければ #vote-m-<match_key>）で
         # 来たら、その大会を表示して対戦へスクロールし、目印を付ける
         'var key=new URLSearchParams(location.search).get("match");'
@@ -2005,7 +2032,8 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
         'if(document.readyState==="loading")'
         'document.addEventListener("DOMContentLoaded",init);else init();'
         '})();</script>')
-    return select_html + "\n" + "\n".join(sections)
+    return (select_html + "\n" + "\n".join(sections) + "\n"
+            + select_box(" vote-select-box-bottom"))
 
 
 def build_vote_login(matches=(), bulls=(), programs_by_date=None):

@@ -2839,6 +2839,10 @@ footer { padding-bottom: calc(190px + env(safe-area-inset-bottom, 0px)); }
 .vote-total { color: var(--muted); font-size: .85rem; font-weight: 700; margin: 8px 2px 0; }
 .hm-vote-total { margin: 10px 0 0; text-align: center; color: #ffb3ab; font-size: 13px; font-weight: 900; letter-spacing: .06em; }
 html[data-theme="light"] .hm-vote-total { color: #d9261c; }
+/* 2026-12-30 注目の対戦：本人が投票済みの時だけ「✓ あなたは○○を予想中」 */
+.hm-my-vote { margin: 10px 0 0; text-align: center; color: #ff8a7a; font-size: 13px; font-weight: 900; letter-spacing: .04em; overflow-wrap: anywhere; }
+html[data-theme="light"] .hm-my-vote { color: #d9261c; }
+.hm-my-vote:not([hidden]) + .hm-vote-total { margin-top: 4px; }
 
 /* ---------- 2026-12-19 PC表示の見直し（css59） ----------
    PC幅（1024px以上）だけ。スマホ表示は一切変えない。
@@ -3050,3 +3054,6 @@ html[data-theme="light"] .program-list-table.weighin-list-table tr.basho-sep td 
 }
 .keiryo-list-table .weighin-day-links { font-size: 1.15em; }
 .program-list-table.weighin-list-table .basho-noresult { color: #8a7a63; }
+
+/* 予想ページ：大会切り替えボタンは全試合カードの下にも置く（ゆぴ希望 2026-12-30） */
+.vote-select-box-bottom { margin: 16px 0; }
