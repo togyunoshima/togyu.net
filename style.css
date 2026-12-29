@@ -2734,6 +2734,13 @@ html[data-theme="light"] .tournament-nav-side small { color: #6e5a44; }
 .accuracy-label { flex: 1; min-width: 0; font-size: 13px; line-height: 1.45; }
 .accuracy-detail { font-size: 12px; color: #b8ab98; white-space: nowrap; }
 .accuracy-pct { font-size: 16px; font-weight: 800; min-width: 3em; text-align: right; }
+/* 大会ごとの行はタップでその大会の予想結果へ（行全体がリンク） */
+.accuracy-row-link {
+  display: flex; align-items: baseline; gap: 10px; flex: 1; min-width: 0;
+  color: inherit; text-decoration: none;
+}
+.accuracy-row-link:hover { color: inherit; }
+.accuracy-chevron { font-size: 16px; font-weight: 800; color: #b8ab98; }
 .accuracy-note { font-size: 12px; color: #b8ab98; line-height: 1.6; }
 .accuracy-link { font-weight: 700; }
 html[data-theme="light"] .prediction-accuracy {
@@ -2742,6 +2749,7 @@ html[data-theme="light"] .prediction-accuracy {
 html[data-theme="light"] .accuracy-big { color: #c41812; }
 html[data-theme="light"] .accuracy-head-note,
 html[data-theme="light"] .accuracy-detail,
+html[data-theme="light"] .accuracy-chevron,
 html[data-theme="light"] .accuracy-note { color: #6e5a44; }
 html[data-theme="light"] .accuracy-row { border-top-color: #eee3d2; }
 

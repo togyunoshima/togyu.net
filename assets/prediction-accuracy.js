@@ -49,9 +49,18 @@
     return groups;
   }
 
-  function statLine(label, s) {
+  /* href がある行（大会ごと）は行全体をリンクにする。
+     飛び先は予想ページのその大会（?match= は戦歴ページからの
+     リンクと同じ形式で、その大会を表示して対戦へ寄せる）。 */
+  function statLine(label, s, href) {
     var li = el("li", "accuracy-row");
-    li.appendChild(el("span", "accuracy-label", label));
+    var row = li;
+    if (href) {
+      row = el("a", "accuracy-row-link");
+      row.href = href;
+      li.appendChild(row);
+    }
+    row.appendChild(el("span", "accuracy-label", label));
     var detail = s.decided
       ? s.hit + "/" + s.decided + "的中"
       : (s.pending ? "結果待ち" + s.pending + "試合" : "引き分けのみ");
@@ -59,8 +68,9 @@
     if (s.draw && (s.decided || s.pending)) {
       detail += "・引き分け" + s.draw + "試合";
     }
-    li.appendChild(el("span", "accuracy-detail", detail));
-    li.appendChild(el("span", "accuracy-pct", pct(s.hit, s.decided)));
+    row.appendChild(el("span", "accuracy-detail", detail));
+    row.appendChild(el("span", "accuracy-pct", pct(s.hit, s.decided)));
+    if (href) row.appendChild(el("span", "accuracy-chevron", "›"));
     return li;
   }
 
@@ -95,7 +105,10 @@
       box.appendChild(el("h3", "accuracy-subtitle", "大会ごと"));
       var ul = el("ul", "accuracy-list");
       byTournament.forEach(function (g) {
-        ul.appendChild(statLine(g.label, summarize(g.rows)));
+        var key = g.rows[0].meta.match_key;
+        var href = "vote.html?match=" + encodeURIComponent(key) +
+          "#vote-m-" + encodeURIComponent(key);
+        ul.appendChild(statLine(g.label, summarize(g.rows), href));
       });
       box.appendChild(ul);
     }
