@@ -33,9 +33,16 @@ DIST = ROOT / "dist"
 
 JST = datetime.timezone(datetime.timedelta(hours=9))
 
-# 開催中（対戦開始〜開始+2時間）の表示文言。ゆぴ確定待ちの仮文言で、
-# 確定したらここだけ差し替える（バッジ・カウントダウン・JS共通）。
+# 大会当日（日付が変わった0時〜開始+2時間）の上部表示文言
+# （ゆぴ指定 2026-12-29。開催中は対戦開始から）。
 NEXT_FIGHT_LIVE_LABEL = "TODAY'S FIGHT"
+
+# リアタイ速報モード（ゆぴ指定 2026-12-29 21:20）。
+# 既定はOFF＝開催中は「開催中」表示で枠タップはプログラムへ。
+# ゆぴが「速報できる」と言ったら True にして再ビルド・公開するだけで、
+# 開催中→「速報中」表示＋枠タップで結果ページへ＋結果ページ上部に
+# 「速報中」バッジ、に切り替わる。自動更新の再生成でもこの値が使われる。
+LIVE_REPORT_MODE = False
 
 
 def _now_jst():
@@ -477,7 +484,9 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
     # 今後の大会とヒーロー（カウントダウン付き）。
     # NEXT FIGHT／注目の対戦／大会日程の切り替えは対戦開始の2時間後
     # （ゆぴ指定 2026-12-23。大会自体が2〜2時間半位で終わるため）。
-    # 開始〜+2時間は開催中表示（NEXT_FIGHT_LIVE_LABEL）にする。投票締切は開始時刻のままで、
+    # 当日0時から上部は TODAY'S FIGHT、開始〜+2時間は下枠が開催中表示
+    # （速報モードONの時だけ速報中表示）
+    # （ゆぴ指定 2026-12-29）。投票締切は開始時刻のままで、
     # ここでは変えない。静的サイトでも開始・+2時間を跨いで自動で
     # 切り替わるよう、次の大会分の表示を <template> に埋め込んで
     # クライアントJSが時刻で差し替える（再公開なしで切り替わる）。
@@ -507,21 +516,26 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
         vote_t = all_vote_by_date.get(date_iso)
         deadline = _start_of(t)
         switch_at = _switch_at(t)
-        # ビルド時点で開催中なら、JSなしでも開催中表示になるよう
+        day_start = datetime.datetime(dk[0], dk[1], dk[2], 0, 0, tzinfo=jst)
+        # ビルド時点で当日／開催中なら、JSなしでもその表示になるよう
         # 初期表示に反映する。テンプレート分はJSが時刻で切り替える。
+        today_now = initial and day_start <= now < switch_at
         live_now = initial and deadline <= now < switch_at
-        # 枠全体がプログラムページへのリンク（ゆぴ指定 2026-12-23）。
-        # 開催中は「開催中」だけを中央に表示する。
+        # 枠全体がリンク（ゆぴ指定 2026-12-23）。通常は開始前も開催中も
+        # プログラムへ飛び、開催中は「開催中」だけを中央に表示する。
+        # 速報モードON（LIVE_REPORT_MODE）の時だけ、開催中は結果ページへ
+        # 飛んで「速報中」表示になる（ゆぴ指定 2026-12-29 21:20）。
+        live_label = "速報中" if LIVE_REPORT_MODE else "開催中"
         countdown_html = f"""
-<a class="hm-countdown{' is-live' if live_now else ''}" href="{esc(internal_href(t))}" data-countdown-to="{esc(deadline.isoformat())}">
+<a class="hm-countdown{' is-live' if live_now else ''}" href="{esc(result_href(dk) if (live_now and LIVE_REPORT_MODE) else internal_href(t))}" data-countdown-to="{esc(deadline.isoformat())}" data-program-href="{esc(internal_href(t))}" data-result-href="{esc(result_href(dk))}" data-live-report="{'1' if LIVE_REPORT_MODE else '0'}">
 <span class="hm-countdown-label">対戦開始まで</span>
-<strong class="hm-countdown-value">{'開催中' if live_now else 'あと計算中…'}</strong>
+<strong class="hm-countdown-value">{live_label if live_now else 'あと計算中…'}</strong>
 </a>"""
         hero_html = f"""
-<section class="hero hm-hero" data-nf-hero data-nf-current="{esc(date_iso)}" data-nf-start="{esc(deadline.isoformat())}" data-nf-switch-at="{esc(switch_at.isoformat())}" data-nf-live-label="{esc(NEXT_FIGHT_LIVE_LABEL)}">
+<section class="hero hm-hero" data-nf-hero data-nf-current="{esc(date_iso)}" data-nf-day-start="{esc(day_start.isoformat())}" data-nf-start="{esc(deadline.isoformat())}" data-nf-switch-at="{esc(switch_at.isoformat())}" data-nf-live-label="{esc(NEXT_FIGHT_LIVE_LABEL)}">
 <div class="hero-shade"></div>
 <div class="hero-in">
-<p class="hero-kicker" data-nf-kicker>{esc(NEXT_FIGHT_LIVE_LABEL) if live_now else 'NEXT FIGHT'}</p>
+<p class="hero-kicker" data-nf-kicker>{esc(NEXT_FIGHT_LIVE_LABEL) if today_now else 'NEXT FIGHT'}</p>
 <h1 class="hero-title"><a href="{esc(internal_href(t))}">{esc(t['title'])}</a></h1>
 <p class="hero-when">{dk[1]}月{dk[2]}日（{weekday}）{('　' + meta_line) if meta_line else ''}</p>
 {countdown_html}
@@ -663,8 +677,8 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
         next_fight_templates_html = ""
 
     # NEXT FIGHTの自動切り替え＋カウントダウン＋締切後の投票導線隠し。
-    # 1秒ごとに判定するので、ページを開いたまま開始・開始+2時間を
-    # 跨いでも開催中表示→次の大会へ切り替わる。
+    # 1秒ごとに判定するので、ページを開いたまま当日0時・開始・開始+2時間を
+    # 跨いでも TODAY'S FIGHT→開催中（速報モード時は速報中）→次の大会へ切り替わる。
     countdown_script = next_fight_templates_html + """
 <script>
 (function () {
@@ -710,16 +724,20 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
         }
       }
     }
-    // 開催中表示：開始〜開始+2時間の間、上部は TODAY'S FIGHT、
-    // 下の枠は「開催中」だけを中央に表示（ゆぴ指定 2026-12-23）。
+    // 当日表示：日付が変わった0時から上部は TODAY'S FIGHT。
+    // 下の枠の「開催中」（速報モード時は「速報中」）は対戦開始〜開始+2時間
+    // だけ（ゆぴ指定 2026-12-29）。当日0時〜開始前はカウントダウンのまま。
     if (hero) {
+      var dayStart = Date.parse(hero.getAttribute("data-nf-day-start") || "");
       var start = Date.parse(hero.getAttribute("data-nf-start") || "");
       var sw2 = Date.parse(hero.getAttribute("data-nf-switch-at") || "");
       var live = !isNaN(start) && !isNaN(sw2)
         && nowMs >= start && nowMs < sw2;
+      var isToday = !isNaN(dayStart) && !isNaN(sw2)
+        && nowMs >= dayStart && nowMs < sw2;
       var kicker = hero.querySelector("[data-nf-kicker]");
       if (kicker) {
-        kicker.textContent = live
+        kicker.textContent = isToday
           ? (hero.getAttribute("data-nf-live-label") || "TODAY'S FIGHT")
           : "NEXT FIGHT";
       }
@@ -729,8 +747,15 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
         var value = box.querySelector(".hm-countdown-value");
         var diff = start - nowMs;
         box.classList.toggle("is-live", live);
+        // 通常は開始前も開催中もプログラムへ。速報モードONの時だけ
+        // 開催中は枠タップで結果ページへ（ゆぴ指定 2026-12-29 21:20）。
+        var liveReport = box.getAttribute("data-live-report") === "1";
+        var dest = (live && liveReport)
+          ? box.getAttribute("data-result-href")
+          : box.getAttribute("data-program-href");
+        if (dest) box.setAttribute("href", dest);
         if (live) {
-          if (value) value.textContent = "開催中";
+          if (value) value.textContent = liveReport ? "速報中" : "開催中";
         } else if (diff > 0) {
           if (label) label.textContent = "対戦開始まで";
           var s = Math.floor(diff / 1000);
@@ -1304,7 +1329,8 @@ def basho_table_html(date_key, tournaments, programs_by_date, by_date, depth=1, 
 </table></div>"""
 
 
-def tournament_screen_vars(title, meta_lines, rows, notes_count=0):
+def tournament_screen_vars(title, meta_lines, rows, notes_count=0,
+                           extra_reserve=0):
     """1画面表示用：対戦表の行数と、表以外（ナビ・タイトル・日時等）の
     高さ見積もり(px)をCSS変数で渡す。見積もりは実際より少し大きめに取り、
     文字サイズの上限（--row-budget比例）が安全側になるようにする。
@@ -1319,7 +1345,7 @@ def tournament_screen_vars(title, meta_lines, rows, notes_count=0):
     # 全部小さくなっていた（ゆぴ指摘 2026-12-12）ため実寸に合わせた
     # ヘッダー写真は対戦表ページでは細く（56px）して1画面表示を守る
     reserve = (8 + 56 + 40 + title_lines * 23 + 15 + meta_lines_est * 21
-               + 26 + notes_count * 22 + 16)
+               + 26 + notes_count * 22 + 16 + extra_reserve)
     return (f'style="--match-rows:{max(rows, 1)};'
             f'--screen-reserve:{reserve}px"')
 
@@ -1399,7 +1425,35 @@ def build_result_pages(matches, tournaments, programs_by_date):
     nav_titles = {dk: programs_by_date[dk].get("title", "")
                   for dk in nav_dates}
 
-    for date_key, rows in by_date.items():
+    # リアタイ速報（ゆぴ指定 2026-12-29）：開催中はホームの枠から
+    # 結果ページへ飛ぶため、結果が1試合も入っていない段階でも
+    # 結果ページ自体は生成しておく（404にしない）。ただし by_date には
+    # 入れないので、対戦表一覧・場所表の「結果」リンクは今まで通り
+    # 結果が入ってから付く。開始時刻は upcoming／archive の締切から引く。
+    now = _now_jst()
+    start_by_date = {}
+    extra_dates = []
+    for fname in ("upcoming.json", "vote_archive.json"):
+        path = DATA_DIR / fname
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for t in data.get("tournaments", []):
+            deadline = _deadline_of(t)
+            if deadline is None:
+                continue
+            try:
+                dk = tuple(int(x) for x in t["date"].split("-"))
+            except (ValueError, KeyError, AttributeError):
+                continue
+            start_by_date[dk] = deadline
+            prog = programs_by_date.get(dk)
+            if dk not in by_date and prog and prog.get("matches") \
+                    and dk not in extra_dates:
+                extra_dates.append(dk)
+
+    page_dates = list(by_date.items()) + [(dk, []) for dk in extra_dates]
+    for date_key, rows in page_dates:
         prog = programs_by_date.get(date_key)
         info = info_by_date.get(date_key)
         title = (info["title"] if info else
@@ -1418,6 +1472,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
                     by_ids[frozenset((m["a_id"], m["b_id"]))] = m
                 by_names[frozenset((_norm_name(m["a_name"]), _norm_name(m["b_name"])))] = m
             trs = []
+            entered = 0
             for pm in prog["matches"]:
                 east, west = pm["east"], pm["west"]
                 m = None
@@ -1437,6 +1492,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
                 east_win = west_win = False
                 time_text = ""
                 if m:
+                    entered += 1
                     east_is_a = (east["bull_id"] and east["bull_id"] == m["a_id"]) or \
                         _norm_name(east["name"]) == _norm_name(m["a_name"])
                     if m["winner"] in ("A", "B"):
@@ -1452,8 +1508,17 @@ def build_result_pages(matches, tournaments, programs_by_date):
             # 画面予算はプログラムページと同一条件で計算する（ベースは
             # プログラムの形。結果との違いは対戦タイム＋○だけにするため、
             # タイトル末尾の「(結果)」で文字サイズがズレないようにする）
+            # 速報中表示：開始〜開始+2時間で、結果がまだ全部入っていない間だけ。
+            # 全部入った／時間窓を過ぎたビルドでは出さない（通常表示に戻る）。
+            start_at = start_by_date.get(date_key)
+            badge_end = (start_at + datetime.timedelta(hours=2)
+                         if start_at else None)
+            show_badge = bool(LIVE_REPORT_MODE and start_at
+                              and entered < len(prog["matches"])
+                              and now < badge_end)
             screen_vars = tournament_screen_vars(
-                prog["title"], prog["meta"], len(trs), len(prog["notes"]))
+                prog["title"], prog["meta"], len(trs), len(prog["notes"]),
+                extra_reserve=26 if show_badge else 0)
             table_html = f"""
 <div class="table-wrap tournament-table-wrap" {screen_vars}><table class="program-table result-program-table">
 <thead><tr><th class="th-east">東方</th><th class="th-banzuke">番付</th><th class="th-west">西方</th></tr></thead>
@@ -1463,6 +1528,8 @@ def build_result_pages(matches, tournaments, programs_by_date):
 {notes_row(prog["notes"], 3)}
 </table></div>"""
         else:
+            show_badge = False
+            start_at = badge_end = None
             places = sorted({m["place"] for m in rows if m["place"]})
             meta_lines = [f"日 時：{era_date(date_key)}"]
             if places:
@@ -1510,8 +1577,31 @@ def build_result_pages(matches, tournaments, programs_by_date):
 
         basho_html = basho_table_html(date_key, tournaments, programs_by_date, by_date, current_kind="result")
         nav_html = tournament_nav_html(date_key, nav_dates, nav_titles)
+        # 速報中バッジ：開始前は隠しておき、開始〜開始+2時間だけJSで出す。
+        # ページを開いたまま開始・終了を跨いでも切り替わる。自動更新で
+        # 結果が全部入れば、次のビルドでバッジ自体が消える。
+        badge_html = ""
+        if show_badge:
+            live_at_build = start_at <= now < badge_end
+            badge_html = f"""
+<p data-live-result-badge data-live-start="{esc(start_at.isoformat())}" data-live-end="{esc(badge_end.isoformat())}" style="margin:2px 0 4px;text-align:center;color:#ff5a4d;font-weight:900;letter-spacing:.2em"{'' if live_at_build else ' hidden'}>速報中</p>
+<script>
+(function () {{
+  var el = document.querySelector("[data-live-result-badge]");
+  if (!el) return;
+  var start = Date.parse(el.getAttribute("data-live-start") || "");
+  var end = Date.parse(el.getAttribute("data-live-end") || "");
+  function tick() {{
+    var nowMs = Date.now();
+    el.hidden = !(nowMs >= start && nowMs < end);
+  }}
+  tick();
+  setInterval(tick, 1000);
+}})();
+</script>"""
         body = f"""
 <h1>{esc(title)}</h1>
+{badge_html}
 {pub_html}
 {meta_html}
 {table_html}
