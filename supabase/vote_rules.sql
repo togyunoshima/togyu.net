@@ -7,6 +7,9 @@
 --   合計の投票人数       … ログインの有無にかかわらず全員見られる
 --                          （ゆぴ希望 2026-12-15。合計のみで内訳は出さない）
 --   締切後の支持率・投票数 … 全員見られる
+--   管理者（profiles.is_admin）の投票 … 合計人数・支持率・東西内訳の
+--     集計には入れない（ゆぴ希望 2026-12-30。既存の投票分も集計側で除外。
+--     本人の投票行自体は残るので、予想的中率には今まで通り反映される）
 -- 締切は各大会の対戦開始時間（JST）。変更したいときは vote_deadlines を
 -- update し、あわせてサイト側 data/upcoming.json の deadline も直すこと。
 
@@ -99,11 +102,13 @@ as $$
     end
   from public.vote_deadlines d
   left join (
-    select match_key,
-           count(*) filter (where choice = 'east') as east,
-           count(*) filter (where choice = 'west') as west
-    from public.votes
-    group by match_key
+    select v.match_key,
+           count(*) filter (where v.choice = 'east') as east,
+           count(*) filter (where v.choice = 'west') as west
+    from public.votes v
+    left join public.profiles pr on pr.id = v.user_id
+    where not coalesce(pr.is_admin, false)
+    group by v.match_key
   ) c on c.match_key = d.match_key
   where now() >= d.deadline
      or exists (
@@ -133,11 +138,60 @@ as $$
     coalesce(c.total, 0)
   from public.vote_deadlines d
   left join (
-    select match_key, count(*) as total
-    from public.votes
-    group by match_key
+    select v.match_key, count(*) as total
+    from public.votes v
+    left join public.profiles pr on pr.id = v.user_id
+    where not coalesce(pr.is_admin, false)
+    group by v.match_key
   ) c on c.match_key = d.match_key;
 $$;
 
 revoke execute on function public.vote_totals() from public;
 grant execute on function public.vote_totals() to anon, authenticated;
+
+-- 投票締切をDB側でも止める（2026-12-23追加。単体ファイル:
+-- ~/workspace/your_files/togyu-sql-20261223/投票締切DB対策-20261223.sql）
+-- 締切後の投票・変更・取り消しをポリシーで拒否する。再実行しても安全。
+drop policy if exists "users can insert their own vote" on public.votes;
+create policy "users can insert their own vote"
+  on public.votes for insert
+  with check (
+    auth.uid() = user_id
+    and exists (
+      select 1 from public.vote_deadlines d
+      where d.match_key = votes.match_key
+        and now() < d.deadline
+    )
+  );
+
+drop policy if exists "users can update their own vote" on public.votes;
+create policy "users can update their own vote"
+  on public.votes for update
+  using (
+    auth.uid() = user_id
+    and exists (
+      select 1 from public.vote_deadlines d
+      where d.match_key = votes.match_key
+        and now() < d.deadline
+    )
+  )
+  with check (
+    auth.uid() = user_id
+    and exists (
+      select 1 from public.vote_deadlines d
+      where d.match_key = votes.match_key
+        and now() < d.deadline
+    )
+  );
+
+drop policy if exists "users can delete their own vote" on public.votes;
+create policy "users can delete their own vote"
+  on public.votes for delete
+  using (
+    auth.uid() = user_id
+    and exists (
+      select 1 from public.vote_deadlines d
+      where d.match_key = votes.match_key
+        and now() < d.deadline
+    )
+  );
