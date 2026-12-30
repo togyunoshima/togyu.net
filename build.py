@@ -1489,7 +1489,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
                 by_names[frozenset((_norm_name(m["a_name"]), _norm_name(m["b_name"])))] = m
             trs = []
             entered = 0
-            for pm in prog["matches"]:
+            for pm_no, pm in enumerate(prog["matches"], start=1):
                 east, west = pm["east"], pm["west"]
                 m = None
                 if east["bull_id"] and west["bull_id"]:
@@ -1518,7 +1518,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
                 time_html = time_line_html(
                     time_text, east_win, west_win, COL_VW_BANZUKE_RESULT)
                 trs.append(
-                    f'<tr>{side_td(east, col_vw=COL_VW_RESULT_SIDE, side="east")}'
+                    f'<tr data-live-no="{pm_no}">{side_td(east, col_vw=COL_VW_RESULT_SIDE, side="east")}'
                     f'<td class="banzuke">{banzuke_html(pm["banzuke"], COL_VW_BANZUKE_RESULT, has_time=bool(time_html))}{time_html}</td>'
                     f'{side_td(west, col_vw=COL_VW_RESULT_SIDE, side="west")}</tr>')
             # 画面予算はプログラムページと同一条件で計算する（ベースは
@@ -1596,8 +1596,9 @@ def build_result_pages(matches, tournaments, programs_by_date):
         # 速報中バッジ：開始前は隠しておき、開始〜開始+2時間だけJSで出す。
         # ページを開いたまま開始・終了を跨いでも切り替わる。自動更新で
         # 結果が全部入れば、次のビルドでバッジ自体が消える。
-        # 速報中は管理ページと同じ形で「5秒ごとに自動更新します。
-        # 今すぐ更新（○:○○:○○ 更新）」を出し、5秒ごとに新しい結果が
+        # 速報中は管理ページと同じ形で「30秒ごとに自動更新します。
+        # 今すぐ更新（○:○○:○○ 更新）」を出し、30秒ごとに新しい結果が
+        # （ゆぴ指定 2026-12-30 14:25。手動更新ボタンもあるため30秒でよい）
         # 入っていないか確認して、入っていれば再読み込みする
         # （ゆぴ指定 2026-12-30）。
         badge_html = ""
@@ -1605,7 +1606,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
             live_at_build = start_at <= now < badge_end
             badge_html = f"""
 <p data-live-result-badge data-live-start="{esc(start_at.isoformat())}" data-live-end="{esc(badge_end.isoformat())}" style="margin:2px 0 4px;text-align:center;color:#ff5a4d;font-weight:900;letter-spacing:.2em"{'' if live_at_build else ' hidden'}>速報中</p>
-<p class="ai-note" data-live-refresh style="margin:4px 0 8px"{'' if live_at_build else ' hidden'}>5秒ごとに自動更新します。
+<p class="ai-note" data-live-refresh style="margin:4px 0 8px"{'' if live_at_build else ' hidden'}>30秒ごとに自動更新します。
 <button type="button" data-live-reload>今すぐ更新</button>
 <span data-live-updated></span></p>
 <script>
@@ -1654,10 +1655,65 @@ def build_result_pages(matches, tournaments, programs_by_date):
     }}
     stamp();
   }}
+  function fmtTime(t) {{
+    t = String(t || "").trim();
+    var m = t.match(/^(\d+)[:：](\d{{1,2}})$/);
+    if (m) return m[1] + "分" + ("0" + m[2]).slice(-2) + "秒";
+    return t;
+  }}
+  function applyLive(rows) {{
+    var changed = false;
+    rows.forEach(function (r) {{
+      var no = parseInt(String(r.match_key || "").slice(-2), 10);
+      var tr = document.querySelector('tr[data-live-no="' + no + '"]');
+      if (!tr) return;
+      var cell = tr.querySelector(".banzuke");
+      if (!cell) return;
+      var left = r.winner === "east" ? '<span class="win-mark">○</span>' : "";
+      var right = r.winner === "west" ? '<span class="win-mark">○</span>' : "";
+      var html = '<span class="time-line" style="font-size:min(13.5px,3.2vw,calc(var(--row-budget,999px)*0.17))">' +
+        '<span class="win-slot">' + left + '</span>' +
+        '<span class="match-time"></span>' +
+        '<span class="win-slot">' + right + '</span></span>';
+      var cur = cell.querySelector(".time-line");
+      if (!cur) {{
+        cell.insertAdjacentHTML("beforeend", html);
+        cur = cell.querySelector(".time-line");
+      }} else if (cur.outerHTML.replace(/<span class="match-time">[^<]*<\/span>/, '<span class="match-time"></span>') !== html) {{
+        cur.outerHTML = html;
+        cur = cell.querySelector(".time-line");
+      }}
+      var mt = cur.querySelector(".match-time");
+      var text = fmtTime(r.time_text);
+      if (mt.textContent !== text) {{ mt.textContent = text; changed = true; }}
+    }});
+    stamp();
+    return changed;
+  }}
+  var dateMatch = location.pathname.match(/(\d{{8}})result/);
+  function checkLive() {{
+    if (!dateMatch || !window.TOGYU_SUPABASE_URL) return Promise.resolve(false);
+    var url = window.TOGYU_SUPABASE_URL + "/rest/v1/live_results" +
+      "?select=match_key,winner,time_text&match_key=like." + dateMatch[1] + "-*";
+    return fetch(url, {{ cache: "no-store", headers: {{
+        apikey: window.TOGYU_SUPABASE_PUBLISHABLE_KEY,
+        Authorization: "Bearer " + window.TOGYU_SUPABASE_PUBLISHABLE_KEY
+      }} }})
+      .then(function (res) {{ return res.ok ? res.json() : []; }})
+      .then(function (rows) {{
+        if (rows && rows.length) {{ applyLive(rows); return true; }}
+        return false;
+      }})
+      .catch(function () {{ return false; }});
+  }}
   function check() {{
     if (!inWindow() || checking) return;
     checking = true;
-    fetch(rawUrl + "?_live=" + Date.now(), {{ cache: "no-store" }})
+    // 保存側を短くするため、まずSupabaseの速報結果を直接読む。
+    // まだ無い／読めない時だけ、従来のrepo最新表にフォールバックする。
+    checkLive().then(function (done) {{
+      if (done) {{ checking = false; return; }}
+      fetch(rawUrl + "?_live=" + Date.now(), {{ cache: "no-store" }})
       .then(function (res) {{ return res.ok ? res.text() : ""; }})
       .then(function (html) {{
         if (html) {{ checking = false; applyHtml(html); return; }}
@@ -1667,6 +1723,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
           .then(function (html2) {{ checking = false; applyHtml(html2); }});
       }})
       .catch(function () {{ checking = false; }});
+    }});
   }}
   if (reloadBtn) reloadBtn.addEventListener("click", function () {{
     if (inWindow()) check();
@@ -1674,7 +1731,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
   tick();
   stamp();
   setInterval(tick, 1000);
-  setInterval(check, 5000);
+  setInterval(check, 30000);
   setTimeout(check, 800);
 }})();
 </script>"""
