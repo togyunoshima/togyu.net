@@ -1596,8 +1596,8 @@ def build_result_pages(matches, tournaments, programs_by_date):
         # 速報中バッジ：開始前は隠しておき、開始〜開始+2時間だけJSで出す。
         # ページを開いたまま開始・終了を跨いでも切り替わる。自動更新で
         # 結果が全部入れば、次のビルドでバッジ自体が消える。
-        # 速報中は管理ページと同じ形で「30秒ごとに自動更新します。
-        # 今すぐ更新（○:○○:○○ 更新）」を出し、30秒ごとに新しい結果が
+        # 速報中は管理ページと同じ形で「15秒ごとに自動更新します。
+        # 今すぐ更新（○:○○:○○ 更新）」を出し、15秒ごとに新しい結果が
         # 入っていないか確認して、入っていれば再読み込みする
         # （ゆぴ指定 2026-12-30）。
         badge_html = ""
@@ -1605,7 +1605,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
             live_at_build = start_at <= now < badge_end
             badge_html = f"""
 <p data-live-result-badge data-live-start="{esc(start_at.isoformat())}" data-live-end="{esc(badge_end.isoformat())}" style="margin:2px 0 4px;text-align:center;color:#ff5a4d;font-weight:900;letter-spacing:.2em"{'' if live_at_build else ' hidden'}>速報中</p>
-<p class="ai-note" data-live-refresh style="margin:4px 0 8px"{'' if live_at_build else ' hidden'}>30秒ごとに自動更新します。
+<p class="ai-note" data-live-refresh style="margin:4px 0 8px"{'' if live_at_build else ' hidden'}>15秒ごとに自動更新します。
 <button type="button" data-live-reload>今すぐ更新</button>
 <span data-live-updated></span></p>
 <script>
@@ -1639,21 +1639,32 @@ def build_result_pages(matches, tournaments, programs_by_date):
   }}
   var currentTable = tableHtml(document);
   var checking = false;
+  // Pages公開待ちを避けるため、repoに保存された最新の結果表を直接読む。
+  var rawPath = location.pathname;
+  if (!/\.html$/.test(rawPath)) rawPath = rawPath.replace(/\/?$/, "/index.html");
+  var rawUrl = "https://raw.githubusercontent.com/togyunoshima/togyu.net/main/dist" + rawPath;
+  function applyHtml(html) {{
+    if (!html) return;
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var next = tableHtml(doc);
+    if (next && next !== currentTable) {{
+      var table = document.querySelector(".result-program-table");
+      if (table) table.outerHTML = next;
+      currentTable = next;
+    }}
+    stamp();
+  }}
   function check() {{
     if (!inWindow() || checking) return;
     checking = true;
-    fetch(location.pathname + "?_live=" + Date.now(),
-          {{ cache: "no-store" }})
+    fetch(rawUrl + "?_live=" + Date.now(), {{ cache: "no-store" }})
       .then(function (res) {{ return res.ok ? res.text() : ""; }})
       .then(function (html) {{
-        checking = false;
-        if (!html) return;
-        var doc = new DOMParser().parseFromString(html, "text/html");
-        if (tableHtml(doc) !== currentTable) {{
-          location.reload();
-          return;
-        }}
-        stamp();
+        if (html) {{ checking = false; applyHtml(html); return; }}
+        return fetch(location.pathname + "?_live=" + Date.now(),
+                     {{ cache: "no-store" }})
+          .then(function (res) {{ return res.ok ? res.text() : ""; }})
+          .then(function (html2) {{ checking = false; applyHtml(html2); }});
       }})
       .catch(function () {{ checking = false; }});
   }}
@@ -1663,7 +1674,8 @@ def build_result_pages(matches, tournaments, programs_by_date):
   tick();
   stamp();
   setInterval(tick, 1000);
-  setInterval(check, 30000);
+  setInterval(check, 15000);
+  setTimeout(check, 800);
 }})();
 </script>"""
         body = f"""

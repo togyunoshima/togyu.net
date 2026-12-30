@@ -34,7 +34,7 @@
 <h1>第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会(結果)</h1>
 
 <p data-live-result-badge data-live-start="2027-01-02T09:30:00+09:00" data-live-end="2027-01-02T11:30:00+09:00" style="margin:2px 0 4px;text-align:center;color:#ff5a4d;font-weight:900;letter-spacing:.2em" hidden>速報中</p>
-<p class="ai-note" data-live-refresh style="margin:4px 0 8px" hidden>30秒ごとに自動更新します。
+<p class="ai-note" data-live-refresh style="margin:4px 0 8px" hidden>15秒ごとに自動更新します。
 <button type="button" data-live-reload>今すぐ更新</button>
 <span data-live-updated></span></p>
 <script>
@@ -68,21 +68,30 @@
   }
   var currentTable = tableHtml(document);
   var checking = false;
+  var rawPath = location.pathname;
+  if (!/\.html$/.test(rawPath)) rawPath = rawPath.replace(/\/?$/, "/index.html");
+  var rawUrl = "https://raw.githubusercontent.com/togyunoshima/togyu.net/main/dist" + rawPath;
+  function applyHtml(html) {
+    if (!html) return;
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var next = tableHtml(doc);
+    if (next && next !== currentTable) {
+      var table = document.querySelector(".result-program-table");
+      if (table) table.outerHTML = next;
+      currentTable = next;
+    }
+    stamp();
+  }
   function check() {
     if (!inWindow() || checking) return;
     checking = true;
-    fetch(location.pathname + "?_live=" + Date.now(),
-          { cache: "no-store" })
+    fetch(rawUrl + "?_live=" + Date.now(), { cache: "no-store" })
       .then(function (res) { return res.ok ? res.text() : ""; })
       .then(function (html) {
-        checking = false;
-        if (!html) return;
-        var doc = new DOMParser().parseFromString(html, "text/html");
-        if (tableHtml(doc) !== currentTable) {
-          location.reload();
-          return;
-        }
-        stamp();
+        if (html) { checking = false; applyHtml(html); return; }
+        return fetch(location.pathname + "?_live=" + Date.now(), { cache: "no-store" })
+          .then(function (res) { return res.ok ? res.text() : ""; })
+          .then(function (html2) { checking = false; applyHtml(html2); });
       })
       .catch(function () { checking = false; });
   }
@@ -92,7 +101,8 @@
   tick();
   stamp();
   setInterval(tick, 1000);
-  setInterval(check, 30000);
+  setInterval(check, 15000);
+  setTimeout(check, 800);
 })();
 </script>
 
