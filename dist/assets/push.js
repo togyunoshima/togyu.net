@@ -12,6 +12,8 @@
   var testBtn = box.querySelector("[data-push-test]");
   var prefBtns = Array.prototype.slice.call(
     box.querySelectorAll("[data-push-pref]"));
+  var masterBtn = box.querySelector("[data-push-master]");
+  var prefsBox = box.querySelector("[data-push-prefs]");
   var PREF_KEYS = ["result_each", "result_done", "program", "weighin",
     "article", "deadline", "vote_start"];
   function emptyPrefs() {
@@ -60,7 +62,6 @@
   var user = null;
   var isAdmin = false;
   var prefs = emptyPrefs();
-  var prefsAvailable = true;
   var busy = false;
 
   function render() {
@@ -84,14 +85,18 @@
       );
       usable = false;
     } else if (subscription) {
-      setStatus(prefsAvailable
-        ? "受け取りたい種類だけ選べます（この端末の設定です）。"
-        : "通知はオンになっています。種類ごとの設定は準備中です。");
+      setStatus("受け取りたい種類だけ選べます（この端末の設定です）。");
       // テスト通知ボタンは管理アカウントだけに表示する
       if (testBtn) testBtn.hidden = !isAdmin;
     } else {
-      setStatus("受け取りたい種類をオンにすると、アプリみたいな通知でお知らせします。");
+      setStatus("通知全体をオンにすると、種類ごとに選べます。");
     }
+    if (masterBtn) {
+      masterBtn.setAttribute("aria-checked", subscription ? "true" : "false");
+      masterBtn.disabled = !usable || busy;
+    }
+    // 全体がオンの時だけ種類ごとの設定を下に開く
+    if (prefsBox) prefsBox.hidden = !subscription;
     prefBtns.forEach(function (b) {
       var key = b.getAttribute("data-push-pref");
       b.setAttribute("aria-checked",
@@ -120,30 +125,31 @@
       var cols = prefColumns(prefs);
       Object.keys(cols).forEach(function (k) { row[k] = cols[k]; });
     }
-    return sb.from("push_subscriptions").upsert(row, { onConflict: "endpoint" })
-      .then(function (res) {
-        if (res && res.error && withPrefs) {
-          // 種類列がまだ無い間（SQL実行前）は購読だけ保存する
-          prefsAvailable = false;
-          return saveSubscription(sub, false);
-        }
-        return res;
-      });
+    return sb.from("push_subscriptions").upsert(row, { onConflict: "endpoint" });
   }
 
-  function loadPrefs(sub) {
+  function loadPrefs(sub, attempt) {
+    attempt = attempt || 0;
     var cols = PREF_KEYS.map(function (k) { return "notify_" + k; }).join(",");
     return sb.from("push_subscriptions").select(cols)
       .eq("endpoint", sub.endpoint).maybeSingle()
       .then(function (res) {
-        if (res.error || !res.data) {
-          // SQL実行前など。既存購読者は締切リマインドのみオン扱い
-          prefsAvailable = !res.error;
+        if (res.error) {
+          // SQL直後のスキーマ反映待ち等に備えて少し待って再試行する
+          if (attempt < 3) {
+            return new Promise(function (resolve) {
+              setTimeout(resolve, 1500);
+            }).then(function () { return loadPrefs(sub, attempt + 1); });
+          }
           prefs = emptyPrefs();
           prefs.deadline = true;
           return;
         }
-        prefsAvailable = true;
+        if (!res.data) {
+          prefs = emptyPrefs();
+          prefs.deadline = true;
+          return;
+        }
         PREF_KEYS.forEach(function (k) {
           prefs[k] = !!res.data["notify_" + k];
         });
@@ -153,7 +159,7 @@
       });
   }
 
-  function subscribe(firstKey) {
+  function subscribe() {
     busy = true;
     render();
     setStatus("通知をオンにしています…");
@@ -171,8 +177,11 @@
         });
       }).then(function (sub) {
         subscription = sub;
-        prefs = emptyPrefs();
-        prefs[firstKey] = true;
+        // 前回の種類選択が残っていればそれを、無ければ締切リマインドだけオン
+        if (!PREF_KEYS.some(function (k) { return prefs[k]; })) {
+          prefs = emptyPrefs();
+          prefs.deadline = true;
+        }
         return saveSubscription(sub, true);
       }).then(function (res) {
         if (res && res.error) throw res.error;
@@ -192,7 +201,7 @@
     var endpoint = subscription ? subscription.endpoint : null;
     var done = function () {
       subscription = null;
-      prefs = emptyPrefs();
+      // 種類の選択は残しておき、全体をオンに戻した時にそのまま使えるようにする
       busy = false;
       render();
     };
@@ -205,18 +214,10 @@
   }
 
   function togglePref(key) {
-    if (busy) return;
-    if (!subscription) {
-      subscribe(key);
-      return;
-    }
+    if (busy || !subscription) return;
     var next = emptyPrefs();
     PREF_KEYS.forEach(function (k) { next[k] = prefs[k]; });
     next[key] = !next[key];
-    if (!PREF_KEYS.some(function (k) { return next[k]; })) {
-      unsubscribe();
-      return;
-    }
     busy = true;
     var prev = prefs;
     prefs = next;
@@ -240,6 +241,13 @@
       togglePref(b.getAttribute("data-push-pref"));
     });
   });
+  if (masterBtn) {
+    masterBtn.addEventListener("click", function () {
+      if (busy) return;
+      if (subscription) unsubscribe();
+      else subscribe();
+    });
+  }
   if (testBtn) {
     testBtn.addEventListener("click", function () {
       testBtn.disabled = true;
@@ -305,9 +313,12 @@
       }).then(function (sub) {
         subscription = sub;
         if (sub && Notification.permission === "granted") {
-          // 端末側の購読が生きていれば、保存先も最新にしておく
-          saveSubscription(sub, false).then(function () {}, function () {});
-          return loadPrefs(sub).then(render);
+          // 端末側の購読が生きていれば、保存先も最新にしてから種類設定を読む
+          return saveSubscription(sub, false)
+            .then(function () { return loadPrefs(sub); }, function () {
+              return loadPrefs(sub);
+            })
+            .then(render);
         }
         render();
       }).catch(function () {

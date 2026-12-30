@@ -60,14 +60,17 @@
 .push-pref-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(128,128,128,.35)}
 .push-pref-row b{font-size:15px}
 .push-pref-row p{margin:3px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
-.push-pref-sw{flex:none;width:56px;height:32px;border-radius:999px;border:0;background:#5a4a38;position:relative;cursor:pointer;padding:0}
-.push-pref-sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
-.push-pref-sw[aria-checked="true"]{background:#d63a2f}
-.push-pref-sw[aria-checked="true"]::after{left:27px}
-.push-pref-sw:disabled{opacity:.45;cursor:default}
+.auth-box button.push-pref-sw{flex:none;width:56px;height:32px;border-radius:999px;border:0;background:#8a7a63;position:relative;cursor:pointer;padding:0}
+.auth-box button.push-pref-sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:.2s}
+.auth-box button.push-pref-sw[aria-checked="true"]{background:#d63a2f}
+.auth-box button.push-pref-sw[aria-checked="true"]::after{left:27px}
+.auth-box button.push-pref-sw:disabled{opacity:.45;cursor:default}
 html[data-theme="light"] .push-pref-group{color:#c0392b}
+html[data-theme="light"] .auth-box button.push-pref-sw{background:#c9b99b;border:0}
+html[data-theme="light"] .auth-box button.push-pref-sw[aria-checked="true"]{background:#d63a2f}
 </style>
-<div data-push-prefs>
+<div class="push-pref-row"><div><b>通知全体</b><p>オンにすると種類ごとに選べます</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="通知全体" data-push-master disabled></button></div>
+<div data-push-prefs hidden>
 <p class="push-pref-group">大会の結果</p>
 <div class="push-pref-row"><div><b>結果速報（1試合ごと）</b><p>試合の結果が入力されるたびにお知らせ</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="結果速報（1試合ごと）" data-push-pref="result_each" disabled></button></div>
 <div class="push-pref-row"><div><b>大会結果完成</b><p>全試合終わって結果ページが完成した時だけ</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="大会結果完成" data-push-pref="result_done" disabled></button></div>
@@ -178,6 +181,6 @@ html[data-theme="light"] .push-pref-group{color:#c0392b}
 <script src="assets/billing.js?v=bc5230b226"></script>
 <script src="assets/vote-meta.js?v=b3a5c0c2a1"></script>
 <script src="assets/prediction-accuracy.js?v=ae5a21bce3"></script>
-<script src="assets/push.js?v=6892698dd8"></script>
+<script src="assets/push.js?v=89f3c1c2a7"></script>
 </body>
 </html>
