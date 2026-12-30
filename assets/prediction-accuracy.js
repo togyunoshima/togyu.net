@@ -156,13 +156,192 @@
     box.hidden = false;
   }
 
+  /* 戦歴ページの速報差し込み（ゆぴ指定 2026-12-30）。
+     結果ページと同じく Supabase の live_results を直接読み、
+     静的HTML（自動更新の再生成＋Pages公開待ち）にまだ入っていない
+     最新試合を戦歴表の先頭へ足して、通算・連勝・勝率も直す。
+     既に入っている試合は日付＋相手で見分けて二重に足さない。 */
+  var liveApplied = {};
+  function eraDate(iso) {
+    var p = String(iso || "").split("-");
+    if (p.length !== 3) return "";
+    var y = parseInt(p[0], 10);
+    var era = y >= 2019 ? "令和" + (y - 2018)
+      : y >= 1989 ? "平成" + (y - 1988) : y + "";
+    return era + "年" + parseInt(p[1], 10) + "月" +
+      parseInt(p[2], 10) + "日";
+  }
+  function fmtSenrekiTime(t) {
+    t = String(t || "").trim();
+    var m = t.match(/^(\d+)[:：](\d{1,2})$/);
+    if (m) return m[1] + "分" + ("0" + m[2]).slice(-2) + "秒";
+    return t;
+  }
+  function applyLiveSenreki(bullBox, liveByKey) {
+    var bid = String(bullBox.getAttribute("data-bull-id") || "");
+    if (!bid) return;
+    var mine = (meta.matches || []).filter(function (m) {
+      return liveByKey[m.match_key] && !liveApplied[m.match_key] &&
+        (String(m.east_id) === bid || String(m.west_id) === bid);
+    }).sort(function (a, b) {
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
+    });
+    if (!mine.length) return;
+    var tbody = document.querySelector(".senreki-table tbody");
+    if (!tbody) {
+      var empty = document.querySelector(".empty");
+      if (!empty) return;
+      var wrap = el("div", "table-wrap");
+      wrap.innerHTML = '<table class="senreki-table"><thead><tr>' +
+        "<th>No.</th><th>対戦相手</th><th>勝敗</th><th>対戦タイム</th>" +
+        "<th>日付</th><th>場所</th></tr></thead><tbody></tbody></table>";
+      empty.replaceWith(wrap);
+      tbody = wrap.querySelector("tbody");
+    }
+    var added = 0;
+    mine.forEach(function (m) {
+      liveApplied[m.match_key] = true;
+      var isEast = String(m.east_id) === bid;
+      var oppName = isEast ? m.west : m.east;
+      var oppId = isEast ? m.west_id : m.east_id;
+      var dateText = eraDate(m.date);
+      var exists = Array.prototype.some.call(tbody.rows, function (tr) {
+        var cells = tr.cells;
+        if (!cells || cells.length < 5) return false;
+        if (cells[4].textContent.trim() !== dateText) return false;
+        var link = cells[1].querySelector("a");
+        return cells[1].textContent.trim() === oppName ||
+          (oppId && link &&
+           link.getAttribute("href") === oppId + ".html");
+      });
+      if (exists) return;
+      var live = liveByKey[m.match_key];
+      var result = live.winner === "draw" ? "引き分け"
+        : (live.winner === "east") === isEast ? "勝ち" : "負け";
+      var maxNo = 0;
+      Array.prototype.forEach.call(tbody.rows, function (tr) {
+        var n = parseInt(tr.cells[0].textContent, 10);
+        if (n > maxNo) maxNo = n;
+      });
+      var tr = document.createElement("tr");
+      var tdNo = el("td", "senreki-no", String(maxNo + 1));
+      var tdOpp = el("td");
+      if (oppId) {
+        var a = el("a", null, oppName);
+        a.href = oppId + ".html";
+        tdOpp.appendChild(a);
+      } else {
+        tdOpp.textContent = oppName;
+      }
+      var tdRes = el("td");
+      tdRes.appendChild(el("span",
+        result === "勝ち" ? "result-win"
+          : result === "負け" ? "result-lose" : "result-draw",
+        result));
+      var tdTime = el("td", "time", fmtSenrekiTime(live.time_text));
+      var tdDate = el("td", "date");
+      var place = m.place || "";
+      var tokunoshima = ["なくさみ館", "わいど〜む あまぎ",
+        "松原闘牛場", "花徳闘牛場"].indexOf(place) !== -1;
+      if (tokunoshima) {
+        var da = el("a", null, dateText);
+        da.href = "../" + m.date.replace(/-/g, "") + "result/";
+        tdDate.appendChild(da);
+      } else {
+        tdDate.textContent = dateText;
+      }
+      tr.appendChild(tdNo);
+      tr.appendChild(tdOpp);
+      tr.appendChild(tdRes);
+      tr.appendChild(tdTime);
+      tr.appendChild(tdDate);
+      tr.appendChild(el("td", null, place));
+      tbody.insertBefore(tr, tbody.firstChild);
+      added += 1;
+    });
+    if (!added) return;
+    /* 通算・連勝・勝率は表全体から数え直す */
+    var win = 0, lose = 0, draw = 0, results = [];
+    Array.prototype.forEach.call(tbody.rows, function (tr) {
+      var r = tr.cells[2].textContent.trim();
+      results.push(r);
+      if (r === "勝ち") win += 1;
+      else if (r === "負け") lose += 1;
+      else draw += 1;
+    });
+    var total = win + lose + draw;
+    var rate = total ? Math.round(win / total * 100) + "%" : "—";
+    var streak = 0;
+    for (var i = 0; i < results.length; i++) {
+      if (results[i] === results[0] &&
+          (results[i] === "勝ち" || results[i] === "負け")) streak += 1;
+      else break;
+    }
+    var streakText = streak >= 2
+      ? " ・ " + streak + "連" + (results[0] === "勝ち" ? "勝" : "敗") + "中"
+      : "";
+    var rec = document.querySelector(".bull-hero-rec");
+    if (rec) {
+      rec.innerHTML = "";
+      rec.appendChild(el("b", null, win + "勝"));
+      rec.appendChild(document.createTextNode(
+        " " + lose + "敗 " + draw + "分" + streakText +
+        " ・ 勝率" + rate));
+    }
+    var nums = document.querySelectorAll(".record .stat .num");
+    if (nums.length >= 4) {
+      nums[0].textContent = win;
+      nums[1].textContent = lose;
+      nums[2].textContent = total;
+      nums[3].textContent = rate;
+    }
+    var bar = document.querySelector(".winbar > div");
+    if (bar && total) bar.style.width = (win / total * 100) + "%";
+  }
+  function fetchLive() {
+    if (!window.TOGYU_SUPABASE_URL ||
+        !window.TOGYU_SUPABASE_PUBLISHABLE_KEY) {
+      return Promise.resolve({});
+    }
+    return fetch(window.TOGYU_SUPABASE_URL +
+      "/rest/v1/live_results?select=match_key,winner,time_text",
+      { cache: "no-store", headers: {
+        apikey: window.TOGYU_SUPABASE_PUBLISHABLE_KEY,
+        Authorization: "Bearer " + window.TOGYU_SUPABASE_PUBLISHABLE_KEY
+      } })
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (rows) {
+        var byKeyLive = {};
+        (rows || []).forEach(function (r) {
+          byKeyLive[r.match_key] = r;
+          /* 的中率も速報分で先に判定できるようにする */
+          if (byKey[r.match_key] && !byKey[r.match_key].winner) {
+            byKey[r.match_key].winner = r.winner;
+          }
+        });
+        return byKeyLive;
+      })
+      .catch(function () { return {}; });
+  }
+
   function init() {
     var mypageBox = document.querySelector("[data-prediction-accuracy]");
     var bullBox = document.querySelector("[data-bull-accuracy]");
     if (!mypageBox && !bullBox) return;
+    var liveReady = fetchLive().then(function (liveByKey) {
+      if (bullBox) applyLiveSenreki(bullBox, liveByKey);
+    });
+    if (bullBox) {
+      setInterval(function () {
+        fetchLive().then(function (liveByKey) {
+          applyLiveSenreki(bullBox, liveByKey);
+        });
+      }, 30000);
+    }
     var sb = window.togyuSupabase;
     if (!sb) return;
-    sb.auth.getSession().then(function (res) {
+    liveReady.then(function () {
+    return sb.auth.getSession().then(function (res) {
       var user = res.data.session ? res.data.session.user : null;
       if (!user) return; /* 未ログインでは何も出さない */
       return sb.from("votes").select("match_key, choice")
@@ -189,6 +368,7 @@
                        bullBox.getAttribute("data-bull-name") || "");
           }
         });
+    });
     }).catch(function () { /* 表示できなくてもページ自体は壊さない */ });
   }
 

@@ -1106,6 +1106,19 @@ def build_vote_meta(bulls, matches):
     for m in matches:
         if m["date_key"]:
             by_date.setdefault(m["date_key"], []).append(m)
+    # 戦歴ページの速報差し込み用に、大会ごとの場所も持たせる
+    # （プログラムの meta「場 所：○○」から引く。無ければ空）。
+    place_by_date = {}
+    programs_path = SRC / "export" / "programs" / "programs.json"
+    if programs_path.exists():
+        try:
+            for prog in json.loads(programs_path.read_text(encoding="utf-8")):
+                for line in prog.get("meta", []):
+                    if "所：" in line:
+                        place_by_date[prog.get("date", "")] = \
+                            line.split("所：", 1)[1].strip()
+        except (ValueError, AttributeError):
+            pass
 
     def winner_of(t, m, east_id, west_id):
         explicit = m.get("winner")
@@ -1150,6 +1163,8 @@ def build_vote_meta(bulls, matches):
                 "west": m.get("west", ""),
                 "east_id": str(east_id) if east_id else None,
                 "west_id": str(west_id) if west_id else None,
+                "place": place_by_date.get(
+                    "%04d%02d%02d" % (y, mo, d), ""),
                 "winner": winner_of(t, m, east_id, west_id),
             })
     out = DIST / "assets" / "vote-meta.js"
