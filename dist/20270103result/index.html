@@ -33,13 +33,75 @@
 
 <h1>第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会(結果)</h1>
 
+<p data-live-result-badge data-live-start="2027-01-03T13:00:00+09:00" data-live-end="2027-01-03T15:00:00+09:00" style="margin:2px 0 4px;text-align:center;color:#ff5a4d;font-weight:900;letter-spacing:.2em" hidden>速報中</p>
+<p class="ai-note" data-live-refresh style="margin:4px 0 8px" hidden>30秒ごとに自動更新します。
+<button type="button" data-live-reload>今すぐ更新</button>
+<span data-live-updated></span></p>
+<script>
+(function () {
+  var el = document.querySelector("[data-live-result-badge]");
+  var refreshEl = document.querySelector("[data-live-refresh]");
+  if (!el) return;
+  var start = Date.parse(el.getAttribute("data-live-start") || "");
+  var end = Date.parse(el.getAttribute("data-live-end") || "");
+  var updatedEl = document.querySelector("[data-live-updated]");
+  var reloadBtn = document.querySelector("[data-live-reload]");
+  function inWindow() {
+    var nowMs = Date.now();
+    return nowMs >= start && nowMs < end;
+  }
+  function tick() {
+    var show = inWindow();
+    el.hidden = !show;
+    if (refreshEl) refreshEl.hidden = !show;
+  }
+  function stamp() {
+    if (!updatedEl) return;
+    var t = new Date();
+    updatedEl.textContent = "（" + t.getHours() + ":" +
+      ("0" + t.getMinutes()).slice(-2) + ":" +
+      ("0" + t.getSeconds()).slice(-2) + " 更新）";
+  }
+  function tableHtml(doc) {
+    var table = doc.querySelector(".result-program-table");
+    return table ? table.outerHTML : "";
+  }
+  var currentTable = tableHtml(document);
+  var checking = false;
+  function check() {
+    if (!inWindow() || checking) return;
+    checking = true;
+    fetch(location.pathname + "?_live=" + Date.now(),
+          { cache: "no-store" })
+      .then(function (res) { return res.ok ? res.text() : ""; })
+      .then(function (html) {
+        checking = false;
+        if (!html) return;
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        if (tableHtml(doc) !== currentTable) {
+          location.reload();
+          return;
+        }
+        stamp();
+      })
+      .catch(function () { checking = false; });
+  }
+  if (reloadBtn) reloadBtn.addEventListener("click", function () {
+    if (inWindow()) check();
+  });
+  tick();
+  stamp();
+  setInterval(tick, 1000);
+  setInterval(check, 30000);
+})();
+</script>
 
 <p class="program-meta">日 時：令和9年1月3日 午後1時00分対戦開始</p>
 <p class="program-meta">場 所：なくさみ館</p>
 <p class="program-meta">主 催：伊仙町闘牛協会西部支部 後援：徳之島闘牛連合会</p>
 <p class="program-meta">入場料：大人3000円(高校生以上) 小人1000円(中学生) 小学生以下無料</p>
 
-<div class="table-wrap tournament-table-wrap" style="--match-rows:9;--screen-reserve:334px"><table class="program-table result-program-table">
+<div class="table-wrap tournament-table-wrap" style="--match-rows:9;--screen-reserve:406px"><table class="program-table result-program-table">
 <thead><tr><th class="th-east">東方</th><th class="th-banzuke">番付</th><th class="th-west">西方</th></tr></thead>
 <tbody>
 <tr><td class="side-cell"><span class="cell-district cell-district-east" style="font-size:min(10px,15.937vw,calc(var(--row-budget,999px)*0.16))">面縄</span><span class="cell-prefix" style="font-size:min(13px,5.737vw,calc(var(--row-budget,999px)*0.2))"><span class="champion">チャンピオン</span></span><span class="bull-name" style="font-size:min(21.5px,11.474vw,calc(var(--row-budget,999px)*0.345))">琴龍王</span><span class="cell-sub" style="font-size:min(11px,2.307vw,calc(var(--row-budget,999px)*0.18))"><span class="sub-chunk"><a class="record-link" href="../bulls/4213.html">沖縄含む4連勝</a></span><span class="sub-chunk"><span class="owner">(牛主： 永島繁巳)</span></span></span></td><td class="banzuke"><span class="banzuke-text" style="font-size:min(16px,3.558vw,calc(var(--row-budget,999px)*0.27))"><span class="banzuke-part">全島一</span><span class="banzuke-part">優勝旗争奪戦</span></span></td><td class="side-cell"><span class="cell-district cell-district-west" style="font-size:min(10px,15.937vw,calc(var(--row-budget,999px)*0.16))">崎原</span><span class="cell-prefix" style="font-size:min(13px,4.918vw,calc(var(--row-budget,999px)*0.2))"><span class="challenger">チャレンジャー</span></span><span class="bull-name" style="font-size:min(21.5px,8.606vw,calc(var(--row-budget,999px)*0.345))">まさみ号</span><span class="cell-sub" style="font-size:min(11px,2.371vw,calc(var(--row-budget,999px)*0.18))"><span class="sub-chunk"><a class="record-link" href="../bulls/7469.html">沖縄含む4連勝</a></span><span class="sub-chunk"><span class="owner">(牛主：迫田政美)</span></span></span></td></tr>

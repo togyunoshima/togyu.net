@@ -42,7 +42,7 @@ NEXT_FIGHT_LIVE_LABEL = "TODAY'S FIGHT"
 # ゆぴが「速報できる」と言ったら True にして再ビルド・公開するだけで、
 # 開催中→「速報中」表示＋枠タップで結果ページへ＋結果ページ上部に
 # 「速報中」バッジ、に切り替わる。自動更新の再生成でもこの値が使われる。
-LIVE_REPORT_MODE = False
+LIVE_REPORT_MODE = True
 
 
 def _now_jst():
@@ -1533,7 +1533,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
                               and now < badge_end)
             screen_vars = tournament_screen_vars(
                 prog["title"], prog["meta"], len(trs), len(prog["notes"]),
-                extra_reserve=26 if show_badge else 0)
+                extra_reserve=72 if show_badge else 0)
             table_html = f"""
 <div class="table-wrap tournament-table-wrap" {screen_vars}><table class="program-table result-program-table">
 <thead><tr><th class="th-east">東方</th><th class="th-banzuke">番付</th><th class="th-west">西方</th></tr></thead>
@@ -1595,23 +1595,74 @@ def build_result_pages(matches, tournaments, programs_by_date):
         # 速報中バッジ：開始前は隠しておき、開始〜開始+2時間だけJSで出す。
         # ページを開いたまま開始・終了を跨いでも切り替わる。自動更新で
         # 結果が全部入れば、次のビルドでバッジ自体が消える。
+        # 速報中は管理ページと同じ形で「30秒ごとに自動更新します。
+        # 今すぐ更新（○:○○:○○ 更新）」を出し、30秒ごとに新しい結果が
+        # 入っていないか確認して、入っていれば再読み込みする
+        # （ゆぴ指定 2026-12-30）。
         badge_html = ""
         if show_badge:
             live_at_build = start_at <= now < badge_end
             badge_html = f"""
 <p data-live-result-badge data-live-start="{esc(start_at.isoformat())}" data-live-end="{esc(badge_end.isoformat())}" style="margin:2px 0 4px;text-align:center;color:#ff5a4d;font-weight:900;letter-spacing:.2em"{'' if live_at_build else ' hidden'}>速報中</p>
+<p class="ai-note" data-live-refresh style="margin:4px 0 8px"{'' if live_at_build else ' hidden'}>30秒ごとに自動更新します。
+<button type="button" data-live-reload>今すぐ更新</button>
+<span data-live-updated></span></p>
 <script>
 (function () {{
   var el = document.querySelector("[data-live-result-badge]");
+  var refreshEl = document.querySelector("[data-live-refresh]");
   if (!el) return;
   var start = Date.parse(el.getAttribute("data-live-start") || "");
   var end = Date.parse(el.getAttribute("data-live-end") || "");
-  function tick() {{
+  var updatedEl = document.querySelector("[data-live-updated]");
+  var reloadBtn = document.querySelector("[data-live-reload]");
+  function inWindow() {{
     var nowMs = Date.now();
-    el.hidden = !(nowMs >= start && nowMs < end);
+    return nowMs >= start && nowMs < end;
   }}
+  function tick() {{
+    var show = inWindow();
+    el.hidden = !show;
+    if (refreshEl) refreshEl.hidden = !show;
+  }}
+  function stamp() {{
+    if (!updatedEl) return;
+    var t = new Date();
+    updatedEl.textContent = "（" + t.getHours() + ":" +
+      ("0" + t.getMinutes()).slice(-2) + ":" +
+      ("0" + t.getSeconds()).slice(-2) + " 更新）";
+  }}
+  function tableHtml(doc) {{
+    var table = doc.querySelector(".result-program-table");
+    return table ? table.outerHTML : "";
+  }}
+  var currentTable = tableHtml(document);
+  var checking = false;
+  function check() {{
+    if (!inWindow() || checking) return;
+    checking = true;
+    fetch(location.pathname + "?_live=" + Date.now(),
+          {{ cache: "no-store" }})
+      .then(function (res) {{ return res.ok ? res.text() : ""; }})
+      .then(function (html) {{
+        checking = false;
+        if (!html) return;
+        var doc = new DOMParser().parseFromString(html, "text/html");
+        if (tableHtml(doc) !== currentTable) {{
+          location.reload();
+          return;
+        }}
+        stamp();
+      }})
+      .catch(function () {{ checking = false; }});
+  }}
+  if (reloadBtn) reloadBtn.addEventListener("click", function () {{
+    if (inWindow()) check();
+  }});
   tick();
+  stamp();
   setInterval(tick, 1000);
+  setInterval(check, 30000);
 }})();
 </script>"""
         body = f"""
