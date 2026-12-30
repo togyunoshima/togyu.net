@@ -14,6 +14,9 @@
     box.querySelectorAll("[data-push-pref]"));
   var masterBtn = box.querySelector("[data-push-master]");
   var prefsBox = box.querySelector("[data-push-prefs]");
+  var toggleBtn = box.querySelector("[data-push-toggle]");
+  var bodyBox = box.querySelector("[data-push-body]");
+  var stateEl = box.querySelector("[data-push-state]");
   var PREF_KEYS = ["result_each", "result_done", "program", "weighin",
     "article", "deadline", "vote_start"];
   function emptyPrefs() {
@@ -63,6 +66,8 @@
   var isAdmin = false;
   var prefs = emptyPrefs();
   var busy = false;
+  // 見出しタップで開閉する。最初は閉じて、見出し横の表示でオン／オフが分かる。
+  var expanded = false;
 
   function render() {
     if (testBtn) testBtn.hidden = true;
@@ -95,9 +100,23 @@
       masterBtn.setAttribute("aria-checked", subscription ? "true" : "false");
       masterBtn.disabled = !usable || busy;
     }
+    if (toggleBtn) {
+      toggleBtn.setAttribute("aria-expanded", expanded ? "true" : "false");
+    }
+    if (bodyBox) bodyBox.hidden = !expanded;
+    if (stateEl) {
+      stateEl.textContent = subscription ? "オン" : "オフ";
+      stateEl.classList.toggle("is-on", !!subscription);
+    }
     // 全体がオンの時だけ種類ごとの設定を下に開く
     if (prefsBox) prefsBox.hidden = !subscription;
-    prefBtns.forEach(function (b) {
+    if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      expanded = !expanded;
+      render();
+    });
+  }
+  prefBtns.forEach(function (b) {
       var key = b.getAttribute("data-push-pref");
       b.setAttribute("aria-checked",
         subscription && prefs[key] ? "true" : "false");
@@ -177,6 +196,7 @@
         });
       }).then(function (sub) {
         subscription = sub;
+        expanded = true;
         // 前回の種類選択が残っていればそれを、無ければ締切リマインドだけオン
         if (!PREF_KEYS.some(function (k) { return prefs[k]; })) {
           prefs = emptyPrefs();

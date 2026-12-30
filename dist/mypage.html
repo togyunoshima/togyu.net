@@ -53,9 +53,17 @@
 </div>
 <p class="ai-note" data-billing-status hidden></p>
 <div class="ai-accuracy" data-push-box>
-<strong>通知設定</strong>
+<button type="button" class="push-head" data-push-toggle aria-expanded="false"><strong>通知設定</strong><span class="push-state" data-push-state>確認中</span><span class="push-chevron" aria-hidden="true">›</span></button>
+<div data-push-body hidden>
 <p data-push-status>確認中…</p>
 <style>
+.auth-box button.push-head{display:flex;align-items:center;gap:10px;width:100%;padding:2px 0;background:none;border:0;border-radius:0;color:inherit;font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.auth-box button.push-head strong{flex:1;margin:0}
+.push-state{flex:none;font-size:12px;font-weight:900;line-height:1;padding:6px 10px;border-radius:999px;background:rgba(128,128,128,.25);opacity:.85}
+.push-state.is-on{background:#d63a2f;color:#fff;opacity:1}
+.push-chevron{flex:none;font-size:22px;font-weight:900;line-height:1;opacity:.65;transition:transform .2s}
+.auth-box button.push-head[aria-expanded="true"] .push-chevron{transform:rotate(90deg)}
+html[data-theme="light"] .auth-box button.push-head{background:none;border:0;color:inherit}
 .push-pref-group{font-size:12px;font-weight:800;letter-spacing:.08em;color:#ffb3ab;margin:14px 0 2px}
 .push-pref-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(128,128,128,.35)}
 .push-pref-row b{font-size:15px}
@@ -83,6 +91,7 @@ html[data-theme="light"] .auth-box button.push-pref-sw[aria-checked="true"]{back
 <div class="push-pref-row"><div><b>投票受付開始</b><p>新しい大会の予想が始まった時</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="投票受付開始" data-push-pref="vote_start" disabled></button></div>
 </div>
 <p><button type="button" data-push-test hidden>テスト通知を送る</button></p>
+</div>
 </div>
 <section class="prediction-accuracy" data-prediction-accuracy hidden></section>
 <p><button type="button" data-mypage-logout>ログアウト</button></p>
@@ -181,6 +190,6 @@ html[data-theme="light"] .auth-box button.push-pref-sw[aria-checked="true"]{back
 <script src="assets/billing.js?v=bc5230b226"></script>
 <script src="assets/vote-meta.js?v=b3a5c0c2a1"></script>
 <script src="assets/prediction-accuracy.js?v=ae5a21bce3"></script>
-<script src="assets/push.js?v=89f3c1c2a7"></script>
+<script src="assets/push.js?v=dedf84ec0e"></script>
 </body>
 </html>
