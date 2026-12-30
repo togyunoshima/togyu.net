@@ -19312,10 +19312,10 @@
      "district": "天城",
      "_date": "20261230",
      "_side": "west",
-     "bull_id": null,
+     "bull_id": "9001",
      "prefix": "",
      "name": "HOPE KIZAMI",
-     "method": "unmatched"
+     "method": "suffix"
     }
    },
    {
