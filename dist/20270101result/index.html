@@ -68,6 +68,7 @@
   }
   var currentTable = tableHtml(document);
   var checking = false;
+  // Pages公開待ちを避けるため、repoに保存された最新の結果表を直接読む。
   var rawPath = location.pathname;
   if (!/\.html$/.test(rawPath)) rawPath = rawPath.replace(/\/?$/, "/index.html");
   var rawUrl = "https://raw.githubusercontent.com/togyunoshima/togyu.net/main/dist" + rawPath;
@@ -89,7 +90,8 @@
       .then(function (res) { return res.ok ? res.text() : ""; })
       .then(function (html) {
         if (html) { checking = false; applyHtml(html); return; }
-        return fetch(location.pathname + "?_live=" + Date.now(), { cache: "no-store" })
+        return fetch(location.pathname + "?_live=" + Date.now(),
+                     { cache: "no-store" })
           .then(function (res) { return res.ok ? res.text() : ""; })
           .then(function (html2) { checking = false; applyHtml(html2); });
       })
