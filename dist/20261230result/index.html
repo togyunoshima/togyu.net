@@ -46,9 +46,18 @@
   var end = Date.parse(el.getAttribute("data-live-end") || "");
   var updatedEl = document.querySelector("[data-live-updated]");
   var reloadBtn = document.querySelector("[data-live-reload]");
+  var completed = false;
   function inWindow() {
     var nowMs = Date.now();
-    return nowMs >= start && nowMs < end;
+    return !completed && nowMs >= start && nowMs < end;
+  }
+  function markCompletedIfAll(count) {
+    var total = document.querySelectorAll("tr[data-live-no]").length;
+    if (total && count >= total) {
+      completed = true;
+      el.hidden = true;
+      if (refreshEl) refreshEl.hidden = true;
+    }
   }
   function tick() {
     var show = inWindow();
@@ -81,6 +90,10 @@
       if (table) table.outerHTML = next;
       currentTable = next;
     }
+    var filled = 0;
+    document.querySelectorAll(".result-program-table .match-time")
+      .forEach(function (mt) { if (mt.textContent.trim()) filled++; });
+    markCompletedIfAll(filled);
     stamp();
   }
   function fmtTime(t) {
@@ -115,6 +128,9 @@
       var text = fmtTime(r.time_text);
       if (mt.textContent !== text) { mt.textContent = text; changed = true; }
     });
+    var seen = {};
+    rows.forEach(function (r) { seen[r.match_key] = true; });
+    markCompletedIfAll(Object.keys(seen).length);
     stamp();
     return changed;
   }

@@ -46,9 +46,11 @@ LIVE_REPORT_MODE = True
 # 2026-12-30 15:05 結果ページ速報表示（日付が変わるまで）のPages再デプロイ用
 
 # 大会当日のNEXT FIGHT切り替えを止める例外（日付→切り替え時刻）。
-# 2026-12-30は15:00に1/1大会へ切り替えず、日付が変わるまで
-# TODAY'S FIGHT／速報中と注目の対戦・日程を12/30分のままにする
-# （ゆぴ指定 2026-12-30 14:55）。1/1以降は通常通り開始+2時間で切り替わる。
+# 2026-12-30は15:00に1/1大会へ切り替えず、横綱（結びの大一番）まで
+# 全試合が入力されるまではTODAY'S FIGHT／速報中と注目の対戦・日程を
+# 12/30分のままにする。全試合入力されたら1/1大会へ切り替える
+# （ゆぴ指定 2026-12-30 14:55・15:11）。遅くとも日付が変わる時点で
+# 切り替わる。1/1以降は通常通り開始+2時間で切り替わる。
 NEXT_FIGHT_HOLD_UNTIL = {
     (2026, 12, 30): datetime.datetime(2027, 1, 1, 0, 0, tzinfo=JST),
 }
@@ -505,9 +507,19 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
             f"{dk[0]:04d}-{dk[1]:02d}-{dk[2]:02d}",
             datetime.datetime(dk[0], dk[1], dk[2], 13, 0, tzinfo=jst))
 
+    def _is_complete(t):
+        dk = tuple(t["date_key"])
+        prog = programs_by_date.get(dk)
+        return bool(prog and prog.get("matches")
+                    and len(by_date.get(dk, [])) >= len(prog["matches"]))
+
     def _switch_at(t):
         hold = NEXT_FIGHT_HOLD_UNTIL.get(tuple(t["date_key"]))
         if hold:
+            # 全試合入力済みのビルドでは次の大会へ切り替える。
+            # 入力直後（再生成前）はホーム側JSが速報データを見て切り替える。
+            if _is_complete(t):
+                return _start_of(t)
             return hold
         return _start_of(t) + datetime.timedelta(hours=2)
 
@@ -544,7 +556,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <strong class="hm-countdown-value">{live_label if live_now else 'あと計算中…'}</strong>
 </a>"""
         hero_html = f"""
-<section class="hero hm-hero" data-nf-hero data-nf-current="{esc(date_iso)}" data-nf-day-start="{esc(day_start.isoformat())}" data-nf-start="{esc(deadline.isoformat())}" data-nf-switch-at="{esc(switch_at.isoformat())}" data-nf-live-label="{esc(NEXT_FIGHT_LIVE_LABEL)}">
+<section class="hero hm-hero" data-nf-hero data-nf-current="{esc(date_iso)}" data-nf-day-start="{esc(day_start.isoformat())}" data-nf-start="{esc(deadline.isoformat())}" data-nf-switch-at="{esc(switch_at.isoformat())}" data-nf-live-label="{esc(NEXT_FIGHT_LIVE_LABEL)}" data-nf-hold="{'1' if tuple(dk) in NEXT_FIGHT_HOLD_UNTIL else '0'}" data-nf-match-total="{len(prog['matches']) if prog and prog.get('matches') else 0}">
 <div class="hero-shade"></div>
 <div class="hero-in">
 <p class="hero-kicker" data-nf-kicker>{esc(NEXT_FIGHT_LIVE_LABEL) if today_now else 'NEXT FIGHT'}</p>
@@ -819,6 +831,50 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
   }
   tick();
   setInterval(tick, 1000);
+  // 切り替え保留中の大会（2026-12-30）は、横綱まで全試合が
+  // 入力されたら次の大会表示へ切り替える（ゆぴ指定 2026-12-30 15:11）。
+  // 速報データを30秒ごとに確認するので、再生成・公開を待たない。
+  function checkComplete() {
+    var hero = document.querySelector("[data-nf-hero]");
+    if (!hero || hero.getAttribute("data-nf-hold") !== "1") return;
+    var total = parseInt(hero.getAttribute("data-nf-match-total") || "0", 10);
+    var current = hero.getAttribute("data-nf-current") || "";
+    if (!total || !window.TOGYU_SUPABASE_URL
+        || !window.TOGYU_SUPABASE_PUBLISHABLE_KEY) return;
+    var slug = current.replace(/-/g, "");
+    fetch(window.TOGYU_SUPABASE_URL +
+      "/rest/v1/live_results?select=match_key&match_key=like." + slug + "-*",
+      { cache: "no-store", headers: {
+        apikey: window.TOGYU_SUPABASE_PUBLISHABLE_KEY,
+        Authorization: "Bearer " + window.TOGYU_SUPABASE_PUBLISHABLE_KEY
+      } })
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (rows) {
+        var seen = {};
+        (rows || []).forEach(function (r) { seen[r.match_key] = true; });
+        if (Object.keys(seen).length < total) return;
+        var nowMs = Date.now();
+        var chosen = null;
+        templates.forEach(function (tpl) {
+          if (chosen) return;
+          var sw = Date.parse(tpl.getAttribute("data-nf-switch-at") || "");
+          if (!isNaN(sw) && nowMs < sw) chosen = tpl;
+        });
+        if (!chosen) {
+          templates.forEach(function (tpl) {
+            if (tpl.getAttribute("data-nf-variant") === "none") chosen = tpl;
+          });
+        }
+        if (chosen
+            && chosen.getAttribute("data-nf-variant") !== current) {
+          swapTo(chosen);
+          tick();
+        }
+      })
+      .catch(function () {});
+  }
+  setTimeout(checkComplete, 800);
+  setInterval(checkComplete, 30000);
 })();
 </script>"""
 
@@ -1645,9 +1701,18 @@ def build_result_pages(matches, tournaments, programs_by_date):
   var end = Date.parse(el.getAttribute("data-live-end") || "");
   var updatedEl = document.querySelector("[data-live-updated]");
   var reloadBtn = document.querySelector("[data-live-reload]");
+  var completed = false;
   function inWindow() {{
     var nowMs = Date.now();
-    return nowMs >= start && nowMs < end;
+    return !completed && nowMs >= start && nowMs < end;
+  }}
+  function markCompletedIfAll(count) {{
+    var total = document.querySelectorAll("tr[data-live-no]").length;
+    if (total && count >= total) {{
+      completed = true;
+      el.hidden = true;
+      if (refreshEl) refreshEl.hidden = true;
+    }}
   }}
   function tick() {{
     var show = inWindow();
@@ -1680,6 +1745,10 @@ def build_result_pages(matches, tournaments, programs_by_date):
       if (table) table.outerHTML = next;
       currentTable = next;
     }}
+    var filled = 0;
+    document.querySelectorAll(".result-program-table .match-time")
+      .forEach(function (mt) {{ if (mt.textContent.trim()) filled++; }});
+    markCompletedIfAll(filled);
     stamp();
   }}
   function fmtTime(t) {{
@@ -1714,6 +1783,9 @@ def build_result_pages(matches, tournaments, programs_by_date):
       var text = fmtTime(r.time_text);
       if (mt.textContent !== text) {{ mt.textContent = text; changed = true; }}
     }});
+    var seen = {{}};
+    rows.forEach(function (r) {{ seen[r.match_key] = true; }});
+    markCompletedIfAll(Object.keys(seen).length);
     stamp();
     return changed;
   }}
