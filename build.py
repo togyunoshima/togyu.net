@@ -2867,6 +2867,9 @@ CELL_DISPLAY_OVERRIDES = {
 # 照合された既存の別牛（黒★宝）へ戦歴リンクを貼らない
 ("20261230", "west", "靁"): {"prefix": "匠 成人記念", "name": "靁 Raihou 宝",
 "no_record_link": True},
+# 神三郎：公式プログラム通り「成人記念」と読み「かんざぶろう」を別行に
+# （ゆぴ指定 2026-12-30）
+("20261230", "west", "成人記念"): {"prefix_lines": ["成人記念", "かんざぶろう"]},
     ("20260101", "west", "祝成人 優愛"): {"prefix": "祝成人 優愛", "name": "3-3突撃白嵐"},
 # 勝鬨（6198）：現行サイトでは生年表記が牛名の上の行、牛名は下の行
 # （20270101は「平成18・19年生」／「勝 -KachiDoki- 鬨」、
@@ -3003,15 +3006,18 @@ def render_program_cell(cell, col_vw=COL_VW_PROGRAM_SIDE, side="east"):
     if prefix:
         # 前付け表記は現行サイト通り牛名の上の独立行に中央揃え。
         # チャンピオン／チャレンジャーは少し大きく（赤／青・斜体はCSS側）
-        units = _text_units(prefix)
-        wrap = " wrap-ok" if units > 13 else ""
-        max_px = 13 if ("チャンピオン" in prefix or
-                        "チャレンジャー" in prefix) else 12.5
-        style = _vw_font_style(min(units, 13), col_vw, max_px,
-                               height_frac=0.20)
-        lines.append(
-            f'<span class="cell-prefix{wrap}" style="{style}">'
-            f'{_color_prefix(prefix)}</span>')
+        # prefix_lines 指定時は公式プログラム通り行を分ける
+        prefix_lines = ov.get("prefix_lines") or [prefix]
+        for prefix_line in prefix_lines:
+            units = _text_units(prefix_line)
+            wrap = " wrap-ok" if units > 13 else ""
+            max_px = 13 if ("チャンピオン" in prefix_line or
+                            "チャレンジャー" in prefix_line) else 12.5
+            style = _vw_font_style(min(units, 13), col_vw, max_px,
+                                   height_frac=0.20)
+            lines.append(
+                f'<span class="cell-prefix{wrap}" style="{style}">'
+                f'{_color_prefix(prefix_line)}</span>')
     if name or birth:
         # 牛名自体にはリンクを貼らない（現行サイト通り）。
         # 牛名は一番目立たせ（大きく太く）、長さと画面幅から決定的に
