@@ -23,7 +23,7 @@
      "_date": "20240101",
      "_side": "east",
      "bull_id": "715",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "茉也虎三男坊",
      "method": "suffix"
     },
@@ -41,7 +41,7 @@
      "_date": "20240101",
      "_side": "west",
      "bull_id": "717",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "突撃★ヤッチャ",
      "method": "suffix"
     }
@@ -425,7 +425,7 @@
      "_date": "20240102",
      "_side": "east",
      "bull_id": "789",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "閻覇",
      "method": "suffix"
     },
@@ -443,7 +443,7 @@
      "_date": "20240102",
      "_side": "west",
      "bull_id": "791",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "秀吉大宝",
      "method": "suffix"
     }
@@ -829,7 +829,7 @@
      "_date": "20240103",
      "_side": "east",
      "bull_id": "824",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "黒龍王",
      "method": "suffix"
     },
@@ -847,7 +847,7 @@
      "_date": "20240103",
      "_side": "west",
      "bull_id": "826",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "闘’勢琥珀",
      "method": "suffix"
     }
@@ -872,7 +872,7 @@
      "_date": "20240103",
      "_side": "east",
      "bull_id": "817",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "友花形 光ちゃん号",
      "method": "suffix"
     },
@@ -890,7 +890,7 @@
      "_date": "20240103",
      "_side": "west",
      "bull_id": "819",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "友良牛",
      "method": "suffix"
     }
@@ -2166,7 +2166,7 @@
      "_date": "20240502",
      "_side": "east",
      "bull_id": "717",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "突撃★ヤッチャ",
      "method": "suffix"
     },
@@ -2184,7 +2184,7 @@
      "_date": "20240502",
      "_side": "west",
      "bull_id": "957",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "夢玄白虎",
      "method": "suffix"
     }
@@ -2527,7 +2527,7 @@
      "_date": "20240503",
      "_side": "east",
      "bull_id": "791",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "秀吉大宝",
      "method": "suffix"
     },
@@ -2545,7 +2545,7 @@
      "_date": "20240503",
      "_side": "west",
      "bull_id": "1005",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "照天龍",
      "method": "suffix"
     }
@@ -2931,7 +2931,7 @@
      "_date": "20240504",
      "_side": "east",
      "bull_id": "826",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "藤野組 闘’勢琥珀",
      "method": "suffix"
     },
@@ -2949,7 +2949,7 @@
      "_date": "20240504",
      "_side": "west",
      "bull_id": "1043",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "豊(祈)島 幸輝心",
      "method": "suffix"
     }
@@ -2974,7 +2974,7 @@
      "_date": "20240504",
      "_side": "east",
      "bull_id": "819",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "友良牛",
      "method": "suffix"
     },
@@ -2992,7 +2992,7 @@
      "_date": "20240504",
      "_side": "west",
      "bull_id": null,
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "伊仙中41年生号 代表 森一仁",
      "method": "unmatched"
     }
@@ -4930,7 +4930,7 @@
      "_date": "20241005",
      "_side": "east",
      "bull_id": "791",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "秀吉大宝",
      "method": "suffix"
     },
@@ -4948,7 +4948,7 @@
      "_date": "20241005",
      "_side": "west",
      "bull_id": "806",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "東(祈)勝 ゴン",
      "method": "suffix"
     }
@@ -5059,7 +5059,7 @@
      "_date": "20241005",
      "_side": "east",
      "bull_id": "819",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "友良牛",
      "method": "suffix"
     },
@@ -5077,7 +5077,7 @@
      "_date": "20241005",
      "_side": "west",
      "bull_id": "1111",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "宝緑園花形鉄志號",
      "method": "suffix"
     }
@@ -5205,7 +5205,7 @@
      "_date": "20241006",
      "_side": "east",
      "bull_id": "1043",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "豊(祈)島 幸輝心",
      "method": "suffix"
     },
@@ -5223,7 +5223,7 @@
      "_date": "20241006",
      "_side": "west",
      "bull_id": "2316",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "纒",
      "method": "suffix"
     }
@@ -6112,7 +6112,7 @@
      "_date": "20250101",
      "_side": "east",
      "bull_id": "957",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "夢玄白虎",
      "method": "suffix"
     },
@@ -6130,7 +6130,7 @@
      "_date": "20250101",
      "_side": "west",
      "bull_id": "928",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "丸勝MARUMO",
      "method": "suffix"
     }
@@ -6516,7 +6516,7 @@
      "_date": "20250102",
      "_side": "east",
      "bull_id": "791",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "秀吉大宝",
      "method": "suffix"
     },
@@ -6534,7 +6534,7 @@
      "_date": "20250102",
      "_side": "west",
      "bull_id": "2646",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "美三",
      "method": "suffix"
     }
@@ -6878,7 +6878,7 @@
      "_date": "20250103",
      "_side": "east",
      "bull_id": "1043",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "豊(祈)島 幸輝心",
      "method": "suffix"
     },
@@ -6896,7 +6896,7 @@
      "_date": "20250103",
      "_side": "west",
      "bull_id": "1097",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "GALIBAR",
      "method": "suffix"
     }
@@ -6964,7 +6964,7 @@
      "_date": "20250103",
      "_side": "east",
      "bull_id": "819",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "友良牛",
      "method": "suffix"
     },
@@ -6982,7 +6982,7 @@
      "_date": "20250103",
      "_side": "west",
      "bull_id": "689",
-     "prefix": "祝成人",
+     "prefix": "チャレンジャー 祝成人",
      "name": "菜々海トガイ来浩桜",
      "method": "suffix"
     }
@@ -8592,7 +8592,7 @@
      "_date": "20250502",
      "_side": "east",
      "bull_id": "957",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "夢玄白虎",
      "method": "suffix"
     },
@@ -8610,7 +8610,7 @@
      "_date": "20250502",
      "_side": "west",
      "bull_id": "841",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "徳 とくなり 成",
      "method": "split-name"
     }
@@ -8910,7 +8910,7 @@
      "_date": "20250503",
      "_side": "east",
      "bull_id": "791",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "秀吉大宝",
      "method": "suffix"
     },
@@ -8928,7 +8928,7 @@
      "_date": "20250503",
      "_side": "west",
      "bull_id": "695",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "美☆星",
      "method": "suffix"
     }
@@ -9269,7 +9269,7 @@
      "_date": "20250504",
      "_side": "east",
      "bull_id": "1043",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "豊(祈)島 幸輝心",
      "method": "suffix"
     },
@@ -9287,7 +9287,7 @@
      "_date": "20250504",
      "_side": "west",
      "bull_id": "879",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "二代目 力道山",
      "method": "suffix"
     }
@@ -9570,7 +9570,7 @@
      "_date": "20250504",
      "_side": "east",
      "bull_id": "819",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "友良牛",
      "method": "suffix"
     },
@@ -9588,7 +9588,7 @@
      "_date": "20250504",
      "_side": "west",
      "bull_id": "1009",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "マルシン荒鷲",
      "method": "suffix"
     }
@@ -11354,7 +11354,7 @@
      "_date": "20251004",
      "_side": "east",
      "bull_id": "791",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "秀吉大宝",
      "method": "suffix"
     },
@@ -11372,7 +11372,7 @@
      "_date": "20251004",
      "_side": "west",
      "bull_id": "4759",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "黄金無双",
      "method": "suffix"
     }
@@ -11655,7 +11655,7 @@
      "_date": "20251004",
      "_side": "east",
      "bull_id": "819",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "友良牛",
      "method": "suffix"
     },
@@ -11673,7 +11673,7 @@
      "_date": "20251004",
      "_side": "west",
      "bull_id": "673",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "結一千",
      "method": "suffix"
     }
@@ -11713,7 +11713,7 @@
      "_date": "20251005",
      "_side": "east",
      "bull_id": "879",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "二代目 力道山",
      "method": "suffix"
     },
@@ -11731,7 +11731,7 @@
      "_date": "20251005",
      "_side": "west",
      "bull_id": "5217",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "風 雅",
      "method": "suffix"
     }
@@ -11799,7 +11799,7 @@
      "_date": "20251005",
      "_side": "east",
      "bull_id": "957",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "夢玄白虎",
      "method": "suffix"
     },
@@ -11817,7 +11817,7 @@
      "_date": "20251005",
      "_side": "west",
      "bull_id": "2956",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "一 虎",
      "method": "suffix"
     }
@@ -18196,7 +18196,7 @@
      "_date": "20261003",
      "_side": "east",
      "bull_id": "791",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "秀吉大宝",
      "method": "suffix"
     },
@@ -18214,7 +18214,7 @@
      "_date": "20261003",
      "_side": "west",
      "bull_id": "1051",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "S56 H11 福龍桜",
      "method": "suffix"
     }
@@ -18904,17 +18904,17 @@
    {
     "banzuke": "特別",
     "east_district": "亀津",
-    "east_raw": "しろがね 珀 銀 デビュー戦(牛主：想萌･想紅)",
+    "east_raw": "しろがね 珀 銀 八重山1勝(牛主：想萌･想紅)",
     "west_district": "石垣島",
     "west_raw": "酒呑童子べる (代表：嘉手川亜紀子)",
     "east": {
-     "raw": "しろがね 珀 銀 デビュー戦(牛主：想萌･想紅)",
+     "raw": "しろがね 珀 銀 八重山1勝(牛主：想萌･想紅)",
      "head": "しろがね 珀 銀",
-     "record": null,
+     "record": "八重山1勝",
      "owner": "(牛主：想萌･想紅)",
      "former": null,
-     "debut": true,
-     "debut_label": "デビュー戦",
+     "debut": false,
+     "debut_label": null,
      "note": null,
      "celebration": null,
      "district": "亀津",
@@ -19053,7 +19053,7 @@
     "banzuke": "結びの大一番",
     "east_district": "南原",
     "east_raw": "龍弦福力 (牛主：福田龍之介)",
-    "west_district": "亀津",
+    "west_district": "面縄",
     "west_raw": "BIG(勝)大神 元沖縄 それいけ大神",
     "east_record": "【2連勝】",
     "west_record": "【2勝1敗】",
@@ -19085,7 +19085,7 @@
      "debut_label": null,
      "note": null,
      "celebration": null,
-     "district": "亀津",
+     "district": "面縄",
      "_date": "20261230",
      "_side": "west",
      "bull_id": "8386",
@@ -19187,14 +19187,14 @@
    {
     "banzuke": "スペシャルマッチ",
     "east_district": "亀津",
-    "east_raw": "海心☆天叢雲剣 (牛主：白山牛舎)",
+    "east_raw": "KAISHINSAMURAI 海心☆天叢雲剣 (牛主：白山牛舎)",
     "west_district": "浅間",
-    "west_raw": "成人記念 神三郎 (牛主：光牛舎のゆかいな仲間達)元沖縄 幹三郎",
+    "west_raw": "成人記念 かんざぶろう 神三郎 (牛主：光牛舎のゆかいな仲間達)元沖縄 幹三郎",
     "east_record": "【1勝】",
     "west_record": "【沖縄7勝1敗】",
     "east": {
-     "raw": "海心☆天叢雲剣 (牛主：白山牛舎)",
-     "head": "海心☆天叢雲剣",
+     "raw": "KAISHINSAMURAI 海心☆天叢雲剣 (牛主：白山牛舎)",
+     "head": "KAISHINSAMURAI 海心☆天叢雲剣",
      "record": "1勝",
      "owner": "(牛主：白山牛舎)",
      "former": null,
@@ -19206,13 +19206,13 @@
      "_date": "20261230",
      "_side": "east",
      "bull_id": "5498",
-     "prefix": "",
+     "prefix": "KAISHINSAMURAI",
      "name": "海心☆天叢雲剣",
      "method": "suffix"
     },
     "west": {
-     "raw": "成人記念 神三郎 (牛主：光牛舎のゆかいな仲間達)元沖縄 幹三郎",
-     "head": "成人記念 神三郎",
+     "raw": "成人記念 かんざぶろう 神三郎 (牛主：光牛舎のゆかいな仲間達)元沖縄 幹三郎",
+     "head": "成人記念 かんざぶろう 神三郎",
      "record": "沖縄7勝1敗",
      "owner": "(牛主：光牛舎のゆかいな仲間達)",
      "former": "元沖縄 幹三郎",
@@ -19224,7 +19224,7 @@
      "_date": "20261230",
      "_side": "west",
      "bull_id": "8373",
-     "prefix": "成人記念",
+     "prefix": "成人記念 かんざぶろう",
      "name": "神三郎",
      "method": "suffix"
     }
@@ -19234,7 +19234,7 @@
     "east_district": "天城",
     "east_raw": "闘神煌希 (牛主：中原希志朗)",
     "west_district": "亀津",
-    "west_raw": "彊寅花姫 (牛主：姫琉・姫蘭)",
+    "west_raw": "祝結婚 耕青♥祐梨花 彊寅花姫 (牛主：姫琉・姫蘭)",
     "east_record": "【5勝1敗】",
     "west_record": "【2勝1敗】",
     "east": {
@@ -19256,8 +19256,8 @@
      "method": "suffix"
     },
     "west": {
-     "raw": "彊寅花姫 (牛主：姫琉・姫蘭)",
-     "head": "彊寅花姫",
+     "raw": "祝結婚 耕青♥祐梨花 彊寅花姫 (牛主：姫琉・姫蘭)",
+     "head": "祝結婚 耕青♥祐梨花 彊寅花姫",
      "record": "2勝1敗",
      "owner": "(牛主：姫琉・姫蘭)",
      "former": null,
@@ -19269,7 +19269,7 @@
      "_date": "20261230",
      "_side": "west",
      "bull_id": "3979",
-     "prefix": "",
+     "prefix": "祝結婚 耕青♥祐梨花",
      "name": "彊寅花姫",
      "method": "suffix"
     }
@@ -19279,7 +19279,7 @@
     "east_district": "喜念",
     "east_raw": "強慎皇 (牛主：大慎・強優)",
     "west_district": "天城",
-    "west_raw": "HOPE KIZAMI デビュー戦(調教師：芦田大士)",
+    "west_raw": "HOPE KIZAMI デビュー戦(調教師：足田大士)",
     "east_record": "【1勝】",
     "east": {
      "raw": "強慎皇 (牛主：大慎・強優)",
@@ -19300,10 +19300,10 @@
      "method": "suffix"
     },
     "west": {
-     "raw": "HOPE KIZAMI デビュー戦(調教師：芦田大士)",
+     "raw": "HOPE KIZAMI デビュー戦(調教師：足田大士)",
      "head": "HOPE KIZAMI",
      "record": null,
-     "owner": "(調教師：芦田大士)",
+     "owner": "(調教師：足田大士)",
      "former": null,
      "debut": true,
      "debut_label": "デビュー戦",
@@ -19366,14 +19366,14 @@
    {
     "banzuke": "封切特別",
     "east_district": "亀津",
-    "east_raw": "珀 銀 (牛主：想萌・想紅)",
+    "east_raw": "祝成人 政屋力斗 原根孝太郎 珀 銀 (牛主：想萌・想紅)",
     "west_district": "井之川",
     "west_raw": "靁 Raihou 宝 デビュー戦(牛主：大澤康誠)",
-    "east_record": "【1勝】",
+    "east_record": "【八重山含む2連勝】",
     "east": {
-     "raw": "珀 銀 (牛主：想萌・想紅)",
-     "head": "珀 銀",
-     "record": "1勝",
+     "raw": "祝成人 政屋力斗 原根孝太郎 珀 銀 (牛主：想萌・想紅)",
+     "head": "祝成人 政屋力斗 原根孝太郎 珀 銀",
+     "record": "八重山含む2連勝",
      "owner": "(牛主：想萌・想紅)",
      "former": null,
      "debut": false,
@@ -19384,7 +19384,7 @@
      "_date": "20261230",
      "_side": "east",
      "bull_id": "8068",
-     "prefix": "",
+     "prefix": "祝成人 政屋力斗 原根孝太郎",
      "name": "珀 銀",
      "method": "suffix"
     },
@@ -19443,7 +19443,7 @@
      "_date": "20270101",
      "_side": "east",
      "bull_id": "717",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "突撃☆ヤッチャ",
      "method": "suffix"
     },
@@ -19461,7 +19461,7 @@
      "_date": "20270101",
      "_side": "west",
      "bull_id": "3542",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "鷹 Ozan 山",
      "method": "suffix"
     }
@@ -19558,16 +19558,16 @@
    {
     "banzuke": "小結",
     "east_district": "浅間",
-    "east_raw": "祝成人 篤伸・幸伸・剛弥 凜 MK友人会 道 (牛主：快盛)",
+    "east_raw": "祝成人 篤伸・幸伸・剛弥 凜 MK友人会 道 (調教師：快盛)",
     "west_district": "伊仙",
     "west_raw": "祝成人 きら・りん 寿 覇 (牛主：ゆうは・あいは)元沖縄 闘剣",
     "east_record": "【3連勝】",
     "west_record": "【沖縄4勝1敗】",
     "east": {
-     "raw": "祝成人 篤伸・幸伸・剛弥 凜 MK友人会 道 (牛主：快盛)",
+     "raw": "祝成人 篤伸・幸伸・剛弥 凜 MK友人会 道 (調教師：快盛)",
      "head": "祝成人 篤伸・幸伸・剛弥 凜 MK友人会 道",
      "record": "3連勝",
-     "owner": "(牛主：快盛)",
+     "owner": "(調教師：快盛)",
      "former": null,
      "debut": false,
      "debut_label": null,
@@ -19861,7 +19861,7 @@
      "_date": "20270102",
      "_side": "east",
      "bull_id": "791",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "秀吉大宝",
      "method": "suffix"
     },
@@ -19879,7 +19879,7 @@
      "_date": "20270102",
      "_side": "west",
      "bull_id": "4277",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "56赤棟蛇",
      "method": "suffix"
     }
@@ -20018,11 +20018,11 @@
     }
    },
    {
-    "banzuke": "",
-    "east_district": "亀津",
+    "banzuke": "VS",
+    "east_district": "徳之島",
     "east_raw": "祝成人 西川笑美香 芝穂佳 川畑凪紗 平成3.4年 心凰 元 龍星友人 心凰",
     "west_district": "池間",
-    "west_raw": "かずゆき ホワイトドラゴン",
+    "west_raw": "かずゆきホワイトドラゴン",
     "east_record": "【2連勝】",
     "east": {
      "raw": "祝成人 西川笑美香 芝穂佳 川畑凪紗 平成3.4年 心凰 元 龍星友人 心凰",
@@ -20034,7 +20034,7 @@
      "debut_label": null,
      "note": null,
      "celebration": null,
-     "district": "亀津",
+     "district": "徳之島",
      "_date": "20270102",
      "_side": "east",
      "bull_id": "6135",
@@ -20043,8 +20043,8 @@
      "method": "suffix"
     },
     "west": {
-     "raw": "かずゆき ホワイトドラゴン",
-     "head": "かずゆき ホワイトドラゴン",
+     "raw": "かずゆきホワイトドラゴン",
+     "head": "かずゆきホワイトドラゴン",
      "record": null,
      "owner": null,
      "former": null,
@@ -20057,7 +20057,7 @@
      "_side": "west",
      "bull_id": null,
      "prefix": "",
-     "name": "かずゆき ホワイトドラゴン",
+     "name": "かずゆきホワイトドラゴン",
      "method": "unmatched"
     }
    },
@@ -20107,12 +20107,12 @@
    {
     "banzuke": "VS",
     "east_district": "崎原",
-    "east_raw": "祝還暦 基山すみえ 戦闘白虎 デビュー戦(調教師：福山煌琥･福山叶翔)",
+    "east_raw": "祝還暦 基山すみえ 戦勝白虎 デビュー戦(調教師：福山煌琥･福山叶翔)",
     "west_district": "花徳",
     "west_raw": "祝還暦 嶺山明 昇力号 デビュー戦(牛主：真瑛)",
     "east": {
-     "raw": "祝還暦 基山すみえ 戦闘白虎 デビュー戦(調教師：福山煌琥･福山叶翔)",
-     "head": "祝還暦 基山すみえ 戦闘白虎",
+     "raw": "祝還暦 基山すみえ 戦勝白虎 デビュー戦(調教師：福山煌琥･福山叶翔)",
+     "head": "祝還暦 基山すみえ 戦勝白虎",
      "record": null,
      "owner": "(調教師：福山煌琥･福山叶翔)",
      "former": null,
@@ -20125,7 +20125,7 @@
      "_side": "east",
      "bull_id": null,
      "prefix": "",
-     "name": "祝還暦 基山すみえ 戦闘白虎",
+     "name": "祝還暦 基山すみえ 戦勝白虎",
      "method": "unmatched"
     },
     "west": {
@@ -20231,7 +20231,7 @@
      "_date": "20270103",
      "_side": "east",
      "bull_id": "4213",
-     "prefix": "",
+     "prefix": "チャンピオン",
      "name": "琴龍王",
      "method": "suffix"
     },
@@ -20249,7 +20249,7 @@
      "_date": "20270103",
      "_side": "west",
      "bull_id": "7469",
-     "prefix": "",
+     "prefix": "チャレンジャー",
      "name": "まさみ号",
      "method": "suffix"
     }
@@ -20435,7 +20435,7 @@
     }
    },
    {
-    "banzuke": "特別",
+    "banzuke": "特番",
     "east_district": "小島",
     "east_raw": "ゆかり雷電 ",
     "west_district": "沖縄",
@@ -20479,7 +20479,7 @@
     }
    },
    {
-    "banzuke": "若手特別",
+    "banzuke": "特別",
     "east_district": "伊仙",
     "east_raw": "二代目 流星美龍 (牛主：勇元一志)",
     "west_district": "埼玉",
@@ -20527,7 +20527,7 @@
     "east_district": "阿権",
     "east_raw": "祝成人 それいけ!!真平 (オーナー：茉莉 調教師：満天)",
     "west_district": "沖縄",
-    "west_raw": "祝成人 真央 小(くゎりき)力 (牛主：作田晃牙)",
+    "west_raw": "祝成人 真央 小(くゎりき)力 (勢子士：作田晃牙)",
     "east_record": "【1勝】",
     "west_record": "【沖縄含む4勝2敗】",
     "east": {
@@ -20549,10 +20549,10 @@
      "method": "suffix"
     },
     "west": {
-     "raw": "祝成人 真央 小(くゎりき)力 (牛主：作田晃牙)",
+     "raw": "祝成人 真央 小(くゎりき)力 (勢子士：作田晃牙)",
      "head": "祝成人 真央 小(くゎりき)力",
      "record": "沖縄含む4勝2敗",
-     "owner": "(牛主：作田晃牙)",
+     "owner": "(勢子士：作田晃牙)",
      "former": null,
      "debut": false,
      "debut_label": null,
