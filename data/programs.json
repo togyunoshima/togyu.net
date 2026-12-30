@@ -15519,10 +15519,10 @@
      "district": "目手久",
      "_date": "20260502",
      "_side": "west",
-     "bull_id": "804",
+     "bull_id": null,
      "prefix": "也 Ya-hho",
      "name": "宝",
-     "method": "suffix"
+     "method": "ambiguous"
     }
    },
    {
@@ -19401,9 +19401,9 @@
      "district": "井之川",
      "_date": "20261230",
      "_side": "west",
-     "bull_id": "804",
-     "prefix": "靁 Raihou",
-     "name": "宝",
+     "bull_id": "9002",
+     "prefix": "",
+     "name": "靁 Raihou 宝",
      "method": "suffix"
     }
    }
