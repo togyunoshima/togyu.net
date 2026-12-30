@@ -110,13 +110,7 @@
     }
     // 全体がオンの時だけ種類ごとの設定を下に開く
     if (prefsBox) prefsBox.hidden = !subscription;
-    if (toggleBtn) {
-    toggleBtn.addEventListener("click", function () {
-      expanded = !expanded;
-      render();
-    });
-  }
-  prefBtns.forEach(function (b) {
+    prefBtns.forEach(function (b) {
       var key = b.getAttribute("data-push-pref");
       b.setAttribute("aria-checked",
         subscription && prefs[key] ? "true" : "false");
@@ -256,6 +250,14 @@
     });
   }
 
+  // 見出しタップの開閉は1回だけ登録する（render内で登録すると
+  // 描画のたびに増えて、開閉が打ち消し合って開かなくなる）
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", function () {
+      expanded = !expanded;
+      render();
+    });
+  }
   prefBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       togglePref(b.getAttribute("data-push-pref"));
