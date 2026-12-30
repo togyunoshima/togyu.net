@@ -45,6 +45,14 @@ NEXT_FIGHT_LIVE_LABEL = "TODAY'S FIGHT"
 LIVE_REPORT_MODE = True
 # 2026-12-30 13:53 結果自動更新分のPages再デプロイ用
 
+# 大会当日のNEXT FIGHT切り替えを止める例外（日付→切り替え時刻）。
+# 2026-12-30は15:00に1/1大会へ切り替えず、日付が変わるまで
+# TODAY'S FIGHT／速報中と注目の対戦・日程を12/30分のままにする
+# （ゆぴ指定 2026-12-30 14:55）。1/1以降は通常通り開始+2時間で切り替わる。
+NEXT_FIGHT_HOLD_UNTIL = {
+    (2026, 12, 30): datetime.datetime(2027, 1, 1, 0, 0, tzinfo=JST),
+}
+
 
 def _now_jst():
     """現在時刻（JST）。検証時だけ環境変数 TOGYU_BUILD_NOW（ISO形式）で
@@ -498,6 +506,9 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
             datetime.datetime(dk[0], dk[1], dk[2], 13, 0, tzinfo=jst))
 
     def _switch_at(t):
+        hold = NEXT_FIGHT_HOLD_UNTIL.get(tuple(t["date_key"]))
+        if hold:
+            return hold
         return _start_of(t) + datetime.timedelta(hours=2)
 
     candidates = [t for t in tournaments
@@ -1542,8 +1553,9 @@ def build_result_pages(matches, tournaments, programs_by_date):
             # 速報中表示：開始〜開始+2時間で、結果がまだ全部入っていない間だけ。
             # 全部入った／時間窓を過ぎたビルドでは出さない（通常表示に戻る）。
             start_at = start_by_date.get(date_key)
-            badge_end = (start_at + datetime.timedelta(hours=2)
-                         if start_at else None)
+            badge_end = (NEXT_FIGHT_HOLD_UNTIL.get(tuple(date_key))
+                         or (start_at + datetime.timedelta(hours=2)
+                             if start_at else None))
             show_badge = bool(LIVE_REPORT_MODE and start_at
                               and entered < len(prog["matches"])
                               and now < badge_end)
