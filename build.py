@@ -3760,7 +3760,8 @@ def build_ai_yosou(bulls, matches, programs_by_date):
     (DIST / "ai-yosou.html").write_text(
         page("AI予想", body, active="paid-ai",
              breadcrumb=["AI予想"], body_class="ai-page",
-             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+             extra_head_scripts=["billing-config.js", "paid-gate.js"],
+             extra_scripts=["vote-meta.js", "live-elo.js"]),
         encoding="utf-8")
 
 
@@ -3937,7 +3938,8 @@ def build_elo_ranking(bulls, matches):
     (DIST / "elo-ranking.html").write_text(
         page("ELOランキング", body, active="paid-elo",
              breadcrumb=["ELOランキング"], body_class="ai-page",
-             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+             extra_head_scripts=["billing-config.js", "paid-gate.js"],
+             extra_scripts=["vote-meta.js", "live-elo.js"]),
         encoding="utf-8")
 
 
@@ -4120,13 +4122,15 @@ var MOSHI = {data_json};
 
   syncInputs();
   renderResult();
+  window.__togyuLiveEloRerender = renderResult;
 }})();
 </script>
 """
     (DIST / "moshi-taisen.html").write_text(
         page("もし対戦させたら", body, active="paid-moshi",
              breadcrumb=["もし対戦させたら"], body_class="ai-page",
-             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+             extra_head_scripts=["billing-config.js", "paid-gate.js"],
+             extra_scripts=["vote-meta.js", "live-elo.js"]),
         encoding="utf-8")
 
 
@@ -4392,7 +4396,8 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
         page("対戦カード詳細比較", body, active="paid-hikaku",
              breadcrumb=["対戦カード詳細比較"],
              body_class="ai-page",
-             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+             extra_head_scripts=["billing-config.js", "paid-gate.js"],
+             extra_scripts=["vote-meta.js", "live-elo.js"]),
         encoding="utf-8")
 
 
@@ -4636,13 +4641,15 @@ var GRAPH = {data_json};
     }})[0] || null;
   }}
   selectBull(bullTarget ? bullTarget.i : GRAPH.bulls[0].i);
+  window.__togyuLiveEloRerender = function () {{ if (current) {{ selected = current.pts.length - 1; render(); }} }};
 }})();
 </script>
 """
     (DIST / "choushi-graph.html").write_text(
         page("調子グラフ", body, active="paid-choushi",
              breadcrumb=["調子グラフ"], body_class="ai-page",
-             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+             extra_head_scripts=["billing-config.js", "paid-gate.js"],
+             extra_scripts=["vote-meta.js", "live-elo.js"]),
         encoding="utf-8")
 
 
@@ -4839,7 +4846,8 @@ var SIM = {sim_json};
         page("大会シミュレーション", body, active="paid-sim",
              breadcrumb=["大会シミュレーション"],
              body_class="ai-page",
-             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+             extra_head_scripts=["billing-config.js", "paid-gate.js"],
+             extra_scripts=["vote-meta.js", "live-elo.js"]),
         encoding="utf-8")
 
 
@@ -5042,13 +5050,15 @@ var AISHOU = {data_json};
     render();
   }}
   selectBull(AISHOU.bulls[0].i);
+  window.__togyuLiveEloRerender = function () {{ if (current) render(); }};
 }})();
 </script>
 """
     (DIST / "aishou-data.html").write_text(
         page("相性データ", body, active="paid-aishou",
              breadcrumb=["相性データ"], body_class="ai-page",
-             extra_head_scripts=["billing-config.js", "paid-gate.js"]),
+             extra_head_scripts=["billing-config.js", "paid-gate.js"],
+             extra_scripts=["vote-meta.js", "live-elo.js"]),
         encoding="utf-8")
 
 
