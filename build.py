@@ -1596,8 +1596,8 @@ def build_result_pages(matches, tournaments, programs_by_date):
         # 速報中バッジ：開始前は隠しておき、開始〜開始+2時間だけJSで出す。
         # ページを開いたまま開始・終了を跨いでも切り替わる。自動更新で
         # 結果が全部入れば、次のビルドでバッジ自体が消える。
-        # 速報中は管理ページと同じ形で「15秒ごとに自動更新します。
-        # 今すぐ更新（○:○○:○○ 更新）」を出し、15秒ごとに新しい結果が
+        # 速報中は管理ページと同じ形で「5秒ごとに自動更新します。
+        # 今すぐ更新（○:○○:○○ 更新）」を出し、5秒ごとに新しい結果が
         # 入っていないか確認して、入っていれば再読み込みする
         # （ゆぴ指定 2026-12-30）。
         badge_html = ""
@@ -1605,7 +1605,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
             live_at_build = start_at <= now < badge_end
             badge_html = f"""
 <p data-live-result-badge data-live-start="{esc(start_at.isoformat())}" data-live-end="{esc(badge_end.isoformat())}" style="margin:2px 0 4px;text-align:center;color:#ff5a4d;font-weight:900;letter-spacing:.2em"{'' if live_at_build else ' hidden'}>速報中</p>
-<p class="ai-note" data-live-refresh style="margin:4px 0 8px"{'' if live_at_build else ' hidden'}>15秒ごとに自動更新します。
+<p class="ai-note" data-live-refresh style="margin:4px 0 8px"{'' if live_at_build else ' hidden'}>5秒ごとに自動更新します。
 <button type="button" data-live-reload>今すぐ更新</button>
 <span data-live-updated></span></p>
 <script>
@@ -1674,7 +1674,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
   tick();
   stamp();
   setInterval(tick, 1000);
-  setInterval(check, 15000);
+  setInterval(check, 5000);
   setTimeout(check, 800);
 }})();
 </script>"""
