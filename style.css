@@ -2726,6 +2726,14 @@ html[data-theme="light"] .tournament-nav-side small { color: #6e5a44; }
 .accuracy-big { font-size: 40px; font-weight: 800; line-height: 1.1; color: #ff8a7a; }
 .accuracy-head-note { font-size: 13px; color: #b8ab98; }
 .accuracy-subtitle { margin: 14px 0 6px; font-size: 14px; }
+/* 大会ごと・階級ごとは見出しタップで開閉（最初は閉じている） */
+.accuracy-toggle {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 6px 0; background: none; border: 0; color: inherit;
+  font: inherit; font-weight: 700; text-align: left; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.accuracy-toggle-mark { display: inline-block; font-weight: 800; transition: transform .15s; }
 .accuracy-list { list-style: none; margin: 0; padding: 0; }
 .accuracy-row {
   display: flex; align-items: baseline; gap: 10px;

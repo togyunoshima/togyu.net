@@ -74,6 +74,35 @@
     return li;
   }
 
+  /* 「大会ごと」「階級ごと」は最初は閉じていて、見出しを
+     タップしたら下に開く（ゆぴ指定 2026-12-30）。
+     中の大会行リンクとは競合しないよう、開閉は見出しだけ。 */
+  function collapsible(box, title, bodyNodes) {
+    var btn = el("button", "accuracy-subtitle accuracy-toggle");
+    btn.type = "button";
+    btn.setAttribute("aria-expanded", "false");
+    btn.style.cssText = "display:flex;align-items:center;gap:8px;" +
+      "width:100%;padding:6px 0;background:none;border:0;" +
+      "color:inherit;font:inherit;font-weight:700;text-align:left;" +
+      "cursor:pointer;-webkit-tap-highlight-color:transparent";
+    btn.appendChild(el("span", null, title));
+    var mark = el("span", "accuracy-toggle-mark", "›");
+    mark.style.cssText = "display:inline-block;font-weight:800;" +
+      "transition:transform .15s";
+    btn.appendChild(mark);
+    var body = el("div", "accuracy-toggle-body");
+    body.hidden = true;
+    bodyNodes.forEach(function (n) { body.appendChild(n); });
+    btn.addEventListener("click", function () {
+      var open = body.hidden;
+      body.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      mark.style.transform = open ? "rotate(90deg)" : "";
+    });
+    box.appendChild(btn);
+    box.appendChild(body);
+  }
+
   function renderMypage(box, rows) {
     box.textContent = "";
     box.appendChild(el("h2", "accuracy-title", "あなたの予想的中率"));
@@ -102,7 +131,6 @@
       return m.date_label + " " + m.tournament;
     });
     if (byTournament.length) {
-      box.appendChild(el("h3", "accuracy-subtitle", "大会ごと"));
       var ul = el("ul", "accuracy-list");
       byTournament.forEach(function (g) {
         var key = g.rows[0].meta.match_key;
@@ -110,7 +138,7 @@
           "#vote-m-" + encodeURIComponent(key);
         ul.appendChild(statLine(g.label, summarize(g.rows), href));
       });
-      box.appendChild(ul);
+      collapsible(box, "大会ごと", [ul]);
     }
 
     /* 階級ごとは全島一・中量級・軽量級・ミニ軽量級の
@@ -125,14 +153,12 @@
       return classOrder.indexOf(a.label) - classOrder.indexOf(b.label);
     });
     if (byClass.length) {
-      box.appendChild(el("h3", "accuracy-subtitle", "階級ごと"));
       var ul2 = el("ul", "accuracy-list");
       byClass.forEach(function (g) {
         ul2.appendChild(statLine(g.label, summarize(g.rows)));
       });
-      box.appendChild(ul2);
-      box.appendChild(el("p", "accuracy-note",
-        "階級ごとはタイトルマッチ（争奪戦・決定戦）のみで集計しています。"));
+      collapsible(box, "階級ごと", [ul2, el("p", "accuracy-note",
+        "階級ごとはタイトルマッチ（争奪戦・決定戦）のみで集計しています。")]);
     }
     box.hidden = false;
   }
