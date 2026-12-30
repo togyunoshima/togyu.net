@@ -1244,6 +1244,66 @@ def build_vote_meta(bulls, matches):
     return entries
 
 
+def build_push_meta(entries):
+    """通知送信（Edge Function send-push-reminders）用のメタデータを
+    dist/assets/push-meta.json に生成する（ゆぴ指定 2026-12-30）。
+
+    - matches: 結果速報・大会結果完成の文言（番付・牛名・結果ページURL）
+    - tournaments: 投票受付開始の判定（締切が未来の大会）
+    - articles: プログラム／計量結果／その他の記事の新規公開検知。
+      posts_inventory の全行から分類する（結果記事は結果系通知で扱う
+      ため除く）。既存分は Edge Function 側の初回記録で送信対象から
+      外れるので、過去記事が一斉に飛ぶことはない。"""
+    tournaments = []
+    for fname in ("upcoming.json", "vote_archive.json"):
+        path = DATA_DIR / fname
+        if path.exists():
+            tournaments += json.loads(
+                path.read_text(encoding="utf-8")).get("tournaments", [])
+    articles = []
+    inv = SRC / "export" / "posts_inventory.csv"
+    if inv.exists():
+        with open(inv, encoding="utf-8-sig") as f:
+            for row in csv.DictReader(f):
+                kind = row["カテゴリー"].split("/")[0].strip()
+                if kind == "結果":
+                    continue
+                if kind == "プログラム":
+                    notify_kind = "program"
+                elif kind == "計量結果":
+                    notify_kind = "weighin"
+                else:
+                    notify_kind = "article"
+                url = row["URL"].strip()
+                path = re.sub(r"^https?://[^/]+", "", url) or "/"
+                articles.append({
+                    "kind": notify_kind,
+                    "title": row["タイトル"].strip(),
+                    "url": path,
+                    "published": row["公開日"].strip(),
+                })
+    out = DIST / "assets" / "push-meta.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps({
+        "matches": [{
+            "match_key": e["match_key"],
+            "date": e["date"],
+            "date_label": e["date_label"],
+            "banzuke": e["banzuke"],
+            "east": e["east"],
+            "west": e["west"],
+            "result_url": "/" + e["date"].replace("-", "") + "result/",
+        } for e in entries],
+        "tournaments": [{
+            "date": t["date"],
+            "deadline": t.get("deadline") or "",
+            "title": t.get("title", ""),
+            "match_count": len(t.get("matches", [])),
+        } for t in sorted(tournaments, key=lambda x: x["date"])],
+        "articles": articles,
+    }, ensure_ascii=False), encoding="utf-8")
+
+
 def build_bull_pages(bulls, matches):
     out = DIST / "bulls"
     out.mkdir(parents=True, exist_ok=True)
@@ -5275,10 +5335,33 @@ def build_member_pages():
 </div>
 <p class="ai-note" data-billing-status hidden></p>
 <div class="ai-accuracy" data-push-box>
-<strong>投票締切リマインド通知</strong>
+<strong>通知設定</strong>
 <p data-push-status>確認中…</p>
-<p><button type="button" class="member-upgrade-btn" data-push-btn hidden>通知をオンにする</button>
-<button type="button" data-push-test hidden>テスト通知を送る</button></p>
+<style>
+.push-pref-group{font-size:12px;font-weight:800;letter-spacing:.08em;color:#ffb3ab;margin:14px 0 2px}
+.push-pref-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid rgba(128,128,128,.35)}
+.push-pref-row b{font-size:15px}
+.push-pref-row p{margin:3px 0 0;font-size:12.5px;opacity:.75;line-height:1.55}
+.push-pref-sw{flex:none;width:56px;height:32px;border-radius:999px;border:0;background:#5a4a38;position:relative;cursor:pointer;padding:0}
+.push-pref-sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.push-pref-sw[aria-checked="true"]{background:#d63a2f}
+.push-pref-sw[aria-checked="true"]::after{left:27px}
+.push-pref-sw:disabled{opacity:.45;cursor:default}
+html[data-theme="light"] .push-pref-group{color:#c0392b}
+</style>
+<div data-push-prefs>
+<p class="push-pref-group">大会の結果</p>
+<div class="push-pref-row"><div><b>結果速報（1試合ごと）</b><p>試合の結果が入力されるたびにお知らせ</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="結果速報（1試合ごと）" data-push-pref="result_each" disabled></button></div>
+<div class="push-pref-row"><div><b>大会結果完成</b><p>全試合終わって結果ページが完成した時だけ</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="大会結果完成" data-push-pref="result_done" disabled></button></div>
+<p class="push-pref-group">新しい記事</p>
+<div class="push-pref-row"><div><b>プログラム公開</b><p>大会プログラムが公開された時</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="プログラム公開" data-push-pref="program" disabled></button></div>
+<div class="push-pref-row"><div><b>計量結果公開</b><p>計量結果が公開された時</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="計量結果公開" data-push-pref="weighin" disabled></button></div>
+<div class="push-pref-row"><div><b>その他の記事公開</b><p>お知らせなど、プログラム・計量以外の記事</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="その他の記事公開" data-push-pref="article" disabled></button></div>
+<p class="push-pref-group">投票</p>
+<div class="push-pref-row"><div><b>投票締切リマインド</b><p>締切の1時間前と10分前にお知らせ</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="投票締切リマインド" data-push-pref="deadline" disabled></button></div>
+<div class="push-pref-row"><div><b>投票受付開始</b><p>新しい大会の予想が始まった時</p></div><button type="button" class="push-pref-sw" role="switch" aria-checked="false" aria-label="投票受付開始" data-push-pref="vote_start" disabled></button></div>
+</div>
+<p><button type="button" data-push-test hidden>テスト通知を送る</button></p>
 </div>
 <section class="prediction-accuracy" data-prediction-accuracy hidden></section>
 <p><button type="button" data-mypage-logout>ログアウト</button></p>
@@ -6447,7 +6530,7 @@ def main():
         if prog.get("date") and len(prog["date"]) == 8:
             dk = (int(prog["date"][:4]), int(prog["date"][4:6]), int(prog["date"][6:8]))
             programs_by_date[dk] = prog
-    build_vote_meta(bulls, matches)
+    build_push_meta(build_vote_meta(bulls, matches))
     by_date = build_result_pages(matches, tournaments, programs_by_date)
     program_dates = build_program_pages(programs, by_date, tournaments)
     # 本体ホームはホーム強化モックアップ構成（ゆぴ確認・反映指示 2026-12-12）。

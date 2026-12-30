@@ -1,4 +1,9 @@
-// togyu.net Web Push 送信（投票締切リマインド）
+// togyu.net Web Push 送信（通知設定の種類ごと）
+// 種類: 結果速報／大会結果完成／プログラム公開／計量結果公開／
+// その他の記事公開／投票締切リマインド／投票受付開始（ゆぴ指定 2026-12-30）。
+// 結果系は live_results トリガーが mode:"result" で即時呼び、
+// 記事系・投票受付開始は pg_cron の mode:"check"（5分ごと）で
+// push-meta.json と送信記録（push_event_log）を照合して新規分だけ送る。
 //
 // 送信タイミング: 投票締切の1時間前と10分前（ゆぴ指定 2026-12-15）。
 // pg_cron が5分ごとに mode:"check" で呼ぶ。関数側で「今が送信時刻を
@@ -238,6 +243,242 @@ function jstTime(deadline: Date): string {
   return `${h}:${m}`;
 }
 
+
+// ---------- 種類ごとの送信 ----------
+type Sub = {
+  user_id?: string;
+  endpoint: string;
+  p256dh: string;
+  auth: string;
+};
+
+// deno-lint-ignore no-explicit-any
+async function subsForKind(admin: any, kind: string): Promise<Sub[]> {
+  const col = `notify_${kind}`;
+  const { data, error } = await admin
+    .from("push_subscriptions")
+    .select(`user_id, endpoint, p256dh, auth, ${col}`)
+    .eq(col, true);
+  if (error) {
+    // 種類列がまだ無い間（SQL実行前）は締切リマインドだけ従来通り送る
+    if (kind !== "deadline") return [];
+    const fallback = await admin
+      .from("push_subscriptions")
+      .select("user_id, endpoint, p256dh, auth");
+    return fallback.data ?? [];
+  }
+  return data ?? [];
+}
+
+// deno-lint-ignore no-explicit-any
+async function sendToSubs(
+  // deno-lint-ignore no-explicit-any
+  admin: any,
+  subs: Sub[],
+  payload: Record<string, string>,
+): Promise<number> {
+  let sent = 0;
+  for (const sub of subs) {
+    try {
+      const status = await sendPush(sub, payload);
+      if (status >= 200 && status < 300) sent++;
+      if (status === 404 || status === 410) {
+        await admin.from("push_subscriptions").delete()
+          .eq("endpoint", sub.endpoint);
+      }
+    } catch (_e) {
+      // 1端末の失敗で全体を止めない
+    }
+  }
+  return sent;
+}
+
+// 送信記録を先に入れて二重送信を防ぐ。入らなければ送信済み（false）。
+// deno-lint-ignore no-explicit-any
+async function claimEvent(
+  // deno-lint-ignore no-explicit-any
+  admin: any,
+  eventKey: string,
+  kind: string,
+): Promise<boolean> {
+  const { error } = await admin
+    .from("push_event_log")
+    .insert({ event_key: eventKey, kind });
+  return !error;
+}
+
+type PushMeta = {
+  matches: {
+    match_key: string;
+    date: string;
+    date_label: string;
+    banzuke: string;
+    east: string;
+    west: string;
+    result_url: string;
+  }[];
+  tournaments: {
+    date: string;
+    deadline: string;
+    title: string;
+    match_count: number;
+  }[];
+  articles: { kind: string; title: string; url: string; published: string }[];
+};
+
+async function fetchPushMeta(): Promise<PushMeta | null> {
+  try {
+    const res = await fetch(`${SITE_URL}/assets/push-meta.json`, {
+      headers: { "Cache-Control": "no-cache" },
+    });
+    if (!res.ok) return null;
+    return await res.json() as PushMeta;
+  } catch (_e) {
+    return null;
+  }
+}
+
+function timeLabel(timeText: string): string {
+  const m = timeText.match(/^(\d+):(\d{2})$/);
+  if (m) return `${Number(m[1])}分${m[2]}秒`;
+  return timeText;
+}
+
+// 結果速報（1試合ごと）＋大会結果完成。
+// トリガー経由は対象試合だけ、check経由は直近30分の入力分を拾う。
+// deno-lint-ignore no-explicit-any
+async function handleResults(
+  // deno-lint-ignore no-explicit-any
+  admin: any,
+  meta: PushMeta,
+  onlyMatchKey: string | null,
+): Promise<Record<string, unknown>[]> {
+  const results: Record<string, unknown>[] = [];
+  let query = admin.from("live_results")
+    .select("match_key, winner, time_text, updated_at");
+  if (onlyMatchKey) {
+    query = query.eq("match_key", onlyMatchKey);
+  } else {
+    query = query.gt(
+      "updated_at",
+      new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+    );
+  }
+  const { data: rows, error } = await query;
+  if (error || !rows || rows.length === 0) return results;
+  const byKey = new Map(meta.matches.map((m) => [m.match_key, m]));
+  const touchedDates = new Set<string>();
+  for (const row of rows) {
+    const m = byKey.get(row.match_key);
+    if (!m) continue;
+    touchedDates.add(m.date);
+    const eventKey =
+      `result_each:${row.match_key}:${row.winner}:${row.time_text}`;
+    if (!(await claimEvent(admin, eventKey, "result_each"))) continue;
+    const subs = await subsForKind(admin, "result_each");
+    if (subs.length === 0) continue;
+    const body = row.winner === "draw"
+      ? `${m.banzuke} ${m.east} vs ${m.west} は引き分け（${timeLabel(row.time_text)}）`
+      : `${m.banzuke} ${row.winner === "east" ? m.east : m.west} の勝ち（${timeLabel(row.time_text)}）`;
+    const sent = await sendToSubs(admin, subs, {
+      title: "結果速報",
+      body,
+      url: m.result_url,
+      tag: `togyu-${row.match_key}`,
+    });
+    results.push({ kind: "result_each", match_key: row.match_key, sent });
+  }
+  // 大会結果完成: その大会の全試合が live_results にそろったら1回だけ
+  for (const date of touchedDates) {
+    const dayMatches = meta.matches.filter((m) => m.date === date);
+    if (dayMatches.length === 0) continue;
+    const { data: dayRows } = await admin.from("live_results")
+      .select("match_key")
+      .in("match_key", dayMatches.map((m) => m.match_key));
+    if (!dayRows || dayRows.length < dayMatches.length) continue;
+    if (!(await claimEvent(admin, `result_done:${date}`, "result_done"))) {
+      continue;
+    }
+    const subs = await subsForKind(admin, "result_done");
+    if (subs.length === 0) continue;
+    const label = dayMatches[0].date_label;
+    const sent = await sendToSubs(admin, subs, {
+      title: "大会結果完成",
+      body: `${label}大会、全試合の結果が出ました`,
+      url: dayMatches[0].result_url,
+      tag: `togyu-result-done-${date}`,
+    });
+    results.push({ kind: "result_done", date, sent });
+  }
+  return results;
+}
+
+// 記事公開（プログラム／計量結果／その他）と投票受付開始。
+// 初回は既存分を送信済みとして記録するだけで送らない（過去分の一斉送信防止）。
+// deno-lint-ignore no-explicit-any
+async function handleArticlesAndVoteStart(
+  // deno-lint-ignore no-explicit-any
+  admin: any,
+  meta: PushMeta,
+): Promise<Record<string, unknown>[]> {
+  const results: Record<string, unknown>[] = [];
+  const { data: seedRows, error: seedError } = await admin
+    .from("push_event_log")
+    .select("event_key")
+    .eq("event_key", "__seed_articles__");
+  if (seedError) return results; // SQL実行前は何もしない
+  const seeded = (seedRows ?? []).length > 0;
+  const now = new Date();
+  const upcoming = meta.tournaments.filter((t) =>
+    t.deadline && new Date(t.deadline) > now
+  );
+  if (!seeded) {
+    await claimEvent(admin, "__seed_articles__", "seed");
+    for (const a of meta.articles) {
+      await claimEvent(admin, `article:${a.kind}:${a.url}`, a.kind);
+    }
+    for (const t of upcoming) {
+      await claimEvent(admin, `vote_start:${t.date}`, "vote_start");
+    }
+    return results;
+  }
+  for (const a of meta.articles) {
+    if (!(await claimEvent(admin, `article:${a.kind}:${a.url}`, a.kind))) {
+      continue;
+    }
+    const subs = await subsForKind(admin, a.kind);
+    if (subs.length === 0) continue;
+    const titles: Record<string, string> = {
+      program: "プログラム公開",
+      weighin: "計量結果公開",
+      article: "新しい記事",
+    };
+    const sent = await sendToSubs(admin, subs, {
+      title: titles[a.kind] ?? "新しい記事",
+      body: `${a.title}が公開されました`,
+      url: a.url,
+      tag: `togyu-article-${a.url}`,
+    });
+    results.push({ kind: a.kind, url: a.url, sent });
+  }
+  for (const t of upcoming) {
+    if (!(await claimEvent(admin, `vote_start:${t.date}`, "vote_start"))) {
+      continue;
+    }
+    const subs = await subsForKind(admin, "vote_start");
+    if (subs.length === 0) continue;
+    const [, mo, d] = t.date.split("-").map(Number);
+    const sent = await sendToSubs(admin, subs, {
+      title: "投票受付開始",
+      body: `${mo}月${d}日大会の勝敗予想が始まりました`,
+      url: "/vote.html",
+      tag: `togyu-vote-start-${t.date}`,
+    });
+    results.push({ kind: "vote_start", date: t.date, sent });
+  }
+  return results;
+}
+
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") {
     return new Response("ok", { headers: corsHeaders(req) });
@@ -259,11 +500,26 @@ Deno.serve(async (req: Request) => {
   });
 
   let mode = "check";
+  let resultMatchKey: string | null = null;
   try {
     const body = await req.json();
     if (body && body.mode === "test") mode = "test";
+    if (body && body.mode === "result") {
+      mode = "result";
+      resultMatchKey = typeof body.match_key === "string"
+        ? body.match_key
+        : null;
+    }
   } catch (_e) {
     // 本文なしは check として扱う
+  }
+
+  // 結果入力トリガー経由: 結果速報＋大会結果完成をすぐ送る
+  if (mode === "result") {
+    const meta = await fetchPushMeta();
+    if (!meta) return json(req, { ok: true, results: [] });
+    const results = await handleResults(admin, meta, resultMatchKey);
+    return json(req, { ok: true, results });
   }
 
   // テスト送信: ログイン中の本人の端末だけ
@@ -377,10 +633,8 @@ Deno.serve(async (req: Request) => {
         .insert({ deadline: deadlineIso, kind });
       if (logError) continue;
 
-      const { data: subs } = await admin
-        .from("push_subscriptions")
-        .select("user_id, endpoint, p256dh, auth");
-      if (!subs || subs.length === 0) {
+      const subs = await subsForKind(admin, "deadline");
+      if (subs.length === 0) {
         results.push({ deadline: deadlineIso, kind, sent: 0 });
         continue;
       }
@@ -418,6 +672,12 @@ Deno.serve(async (req: Request) => {
       }
       results.push({ deadline: deadlineIso, kind, sent, skipped });
     }
+  }
+  // 記事公開・投票受付開始・結果の取りこぼし確認（5分ごと）
+  const meta = await fetchPushMeta();
+  if (meta) {
+    results.push(...await handleArticlesAndVoteStart(admin, meta));
+    results.push(...await handleResults(admin, meta, null));
   }
   return json(req, { ok: true, results });
 });

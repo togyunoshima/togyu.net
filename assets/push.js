@@ -1,13 +1,24 @@
-// togyu.net Web Push（投票締切リマインド通知）の購読ボタン
-// マイページの [data-push-box] に状態とボタンを表示する。
+// togyu.net Web Push（通知設定）の購読スイッチ
+// マイページの [data-push-box] に種類ごとのスイッチを表示する。
+// 種類: 結果速報／大会結果完成／プログラム公開／計量結果公開／
+// その他の記事公開／投票締切リマインド／投票受付開始（ゆぴ指定 2026-12-30）。
+// 既存購読者は投票締切リマインドだけオンのまま、新しい種類はオフから。
 // iPhone はホーム画面に追加したアプリから開いた時だけ通知を許可できる。
 // Safari のタブではホーム画面への追加手順を案内する。
 (function () {
   var box = document.querySelector("[data-push-box]");
   if (!box) return;
   var statusEl = box.querySelector("[data-push-status]");
-  var btn = box.querySelector("[data-push-btn]");
   var testBtn = box.querySelector("[data-push-test]");
+  var prefBtns = Array.prototype.slice.call(
+    box.querySelectorAll("[data-push-pref]"));
+  var PREF_KEYS = ["result_each", "result_done", "program", "weighin",
+    "article", "deadline", "vote_start"];
+  function emptyPrefs() {
+    var p = {};
+    PREF_KEYS.forEach(function (k) { p[k] = false; });
+    return p;
+  }
   var sb = window.togyuSupabase;
   var VAPID_PUBLIC_KEY =
     "BI0EbWhCbUjN5a6lDE_wx5x6Vsu1VnYYs_C2d82I5LmI3G1-pLwALu9BDMzHRRxMr8RX4S3N9uSAu6yPsLaD6D4";
@@ -48,70 +59,107 @@
   var subscription = null;
   var user = null;
   var isAdmin = false;
+  var prefs = emptyPrefs();
+  var prefsAvailable = true;
+  var busy = false;
 
   function render() {
     if (testBtn) testBtn.hidden = true;
+    var usable = true;
     if (!user) {
       setStatus("通知を受け取るにはログインしてください。");
-      if (btn) btn.hidden = true;
-      return;
-    }
-    if (isIOS() && !isStandalone()) {
+      usable = false;
+    } else if (isIOS() && !isStandalone()) {
       setStatus(
         "iPhoneでは、Safariの共有ボタンから「ホーム画面に追加」して、" +
           "ホーム画面のアイコンから開くと通知をオンにできます。",
       );
-      if (btn) btn.hidden = true;
-      return;
-    }
-    if (!supported()) {
+      usable = false;
+    } else if (!supported()) {
       setStatus("このブラウザでは通知を利用できません。");
-      if (btn) btn.hidden = true;
-      return;
-    }
-    if (Notification.permission === "denied") {
+      usable = false;
+    } else if (Notification.permission === "denied") {
       setStatus(
         "通知がブロックされています。端末の設定からこのサイトの通知を許可してください。",
       );
-      if (btn) btn.hidden = true;
-      return;
-    }
-    if (subscription) {
-      setStatus("投票締切の1時間前と10分前に通知します（オンになっています）。");
-      if (btn) {
-        btn.hidden = false;
-        btn.textContent = "通知をオフにする";
-        btn.disabled = false;
-      }
+      usable = false;
+    } else if (subscription) {
+      setStatus(prefsAvailable
+        ? "受け取りたい種類だけ選べます（この端末の設定です）。"
+        : "通知はオンになっています。種類ごとの設定は準備中です。");
       // テスト通知ボタンは管理アカウントだけに表示する
       if (testBtn) testBtn.hidden = !isAdmin;
     } else {
-      setStatus("投票締切の1時間前と10分前に、アプリみたいな通知でお知らせします。");
-      if (btn) {
-        btn.hidden = false;
-        btn.textContent = "通知をオンにする";
-        btn.disabled = false;
-      }
+      setStatus("受け取りたい種類をオンにすると、アプリみたいな通知でお知らせします。");
     }
+    prefBtns.forEach(function (b) {
+      var key = b.getAttribute("data-push-pref");
+      b.setAttribute("aria-checked",
+        subscription && prefs[key] ? "true" : "false");
+      b.disabled = !usable || busy;
+    });
   }
 
-  function saveSubscription(sub) {
+  function prefColumns(p) {
+    var cols = {};
+    PREF_KEYS.forEach(function (k) { cols["notify_" + k] = !!p[k]; });
+    return cols;
+  }
+
+  function saveSubscription(sub, withPrefs) {
     var json = sub.toJSON();
-    return sb.from("push_subscriptions").upsert({
+    var row = {
       user_id: user.id,
       endpoint: sub.endpoint,
       p256dh: json.keys.p256dh,
       auth: json.keys.auth,
       user_agent: window.navigator.userAgent.slice(0, 300),
       updated_at: new Date().toISOString(),
-    }, { onConflict: "endpoint" });
+    };
+    if (withPrefs) {
+      var cols = prefColumns(prefs);
+      Object.keys(cols).forEach(function (k) { row[k] = cols[k]; });
+    }
+    return sb.from("push_subscriptions").upsert(row, { onConflict: "endpoint" })
+      .then(function (res) {
+        if (res && res.error && withPrefs) {
+          // 種類列がまだ無い間（SQL実行前）は購読だけ保存する
+          prefsAvailable = false;
+          return saveSubscription(sub, false);
+        }
+        return res;
+      });
   }
 
-  function subscribe() {
-    btn.disabled = true;
+  function loadPrefs(sub) {
+    var cols = PREF_KEYS.map(function (k) { return "notify_" + k; }).join(",");
+    return sb.from("push_subscriptions").select(cols)
+      .eq("endpoint", sub.endpoint).maybeSingle()
+      .then(function (res) {
+        if (res.error || !res.data) {
+          // SQL実行前など。既存購読者は締切リマインドのみオン扱い
+          prefsAvailable = !res.error;
+          prefs = emptyPrefs();
+          prefs.deadline = true;
+          return;
+        }
+        prefsAvailable = true;
+        PREF_KEYS.forEach(function (k) {
+          prefs[k] = !!res.data["notify_" + k];
+        });
+      }, function () {
+        prefs = emptyPrefs();
+        prefs.deadline = true;
+      });
+  }
+
+  function subscribe(firstKey) {
+    busy = true;
+    render();
     setStatus("通知をオンにしています…");
     Notification.requestPermission().then(function (permission) {
       if (permission !== "granted") {
+        busy = false;
         render();
         return null;
       }
@@ -123,22 +171,29 @@
         });
       }).then(function (sub) {
         subscription = sub;
-        return saveSubscription(sub);
+        prefs = emptyPrefs();
+        prefs[firstKey] = true;
+        return saveSubscription(sub, true);
       }).then(function (res) {
         if (res && res.error) throw res.error;
+        busy = false;
         render();
       });
     }).catch(function () {
+      busy = false;
       setStatus("通知をオンにできませんでした。もう一度お試しください。");
-      if (btn) btn.disabled = false;
+      render();
     });
   }
 
   function unsubscribe() {
-    btn.disabled = true;
+    busy = true;
+    render();
     var endpoint = subscription ? subscription.endpoint : null;
     var done = function () {
       subscription = null;
+      prefs = emptyPrefs();
+      busy = false;
       render();
     };
     var removeRow = endpoint
@@ -149,12 +204,42 @@
     }).then(done, done);
   }
 
-  if (btn) {
-    btn.addEventListener("click", function () {
-      if (subscription) unsubscribe();
-      else subscribe();
+  function togglePref(key) {
+    if (busy) return;
+    if (!subscription) {
+      subscribe(key);
+      return;
+    }
+    var next = emptyPrefs();
+    PREF_KEYS.forEach(function (k) { next[k] = prefs[k]; });
+    next[key] = !next[key];
+    if (!PREF_KEYS.some(function (k) { return next[k]; })) {
+      unsubscribe();
+      return;
+    }
+    busy = true;
+    var prev = prefs;
+    prefs = next;
+    render();
+    saveSubscription(subscription, true).then(function (res) {
+      busy = false;
+      if (res && res.error) {
+        prefs = prev;
+        setStatus("設定を保存できませんでした。もう一度お試しください。");
+      }
+      render();
+    }, function () {
+      busy = false;
+      prefs = prev;
+      render();
     });
   }
+
+  prefBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      togglePref(b.getAttribute("data-push-pref"));
+    });
+  });
   if (testBtn) {
     testBtn.addEventListener("click", function () {
       testBtn.disabled = true;
@@ -221,7 +306,8 @@
         subscription = sub;
         if (sub && Notification.permission === "granted") {
           // 端末側の購読が生きていれば、保存先も最新にしておく
-          saveSubscription(sub).then(function () {}, function () {});
+          saveSubscription(sub, false).then(function () {}, function () {});
+          return loadPrefs(sub).then(render);
         }
         render();
       }).catch(function () {
