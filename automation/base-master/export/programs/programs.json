@@ -3969,7 +3969,7 @@
     "banzuke": "結びの大一番",
     "east_district": "南原",
     "east_raw": "龍弦福力 (牛主：福田龍之介)",
-    "west_district": "亀津",
+    "west_district": "面縄",
     "west_raw": "BIG(勝)大神 元沖縄 それいけ大神",
     "east_record": "【2連勝】",
     "west_record": "【2勝1敗】"
@@ -3995,9 +3995,9 @@
    {
     "banzuke": "スペシャルマッチ",
     "east_district": "亀津",
-    "east_raw": "海心☆天叢雲剣 (牛主：白山牛舎)",
+    "east_raw": "KAISHINSAMURAI 海心☆天叢雲剣 (牛主：白山牛舎)",
     "west_district": "浅間",
-    "west_raw": "成人記念 神三郎 (牛主：光牛舎のゆかいな仲間達)元沖縄 幹三郎",
+    "west_raw": "成人記念 かんざぶろう 神三郎 (牛主：光牛舎のゆかいな仲間達)元沖縄 幹三郎",
     "east_record": "【1勝】",
     "west_record": "【沖縄7勝1敗】"
    },
@@ -4006,7 +4006,7 @@
     "east_district": "天城",
     "east_raw": "闘神煌希 (牛主：中原希志朗)",
     "west_district": "亀津",
-    "west_raw": "彊寅花姫 (牛主：姫琉・姫蘭)",
+    "west_raw": "祝結婚 耕青♥祐梨花 彊寅花姫 (牛主：姫琉・姫蘭)",
     "east_record": "【5勝1敗】",
     "west_record": "【2勝1敗】"
    },
@@ -4015,7 +4015,7 @@
     "east_district": "喜念",
     "east_raw": "強慎皇 (牛主：大慎・強優)",
     "west_district": "天城",
-    "west_raw": "HOPE KIZAMI デビュー戦(調教師：芦田大士)",
+    "west_raw": "HOPE KIZAMI デビュー戦(調教師：足田大士)",
     "east_record": "【1勝】"
    },
    {
@@ -4030,7 +4030,7 @@
    {
     "banzuke": "封切特別",
     "east_district": "亀津",
-    "east_raw": "珀 銀 (牛主：想萌・想紅)",
+    "east_raw": "祝成人 政屋力斗 原根孝太郎 珀 銀 (牛主：想萌・想紅)",
     "west_district": "井之川",
     "west_raw": "靁 Raihou 宝 デビュー戦(牛主：大澤康誠)",
     "east_record": "【八重山含む2連勝】"
@@ -4078,7 +4078,7 @@
    {
     "banzuke": "小結",
     "east_district": "浅間",
-    "east_raw": "祝成人 篤伸・幸伸・剛弥 凜 MK友人会 道 (牛主：快盛)",
+    "east_raw": "祝成人 篤伸・幸伸・剛弥 凜 MK友人会 道 (調教師：快盛)",
     "west_district": "伊仙",
     "west_raw": "祝成人 きら・りん 寿 覇 (牛主：ゆうは・あいは)元沖縄 闘剣",
     "east_record": "【3連勝】",
@@ -4178,11 +4178,11 @@
     "west_record": "【1勝1引分】"
    },
    {
-    "banzuke": "",
-    "east_district": "亀津",
+    "banzuke": "VS",
+    "east_district": "徳之島",
     "east_raw": "祝成人 西川笑美香 芝穂佳 川畑凪紗 平成3.4年 心凰 元 龍星友人 心凰",
     "west_district": "池間",
-    "west_raw": "かずゆき ホワイトドラゴン",
+    "west_raw": "かずゆきホワイトドラゴン",
     "east_record": "【2連勝】"
    },
    {
@@ -4271,7 +4271,7 @@
     "west_record": "【沖縄含む9勝1敗】"
    },
    {
-    "banzuke": "特別",
+    "banzuke": "特番",
     "east_district": "小島",
     "east_raw": "ゆかり雷電 ",
     "west_district": "沖縄",
@@ -4279,7 +4279,7 @@
     "east_record": "【1勝】"
    },
    {
-    "banzuke": "若手特別",
+    "banzuke": "特別",
     "east_district": "伊仙",
     "east_raw": "二代目 流星美龍 (牛主：勇元一志)",
     "west_district": "埼玉",
@@ -4291,7 +4291,7 @@
     "east_district": "阿権",
     "east_raw": "祝成人 それいけ!!真平 (オーナー：茉莉 調教師：満天)",
     "west_district": "沖縄",
-    "west_raw": "祝成人 真央 小(くゎりき)力 (牛主：作田晃牙)",
+    "west_raw": "祝成人 真央 小(くゎりき)力 (勢子士：作田晃牙)",
     "east_record": "【1勝】",
     "west_record": "【沖縄含む4勝2敗】"
    },
