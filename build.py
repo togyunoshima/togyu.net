@@ -43,6 +43,7 @@ NEXT_FIGHT_LIVE_LABEL = "TODAY'S FIGHT"
 # 開催中→「速報中」表示＋枠タップで結果ページへ＋結果ページ上部に
 # 「速報中」バッジ、に切り替わる。自動更新の再生成でもこの値が使われる。
 LIVE_REPORT_MODE = True
+# 2026-12-30 13:53 結果自動更新分のPages再デプロイ用
 
 
 def _now_jst():
