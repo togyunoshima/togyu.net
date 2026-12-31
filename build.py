@@ -56,29 +56,20 @@ NEXT_FIGHT_HOLD_UNTIL = {
 }
 
 # 対戦表一覧に出す開催予定（プログラム未公開分。ゆぴ提供 2026-12-31、
-# 令和9年1月元旦時点の予定）。プログラムが公開された日付はそちらを
-# 優先し、予定行は出さない（build_tournaments で日付照合）。
+# 令和9年1月元旦時点の予定）。日付と大会名だけ出す（場所・主催等は
+# 出さない。ゆぴ指定 2026-12-31）。プログラムが公開された日付は
+# そちらを優先し、予定行は出さない（build_tournaments で日付照合）。
 SCHEDULED_TOURNAMENTS = [
-    {"date_key": (2027, 3, 6), "title": "平成20.21年生卒業記念闘牛大会(仮)",
-     "venue": "徳之島なくさみ館", "note": ""},
-    {"date_key": (2027, 3, 7), "title": "平成20.21年生卒業記念闘牛大会(仮)",
-     "venue": "わいどーむあまぎ", "note": ""},
-    {"date_key": (2027, 4, 18), "title": "第12徳之島きびまつり闘牛大会",
-     "venue": "わいドームあまぎ", "note": ""},
-    {"date_key": (2027, 5, 1), "title": "厄払い闘牛大会(仮)",
-     "venue": "徳之島なくさみ館", "note": ""},
+    {"date_key": (2027, 3, 6), "title": "平成20.21年生卒業記念闘牛大会(仮)"},
+    {"date_key": (2027, 3, 7), "title": "平成20.21年生卒業記念闘牛大会(仮)"},
+    {"date_key": (2027, 4, 18), "title": "第12徳之島きびまつり闘牛大会"},
+    {"date_key": (2027, 5, 1), "title": "厄払い闘牛大会(仮)"},
     {"date_key": (2027, 5, 2),
-     "title": "第46回徳之島軽量級優勝旗争奪戦天城町大会",
-     "venue": "わいドームあまぎ",
-     "note": "主催 天城町闘牛協会中、南部支部／後援 徳之島闘牛連合会"},
+     "title": "第46回徳之島軽量級優勝旗争奪戦天城町大会"},
     {"date_key": (2027, 5, 3),
-     "title": "第46回徳之島中量級優勝旗争奪戦伊仙町大会",
-     "venue": "徳之島なくさみ館",
-     "note": "主催 伊仙町闘牛協会中部支部／後援 徳之島闘牛連合会"},
+     "title": "第46回徳之島中量級優勝旗争奪戦伊仙町大会"},
     {"date_key": (2027, 5, 4),
-     "title": "第46回徳之島全島一、ミニ軽量級優勝旗争奪戦伊仙町大会",
-     "venue": "徳之島なくさみ館",
-     "note": "主催 伊仙町闘牛協会東部支部／後援 徳之島闘牛連合会"},
+     "title": "第46回徳之島全島一、ミニ軽量級優勝旗争奪戦伊仙町大会"},
 ]
 
 
@@ -1969,7 +1960,6 @@ def build_tournaments(tournaments, by_date, program_dates):
             "title": s["title"], "url": "", "kind": "プログラム",
             "date_key": s["date_key"], "published": "",
             "basho": f"{y}年{mo}月場所",
-            "venue": s.get("venue", ""), "note": s.get("note", ""),
             "scheduled": True,
         })
     result_posts = {t["date_key"]: t for t in tournaments
@@ -1999,13 +1989,8 @@ def build_tournaments(tournaments, by_date, program_dates):
         for t in sorted(items, key=lambda x: x["date_key"], reverse=True):
             dk = t["date_key"]
             if t.get("scheduled"):
-                # 開催予定はリンクなし。場所・主催等は小さい文字で下に添える
+                # 開催予定はリンクなしで大会名だけ（場所・主催等は出さない）
                 title_html = esc(t["title"])
-                sub = "　".join(p for p in (t.get("venue", ""),
-                                            t.get("note", "")) if p)
-                if sub:
-                    title_html += (f'<br><span class="prog-venue">'
-                                   f'{esc(sub)}</span>')
             elif dk in program_dates:
                 title_html = f'<a href="../{program_href(dk)}">{esc(t["title"])}</a>'
             else:
