@@ -3066,3 +3066,22 @@ html[data-theme="light"] .program-list-table.weighin-list-table tr.basho-sep td 
 
 /* 予想ページ：大会切り替えボタンは全試合カードの下にも置く（ゆぴ希望 2026-12-30） */
 .vote-select-box-bottom { margin: 16px 0; }
+
+/* ホーム上部写真のフェード調整（ゆぴ指定 2027-01-01）：
+   上部の暗いフェードは少し弱め、下端はタブとの境目で
+   下の背景色へ自然に溶けるようフェードを入れる。
+   文字まわり（中央〜下部）の暗さは保って読みやすさを落とさない。 */
+body.top-page .hero .hero-shade {
+  background:
+    linear-gradient(180deg, rgba(20,18,16,0) 78%,
+      rgba(20,18,16,.55) 92%, rgba(20,18,16,.97)),
+    linear-gradient(180deg, rgba(0,0,0,.22),
+      rgba(0,0,0,.03) 38%, rgba(20,18,16,.72));
+}
+html[data-theme="light"] body.top-page .hero .hero-shade {
+  background:
+    linear-gradient(180deg, rgba(244,242,239,0) 80%,
+      rgba(244,242,239,.55) 92%, rgba(244,242,239,.97)),
+    linear-gradient(180deg, rgba(0,0,0,.20),
+      rgba(0,0,0,.02) 38%, rgba(20,18,16,.68));
+}
