@@ -976,6 +976,7 @@ button.primary { background: #d9261c; border-radius: 12px; font-weight: 900; }
 .program-list-table .prog-date { width: 25%; white-space: nowrap; font-size: .94em; }
 .program-list-table .prog-result { width: 14%; white-space: nowrap; }
 .program-list-table .prog-title a { color: #8ec9ff; text-decoration: underline; }
+.program-list-table .prog-venue { font-size: .82em; opacity: .75; }
 .program-list-table .prog-result a { color: #8ec9ff; text-decoration: underline; }
 .program-list-table tr.basho-sep td {
   background: #26221d; color: #f5f1e8; font-weight: 800;
