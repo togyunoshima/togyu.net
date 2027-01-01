@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="style.css?v=20261230-css66">
+<link rel="stylesheet" href="style.css?v=20270101-css67">
 <style>html,body{overflow-x:visible!important;overflow-y:visible!important}body,.vote-match,.vote-btn{touch-action:auto!important}body::before{pointer-events:none}footer{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}</style>
 <script>try{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}catch(e){}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -44,249 +44,9 @@
 </div>
 <p id="vote-status" class="auth-message" role="status">読み込み中…</p>
 
-<div class="vote-select-box"><p class="vote-select-label">📅 予想する大会を選ぶ</p><p class="vote-select-hint">日付をタップして大会を切り替えられます（過去の大会の予想結果も見られます）</p><div class="vote-date-row" role="group" aria-label="予想する大会を選ぶ"><button type="button" class="vote-date-btn is-active" data-target="vote-t-0" aria-pressed="true" aria-label="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会" title="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会"><span class="vote-date-main">1/1</span><span class="vote-date-sub">金曜</span></button><button type="button" class="vote-date-btn" data-target="vote-t-1" aria-pressed="false" aria-label="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会" title="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会"><span class="vote-date-main">1/2</span><span class="vote-date-sub">土曜</span></button><button type="button" class="vote-date-btn" data-target="vote-t-2" aria-pressed="false" aria-label="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会" title="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会"><span class="vote-date-main">1/3</span><span class="vote-date-sub">日曜</span></button><button type="button" class="vote-date-btn is-past" data-target="vote-t-3" aria-pressed="false" aria-label="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会" title="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会"><span class="vote-date-main">12/30</span><span class="vote-date-sub">結果</span></button></div></div><script>(function(){function init(){var btns=document.querySelectorAll(".vote-date-btn");function show(id,clicked){document.querySelectorAll(".vote-tournament").forEach(function(sec){sec.hidden = sec.id !== id;});btns.forEach(function(btn){var on=btn.getAttribute("data-target")===id;btn.classList.toggle("is-active",on);btn.setAttribute("aria-pressed",on?"true":"false");if(on){var row=btn.parentElement;row.scrollLeft=btn.offsetLeft-row.clientWidth/2+btn.clientWidth/2;}});if(clicked&&clicked.closest(".vote-select-box-bottom")){var sec=document.getElementById(id);if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});}}btns.forEach(function(btn){btn.addEventListener("click",function(){show(btn.getAttribute("data-target"),btn);});});var key=new URLSearchParams(location.search).get("match");if(!key&&location.hash.indexOf("#vote-m-")===0)key=decodeURIComponent(location.hash.slice(8));if(key){var card=document.getElementById("vote-m-"+key);if(card){var sec=card.closest(".vote-tournament");if(sec){show(sec.id);}card.classList.add("vote-match-focus");requestAnimationFrame(function(){setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"center"});},50);});}}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
+<div class="vote-select-box"><p class="vote-select-label">📅 予想する大会を選ぶ</p><p class="vote-select-hint">日付をタップして大会を切り替えられます（過去の大会の予想結果も見られます）</p><div class="vote-date-row" role="group" aria-label="予想する大会を選ぶ"><button type="button" class="vote-date-btn is-active" data-target="vote-t-0" aria-pressed="true" aria-label="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会" title="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会"><span class="vote-date-main">1/2</span><span class="vote-date-sub">土曜</span></button><button type="button" class="vote-date-btn" data-target="vote-t-1" aria-pressed="false" aria-label="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会" title="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会"><span class="vote-date-main">1/3</span><span class="vote-date-sub">日曜</span></button><button type="button" class="vote-date-btn is-past" data-target="vote-t-2" aria-pressed="false" aria-label="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会" title="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会"><span class="vote-date-main">1/1</span><span class="vote-date-sub">結果</span></button><button type="button" class="vote-date-btn is-past" data-target="vote-t-3" aria-pressed="false" aria-label="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会" title="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会"><span class="vote-date-main">12/30</span><span class="vote-date-sub">結果</span></button></div></div><script>(function(){function init(){var btns=document.querySelectorAll(".vote-date-btn");function show(id,clicked){document.querySelectorAll(".vote-tournament").forEach(function(sec){sec.hidden = sec.id !== id;});btns.forEach(function(btn){var on=btn.getAttribute("data-target")===id;btn.classList.toggle("is-active",on);btn.setAttribute("aria-pressed",on?"true":"false");if(on){var row=btn.parentElement;row.scrollLeft=btn.offsetLeft-row.clientWidth/2+btn.clientWidth/2;}});if(clicked&&clicked.closest(".vote-select-box-bottom")){var sec=document.getElementById(id);if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});}}btns.forEach(function(btn){btn.addEventListener("click",function(){show(btn.getAttribute("data-target"),btn);});});var key=new URLSearchParams(location.search).get("match");if(!key&&location.hash.indexOf("#vote-m-")===0)key=decodeURIComponent(location.hash.slice(8));if(key){var card=document.getElementById("vote-m-"+key);if(card){var sec=card.closest(".vote-tournament");if(sec){show(sec.id);}card.classList.add("vote-match-focus");requestAnimationFrame(function(){setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"center"});},50);});}}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
 
 <section class="vote-tournament" id="vote-t-0">
-<h2><a href="20270101program/">2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</a></h2>
-<p class="vote-deadline">投票締切：1月1日 13:00</p>
-
-<div class="vote-match" id="vote-m-20270101-01" data-match-key="20270101-01" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">軽量級 優勝旗争奪戦</div>
-  <div class="vote-sides">
-    <button type="button" class="vote-btn" data-choice="east">
-      <span class="vote-side vote-east">東</span>
-      <span class="vote-title-label champion">チャンピオン</span>
-      <span class="vote-name">突撃☆ヤッチャ</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="east"></span>
-    </button>
-    <span class="vote-vs">vs</span>
-    <button type="button" class="vote-btn" data-choice="west">
-      <span class="vote-side vote-west">西</span>
-      <span class="vote-title-label challenger">チャレンジャー</span>
-      <span class="vote-name">鷹 OZAN 山</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="west"></span>
-    </button>
-  </div>
-  <div class="vote-record-links"><a class="vote-record-link" href="bulls/717.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/3542.html">戦歴を見る ›</a></div>
-  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
-  <p class="vote-total" data-vote-total data-match-key="20270101-01" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
-  <p class="vote-note" data-note></p>
-  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
-  
-</div>
-<div class="vote-match" id="vote-m-20270101-02" data-match-key="20270101-02" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">県対抗</div>
-  <div class="vote-sides">
-    <button type="button" class="vote-btn" data-choice="east">
-      <span class="vote-side vote-east">東</span>
-      
-      <span class="vote-name">大翔王</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="east"></span>
-    </button>
-    <span class="vote-vs">vs</span>
-    <button type="button" class="vote-btn" data-choice="west">
-      <span class="vote-side vote-west">西</span>
-      
-      <span class="vote-name">大来真ジョリー</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="west"></span>
-    </button>
-  </div>
-  <div class="vote-record-links"><a class="vote-record-link" href="bulls/8076.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8367.html">戦歴を見る ›</a></div>
-  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
-  <p class="vote-total" data-vote-total data-match-key="20270101-02" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
-  <p class="vote-note" data-note></p>
-  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
-  
-</div>
-<div class="vote-match" id="vote-m-20270101-03" data-match-key="20270101-03" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">関脇</div>
-  <div class="vote-sides">
-    <button type="button" class="vote-btn" data-choice="east">
-      <span class="vote-side vote-east">東</span>
-      
-      <span class="vote-name">18･19年生 勝鬨</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="east"></span>
-    </button>
-    <span class="vote-vs">vs</span>
-    <button type="button" class="vote-btn" data-choice="west">
-      <span class="vote-side vote-west">西</span>
-      
-      <span class="vote-name">成人記念ライト</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="west"></span>
-    </button>
-  </div>
-  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6198.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
-  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
-  <p class="vote-total" data-vote-total data-match-key="20270101-03" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
-  <p class="vote-note" data-note></p>
-  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
-  
-</div>
-<div class="vote-match" id="vote-m-20270101-04" data-match-key="20270101-04" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">小結</div>
-  <div class="vote-sides">
-    <button type="button" class="vote-btn" data-choice="east">
-      <span class="vote-side vote-east">東</span>
-      
-      <span class="vote-name">凜道</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="east"></span>
-    </button>
-    <span class="vote-vs">vs</span>
-    <button type="button" class="vote-btn" data-choice="west">
-      <span class="vote-side vote-west">西</span>
-      
-      <span class="vote-name">寿覇</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="west"></span>
-    </button>
-  </div>
-  <div class="vote-record-links"><a class="vote-record-link" href="bulls/4152.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8435.html">戦歴を見る ›</a></div>
-  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
-  <p class="vote-total" data-vote-total data-match-key="20270101-04" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
-  <p class="vote-note" data-note></p>
-  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
-  
-</div>
-<div class="vote-match" id="vote-m-20270101-05" data-match-key="20270101-05" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">指名特番</div>
-  <div class="vote-sides">
-    <button type="button" class="vote-btn" data-choice="east">
-      <span class="vote-side vote-east">東</span>
-      
-      <span class="vote-name">突撃白嵐</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="east"></span>
-    </button>
-    <span class="vote-vs">vs</span>
-    <button type="button" class="vote-btn" data-choice="west">
-      <span class="vote-side vote-west">西</span>
-      
-      <span class="vote-name">友心トガイ</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="west"></span>
-    </button>
-  </div>
-  <div class="vote-record-links"><a class="vote-record-link" href="bulls/5224.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none">デビュー戦</span></div>
-  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
-  <p class="vote-total" data-vote-total data-match-key="20270101-05" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
-  <p class="vote-note" data-note></p>
-  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
-  
-</div>
-<div class="vote-match" id="vote-m-20270101-06" data-match-key="20270101-06" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">成人杯 優勝旗争奪戦</div>
-  <div class="vote-sides">
-    <button type="button" class="vote-btn" data-choice="east">
-      <span class="vote-side vote-east">東</span>
-      
-      <span class="vote-name">竜捷</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="east"></span>
-    </button>
-    <span class="vote-vs">vs</span>
-    <button type="button" class="vote-btn" data-choice="west">
-      <span class="vote-side vote-west">西</span>
-      
-      <span class="vote-name">しぃじゃ白タビ茉也號</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="west"></span>
-    </button>
-  </div>
-  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6971.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/6444.html">戦歴を見る ›</a></div>
-  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
-  <p class="vote-total" data-vote-total data-match-key="20270101-06" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
-  <p class="vote-note" data-note></p>
-  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
-  
-</div>
-<div class="vote-match" id="vote-m-20270101-07" data-match-key="20270101-07" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">花形</div>
-  <div class="vote-sides">
-    <button type="button" class="vote-btn" data-choice="east">
-      <span class="vote-side vote-east">東</span>
-      
-      <span class="vote-name">天海地</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="east"></span>
-    </button>
-    <span class="vote-vs">vs</span>
-    <button type="button" class="vote-btn" data-choice="west">
-      <span class="vote-side vote-west">西</span>
-      
-      <span class="vote-name">輝赤</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="west"></span>
-    </button>
-  </div>
-  <div class="vote-record-links"><span class="vote-record-link vote-record-none">デビュー戦</span><a class="vote-record-link" href="bulls/3533.html">戦歴を見る ›</a></div>
-  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
-  <p class="vote-total" data-vote-total data-match-key="20270101-07" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
-  <p class="vote-note" data-note></p>
-  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
-  
-</div>
-<div class="vote-match" id="vote-m-20270101-08" data-match-key="20270101-08" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">特番</div>
-  <div class="vote-sides">
-    <button type="button" class="vote-btn" data-choice="east">
-      <span class="vote-side vote-east">東</span>
-      
-      <span class="vote-name">だだ吉☆二世</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="east"></span>
-    </button>
-    <span class="vote-vs">vs</span>
-    <button type="button" class="vote-btn" data-choice="west">
-      <span class="vote-side vote-west">西</span>
-      
-      <span class="vote-name">荒天真優葉</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="west"></span>
-    </button>
-  </div>
-  <div class="vote-record-links"><a class="vote-record-link" href="bulls/3884.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8045.html">戦歴を見る ›</a></div>
-  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
-  <p class="vote-total" data-vote-total data-match-key="20270101-08" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
-  <p class="vote-note" data-note></p>
-  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
-  
-</div>
-<div class="vote-match" id="vote-m-20270101-09" data-match-key="20270101-09" data-deadline="2027-01-01T13:00:00+09:00">
-  <div class="vote-banzuke">2027年開幕 大型ドリームマッチ</div>
-  <div class="vote-sides">
-    <button type="button" class="vote-btn" data-choice="east">
-      <span class="vote-side vote-east">東</span>
-      
-      <span class="vote-name">牛若琉輝丸</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="east"></span>
-    </button>
-    <span class="vote-vs">vs</span>
-    <button type="button" class="vote-btn" data-choice="west">
-      <span class="vote-side vote-west">西</span>
-      
-      <span class="vote-name">(遊)焰バンビ</span>
-      <span class="vote-voted" aria-hidden="true"></span>
-      <span class="vote-count" data-count="west"></span>
-    </button>
-  </div>
-  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6614.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/7809.html">戦歴を見る ›</a></div>
-  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
-  <p class="vote-total" data-vote-total data-match-key="20270101-09" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
-  <p class="vote-note" data-note></p>
-  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
-  
-</div>
-</section>
-
-<section class="vote-tournament" id="vote-t-1" hidden>
 <h2><a href="20270102program/">2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</a></h2>
 <p class="vote-deadline">投票締切：1月2日 9:30</p>
 
@@ -500,7 +260,7 @@
 </div>
 </section>
 
-<section class="vote-tournament" id="vote-t-2" hidden>
+<section class="vote-tournament" id="vote-t-1" hidden>
 <h2><a href="20270103program/">2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</a></h2>
 <p class="vote-deadline">投票締切：1月3日 13:00</p>
 
@@ -740,6 +500,246 @@
 </div>
 </section>
 
+<section class="vote-tournament vote-past" id="vote-t-2" hidden>
+<h2><a href="20270101program/">2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会</a></h2>
+<p class="vote-deadline">過去の予想結果（投票数・支持率は締切後に公開されています）</p>
+
+<div class="vote-match" id="vote-m-20270101-01" data-match-key="20270101-01" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">軽量級 優勝旗争奪戦</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      <span class="vote-title-label champion">チャンピオン</span>
+      <span class="vote-name">突撃☆ヤッチャ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      <span class="vote-title-label challenger">チャレンジャー</span>
+      <span class="vote-name">鷹 OZAN 山</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/717.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/3542.html">戦歴を見る ›</a></div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-01" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
+  <p class="vote-note" data-note></p>
+  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
+  
+</div>
+<div class="vote-match" id="vote-m-20270101-02" data-match-key="20270101-02" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">県対抗</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      
+      <span class="vote-name">大翔王</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      
+      <span class="vote-name">大来真ジョリー</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/8076.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8367.html">戦歴を見る ›</a></div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-02" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
+  <p class="vote-note" data-note></p>
+  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
+  
+</div>
+<div class="vote-match" id="vote-m-20270101-03" data-match-key="20270101-03" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">関脇</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      
+      <span class="vote-name">18･19年生 勝鬨</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      
+      <span class="vote-name">成人記念ライト</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6198.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none"></span></div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-03" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
+  <p class="vote-note" data-note></p>
+  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
+  
+</div>
+<div class="vote-match" id="vote-m-20270101-04" data-match-key="20270101-04" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">小結</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      
+      <span class="vote-name">凜道</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      
+      <span class="vote-name">寿覇</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/4152.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8435.html">戦歴を見る ›</a></div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-04" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
+  <p class="vote-note" data-note></p>
+  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
+  
+</div>
+<div class="vote-match" id="vote-m-20270101-05" data-match-key="20270101-05" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">指名特番</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      
+      <span class="vote-name">突撃白嵐</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      
+      <span class="vote-name">友心トガイ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/5224.html">戦歴を見る ›</a><span class="vote-record-link vote-record-none">デビュー戦</span></div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-05" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
+  <p class="vote-note" data-note></p>
+  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
+  
+</div>
+<div class="vote-match" id="vote-m-20270101-06" data-match-key="20270101-06" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">成人杯 優勝旗争奪戦</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      
+      <span class="vote-name">竜捷</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      
+      <span class="vote-name">しぃじゃ白タビ茉也號</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6971.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/6444.html">戦歴を見る ›</a></div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-06" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
+  <p class="vote-note" data-note></p>
+  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
+  
+</div>
+<div class="vote-match" id="vote-m-20270101-07" data-match-key="20270101-07" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">花形</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      
+      <span class="vote-name">天海地</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      
+      <span class="vote-name">輝赤</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-record-links"><span class="vote-record-link vote-record-none">デビュー戦</span><a class="vote-record-link" href="bulls/3533.html">戦歴を見る ›</a></div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-07" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
+  <p class="vote-note" data-note></p>
+  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
+  
+</div>
+<div class="vote-match" id="vote-m-20270101-08" data-match-key="20270101-08" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">特番</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      
+      <span class="vote-name">だだ吉☆二世</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      
+      <span class="vote-name">荒天真優葉</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/3884.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/8045.html">戦歴を見る ›</a></div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-08" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
+  <p class="vote-note" data-note></p>
+  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
+  
+</div>
+<div class="vote-match" id="vote-m-20270101-09" data-match-key="20270101-09" data-deadline="2027-01-01T13:00:00+09:00">
+  <div class="vote-banzuke">2027年開幕 大型ドリームマッチ</div>
+  <div class="vote-sides">
+    <button type="button" class="vote-btn" data-choice="east">
+      <span class="vote-side vote-east">東</span>
+      
+      <span class="vote-name">牛若琉輝丸</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="east"></span>
+    </button>
+    <span class="vote-vs">vs</span>
+    <button type="button" class="vote-btn" data-choice="west">
+      <span class="vote-side vote-west">西</span>
+      
+      <span class="vote-name">(遊)焰バンビ</span>
+      <span class="vote-voted" aria-hidden="true"></span>
+      <span class="vote-count" data-count="west"></span>
+    </button>
+  </div>
+  <div class="vote-record-links"><a class="vote-record-link" href="bulls/6614.html">戦歴を見る ›</a><a class="vote-record-link" href="bulls/7809.html">戦歴を見る ›</a></div>
+  <div class="vote-bar" hidden><div class="vote-bar-east"></div></div>
+  <p class="vote-total" data-vote-total data-match-key="20270101-09" data-deadline="2027-01-01T13:00:00+09:00" hidden></p>
+  <p class="vote-note" data-note></p>
+  <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
+  
+</div>
+</section>
+
 <section class="vote-tournament vote-past" id="vote-t-3" hidden>
 <h2><a href="20261230program/">2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会</a></h2>
 <p class="vote-deadline">過去の予想結果（投票数・支持率は締切後に公開されています）</p>
@@ -953,7 +953,7 @@
   <p class="vote-result">結果：靁 Raihou 宝 の勝ち　<a href="20261230result/">結果ページ</a></p>
 </div>
 </section>
-<div class="vote-select-box vote-select-box-bottom"><p class="vote-select-label">📅 予想する大会を選ぶ</p><p class="vote-select-hint">日付をタップして大会を切り替えられます（過去の大会の予想結果も見られます）</p><div class="vote-date-row" role="group" aria-label="予想する大会を選ぶ"><button type="button" class="vote-date-btn is-active" data-target="vote-t-0" aria-pressed="true" aria-label="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会" title="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会"><span class="vote-date-main">1/1</span><span class="vote-date-sub">金曜</span></button><button type="button" class="vote-date-btn" data-target="vote-t-1" aria-pressed="false" aria-label="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会" title="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会"><span class="vote-date-main">1/2</span><span class="vote-date-sub">土曜</span></button><button type="button" class="vote-date-btn" data-target="vote-t-2" aria-pressed="false" aria-label="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会" title="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会"><span class="vote-date-main">1/3</span><span class="vote-date-sub">日曜</span></button><button type="button" class="vote-date-btn is-past" data-target="vote-t-3" aria-pressed="false" aria-label="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会" title="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会"><span class="vote-date-main">12/30</span><span class="vote-date-sub">結果</span></button></div></div>
+<div class="vote-select-box vote-select-box-bottom"><p class="vote-select-label">📅 予想する大会を選ぶ</p><p class="vote-select-hint">日付をタップして大会を切り替えられます（過去の大会の予想結果も見られます）</p><div class="vote-date-row" role="group" aria-label="予想する大会を選ぶ"><button type="button" class="vote-date-btn is-active" data-target="vote-t-0" aria-pressed="true" aria-label="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会" title="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会"><span class="vote-date-main">1/2</span><span class="vote-date-sub">土曜</span></button><button type="button" class="vote-date-btn" data-target="vote-t-1" aria-pressed="false" aria-label="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会" title="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会"><span class="vote-date-main">1/3</span><span class="vote-date-sub">日曜</span></button><button type="button" class="vote-date-btn is-past" data-target="vote-t-2" aria-pressed="false" aria-label="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会" title="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会"><span class="vote-date-main">1/1</span><span class="vote-date-sub">結果</span></button><button type="button" class="vote-date-btn is-past" data-target="vote-t-3" aria-pressed="false" aria-label="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会" title="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会"><span class="vote-date-main">12/30</span><span class="vote-date-sub">結果</span></button></div></div>
 
 <script>
 (function () {
