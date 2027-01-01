@@ -3688,3 +3688,10 @@ html[data-theme="light"] .hm-champ-defense {
   .pc-member-badge { top: -12px; font-size: 13px; padding: 3px 12px; }
   .pc-member-btn { padding: 9px 22px; font-size: 16px; }
 }
+
+/* ---------- PC版 対戦タイムをもう少し大きく（ゆぴ指定 2027-01-01、css86） ----------
+   PC（1024px以上）だけ。タイム・○最大24→27px（13.5px×2.0）。
+   スマホ表示は一切変えない。 */
+@media (min-width: 1024px) {
+  :root { --time-scale: 2; }
+}
