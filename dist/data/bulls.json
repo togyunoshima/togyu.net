@@ -2760,7 +2760,9 @@
    "カイドウ",
    "元沖縄 乱暴瑠儀2"
   ],
-  "aliases": [],
+  "aliases": [
+   "成人記念ライト"
+  ],
   "old_url": "https://togyu.net/nidaimesitibukai-kaido/"
  },
  {
@@ -3540,14 +3542,6 @@
   "id": "9002",
   "title": "靁 Raihou 宝",
   "name": "靁 Raihou 宝",
-  "former": [],
-  "aliases": [],
-  "old_url": ""
- },
- {
-  "id": "9003",
-  "title": "成人記念ライト",
-  "name": "成人記念ライト",
   "former": [],
   "aliases": [],
   "old_url": ""
