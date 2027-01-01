@@ -3122,3 +3122,55 @@ html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
   font-weight: 900; text-align: center;
   animation: vote-hit-pop .35s ease;
 }
+
+/* ---------- PC版を全体的に大きく（ゆぴ指定 2027-01-01、css69） ----------
+   おすすめ案：本文幅1280px／対戦表1080px、基本文字18px、
+   タイル・ナビ17px、牛名最大28px、戦績・牛主最大14px、タイム・○最大17px。
+   スマホは対戦タイムと勝ち○だけ最大15pxにほんの少し大きくし、
+   他のスマホ表示は一切変えない。 */
+/* 対戦表の文字倍率。スマホはタイム・○だけ1.11倍（上限13.5→15px相当） */
+:root {
+  --prog-vw: 1vw; --scale-10: 1; --scale-11: 1; --scale-125: 1;
+  --scale-13: 1; --scale-16: 1; --scale-215: 1; --time-scale: 1.11;
+}
+@media (min-width: 1024px) {
+  main, footer { max-width: 1280px; }
+  body.tournament-page main { max-width: 1080px; }
+  body.tournament-page footer { max-width: 1080px; }
+  .theme-fab { right: max(16px, calc((100vw - 1280px) / 2 + 16px)); }
+  main { font-size: 18px; line-height: 1.8; }
+  .global-nav a { flex-basis: 210px; font-size: 17px; padding: 16px 8px; }
+  .global-nav a.header-login { font-size: 15px; }
+  .breadcrumb { font-size: .92rem; }
+  h1 { font-size: 2.125rem; }
+  h2.section-title { font-size: 24px; }
+  .lead, .latest-item p { font-size: 1.125rem; }
+  .list li { font-size: 1.15rem; }
+  .dark-row { font-size: 17px; }
+  .hero-title { font-size: 56px; }
+  .hero-when { font-size: 19px; }
+  .bull-hero-name { font-size: 56px; }
+  .menu-tiles a, .menu-tiles .theme-toggle { font-size: 17px; padding: 17px 4px; }
+  .menu-tiles:has(.js-paid-tile:not([hidden])) a { font-size: 16px; }
+  .account-links a, .paid-menu-tiles a { font-size: 16px; }
+  .hm-vs-name { font-size: 32px; }
+  table:not(.program-table) { font-size: 1.125rem; }
+  .rekidai-table { font-size: 15px; }
+  .program-list-table { font-size: 16px; }
+  .basho-table { font-size: 15px; }
+  .ai-reasons, .ai-accuracy p { font-size: 16px; }
+  .aishou-name { font-size: 19px; }
+  .aishou-matches { font-size: 16px; }
+  /* 対戦表：生成時インライン指定の倍率変数をPCだけ引き上げる。
+     牛名21.5→28px、戦績・牛主11→14px、前付け12.5→16px（13→16px）、
+     地区10→13px、番付16→20px、タイム・○13.5→17px。
+     --prog-vw は表幅（最大1080px）基準にし、長い牛名は今まで通り縮む */
+  :root {
+    --prog-vw: min(10.52px, calc((100vw - 28px) / 100));
+    --scale-10: 1.3; --scale-11: 1.27; --scale-125: 1.28;
+    --scale-13: 1.23; --scale-16: 1.25; --scale-215: 1.302;
+    --time-scale: 1.26;
+  }
+  .program-table thead th { font-size: 17px !important; }
+  .weighin-list-table .weighin-label { font-size: 16px !important; }
+}

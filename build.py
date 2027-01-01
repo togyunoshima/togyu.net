@@ -403,7 +403,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20270101-css68">
+<link rel="stylesheet" href="{prefix}style.css?v=20270101-css69">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1907,7 +1907,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
         ? '<span class="win-mark">○</span>' : "";
       var right = (!cancelledRow && r.winner === "west")
         ? '<span class="win-mark">○</span>' : "";
-      var html = '<span class="time-line" style="font-size:min(13.5px,3.2vw,calc(var(--row-budget,999px)*0.17))">' +
+      var html = '<span class="time-line" style="font-size:min(calc(13.5px*var(--time-scale,1)),calc(3.2*var(--prog-vw,1vw)*var(--time-scale,1)),calc(var(--row-budget,999px)*0.17*var(--time-scale,1)))">' +
         '<span class="win-slot">' + left + '</span>' +
         '<span class="match-time"></span>' +
         '<span class="win-slot">' + right + '</span></span>';
@@ -3093,10 +3093,24 @@ def _vw_font_style(units, col_vw, max_px, height_frac=None):
     （--row-budget）の○倍」も上限に加える（スマホのtournament-page
     でのみ --row-budget が定義され、PCでは効かない）。"""
     coeff = col_vw / (max(units, 1.0) * 1.04)
+    # PC版を大きく（css69）：上限pxに倍率変数を掛け、vw項は
+    # --prog-vw（スマホ=1vw、PC=表幅基準）で長い名前の縮小を保つ。
+    # タイム・○（13.5px）だけスマホでも1.11倍にするためvw項にも掛ける。
+    var = {10: "--scale-10", 11: "--scale-11", 12.5: "--scale-125",
+           13: "--scale-13", 16: "--scale-16", 21.5: "--scale-215",
+           13.5: "--time-scale"}.get(max_px)
+    if var is None:
+        if height_frac:
+            return (f"font-size:min({max_px:g}px,{coeff:.3f}vw,"
+                    f"calc(var(--row-budget,999px)*{height_frac:g}))")
+        return f"font-size:min({max_px:g}px,{coeff:.3f}vw)"
+    vw_term = (f"calc({coeff:.3f}*var(--prog-vw,1vw)*var({var},1))"
+               if max_px == 13.5 else
+               f"calc({coeff:.3f}*var(--prog-vw,1vw))")
     if height_frac:
-        return (f"font-size:min({max_px:g}px,{coeff:.3f}vw,"
-                f"calc(var(--row-budget,999px)*{height_frac:g}))")
-    return f"font-size:min({max_px:g}px,{coeff:.3f}vw)"
+        return (f"font-size:min(calc({max_px:g}px*var({var},1)),{vw_term},"
+                f"calc(var(--row-budget,999px)*{height_frac:g}*var({var},1)))")
+    return f"font-size:min(calc({max_px:g}px*var({var},1)),{vw_term})"
 
 
 def _split_chunks(text):
