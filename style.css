@@ -3268,3 +3268,101 @@ html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
       rgba(0,0,0,.02) 45%, rgba(244,242,239,1));
   }
 }
+
+/* ---------- PC版レイアウト（ゆぴ指定 2027-01-01、css74） ----------
+   スマホ版と別レベルでPC幅を活かす。PC（1024px以上）だけ。
+   スマホはロゴ・空き埋めカードを出さず、並びも今まで通り
+   （ラッパーは display:contents で素通し）。 */
+.pc-logo, .pc-home-fill { display: none; }
+.pc-home-cols, .pc-home-main, .pc-home-side { display: contents; }
+@media (min-width: 1024px) {
+  /* 一番上のサイト名：明朝＋金色＋赤い縦線（プレビュー通り） */
+  .pc-logo { display: block; padding: 18px 2px 4px; }
+  .pc-logo a {
+    display: inline-block; text-decoration: none; line-height: 1;
+    padding-left: 14px; border-left: 5px solid #c0392b;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  }
+  .pc-logo-main {
+    display: block; font-size: 32px; font-weight: 900; letter-spacing: .14em;
+    background: linear-gradient(180deg, #fff8e7, #e8c877 55%, #b8862e);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .pc-logo-main em { font-style: normal; color: #e74c3c; -webkit-text-fill-color: #e74c3c; }
+  .pc-logo-sub {
+    display: block; margin-top: 6px; font-size: 10px; font-weight: 800;
+    letter-spacing: .42em; color: #cbbfa9;
+  }
+  html[data-theme="light"] .pc-logo-main {
+    background: linear-gradient(180deg, #3a2a18, #8a6420);
+    -webkit-background-clip: text; background-clip: text;
+  }
+  html[data-theme="light"] .pc-logo-sub { color: #6e5a44; }
+  /* メニューは横並び1行のまま大きく */
+  .menu-tiles { gap: 10px; }
+  .account-links { max-width: 760px; }
+  /* ホーム2列：左=注目の対戦＋空き埋め、右=現チャンピオン／連勝牛 */
+  .pc-home-cols {
+    display: grid; grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 28px; align-items: start;
+  }
+  .pc-home-main, .pc-home-side { display: block; min-width: 0; }
+  .pc-home-side h2.section-title { font-size: 21px; }
+  .pc-home-side .hm-champ-grid { grid-template-columns: minmax(0, 1fr); }
+  .pc-home-fill {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px;
+  }
+  .pc-fill-card {
+    background: linear-gradient(160deg, rgba(38,34,29,.94), rgba(30,27,23,.9));
+    border: 1px solid #4a3a2a; border-radius: 14px; padding: 20px 22px;
+  }
+  .pc-fill-card h3 { margin: 0 0 8px; font-size: 21px; }
+  .pc-fill-card p { margin: 4px 0; color: #d8cfc0; font-size: 16px; line-height: 1.7; }
+  .pc-fill-btn {
+    display: inline-block; margin-top: 10px; background: #c0392b; color: #fff;
+    font-weight: 900; padding: 10px 22px; border-radius: 999px;
+    font-size: 16px; text-decoration: none;
+  }
+  html[data-theme="light"] .pc-fill-card {
+    background: rgba(255,255,255,.92); border-color: #ddd;
+  }
+  html[data-theme="light"] .pc-fill-card p { color: #444; }
+  /* 最新記事・大会日程：横幅いっぱい1列、1件ずつ区切る */
+  .dark-row {
+    padding: 16px 18px; margin-bottom: 0; border-radius: 0;
+    border-bottom: 1px solid #3d2f22; font-size: 18px;
+  }
+  .dark-row:first-of-type { border-radius: 12px 12px 0 0; }
+  html[data-theme="light"] .dark-row { border-bottom-color: #e3ddd2; }
+  /* カウントダウン：秒数も他の数字と同じ色 */
+  .hm-countdown-value, .hm-countdown-value * { color: #fff; }
+  .hm-countdown.is-live .hm-countdown-value { color: #ff5a4d; }
+  /* 通常モード：現チャンピオン・連勝牛の黄色っぽい文字を見やすく */
+  html[data-theme="light"] .hm-champ-class { color: #b03a2e; }
+  html[data-theme="light"] .hm-champ-name a { color: #1d1712; }
+  html[data-theme="light"] .hm-champ-meta { color: #555; }
+  html[data-theme="light"] .hm-streak-badge {
+    background: rgba(217,38,28,.14); color: #a93226;
+  }
+  html[data-theme="light"] .hm-rank-main strong { color: #1d1712; }
+  html[data-theme="light"] .hm-rank-main small { color: #555; }
+  html[data-theme="light"] .hm-rank-no { background: #e8dcc8; color: #3a2a18; }
+  /* 表の透かしはもう少し薄く（地を濃く） */
+  .program-table {
+    background: linear-gradient(rgba(250,244,233,.97), rgba(241,231,214,.96));
+  }
+  table, .basho-table, .senreki-table, .program-list-table {
+    background: linear-gradient(rgba(30,27,23,.97), rgba(30,27,23,.96));
+  }
+  html[data-theme="light"] table,
+  html[data-theme="light"] .basho-table,
+  html[data-theme="light"] .senreki-table,
+  html[data-theme="light"] .program-list-table,
+  html[data-theme="light"] .program-table {
+    background: linear-gradient(rgba(250,244,233,.97), rgba(241,231,214,.96));
+  }
+  /* 番付はもう少し大きく（16px基準 24→28px） */
+  :root { --scale-16: 1.75; }
+  /* 戦歴表は横いっぱい＋見出し固定 */
+  .senreki-table thead th { position: sticky; top: 0; z-index: 2; }
+}
