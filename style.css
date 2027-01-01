@@ -3224,3 +3224,24 @@ html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
     background: linear-gradient(rgba(250, 244, 233, .94), rgba(241, 231, 214, .92));
   }
 }
+
+/* ---------- PC版 プログラム・結果をもう少し大きく（ゆぴ指定 2027-01-01、css72） ----------
+   PC（1024px以上）だけ。対戦表幅1080→1200px、牛名最大28→34px、
+   タイム・○最大17→21px、番付20→24px、前付け16→19px、
+   戦績・牛主最大14→17px、地区13→15px、見出し17→20px。
+   長い牛名は --prog-vw（表幅1200px基準）で今まで通り縮み、はみ出さない。
+   スマホ表示は一切変えない。 */
+@media (min-width: 1024px) {
+  body.tournament-page main { max-width: 1200px; }
+  body.tournament-page footer { max-width: 1200px; }
+  :root {
+    --prog-vw: min(11.69px, calc((100vw - 28px) / 100));
+    --scale-10: 1.5; --scale-11: 1.545; --scale-125: 1.52;
+    --scale-13: 1.462; --scale-16: 1.5; --scale-215: 1.581;
+    --time-scale: 1.556;
+  }
+  .program-table thead th { font-size: 20px !important; padding: 10px 2px; }
+  .program-table th, .program-table td { padding: 14px 6px; }
+  .program-table tfoot .notes-row td { font-size: 18px; padding: 14px 8px; }
+  .weighin-list-table .weighin-label { font-size: 19px !important; }
+}
