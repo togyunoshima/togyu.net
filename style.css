@@ -3180,11 +3180,13 @@ html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
    PCだけ透かしを弱め、表・カードの地を濃くし、薄い補助文字を濃く／明るくする。
    スマホ表示は変えない。あわせて対戦表一覧の「結果」はセル全体を押せる形にし、
    隣の大会名（プログラム）リンクを誤って押さないようにする（スマホも同じ）。 */
-.program-list-table td.prog-result { padding: 0; }
+.program-list-table td.prog-result { padding: 0; position: relative; z-index: 2; }
 .program-list-table td.prog-result a {
   display: flex; align-items: center; justify-content: center;
-  min-height: 44px; padding: 8px 4px; position: relative; z-index: 1;
+  min-height: 44px; padding: 8px 4px; position: relative; z-index: 2;
+  pointer-events: auto;
 }
+.program-list-table td.prog-title { overflow: hidden; }
 .program-list-table td.prog-title a { position: relative; z-index: 0; }
 @media (min-width: 1024px) {
   body::before { opacity: .05; }
