@@ -545,19 +545,27 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
             f"{dk[0]:04d}-{dk[1]:02d}-{dk[2]:02d}",
             datetime.datetime(dk[0], dk[1], dk[2], 13, 0, tzinfo=jst))
 
+    def _cancelled_count(dk):
+        prefix = slug(tuple(dk)) + "-"
+        return sum(1 for k in CANCELLED_MATCHES if k.startswith(prefix))
+
     def _is_complete(t):
         dk = tuple(t["date_key"])
         prog = programs_by_date.get(dk)
+        # 取り消し試合は戦歴行が無いので、解決済みとして数える
+        # （2027-01-01 県対抗。数えないと全試合入力後も切り替わらない）
         return bool(prog and prog.get("matches")
-                    and len(by_date.get(dk, [])) >= len(prog["matches"]))
+                    and len(by_date.get(dk, [])) + _cancelled_count(dk)
+                    >= len(prog["matches"]))
 
     def _switch_at(t):
+        # 全試合入力済みのビルドでは次の大会へ切り替える
+        # （ゆぴ指定 2026-12-30・2027-01-01）。入力直後（再生成前）は
+        # ホーム側JSが速報データを見て切り替える。
+        if _is_complete(t):
+            return _start_of(t)
         hold = NEXT_FIGHT_HOLD_UNTIL.get(tuple(t["date_key"]))
         if hold:
-            # 全試合入力済みのビルドでは次の大会へ切り替える。
-            # 入力直後（再生成前）はホーム側JSが速報データを見て切り替える。
-            if _is_complete(t):
-                return _start_of(t)
             return hold
         return _start_of(t) + datetime.timedelta(hours=2)
 
@@ -594,7 +602,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <strong class="hm-countdown-value">{live_label if live_now else 'あと計算中…'}</strong>
 </a>"""
         hero_html = f"""
-<section class="hero hm-hero" data-nf-hero data-nf-current="{esc(date_iso)}" data-nf-day-start="{esc(day_start.isoformat())}" data-nf-start="{esc(deadline.isoformat())}" data-nf-switch-at="{esc(switch_at.isoformat())}" data-nf-live-label="{esc(NEXT_FIGHT_LIVE_LABEL)}" data-nf-hold="{'1' if tuple(dk) in NEXT_FIGHT_HOLD_UNTIL else '0'}" data-nf-match-total="{len(prog['matches']) if prog and prog.get('matches') else 0}">
+<section class="hero hm-hero" data-nf-hero data-nf-current="{esc(date_iso)}" data-nf-day-start="{esc(day_start.isoformat())}" data-nf-start="{esc(deadline.isoformat())}" data-nf-switch-at="{esc(switch_at.isoformat())}" data-nf-live-label="{esc(NEXT_FIGHT_LIVE_LABEL)}" data-nf-hold="{'1' if tuple(dk) in NEXT_FIGHT_HOLD_UNTIL else '0'}" data-nf-match-total="{len(prog['matches']) if prog and prog.get('matches') else 0}" data-nf-cancelled="{_cancelled_count(dk)}">
 <div class="hero-shade"></div>
 <div class="hero-in">
 <p class="hero-kicker" data-nf-kicker>{esc(NEXT_FIGHT_LIVE_LABEL) if today_now else 'NEXT FIGHT'}</p>
@@ -869,13 +877,17 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
   }
   tick();
   setInterval(tick, 1000);
-  // 切り替え保留中の大会（2026-12-30）は、横綱まで全試合が
-  // 入力されたら次の大会表示へ切り替える（ゆぴ指定 2026-12-30 15:11）。
+  // 全試合が入力されたら次の大会表示へ切り替える
+  // （ゆぴ指定 2026-12-30 15:11・2027-01-01）。
   // 速報データを30秒ごとに確認するので、再生成・公開を待たない。
+  // 取り消し試合は速報データに入らないので、解決済みとして足す。
   function checkComplete() {
     var hero = document.querySelector("[data-nf-hero]");
-    if (!hero || hero.getAttribute("data-nf-hold") !== "1") return;
-    var total = parseInt(hero.getAttribute("data-nf-match-total") || "0", 10);
+    if (!hero) return;
+    var startMs = Date.parse(hero.getAttribute("data-nf-start") || "");
+    if (isNaN(startMs) || Date.now() < startMs) return;
+    var total = parseInt(hero.getAttribute("data-nf-match-total") || "0", 10)
+      - parseInt(hero.getAttribute("data-nf-cancelled") || "0", 10);
     var current = hero.getAttribute("data-nf-current") || "";
     if (!total || !window.TOGYU_SUPABASE_URL
         || !window.TOGYU_SUPABASE_PUBLISHABLE_KEY) return;
@@ -1895,7 +1907,14 @@ def build_result_pages(matches, tournaments, programs_by_date):
     }});
     var seen = {{}};
     rows.forEach(function (r) {{ seen[r.match_key] = true; }});
-    markCompletedIfAll(Object.keys(seen).length);
+    // 取り消し試合は速報データに入らないが、表に「取り消し」と
+    // 入っている分は解決済みとして数える（2027-01-01 県対抗）
+    var cancelled = 0;
+    document.querySelectorAll(".result-program-table .match-time")
+      .forEach(function (mt) {{
+        if (mt.textContent.trim() === "取り消し") cancelled++;
+      }});
+    markCompletedIfAll(Object.keys(seen).length + cancelled);
     stamp();
     return changed;
   }}
