@@ -1390,7 +1390,7 @@ def build_bull_pages(bulls, matches):
         win_rate = f"{win / total * 100:.0f}%" if total else "—"
         winbar = (f'<div class="winbar"><div style="width:{win / total * 100:.1f}%"></div></div>'
                   if total else "")
-        # 直近の連勝／連敗（mine は新しい順）
+        # 直近の連勝のみ表示（連敗中は書かない。mine は新しい順）
         streak_html = ""
         if mine:
             results = []
@@ -1407,8 +1407,8 @@ def build_bull_pages(bulls, matches):
                     streak += 1
                 else:
                     break
-            if streak >= 2:
-                streak_html = f' ・ {streak}連{results[0]}中'
+            if streak >= 2 and results[0] == "勝":
+                streak_html = f' ・ {streak}連勝中'
         if total:
             table_html = f"""
 <div class="table-wrap"><table class="senreki-table">

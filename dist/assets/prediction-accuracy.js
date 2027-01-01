@@ -308,8 +308,9 @@
           (results[i] === "勝ち" || results[i] === "負け")) streak += 1;
       else break;
     }
-    var streakText = streak >= 2
-      ? " ・ " + streak + "連" + (results[0] === "勝ち" ? "勝" : "敗") + "中"
+    /* 連勝中だけ表示し、連敗中は書かない */
+    var streakText = (streak >= 2 && results[0] === "勝ち")
+      ? " ・ " + streak + "連勝中"
       : "";
     var rec = document.querySelector(".bull-hero-rec");
     if (rec) {
