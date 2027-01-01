@@ -3245,3 +3245,26 @@ html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
   .program-table tfoot .notes-row td { font-size: 18px; padding: 14px 8px; }
   .weighin-list-table .weighin-label { font-size: 19px !important; }
 }
+
+/* ---------- PC版 背景を全部統一（ゆぴ指定 2027-01-01、css73） ----------
+   PC（1024px以上）だけ。本文欄（main／footer）に付けていた背景色で
+   余白との境目が見えていたため、本文欄の背景を透明にして
+   ナイト・通常とも画面全体を同じ背景にする。
+   ヘッダー写真の下端も背景色へそのまま溶ける形に揃える。
+   スマホ表示は一切変えない。 */
+@media (min-width: 1024px) {
+  html, body { background: #141210; }
+  html[data-theme="light"], html[data-theme="light"] body { background: #f4f2ef; }
+  main, footer { background: transparent; }
+  html[data-theme="light"] main,
+  html[data-theme="light"] footer { background: transparent; }
+  footer { border-top: none; }
+  .site-header-photo .hero-shade {
+    background: linear-gradient(180deg, rgba(0,0,0,.35),
+      rgba(0,0,0,.05) 45%, rgba(20,18,16,1));
+  }
+  html[data-theme="light"] .site-header-photo .hero-shade {
+    background: linear-gradient(180deg, rgba(0,0,0,.25),
+      rgba(0,0,0,.02) 45%, rgba(244,242,239,1));
+  }
+}
