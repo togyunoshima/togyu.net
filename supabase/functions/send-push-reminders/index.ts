@@ -5,6 +5,9 @@
 // 「新チャンピオン誕生！」も送る（ゆぴ指定 2027-01-01。対象は
 // ミニ軽量級・軽量級・中量級・全島一の優勝旗争奪戦／決定戦だけ。
 // 成人杯はチャンピオンの概念がないため対象外）。
+// チャンピオンが防衛した時も「初防衛達成！」「○度目の防衛達成！」を
+// 送る（ゆぴ指定 2027-01-01）。防衛回数は歴代王者データ
+// （repo の data/rekidai/*.txt）の先頭の王座継続行数から数える。
 // 結果系は live_results トリガーが mode:"result" で即時呼び、
 // 記事系・投票受付開始は pg_cron の mode:"check"（5分ごと）で
 // push-meta.json と送信記録（push_event_log）を照合して新規分だけ送る。
@@ -349,6 +352,67 @@ function timeLabel(timeText: string): string {
   return timeText;
 }
 
+// 歴代王者テキスト（階級ごと）。先頭行が現チャンピオンの直近の王座戦で、
+// 交代（王座獲得）の行には代数が付き、防衛の行は代数なしで同じ名前が続く。
+const REKIDAI_FILES: Record<string, string> = {
+  "ミニ軽量級": "minirekidai.txt",
+  "軽量級": "keiryokyurekidai.txt",
+  "中量級": "tyuryokyurekidai.txt",
+  "全島一": "zentoitirekidai.txt",
+};
+
+function eraDateLabel(dateStr: string): string {
+  const [y, mo, d] = dateStr.split("-").map(Number);
+  if (y >= 2019) return `令和${y - 2018}年${mo}月${d}日`;
+  if (y >= 1989) return `平成${y - 1988}年${mo}月${d}日`;
+  return `昭和${y - 1925}年${mo}月${d}日`;
+}
+
+// 今回の防衛が何度目かを歴代王者データから数える。
+// 王座獲得行（代数付き、または名前が変わる行）から先頭までの行数が
+// 「獲得＋これまでの防衛」なので、今回の防衛回数はその行数になる。
+// 通知確認が自動更新の後で、今回の防衛行が既に先頭に入っている場合は
+// その行を除いて数える。読めなければ null（回数なしの文言にする）。
+async function defenseCount(
+  titleClass: string,
+  matchDate: string,
+): Promise<number | null> {
+  const file = REKIDAI_FILES[titleClass];
+  if (!file) return null;
+  try {
+    const res = await fetch(
+      `https://raw.githubusercontent.com/togyunoshima/togyu.net/main/data/rekidai/${file}`,
+      { headers: { "Cache-Control": "no-cache" } },
+    );
+    if (!res.ok) return null;
+    return countDefenses((await res.text()).split("\n"), matchDate);
+  } catch (_e) {
+    return null;
+  }
+}
+
+function countDefenses(lines: string[], matchDate: string): number | null {
+  const data = lines.filter((ln) =>
+    ln.includes("|") && !ln.startsWith("#") && !ln.startsWith(">") &&
+    !ln.startsWith("!")
+  );
+  if (data.length === 0) return null;
+  const era = eraDateLabel(matchDate);
+  const rows = data.map((ln) => ln.split("|").map((c) => c.trim()));
+  // 今回の試合の行が既に記録済みなら先頭から除く
+  const start = rows[0][4] === era ? 1 : 0;
+  if (start >= rows.length) return null;
+  const champ = rows[start][1];
+  let reignLines = 0;
+  for (let i = start; i < rows.length; i++) {
+    if (rows[i][1] !== champ) break;
+    reignLines++;
+    if (/^\d+$/.test(rows[i][0])) break; // 王座獲得行までで止める
+  }
+  // reignLines = 獲得1行＋これまでの防衛回数。今回で防衛回数は reignLines 回目
+  return reignLines;
+}
+
 // 結果速報（1試合ごと）＋大会結果完成。
 // トリガー経由は対象試合だけ、check経由は直近30分の入力分を拾う。
 // deno-lint-ignore no-explicit-any
@@ -436,6 +500,35 @@ async function handleResults(
           kind: "champion",
           match_key: row.match_key,
           sent: champSent,
+        });
+      }
+    }
+    // チャンピオン防衛: 優勝旗争奪戦で東（チャンピオン）が勝った時。
+    // 決定戦は新チャンピオン通知のまま。引き分け・取り消しでは送らない。
+    const championDefended = isTitleMatch && !cancelled &&
+      !m.banzuke.includes("決定戦") && row.winner === "east";
+    if (championDefended && titleClass) {
+      const defenseKey =
+        `champion_defense:${row.match_key}:${row.winner}:${row.time_text}`;
+      if (await claimEvent(admin, defenseKey, "champion")) {
+        const count = await defenseCount(titleClass, m.date);
+        const label = count === null
+          ? "防衛達成"
+          : count === 1
+          ? "初防衛達成"
+          : `${count}度目の防衛達成`;
+        const defenseSent = await sendToSubs(admin, subs, {
+          title: `${label}！`,
+          body: `${titleClass}チャンピオン ${m.east}、${label}（${
+            timeLabel(row.time_text)
+          }）`,
+          url: m.result_url,
+          tag: `togyu-champion-defense-${row.match_key}`,
+        });
+        results.push({
+          kind: "champion_defense",
+          match_key: row.match_key,
+          sent: defenseSent,
         });
       }
     }
