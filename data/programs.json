@@ -19549,10 +19549,10 @@
      "district": "なんす",
      "_date": "20270101",
      "_side": "west",
-     "bull_id": null,
+     "bull_id": "9003",
      "prefix": "",
      "name": "成人記念ライト",
-     "method": "unmatched"
+     "method": "suffix"
     }
    },
    {
