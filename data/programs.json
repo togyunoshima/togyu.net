@@ -19638,10 +19638,10 @@
      "district": "母間",
      "_date": "20270101",
      "_side": "west",
-     "bull_id": "891",
+     "bull_id": "9004",
      "prefix": "",
      "name": "友心トガイ",
-     "method": "nospace-suffix"
+     "method": "suffix"
     }
    },
    {
