@@ -1,6 +1,7 @@
 // 広告表示（未会員・無料会員だけ。有料会員＝無料招待含む plan="paid" には出さない）
 // 判定が終わるまで枠は hidden のまま。有料会員に一瞬でも出ない形にする。
 // fam8タグは確認連絡後にここへ追加する（今はAmazonアソシエイトのリンクだけ）。
+// アソシエイト表示は利用規約 第10条の2 に記載（ゆぴ指定 2027-01-01、前のサイトと同じ形）。
 // 4商品を1か所に固めず、長いページでは中ほどに2つ・下部に2つへ散らす。
 // 短いページは下部に2つだけ。組み合わせはページごとに回して、
 // 同じ並びばかりにならないようにする（ゆぴ指定 2027-01-01「うまくちらばらせて」）。
@@ -25,7 +26,7 @@
   var offset = hash % PRODUCTS.length;
   var ordered = PRODUCTS.slice(offset).concat(PRODUCTS.slice(0, offset));
 
-  function cardsHtml(products, withNote) {
+  function cardsHtml(products) {
     var html = '<p class="ads-label">広告</p><div class="ads-grid">';
     products.forEach(function (p) {
       html += '<a class="ads-card" href="' + p.url + '" target="_blank" ' +
@@ -33,9 +34,6 @@
         '<span class="ads-card-site">Amazonで見る</span></a>';
     });
     html += "</div>";
-    if (withNote) {
-      html += '<p class="ads-note">Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</p>';
-    }
     return html;
   }
 
@@ -68,11 +66,11 @@
       var mid = document.createElement("section");
       mid.className = "ads-box ads-box-mid";
       mid.setAttribute("aria-label", "広告");
-      mid.innerHTML = cardsHtml(ordered.slice(0, 2), false);
+      mid.innerHTML = cardsHtml(ordered.slice(0, 2));
       anchor.parentNode.insertBefore(mid, anchor);
-      bottom.innerHTML = cardsHtml(ordered.slice(2), true);
+      bottom.innerHTML = cardsHtml(ordered.slice(2));
     } else {
-      bottom.innerHTML = cardsHtml(ordered.slice(0, 2), true);
+      bottom.innerHTML = cardsHtml(ordered.slice(0, 2));
     }
     bottom.hidden = false;
   }
