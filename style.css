@@ -3661,3 +3661,30 @@ html[data-theme="light"] .hm-champ-defense {
   html[data-theme="light"] .pc-member-btn,
   html[data-theme="light"] .pc-member-btn:hover { color: #fff; }
 }
+
+/* ---------- PC版 ホーム 会員登録欄を左列の隙間へ（ゆぴ指定 2027-01-01、css85） ----------
+   新しく大きな欄を足して縦に伸ばすのではなく、左列
+   （注目の対戦＋空き埋めカード）の下、右列との高さ差で
+   生まれていた隙間に収まるコンパクトな形にする。
+   スマホ版は表示しない（並びそのまま）。 */
+@media (min-width: 1024px) {
+  .pc-home-cols { align-items: stretch; }
+  .pc-home-main { display: flex; flex-direction: column; }
+  .pc-member-promo {
+    flex: 1; display: flex; flex-direction: column; justify-content: center;
+    margin: 16px 0 0; padding: 20px 24px 22px;
+  }
+  .pc-member-promo-head { margin-bottom: 14px; }
+  .pc-member-promo-head h2 { font-size: 24px; margin: 0; }
+  .pc-member-plans { gap: 14px; }
+  .pc-member-plan { padding: 16px 20px 18px; }
+  .pc-member-plan h3 { font-size: 20px; }
+  .pc-member-price {
+    display: inline; margin: 0 0 0 8px; font-size: 20px;
+  }
+  .pc-member-plan ul {
+    margin: 8px 0 14px; font-size: 15.5px; line-height: 1.7;
+  }
+  .pc-member-badge { top: -12px; font-size: 13px; padding: 3px 12px; }
+  .pc-member-btn { padding: 9px 22px; font-size: 16px; }
+}
