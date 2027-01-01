@@ -42,7 +42,9 @@ NEXT_FIGHT_LIVE_LABEL = "TODAY'S FIGHT"
 # ゆぴが「速報できる」と言ったら True にして再ビルド・公開するだけで、
 # 開催中→「速報中」表示＋枠タップで結果ページへ＋結果ページ上部に
 # 「速報中」バッジ、に切り替わる。自動更新の再生成でもこの値が使われる。
-LIVE_REPORT_MODE = True
+# OFFでも結果ページの自動更新（速報データ直接読み取り）は残し、
+# バッジ文言だけ「開催中」になる（ゆぴ指定 2027-01-01 一旦開催中に）。
+LIVE_REPORT_MODE = False
 # 2026-12-30 15:05 結果ページ速報表示（日付が変わるまで）のPages再デプロイ用
 
 # 大会当日のNEXT FIGHT切り替えを止める例外（日付→切り替え時刻）。
@@ -1689,7 +1691,9 @@ def build_result_pages(matches, tournaments, programs_by_date):
             badge_end = (NEXT_FIGHT_HOLD_UNTIL.get(tuple(date_key))
                          or (start_at + datetime.timedelta(hours=2)
                              if start_at else None))
-            show_badge = bool(LIVE_REPORT_MODE and start_at
+            # バッジ＋自動更新は速報モードOFF（開催中表示）でも残す。
+            # 文言だけ LIVE_REPORT_MODE で「速報中」／「開催中」を切り替える。
+            show_badge = bool(start_at
                               and entered < len(prog["matches"])
                               and now < badge_end)
             screen_vars = tournament_screen_vars(
@@ -1765,7 +1769,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
         if show_badge:
             live_at_build = start_at <= now < badge_end
             badge_html = f"""
-<p data-live-result-badge data-live-start="{esc(start_at.isoformat())}" data-live-end="{esc(badge_end.isoformat())}" style="margin:2px 0 4px;text-align:center;color:#ff5a4d;font-weight:900;letter-spacing:.2em"{'' if live_at_build else ' hidden'}>速報中</p>
+<p data-live-result-badge data-live-start="{esc(start_at.isoformat())}" data-live-end="{esc(badge_end.isoformat())}" style="margin:2px 0 4px;text-align:center;color:#ff5a4d;font-weight:900;letter-spacing:.2em"{'' if live_at_build else ' hidden'}>{'速報中' if LIVE_REPORT_MODE else '開催中'}</p>
 <p class="ai-note" data-live-refresh style="margin:4px 0 8px"{'' if live_at_build else ' hidden'}>30秒ごとに自動更新します。
 <button type="button" data-live-reload>今すぐ更新</button>
 <span data-live-updated></span></p>
