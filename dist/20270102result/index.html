@@ -131,7 +131,14 @@
     });
     var seen = {};
     rows.forEach(function (r) { seen[r.match_key] = true; });
-    markCompletedIfAll(Object.keys(seen).length);
+    // 取り消し試合は速報データに入らないが、表に「取り消し」と
+    // 入っている分は解決済みとして数える（2027-01-01 県対抗）
+    var cancelled = 0;
+    document.querySelectorAll(".result-program-table .match-time")
+      .forEach(function (mt) {
+        if (mt.textContent.trim() === "取り消し") cancelled++;
+      });
+    markCompletedIfAll(Object.keys(seen).length + cancelled);
     stamp();
     return changed;
   }
