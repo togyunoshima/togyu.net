@@ -12,6 +12,8 @@ create table if not exists public.live_results (
 
 alter table public.live_results enable row level security;
 
+grant select on public.live_results to anon, authenticated;
+
 drop policy if exists "live_results public read" on public.live_results;
 create policy "live_results public read"
   on public.live_results for select
@@ -45,7 +47,11 @@ begin
       on conflict (match_key) do update
         set winner = excluded.winner,
             time_text = excluded.time_text,
-            updated_at = now();
+            updated_at = now()
+        -- 変わっていない行は更新しない（過去大会の updated_at が
+        -- 毎回新しくなって結果速報の誤送信につながるため）
+        where live_results.winner is distinct from excluded.winner
+           or live_results.time_text is distinct from excluded.time_text;
       n := n + 1;
     else
       -- 勝敗かタイムが空に戻された試合は速報表示からも消す

@@ -368,9 +368,16 @@ async function handleResults(
   if (error || !rows || rows.length === 0) return results;
   const byKey = new Map(meta.matches.map((m) => [m.match_key, m]));
   const touchedDates = new Set<string>();
+  // check経由（取りこぼし確認）は今日の大会だけ対象にする。
+  // スプシ入力のたびに過去大会の行も updated_at が更新されるため、
+  // 通知を有効化する前に入力済みだった過去結果を「新規」と誤判定して
+  // 送ってしまう（2027-01-01に12/30分の結果速報が再送された）。
+  const jstNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  const todayJst = jstNow.toISOString().slice(0, 10);
   for (const row of rows) {
     const m = byKey.get(row.match_key);
     if (!m) continue;
+    if (!onlyMatchKey && m.date < todayJst) continue;
     touchedDates.add(m.date);
     const eventKey =
       `result_each:${row.match_key}:${row.winner}:${row.time_text}`;
