@@ -403,7 +403,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20270101-css73">
+<link rel="stylesheet" href="{prefix}style.css?v=20270101-css74">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -415,6 +415,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <button type="button" class="theme-fab" data-theme-toggle aria-label="表示モードを切り替える"><span class="theme-fab-icon" aria-hidden="true">🌙</span><span class="theme-fab-label">ナイト</span></button>
 <main>
 {header_photo_html}
+<div class="pc-logo"><a href="{prefix}index.html"><span class="pc-logo-main">徳之島<em>闘牛</em>サイト</span><span class="pc-logo-sub">TOKUNOSHIMA TOGYU</span></a></div>
 {menu_html}
 {account_html}
 {crumb_html}
@@ -1108,6 +1109,7 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
                    if mockup else "")
     body = f"""
 {hero_html}
+<div class="pc-logo"><a href="index.html"><span class="pc-logo-main">徳之島<em>闘牛</em>サイト</span><span class="pc-logo-sub">TOKUNOSHIMA TOGYU</span></a></div>
 <nav class="menu-tiles" aria-label="主なページ">
 <a href="index.html" class="active" aria-current="page">ホーム</a>
 <a href="programitiran/">対戦表</a>
@@ -1123,9 +1125,16 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <h2 class="section-title">最新記事</h2>
 {''.join(latest_items)}
 {vote_html}
+<div class="pc-home-cols"><div class="pc-home-main">
 {featured_html}
+<div class="pc-home-fill">
+<div class="pc-fill-card"><h3>勝敗予想 受付中</h3><p>次の大会の全試合を予想しよう<br>締切は対戦開始まで</p><a class="pc-fill-btn" href="vote.html">予想する</a></div>
+<div class="pc-fill-card"><h3>計量結果</h3><p>タイトルマッチの計量結果<br>過去の計量結果も見られます</p><a class="pc-fill-btn" href="keiryoitiran/">計量結果を見る</a></div>
+</div>
+</div><div class="pc-home-side">
 {champ_html}
 {streak_html}
+</div></div>
 {schedule_html}
 <h2 class="section-title">闘牛場</h2>
 <div class="venues">
