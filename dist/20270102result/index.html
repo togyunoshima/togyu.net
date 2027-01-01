@@ -105,6 +105,7 @@
   function applyLive(rows) {
     var changed = false;
     rows.forEach(function (r) {
+      if (String(r.time_text || "").trim() === "取り消し") return;
       var no = parseInt(String(r.match_key || "").slice(-2), 10);
       var tr = document.querySelector('tr[data-live-no="' + no + '"]');
       if (!tr) return;
