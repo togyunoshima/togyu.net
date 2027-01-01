@@ -19516,8 +19516,9 @@
     "east_district": "あがれ",
     "east_raw": "平成18・19年生 勝 -KachiDoki- 鬨 (牛主：平成18・19年生)",
     "west_district": "なんす",
-    "west_raw": "成人記念ライト (牛主：トキ)",
+    "west_raw": "成人記念 斬鉄 (牛主：トキ)元 らいとパンダ",
     "east_record": "【2連勝】",
+    "west_record": "【沖縄含む6勝6敗】",
     "east": {
      "raw": "平成18・19年生 勝 -KachiDoki- 鬨 (牛主：平成18・19年生)",
      "head": "平成18・19年生 勝 -KachiDoki- 鬨",
@@ -19537,11 +19538,11 @@
      "method": "split-name"
     },
     "west": {
-     "raw": "成人記念ライト (牛主：トキ)",
-     "head": "成人記念ライト",
-     "record": null,
+     "raw": "成人記念 斬鉄 (牛主：トキ)元 らいとパンダ",
+     "head": "成人記念 斬鉄",
+     "record": "沖縄含む6勝6敗",
      "owner": "(牛主：トキ)",
-     "former": null,
+     "former": "元 らいとパンダ",
      "debut": false,
      "debut_label": null,
      "note": null,
@@ -19549,10 +19550,10 @@
      "district": "なんす",
      "_date": "20270101",
      "_side": "west",
-     "bull_id": "9003",
+     "bull_id": "918",
      "prefix": "",
-     "name": "成人記念ライト",
-     "method": "suffix"
+     "name": "成人記念 斬鉄",
+     "method": "alias"
     }
    },
    {
