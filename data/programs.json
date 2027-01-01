@@ -19708,10 +19708,10 @@
      "district": "犬田布",
      "_date": "20270101",
      "_side": "east",
-     "bull_id": null,
+     "bull_id": "9005",
      "prefix": "",
      "name": "天海地",
-     "method": "unmatched"
+     "method": "suffix"
     },
     "west": {
      "raw": "輝赤(キセキ)",
