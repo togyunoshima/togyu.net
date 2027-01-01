@@ -15519,10 +15519,10 @@
      "district": "目手久",
      "_date": "20260502",
      "_side": "west",
-     "bull_id": null,
+     "bull_id": "804",
      "prefix": "也 Ya-hho",
      "name": "宝",
-     "method": "ambiguous"
+     "method": "suffix"
     }
    },
    {
@@ -19312,10 +19312,10 @@
      "district": "天城",
      "_date": "20261230",
      "_side": "west",
-     "bull_id": "9001",
+     "bull_id": null,
      "prefix": "",
      "name": "HOPE KIZAMI",
-     "method": "suffix"
+     "method": "unmatched"
     }
    },
    {
@@ -19401,9 +19401,9 @@
      "district": "井之川",
      "_date": "20261230",
      "_side": "west",
-     "bull_id": "9002",
-     "prefix": "",
-     "name": "靁 Raihou 宝",
+     "bull_id": "804",
+     "prefix": "靁 Raihou",
+     "name": "宝",
      "method": "suffix"
     }
    }
@@ -19639,10 +19639,10 @@
      "district": "母間",
      "_date": "20270101",
      "_side": "west",
-     "bull_id": "9004",
+     "bull_id": "891",
      "prefix": "",
      "name": "友心トガイ",
-     "method": "suffix"
+     "method": "nospace-suffix"
     }
    },
    {
@@ -19709,10 +19709,10 @@
      "district": "犬田布",
      "_date": "20270101",
      "_side": "east",
-     "bull_id": "9005",
+     "bull_id": null,
      "prefix": "",
      "name": "天海地",
-     "method": "suffix"
+     "method": "unmatched"
     },
     "west": {
      "raw": "輝赤(キセキ)",
