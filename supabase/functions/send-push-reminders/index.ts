@@ -386,23 +386,27 @@ async function handleResults(
     touchedDates.add(m.date);
     const eventKey =
       `result_each:${row.match_key}:${row.winner}:${row.time_text}`;
-    if (!(await claimEvent(admin, eventKey, "result_each"))) continue;
+    // 結果速報が送信済みでも、新チャンピオン通知は別記録で判定する
+    // （この通知を入れる前に結果速報だけ送られていた場合の取りこぼし防止）
+    const resultClaimed = await claimEvent(admin, eventKey, "result_each");
     const subs = await subsForKind(admin, "result_each");
     if (subs.length === 0) continue;
     const cancelled = m.cancelled ||
       String(row.time_text || "").trim() === "取り消し";
-    const body = cancelled
-      ? `${m.banzuke} ${m.east} vs ${m.west} は取り消しになりました`
-      : row.winner === "draw"
-      ? `${m.banzuke} ${m.east} vs ${m.west} は引き分け（${timeLabel(row.time_text)}）`
-      : `${m.banzuke} ${row.winner === "east" ? m.east : m.west} の勝ち（${timeLabel(row.time_text)}）`;
-    const sent = await sendToSubs(admin, subs, {
-      title: "結果速報",
-      body,
-      url: m.result_url,
-      tag: `togyu-${row.match_key}`,
-    });
-    results.push({ kind: "result_each", match_key: row.match_key, sent });
+    if (resultClaimed) {
+      const body = cancelled
+        ? `${m.banzuke} ${m.east} vs ${m.west} は取り消しになりました`
+        : row.winner === "draw"
+        ? `${m.banzuke} ${m.east} vs ${m.west} は引き分け（${timeLabel(row.time_text)}）`
+        : `${m.banzuke} ${row.winner === "east" ? m.east : m.west} の勝ち（${timeLabel(row.time_text)}）`;
+      const sent = await sendToSubs(admin, subs, {
+        title: "結果速報",
+        body,
+        url: m.result_url,
+        tag: `togyu-${row.match_key}`,
+      });
+      results.push({ kind: "result_each", match_key: row.match_key, sent });
+    }
     // 新チャンピオン誕生: 4階級の優勝旗争奪戦でチャレンジャー（西）が
     // 勝った時と、決定戦で勝者が決まった時だけ。成人杯は対象外。
     // 東＝チャンピオン、西＝チャレンジャー（現行ルール）。
