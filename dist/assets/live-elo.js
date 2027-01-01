@@ -415,6 +415,7 @@
         var fresh = (rows || []).filter(function (r) {
           var m = byKey[r.match_key];
           return m && !m.winner && !applied[r.match_key] &&
+            String(r.time_text || "").trim() !== "取り消し" &&
             (r.winner === "east" || r.winner === "west" ||
              r.winner === "draw");
         }).sort(function (a, b) {

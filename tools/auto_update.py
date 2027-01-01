@@ -56,6 +56,18 @@ TOURNAMENTS = {  # 大会日 -> スプシのタブ名
 # 見れない大会は後からまとめて入力されるため夜〜翌朝も拾う。
 WINDOW_START = datetime.datetime(2026, 12, 30, 0, 0, tzinfo=JST)
 WINDOW_END = datetime.datetime(2027, 1, 5, 0, 0, tzinfo=JST)
+# 取り消し試合（相手牛の足負傷、ゆぴ連絡 2027-01-01）。
+# スプシではタイム欄に「取り消し」と入れ、勝敗欄は空でよい
+# （勝敗欄に「取り消し」と入っていても同じ扱い）。
+# 戦歴・ELO・的中率には数えず、大会完了判定では解決済みとして数える。
+CANCELLED_MATCH_KEYS = {"20270101-02"}
+
+
+def is_cancelled_row(match, row):
+    if match.get("match_key") in CANCELLED_MATCH_KEYS:
+        return True
+    return (row.get("time", "").strip() in ("取り消し", "中止")
+            or row.get("winner_jp", "").strip() in ("取り消し", "中止"))
 
 
 def normalize_time(time_text):
@@ -143,6 +155,7 @@ def convert_partial(conv, sheet):
         return 0, len(t["matches"])
     era = ar.era_date(date_str)
     filled = []
+    cancelled = []
     for idx, match in enumerate(t["matches"]):
         no = match.get("no", idx + 1)
         row = sheet["rows"].get(no)
@@ -155,6 +168,12 @@ def convert_partial(conv, sheet):
                 conv.errors.append(
                     f"{match['match_key']} {side} 牛名不一致: "
                     f"入力={row[side]!r} upcoming={match[side]!r}")
+        if is_cancelled_row(match, row):
+            match["cancelled"] = True
+            cancelled.append(match)
+            conv.plan.append(f"  No.{no} {match['east']} vs {match['west']}"
+                             " → 取り消し（戦歴・ELO・的中率に数えない）")
+            continue
         if not row["winner_jp"] and not row["time"]:
             continue  # 未入力（まだ試合前/入力前）
         if not row["winner_jp"] or not row["time"]:
@@ -198,7 +217,7 @@ def convert_partial(conv, sheet):
         conv.plan.append(f"  No.{no} {match['east']} vs {match['west']}"
                          f" → {row['winner_jp']} / {time_text}")
 
-    if not filled:
+    if not filled and not cancelled:
         conv.plan.append(f"■ {date_str} 入力なし")
         return 0, len(t["matches"])
 
@@ -229,8 +248,9 @@ def convert_partial(conv, sheet):
         })
         conv.plan.append(f"  投稿一覧へ結果行追加: {result_url}")
 
-    complete = len(filled) == len(t["matches"])
-    conv.plan.append(f"■ {date_str} {len(filled)}/{len(t['matches'])}試合入力済み"
+    resolved = len(filled) + len(cancelled)
+    complete = resolved == len(t["matches"])
+    conv.plan.append(f"■ {date_str} {resolved}/{len(t['matches'])}試合入力済み"
                      + ("（完了）" if complete else "（途中経過）"))
     if complete:
         for match, winner, time_text in filled:
@@ -242,7 +262,7 @@ def convert_partial(conv, sheet):
         conv.archive["tournaments"].append(t)
         conv.archive["tournaments"].sort(key=lambda x: x["date"])
         conv.plan.append("  upcoming.json → vote_archive.json へ移動")
-    return len(filled), len(t["matches"])
+    return resolved, len(t["matches"])
 
 
 def main(argv=None):

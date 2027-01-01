@@ -61,6 +61,24 @@ NEXT_FIGHT_HOLD_UNTIL = {
 # 令和9年1月元旦時点の予定）。日付と大会名だけ出す（場所・主催等は
 # 出さない。ゆぴ指定 2026-12-31）。プログラムが公開された日付は
 # そちらを優先し、予定行は出さない（build_tournaments で日付照合）。
+# 取り消し試合（ゆぴ連絡 2027-01-01：県対抗 大翔王 vs 大来真ジョリー、
+# 相手牛の足負傷のため）。結果ページの対戦タイム欄に「不戦勝」と同じ
+# 位置・形で「取り消し」と書き、勝ち○は付けない。戦歴・ELO・的中率
+# には数えない。スプシ側でもタイム欄に「取り消し」と入れる想定で、
+# 自動更新（tools/auto_update.py）も同じ扱いで受け取る。
+CANCELLED_MATCHES = {
+    "20270101-02": "相手牛の足負傷のため",
+}
+
+
+def cancelled_reason(match_key=None, date_key=None, no=None):
+    if match_key and match_key in CANCELLED_MATCHES:
+        return CANCELLED_MATCHES[match_key]
+    if date_key and no:
+        return CANCELLED_MATCHES.get(slug(date_key) + f"-{no:02d}", "")
+    return ""
+
+
 SCHEDULED_TOURNAMENTS = [
     {"date_key": (2027, 3, 6), "title": "平成20.21年生卒業記念闘牛大会(仮)"},
     {"date_key": (2027, 3, 7), "title": "平成20.21年生卒業記念闘牛大会(仮)"},
@@ -218,7 +236,6 @@ def load_bulls():
 SEARCH_ALIASES = {
     "1034": ["二代目 友心花形"],   # 現在名は二代目 友人花形（改名の可能性、ゆぴ推定）
     "2986": ["進撃 赤荒嵐"],       # 現在名は赤荒嵐
-    "918": ["成人記念ライト", "成人記念 斬鉄"],  # 斬鉄（元 らいとパンダ、ゆぴ確認 2027-01-01）
 }
 
 # 戦歴表記 -> 投稿ID の別名（ID未紐付け行の補完。ゆぴ確認済みのみ）
@@ -1208,6 +1225,8 @@ def build_vote_meta(bulls, matches):
             pass
 
     def winner_of(t, m, east_id, west_id):
+        if m.get("cancelled") or cancelled_reason(m.get("match_key")):
+            return "cancelled"
         explicit = m.get("winner")
         if explicit in ("east", "west", "draw"):
             return explicit
@@ -1313,6 +1332,7 @@ def build_push_meta(entries):
             "east": e["east"],
             "west": e["west"],
             "result_url": "/" + e["date"].replace("-", "") + "result/",
+            "cancelled": e.get("winner") == "cancelled",
         } for e in entries],
         "tournaments": [{
             "date": t["date"],
@@ -1669,6 +1689,12 @@ def build_result_pages(matches, tournaments, programs_by_date):
                             m = cands[0]
                 east_win = west_win = False
                 time_text = ""
+                if cancelled_reason(date_key=date_key, no=pm_no):
+                    # 取り消し：タイム欄に「取り消し」、勝ち○なし。
+                    # 戦歴データに同組の行があっても結果として数えない
+                    time_text = "取り消し"
+                    entered += 1
+                    m = None
                 if m:
                     entered += 1
                     east_is_a = (east["bull_id"] and east["bull_id"] == m["a_id"]) or \
@@ -1842,6 +1868,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
   function applyLive(rows) {{
     var changed = false;
     rows.forEach(function (r) {{
+      if (String(r.time_text || "").trim() === "取り消し") return;
       var no = parseInt(String(r.match_key || "").slice(-2), 10);
       var tr = document.querySelector('tr[data-live-no="' + no + '"]');
       if (!tr) return;
@@ -2250,6 +2277,13 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
             result_html = ""
             if past_flag:
                 winner = actual_winner(t, m)
+                if m.get("cancelled") or cancelled_reason(m.get("match_key")):
+                    reason = cancelled_reason(m.get("match_key"))
+                    result_html = (f'<p class="vote-result">結果：取り消し'
+                                   + (f'（{esc(reason)}）' if reason else '')
+                                   + f'　<a href="{y:04d}{mo:02d}{d:02d}result/">'
+                                   f'結果ページ</a></p>')
+                    winner = None
                 if winner:
                     result_html = (f'<p class="vote-result">結果：{esc(winner)}'
                                    f'　<a href="{y:04d}{mo:02d}{d:02d}result/">'
@@ -2373,7 +2407,6 @@ from collections import Counter
 
 # 照合の別名（プログラム表記 -> 投稿ID）。ゆぴ確認済み・既知の重複ページ対策のみ。
 PROGRAM_ALIASES = {
-    "成人記念斬鉄": "918",     # 斬鉄（元 らいとパンダ。2027-01-01プログラム「成人記念ライト」はこの牛、ゆぴ確認）
     "二代目友心花形": "1034",  # 二代目 友人花形（多分改名、ゆぴ確認済み）
     "桓騎": "897",             # 疾風（元 桓騎）が正規ページ。桓騎(4046)は重複ページ
     "竜芯煌輝": "1036",        # 森組竜芯☆煌輝（プログラムでは森組が付かない表記）
@@ -3073,8 +3106,6 @@ CELL_DISPLAY_OVERRIDES = {
 # （20270101は「平成18・19年生」／「勝 -KachiDoki- 鬨」、
 #  20260814は「18･19年生」／「勝-KachiDoki-鬨」）。
 # 生年表記を牛名と同じ行の小文字にすると1行に詰まって小さくなりすぎる
-# 斬鉄（918）：「成人記念」を前付け行、牛名は「斬鉄」（ゆぴ確認 2027-01-01）
-("20270101", "west", "成人記念"): {"prefix": "成人記念", "name": "斬鉄"},
 ("20270101", "east", "平成18・19年生"): {"prefix": "平成18・19年生",
 "name": "勝 -KachiDoki- 鬨", "birth_small": False},
 ("20260814", "west", "18･19年生"): {"prefix": "18･19年生",
@@ -3403,11 +3434,16 @@ def build_program_pages(programs, by_date, tournaments):
         meta_html = "\n".join(f'<p class="program-meta">{esc(line)}</p>'
                               for line in p["meta"])
         trs = []
-        for m in p["matches"]:
-            # プログラムには対戦タイムも○も出さない（ゆぴ指定）
+        for pm_no, m in enumerate(p["matches"], start=1):
+            # プログラムには対戦タイムも○も出さない（ゆぴ指定）。
+            # 取り消し試合だけ、番付の下に「取り消し」と書く（○なし）
+            cancel_html = ""
+            if cancelled_reason(date_key=date_key, no=pm_no):
+                cancel_html = time_line_html(
+                    "取り消し", False, False, COL_VW_BANZUKE_RESULT)
             trs.append(
                 f'<tr>{side_td(m["east"], side="east")}'
-                f'<td class="banzuke">{banzuke_html(m["banzuke"])}</td>'
+                f'<td class="banzuke">{banzuke_html(m["banzuke"], has_time=bool(cancel_html))}{cancel_html}</td>'
                 f'{side_td(m["west"], side="west")}</tr>')
         notes_html = notes_row(p["notes"], 3)
         programs_by_date = {}

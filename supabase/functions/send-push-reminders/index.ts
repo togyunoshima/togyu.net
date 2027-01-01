@@ -384,7 +384,11 @@ async function handleResults(
     if (!(await claimEvent(admin, eventKey, "result_each"))) continue;
     const subs = await subsForKind(admin, "result_each");
     if (subs.length === 0) continue;
-    const body = row.winner === "draw"
+    const cancelled = m.cancelled ||
+      String(row.time_text || "").trim() === "取り消し";
+    const body = cancelled
+      ? `${m.banzuke} ${m.east} vs ${m.west} は取り消しになりました`
+      : row.winner === "draw"
       ? `${m.banzuke} ${m.east} vs ${m.west} は引き分け（${timeLabel(row.time_text)}）`
       : `${m.banzuke} ${row.winner === "east" ? m.east : m.west} の勝ち（${timeLabel(row.time_text)}）`;
     const sent = await sendToSubs(admin, subs, {
@@ -402,7 +406,9 @@ async function handleResults(
     const { data: dayRows } = await admin.from("live_results")
       .select("match_key")
       .in("match_key", dayMatches.map((m) => m.match_key));
-    if (!dayRows || dayRows.length < dayMatches.length) continue;
+    const cancelledCount = dayMatches.filter((m) => m.cancelled).length;
+    if (!dayRows ||
+        dayRows.length + cancelledCount < dayMatches.length) continue;
     if (!(await claimEvent(admin, `result_done:${date}`, "result_done"))) {
       continue;
     }

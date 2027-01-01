@@ -24,7 +24,7 @@
 
   /* 投票済み試合の集計。rows: [{meta, choice}] */
   function summarize(rows) {
-    var s = { voted: rows.length, decided: 0, hit: 0, draw: 0, pending: 0 };
+    var s = { voted: rows.length, decided: 0, hit: 0, draw: 0, pending: 0, cancelled: 0 };
     rows.forEach(function (r) {
       var w = r.meta.winner;
       if (w === "east" || w === "west") {
@@ -32,6 +32,8 @@
         if (r.choice === w) s.hit += 1;
       } else if (w === "draw") {
         s.draw += 1;
+      } else if (w === "cancelled") {
+        s.cancelled += 1;
       } else {
         s.pending += 1;
       }
@@ -68,6 +70,7 @@
     if (s.draw && (s.decided || s.pending)) {
       detail += "・引き分け" + s.draw + "試合";
     }
+    if (s.cancelled) detail += "・取り消し" + s.cancelled + "試合";
     row.appendChild(el("span", "accuracy-detail", detail));
     row.appendChild(el("span", "accuracy-pct", pct(s.hit, s.decided)));
     if (href) row.appendChild(el("span", "accuracy-chevron", "›"));
@@ -208,6 +211,8 @@
     if (!bid) return;
     var mine = (meta.matches || []).filter(function (m) {
       return liveByKey[m.match_key] && !liveApplied[m.match_key] &&
+        String(liveByKey[m.match_key].time_text || "").trim() !== "取り消し" &&
+        liveByKey[m.match_key].winner !== "cancelled" &&
         (String(m.east_id) === bid || String(m.west_id) === bid);
     }).sort(function (a, b) {
       return a.date < b.date ? -1 : a.date > b.date ? 1 : 0;
@@ -342,7 +347,9 @@
           byKeyLive[r.match_key] = r;
           /* 的中率も速報分で先に判定できるようにする */
           if (byKey[r.match_key] && !byKey[r.match_key].winner) {
-            byKey[r.match_key].winner = r.winner;
+            byKey[r.match_key].winner =
+              String(r.time_text || "").trim() === "取り消し"
+                ? "cancelled" : r.winner;
           }
         });
         return byKeyLive;
