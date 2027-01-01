@@ -3555,3 +3555,27 @@ html[data-theme="light"] body::before { opacity: .18; }
   body::before { opacity: .16; }
   html[data-theme="light"] body::before { opacity: .19; }
 }
+
+/* ---------- 戦歴表の背景をプログラム表と同じ感じに（ゆぴ指定 2027-01-01、css82） ----------
+   PC・スマホとも、ナイト・通常とも明るいクリーム地＋濃い文字。
+   透かしはプログラム表と同じく少し薄め（地を濃く）。 */
+.senreki-table,
+html[data-theme="light"] .senreki-table {
+  background: linear-gradient(rgba(250,244,233,.96), rgba(241,231,214,.95));
+  color: #241d16;
+}
+.senreki-table th, .senreki-table td { border-color: #d8cbb2; }
+.senreki-table thead th {
+  background: #241d16; color: #fff;
+}
+.senreki-table tbody tr:nth-child(even) { background: rgba(0,0,0,.035); }
+.senreki-table a { color: #1a5fb4; }
+.senreki-table .result-win { color: #c0392b; }
+.senreki-table .result-lose { color: #5d6d7e; }
+.senreki-table .result-draw { color: #777; }
+@media (min-width: 1024px) {
+  .senreki-table,
+  html[data-theme="light"] .senreki-table {
+    background: linear-gradient(rgba(250,244,233,.97), rgba(241,231,214,.96));
+  }
+}
