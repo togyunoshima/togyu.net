@@ -3387,3 +3387,41 @@ html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
   .program-table tfoot .notes-row td { font-size: 20px; padding: 16px 8px; }
   .weighin-list-table .weighin-label { font-size: 21px !important; }
 }
+
+/* ---------- PC版 対戦表一覧ページを大きく（ゆぴ指定 2027-01-01、css76） ----------
+   PC（1024px以上）だけ。対戦表全体のページ（/programitiran/）の
+   場所見出し・大会名・日付・結果リンク・計量結果リンクと、
+   年タブ／並び順を大きく見やすくする。
+   大会名は生成時インラインで最大12.5pxに固定されているため
+   PCだけ !important で上書きする（横幅があるのでほとんど1行、
+   長い大会名だけ空白位置で2行）。計量結果の表は対象外。
+   スマホ表示は一切変えない。 */
+@media (min-width: 1024px) {
+  .year-filter-label, .sort-filter-label { font-size: 16px; }
+  .year-filter { gap: 8px; padding-bottom: 10px; }
+  .sort-filter { gap: 8px; padding-bottom: 14px; }
+  .year-tab { font-size: 15px; padding: 7px 16px; }
+  .program-list-table:not(.weighin-list-table) {
+    font-size: 20px; line-height: 1.55;
+  }
+  .program-list-table:not(.weighin-list-table) th,
+  .program-list-table:not(.weighin-list-table) td { padding: 14px 10px; }
+  .program-list-table:not(.weighin-list-table) thead th {
+    font-size: 20px; padding: 14px 10px;
+  }
+  .program-list-table:not(.weighin-list-table) .prog-date {
+    width: 20%; font-size: 19px;
+  }
+  .program-list-table:not(.weighin-list-table) .prog-title {
+    font-size: 20px !important; line-height: 1.5;
+  }
+  .program-list-table:not(.weighin-list-table) .prog-result { width: 12%; }
+  .program-list-table:not(.weighin-list-table) td.prog-result a {
+    font-size: 20px; font-weight: 800; min-height: 58px; padding: 14px 6px;
+  }
+  .program-list-table:not(.weighin-list-table) .basho-noresult { font-size: 20px; }
+  .program-list-table:not(.weighin-list-table) tr.basho-sep td {
+    font-size: 23px; padding: 13px 10px;
+  }
+  .program-list-table .basho-weighin-link { font-size: 18px; right: 16px; }
+}
