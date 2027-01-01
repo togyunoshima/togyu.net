@@ -3522,3 +3522,21 @@ html[data-theme="light"] .program-table {
     text-shadow: 0 2px 10px rgba(0,0,0,.65);
   }
 }
+
+/* ---------- PC版 ホーム左列の空白解消（ゆぴ指定 2027-01-01、css79） ----------
+   右列（現チャンピオン＋連勝牛）が長く、左列の勝敗予想／計量結果
+   カードと大会日程の間に空白ができていたため、PCだけ左列を
+   縦いっぱいに伸ばし、注目の対戦カードが空白分を埋める形にする。
+   スマホ表示は一切変えない。 */
+@media (min-width: 1024px) {
+  .pc-home-cols { align-items: stretch; }
+  .pc-home-main { display: flex; flex-direction: column; }
+  .pc-home-main [data-nf-featured] {
+    display: flex; flex-direction: column; flex: 1 1 auto;
+  }
+  .pc-home-main .hm-vs-card {
+    flex: 1 1 auto; display: flex; flex-direction: column;
+    justify-content: center;
+  }
+  .pc-home-fill { margin-top: 16px; }
+}
