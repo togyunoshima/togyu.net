@@ -2749,9 +2749,10 @@
  },
  {
   "id": "918",
-  "title": "らいとパンダ(元 常勝斬鉄,二代目七錻会 カイドウ,,元沖縄 永昇パンタ,永昇斬鉄,航進会斬鉄,カイドウ,乱暴瑠儀2)",
-  "name": "らいとパンダ",
+  "title": "成人記念ライト(元 らいとパンダ,常勝斬鉄,二代目七錻会 カイドウ,元沖縄 永昇パンタ,永昇斬鉄,航進会斬鉄,カイドウ,乱暴瑠儀2)",
+  "name": "成人記念ライト",
   "former": [
+   "元 らいとパンダ",
    "元 常勝斬鉄",
    "二代目七錻会 カイドウ",
    "元沖縄 永昇パンタ",
@@ -2761,7 +2762,7 @@
    "元沖縄 乱暴瑠儀2"
   ],
   "aliases": [
-   "成人記念ライト"
+   "らいとパンダ"
   ],
   "old_url": "https://togyu.net/nidaimesitibukai-kaido/"
  },
@@ -3529,37 +3530,5 @@
   "former": [],
   "aliases": [],
   "old_url": "https://togyu.net/touki/"
- },
- {
-  "id": "9001",
-  "title": "HOPE KIZAMI",
-  "name": "HOPE KIZAMI",
-  "former": [],
-  "aliases": [],
-  "old_url": ""
- },
- {
-  "id": "9002",
-  "title": "靁 Raihou 宝",
-  "name": "靁 Raihou 宝",
-  "former": [],
-  "aliases": [],
-  "old_url": ""
- },
- {
-  "id": "9004",
-  "title": "友心トガイ",
-  "name": "友心トガイ",
-  "former": [],
-  "aliases": [],
-  "old_url": ""
- },
- {
-  "id": "9005",
-  "title": "天海地",
-  "name": "天海地",
-  "former": [],
-  "aliases": [],
-  "old_url": ""
  }
 ]
