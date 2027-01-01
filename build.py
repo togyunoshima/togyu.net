@@ -403,7 +403,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20270101-css82">
+<link rel="stylesheet" href="{prefix}style.css?v=20270101-css83">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1046,21 +1046,31 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
         path = DATA_DIR / "rekidai" / f"{slug_name}.txt"
         if not path.exists():
             continue
-        first = None
+        rows = []
         for line in path.read_text(encoding="utf-8").splitlines():
             if "|" in line and not line.startswith(("#", ">", "!")):
-                first = [c.strip() for c in line.split("|")]
-                break
-        if not first:
+                rows.append([c.strip() for c in line.split("|")])
+        if not rows:
             continue
+        first = rows[0]
         _no, champ, opp, _time, date, place, _note = (first + [""] * 7)[:7]
+        # 防衛回数：歴代王者データで先頭から同じ王者が続く行数-1
+        # （ゆぴ指定 2027-01-01）。まだ防衛戦が無ければ別の文言。
+        defenses = 0
+        for row in rows[1:]:
+            if len(row) > 1 and _norm_name(row[1]) == _norm_name(champ):
+                defenses += 1
+            else:
+                break
+        defense_label = (f"{defenses}度防衛中" if defenses
+                         else "新チャンピオン・初防衛戦へ")
         bid = _resolve_vote_name(bull_index, champ)
         champ = latest_program_name(bid, champ)
         champ_html = (f'<a href="bulls/{esc(bid)}.html">{esc(champ)}</a>'
                       if bid in bull_by_id else esc(champ))
         champ_cards.append(f"""
 <article class="hm-champ-card">
-<p class="hm-champ-class">{esc(REKIDAI_SHORT[slug_name])}チャンピオン</p>
+<p class="hm-champ-class">{esc(REKIDAI_SHORT[slug_name])}チャンピオン <span class="hm-champ-defense">{esc(defense_label)}</span></p>
 <strong class="hm-champ-name">{champ_html}</strong>
 <p class="hm-champ-meta">{esc(date)}・{esc(place)}<br>{esc(opp)}に勝利</p>
 <a class="hm-card-link" href="{esc(slug_name)}.html">歴代王者を見る</a>

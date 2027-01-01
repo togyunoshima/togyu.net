@@ -3556,7 +3556,7 @@ html[data-theme="light"] body::before { opacity: .18; }
   html[data-theme="light"] body::before { opacity: .19; }
 }
 
-/* ---------- 戦歴表の背景をプログラム表と同じ感じに（ゆぴ指定 2027-01-01、css82） ----------
+/* ---------- 戦歴表の背景をプログラム表と同じ感じに（ゆぴ指定 2027-01-01、css83） ----------
    PC・スマホとも、ナイト・通常とも明るいクリーム地＋濃い文字。
    透かしはプログラム表と同じく少し薄め（地を濃く）。 */
 .senreki-table,
@@ -3578,4 +3578,15 @@ html[data-theme="light"] .senreki-table {
   html[data-theme="light"] .senreki-table {
     background: linear-gradient(rgba(250,244,233,.97), rgba(241,231,214,.96));
   }
+}
+
+/* 現チャンピオン：防衛回数バッジ（ゆぴ指定 2027-01-01、css83） */
+.hm-champ-defense {
+  display: inline-block; margin-left: 6px; padding: 1px 9px;
+  border-radius: 999px; background: rgba(217,38,28,.18);
+  color: #ffb3ab; font-size: 11px; font-weight: 900;
+  letter-spacing: .04em; vertical-align: 1px; white-space: nowrap;
+}
+html[data-theme="light"] .hm-champ-defense {
+  background: rgba(217,38,28,.12); color: #b03a2e;
 }
