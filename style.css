@@ -3540,3 +3540,19 @@ html[data-theme="light"] .program-table {
   }
   .pc-home-fill { margin-top: 16px; }
 }
+
+/* ---------- 背景透かしが見える形に修正（ゆぴ指定 2027-01-01、css80） ----------
+   body 自体に不透明な背景色があると、z-index:-1 の透かし写真
+   （body::before）がその下に隠れて見えなくなる。
+   背景色は html 側に移し、body は透明にして、透かしが
+   背景色の上・本文の下に見える形にする。ナイト・通常とも同じ。
+   表の地は css77 のまま濃く保ち、表の透かしは少し薄い形を維持する。 */
+html { background: #141210; }
+html[data-theme="light"] { background: #f4f2ef; }
+body, html[data-theme="light"] body { background: transparent; }
+body::before { opacity: .15; }
+html[data-theme="light"] body::before { opacity: .18; }
+@media (min-width: 1024px) {
+  body::before { opacity: .16; }
+  html[data-theme="light"] body::before { opacity: .19; }
+}
