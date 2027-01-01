@@ -3425,3 +3425,40 @@ html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
   }
   .program-list-table .basho-weighin-link { font-size: 18px; right: 16px; }
 }
+
+/* ---------- 通常モードのボタン文字＋背景透かし復旧（ゆぴ指定 2027-01-01、css77） ----------
+   通常モードのリンク色（青）が赤い「予想する／計量結果を見る」
+   ボタン文字に重なって見づらくなっていたため白に戻す。
+   背景の闘牛写真透かしはPCで弱めすぎて消えたように見えたため戻し、
+   表のところだけ地を濃くして透かしを少し薄くする。
+   スマホの並びは変えない。 */
+html[data-theme="light"] .pc-fill-btn,
+html[data-theme="light"] .pc-fill-btn:hover { color: #fff; }
+body::before { opacity: .12; }
+html[data-theme="light"] body::before { opacity: .15; }
+table, .basho-table, .senreki-table, .program-list-table {
+  background: linear-gradient(rgba(30,27,23,.90), rgba(30,27,23,.88));
+}
+.program-table,
+html[data-theme="light"] table,
+html[data-theme="light"] .basho-table,
+html[data-theme="light"] .senreki-table,
+html[data-theme="light"] .program-list-table,
+html[data-theme="light"] .program-table {
+  background: linear-gradient(rgba(250,244,233,.92), rgba(241,231,214,.90));
+}
+@media (min-width: 1024px) {
+  body::before { opacity: .13; }
+  html[data-theme="light"] body::before { opacity: .16; }
+  table, .basho-table, .senreki-table, .program-list-table {
+    background: linear-gradient(rgba(30,27,23,.95), rgba(30,27,23,.94));
+  }
+  .program-table,
+  html[data-theme="light"] table,
+  html[data-theme="light"] .basho-table,
+  html[data-theme="light"] .senreki-table,
+  html[data-theme="light"] .program-list-table,
+  html[data-theme="light"] .program-table {
+    background: linear-gradient(rgba(250,244,233,.96), rgba(241,231,214,.95));
+  }
+}
