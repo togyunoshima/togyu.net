@@ -3085,3 +3085,38 @@ html[data-theme="light"] body.top-page .hero .hero-shade {
     linear-gradient(180deg, rgba(0,0,0,.20),
       rgba(0,0,0,.02) 38%, rgba(20,18,16,.68));
 }
+
+/* 予想的中表示（ゆぴ希望 2027-01-01、css68） */
+.vote-hit-badge {
+  margin: 12px 0 0; padding: 10px 12px; border-radius: 12px;
+  text-align: center; font-weight: 900; font-size: 1.15rem; line-height: 1.35;
+}
+.vote-hit-badge.is-hit {
+  background: linear-gradient(135deg, #d9261c, #ff7a3c); color: #fff;
+  box-shadow: 0 4px 18px rgba(217, 38, 28, .45);
+  animation: vote-hit-pop .35s ease;
+}
+.vote-hit-badge.is-miss {
+  background: rgba(255, 255, 255, .04); border: 1px solid #574e3f;
+  color: #b8ab98; font-size: 1rem;
+}
+.vote-hit-sub {
+  display: block; font-size: .82rem; font-weight: 800;
+  opacity: .92; margin-top: 2px;
+}
+@keyframes vote-hit-pop {
+  0% { transform: scale(.92); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+html[data-theme="light"] .vote-hit-badge.is-miss {
+  background: #fff; border-color: #e3d8c8; color: #6e5a44;
+}
+.hm-my-vote.hm-my-vote-hit { color: #ffb03c; font-size: 15px; }
+html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
+.accuracy-banner {
+  margin: 12px 0 4px; padding: 10px 12px; border-radius: 12px;
+  background: linear-gradient(135deg, #d9261c, #ff7a3c); color: #fff;
+  font-weight: 900; text-align: center;
+  animation: vote-hit-pop .35s ease;
+}

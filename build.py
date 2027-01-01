@@ -403,7 +403,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20270101-css67">
+<link rel="stylesheet" href="{prefix}style.css?v=20270101-css68">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -702,10 +702,14 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
                     # 出す（ゆぴ希望 2026-12-30）。表示は vote-totals.js が
                     # 本人の投票行を読んで行う。未投票・未ログインでは出ない。
                     # 管理者の投票も本人の画面では出す（集計除外とは別）。
+                    _fw = vote_t["matches"][idx].get("winner") or (
+                        "cancelled" if vote_t["matches"][idx].get(
+                            "cancelled") else "")
                     my_vote_html = (
                         f'<p class="hm-my-vote" data-my-vote '
                         f'data-match-key="{esc(mk)}" '
                         f'data-deadline="{esc(deadline.isoformat())}" '
+                        f'data-winner="{esc(_fw)}" '
                         f'data-east-name="{esc(side_names.get("east", ""))}" '
                         f'data-west-name="{esc(side_names.get("west", ""))}" '
                         f'hidden></p>')
@@ -2230,9 +2234,10 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
             if {a, b} != {east, west}:
                 continue
             if r["winner"] == "引き分け":
-                return "引き分け"
+                return ("引き分け", "draw")
             winner_name = r["a_name"] if r["winner"] == "A" else r["b_name"]
-            return f"{winner_name} の勝ち"
+            side = "east" if _norm_name(winner_name) == east else "west"
+            return (f"{winner_name} の勝ち", side)
         return None
 
     # 各牛の戦歴ページへのリンク用（名前照合は対戦表と同じ仕組み）
@@ -2300,9 +2305,15 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
         for match_idx, m in enumerate(t["matches"]):
             banzuke = esc(m["banzuke"]) if m.get("banzuke") else ""
             result_html = ""
+            winner_side = m.get("winner") or ""
+            if m.get("cancelled") or cancelled_reason(m.get("match_key")):
+                winner_side = "cancelled"
             if past_flag:
-                winner = actual_winner(t, m)
-                if m.get("cancelled") or cancelled_reason(m.get("match_key")):
+                aw = actual_winner(t, m)
+                winner = aw[0] if aw else None
+                if aw and not winner_side:
+                    winner_side = aw[1]
+                if winner_side == "cancelled":
                     reason = cancelled_reason(m.get("match_key"))
                     result_html = (f'<p class="vote-result">結果：取り消し'
                                    + (f'（{esc(reason)}）' if reason else '')
@@ -2313,6 +2324,15 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
                     result_html = (f'<p class="vote-result">結果：{esc(winner)}'
                                    f'　<a href="{y:04d}{mo:02d}{d:02d}result/">'
                                    f'結果ページ</a></p>')
+            # 予想的中バッジ（ゆぴ希望 2027-01-01）。本人の投票と
+            # 結果が一致した時だけ vote-totals.js が表示する。
+            # 外れは小さく、未投票・引き分け・取り消しでは出さない。
+            hit_html = (
+                f'<p class="vote-hit-badge" data-hit-badge '
+                f'data-match-key="{esc(m["match_key"])}" '
+                f'data-winner="{esc(winner_side)}" '
+                f'data-east-name="{esc(m["east"])}" '
+                f'data-west-name="{esc(m["west"])}" hidden></p>')
             east_title = title_label_of(t, match_idx, m, 'east')
             west_title = title_label_of(t, match_idx, m, 'west')
             east_title_html = (
@@ -2347,6 +2367,7 @@ def build_vote_matches(matches=(), bulls=(), programs_by_date=None):
   <p class="vote-note" data-note></p>
   <button type="button" class="vote-cancel" data-cancel hidden>投票を取り消す</button>
   {result_html}
+  {hit_html}
 </div>""")
         prog_href = f"{y:04d}{mo:02d}{d:02d}program/"
         past_badge = ('<p class="vote-deadline">過去の予想結果'

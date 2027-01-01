@@ -130,6 +130,22 @@
     head.appendChild(el("span", "accuracy-head-note", headNote));
     box.appendChild(head);
 
+    /* 今日の的中バナー（ゆぴ希望 2027-01-01）。
+       今日（日本時間）の大会で結果が出た投票がある時だけ出す */
+    var todayJst = new Date(Date.now() + 9 * 60 * 60 * 1000)
+      .toISOString().slice(0, 10);
+    var todayRows = rows.filter(function (r) {
+      return r.meta.date === todayJst &&
+        (r.meta.winner === "east" || r.meta.winner === "west");
+    });
+    if (todayRows.length) {
+      var ts = summarize(todayRows);
+      if (ts.hit > 0) {
+        box.appendChild(el("p", "accuracy-banner",
+          "🎯 今日は" + ts.decided + "試合中" + ts.hit + "試合的中！"));
+      }
+    }
+
     var byTournament = groupRows(rows, function (m) {
       return m.date_label + " " + m.tournament;
     });

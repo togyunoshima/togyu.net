@@ -14,6 +14,11 @@
   if (!window.togyuSupabase) return;
   var sb = window.togyuSupabase;
   var myVotes = null; // match_key -> choice（未ログイン・未取得は null）
+  var liveWinners = {}; // match_key -> east/west/draw/cancelled（速報分）
+
+  function winnerOf(el) {
+    return liveWinners[el.dataset.matchKey] || el.dataset.winner || "";
+  }
 
   function render(totals) {
     // NEXT FIGHT切り替えで差し替わった要素も拾えるよう毎回探し直す
@@ -42,6 +47,7 @@
       var choice = myVotes ? myVotes[el.dataset.matchKey] : null;
       var name = choice === "east" ? el.dataset.eastName
         : choice === "west" ? el.dataset.westName : "";
+      el.classList.remove("hm-my-vote-hit");
       if (!name) {
         el.hidden = true;
         el.textContent = "";
@@ -49,15 +55,68 @@
       }
       var closed = el.dataset.deadline &&
         Date.now() >= Date.parse(el.dataset.deadline);
-      el.textContent = closed
-        ? "✓ あなたは" + name + "を予想しました"
-        : "✓ あなたは" + name + "を予想中";
+      var winner = winnerOf(el);
+      if ((winner === "east" || winner === "west") && choice === winner) {
+        // 予想的中（ゆぴ希望 2027-01-01）。注目の対戦では
+        // 「あなたは○○を予想しました」を置き換える
+        el.textContent = "🎯 予想的中！" + name;
+        el.classList.add("hm-my-vote-hit");
+      } else {
+        el.textContent = closed
+          ? "✓ あなたは" + name + "を予想しました"
+          : "✓ あなたは" + name + "を予想中";
+      }
+      el.hidden = false;
+    });
+    // 予想ページの的中バッジ（結果の下）。外れは小さく、
+    // 未投票・引き分け・取り消し・結果未確定では出さない
+    var badges = Array.prototype.slice.call(
+      document.querySelectorAll("[data-hit-badge]"));
+    badges.forEach(function (el) {
+      var choice = myVotes ? myVotes[el.dataset.matchKey] : null;
+      var name = choice === "east" ? el.dataset.eastName
+        : choice === "west" ? el.dataset.westName : "";
+      var winner = winnerOf(el);
+      el.className = "vote-hit-badge";
+      if (!name || (winner !== "east" && winner !== "west")) {
+        el.hidden = true;
+        el.textContent = "";
+        return;
+      }
+      var sub = document.createElement("span");
+      sub.className = "vote-hit-sub";
+      sub.textContent = "あなたは" + name + "を予想していました";
+      el.textContent = choice === winner ? "🎯 予想的中！" : "今回は外れ…";
+      el.appendChild(sub);
+      el.classList.add(choice === winner ? "is-hit" : "is-miss");
       el.hidden = false;
     });
   }
 
+  function loadLive() {
+    if (!document.querySelector("[data-my-vote],[data-hit-badge]")) return;
+    if (!window.TOGYU_SUPABASE_URL ||
+        !window.TOGYU_SUPABASE_PUBLISHABLE_KEY) return;
+    fetch(window.TOGYU_SUPABASE_URL +
+      "/rest/v1/live_results?select=match_key,winner,time_text",
+      { cache: "no-store", headers: {
+        apikey: window.TOGYU_SUPABASE_PUBLISHABLE_KEY,
+        Authorization: "Bearer " + window.TOGYU_SUPABASE_PUBLISHABLE_KEY
+      } })
+      .then(function (res) { return res.ok ? res.json() : []; })
+      .then(function (rows) {
+        (rows || []).forEach(function (r) {
+          liveWinners[r.match_key] =
+            String(r.time_text || "").trim() === "取り消し"
+              ? "cancelled" : r.winner;
+        });
+        renderMine();
+      })
+      .catch(function () { /* 速報が読めなくても静的表示で出す */ });
+  }
+
   function loadMine() {
-    if (!document.querySelector("[data-my-vote]")) return;
+    if (!document.querySelector("[data-my-vote],[data-hit-badge]")) return;
     sb.auth.getSession().then(function (res) {
       var user = res.data.session ? res.data.session.user : null;
       if (!user) {
@@ -99,6 +158,7 @@
   window.togyuRefreshVoteTotals = load;
   load();
   loadMine();
+  loadLive();
   if (sb.auth.onAuthStateChange) {
     sb.auth.onAuthStateChange(function () { loadMine(); });
   }
