@@ -372,6 +372,11 @@ class Converter:
     # ---------------------------------------------------------- 歴代王者
     def rekidai_line(self, tournament, match, winner, time_text, venue):
         banzuke = match.get("banzuke") or ""
+        # 対象は4階級（ミニ軽量級・軽量級・中量級・全島一）の
+        # 優勝旗争奪戦／決定戦だけ。成人杯はチャンピオンの概念が
+        # ないため対象外（ゆぴ指定 2027-01-01）
+        if "成人杯" in banzuke:
+            return None
         if "争奪戦" not in banzuke and "決定戦" not in banzuke:
             return None
         fname = next((f for klass, f in TITLE_CLASSES if klass in banzuke), None)
@@ -389,14 +394,17 @@ class Converter:
             self.errors.append(
                 f"歴代王者 {fname} に {era} の行が既にあります（二重実行防止）")
             return None
-        # 東がチャンピオン、西がチャレンジャー（現行ルール）
+        # 東がチャンピオン、西がチャレンジャー（現行ルール）。
+        # チャレンジャー勝利（交代）と決定戦の勝者は新王者として採番し、
+        # チャンピオン防衛はNo.なし。採番のない階級（全島一）はそのまま。
+        numbers = [int(ln.split("|")[0]) for ln in data_lines
+                   if ln.split("|")[0].strip().isdigit()]
+        new_no = str(max(numbers) + 1) if numbers else ""
         if winner == "west":
-            champ, opp = match["west"], match["east"]
-            numbers = [int(ln.split("|")[0]) for ln in data_lines
-                       if ln.split("|")[0].strip().isdigit()]
-            no = str(max(numbers) + 1) if numbers else ""
+            champ, opp, no = match["west"], match["east"], new_no
         elif winner == "east":
-            champ, opp, no = match["east"], match["west"], ""
+            champ, opp = match["east"], match["west"]
+            no = new_no if "決定戦" in banzuke else ""
         else:  # 引き分けはチャンピオン防衛扱い、タイム欄は従来表記
             champ, opp, no = match["east"], match["west"], ""
             time_text = "引き分け"

@@ -1,6 +1,10 @@
 // togyu.net Web Push 送信（通知設定の種類ごと）
 // 種類: 結果速報／大会結果完成／プログラム公開／計量結果公開／
 // その他の記事公開／投票締切リマインド／投票受付開始（ゆぴ指定 2026-12-30）。
+// チャンピオン交代時は、設定項目を増やさず結果速報オンの人へ
+// 「新チャンピオン誕生！」も送る（ゆぴ指定 2027-01-01。対象は
+// ミニ軽量級・軽量級・中量級・全島一の優勝旗争奪戦／決定戦だけ。
+// 成人杯はチャンピオンの概念がないため対象外）。
 // 結果系は live_results トリガーが mode:"result" で即時呼び、
 // 記事系・投票受付開始は pg_cron の mode:"check"（5分ごと）で
 // push-meta.json と送信記録（push_event_log）を照合して新規分だけ送る。
@@ -316,6 +320,7 @@ type PushMeta = {
     east: string;
     west: string;
     result_url: string;
+    cancelled?: boolean;
   }[];
   tournaments: {
     date: string;
@@ -398,6 +403,38 @@ async function handleResults(
       tag: `togyu-${row.match_key}`,
     });
     results.push({ kind: "result_each", match_key: row.match_key, sent });
+    // 新チャンピオン誕生: 4階級の優勝旗争奪戦でチャレンジャー（西）が
+    // 勝った時と、決定戦で勝者が決まった時だけ。成人杯は対象外。
+    // 東＝チャンピオン、西＝チャレンジャー（現行ルール）。
+    const titleClass = ["ミニ軽量級", "軽量級", "中量級", "全島一"]
+      .find((c) => m.banzuke.includes(c));
+    const isTitleMatch = !!titleClass &&
+      !m.banzuke.includes("成人杯") &&
+      (m.banzuke.includes("争奪戦") || m.banzuke.includes("決定戦"));
+    const championChanged = isTitleMatch && !cancelled &&
+      (m.banzuke.includes("決定戦")
+        ? (row.winner === "east" || row.winner === "west")
+        : row.winner === "west");
+    if (championChanged) {
+      const champName = row.winner === "east" ? m.east : m.west;
+      const champKey =
+        `champion:${row.match_key}:${row.winner}:${row.time_text}`;
+      if (await claimEvent(admin, champKey, "champion")) {
+        const champSent = await sendToSubs(admin, subs, {
+          title: "新チャンピオン誕生！",
+          body: `${titleClass}新チャンピオン ${champName}（${
+            timeLabel(row.time_text)
+          }）`,
+          url: m.result_url,
+          tag: `togyu-champion-${row.match_key}`,
+        });
+        results.push({
+          kind: "champion",
+          match_key: row.match_key,
+          sent: champSent,
+        });
+      }
+    }
   }
   // 大会結果完成: その大会の全試合が live_results にそろったら1回だけ
   for (const date of touchedDates) {
