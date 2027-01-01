@@ -2922,19 +2922,20 @@ html[data-theme="light"] .hm-my-vote { color: #d9261c; }
   .basho-table { font-size: 13px; }
 
   /* 予想・AI予想のカードは2列で横幅を活かす */
-  main:has(> .vote-match), main:has(> .ai-card ~ .ai-card) {
+  main:has(> .vote-match) {
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px; align-items: start;
   }
-  main:has(> .vote-match) > *, main:has(> .ai-card ~ .ai-card) > * {
+  main:has(> .vote-match) > * {
     grid-column: 1 / -1; min-width: 0;
   }
-  main:has(> .vote-match) > .vote-match,
-  main:has(> .ai-card ~ .ai-card) > .ai-card {
+  main:has(> .vote-match) > .vote-match {
     grid-column: auto; margin-top: 0; margin-bottom: 16px;
   }
   .ai-card, .ai-accuracy { padding: 20px; }
   .ai-reasons, .ai-accuracy p { font-size: 14px; }
+  /* AI予想：カードは1列（ゆぴ指定 2027-01-01） */
+  .ai-tournament[hidden] { display: none; }
 
   /* 相性データ：統計4列、相手カード2列 */
   .aishou-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -2950,6 +2951,7 @@ html[data-theme="light"] .hm-my-vote { color: #d9261c; }
   .aishou-matches { font-size: 14px; }
 }
 
+.ai-tournament[hidden] { display: none; }
 /* 予想ページ：大会選択は日付の横並びボタン（css60、ゆぴ指定 2026-12-20）。
    大会が増えたら横スクロールで対応する */
 .vote-date-row {

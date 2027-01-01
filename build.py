@@ -3682,11 +3682,15 @@ def build_ai_yosou(bulls, matches, programs_by_date):
     hist = defaultdict(list)  # id -> [(date_key, 結果, 相手ID, 秒, 場所, 相手名)]
     ordered = sorted([m for m in matches if m["date_key"]],
                      key=lambda m: (m["date_key"], m["place"]))
+    # 過去大会のAI予想結果は、大会前のレーティングで再現する
+    # （結果が入った後の値で予想し直さない。ゆぴ希望 2027-01-01）
+    rating_before = {}
     i = 0
     while i < len(ordered):
         j = i
         while j < len(ordered) and ordered[j]["date_key"] == ordered[i]["date_key"]:
             j += 1
+        rating_before[ordered[i]["date_key"]] = dict(rating)
         pending = []
         for m in ordered[i:j]:
             ka = ("id:" + m["a_id"]) if m["a_id"] else ("name:" + m["a_name"])
@@ -3715,8 +3719,11 @@ def build_ai_yosou(bulls, matches, programs_by_date):
     for rows in hist.values():
         rows.sort(key=lambda x: x[0])
 
-    def stats(bid):
+    def stats(bid, before_date=None):
         rows = hist.get(bid, []) if bid else []
+        if before_date:
+            rows = [r for r in rows if r[0] < before_date]
+        rating_map = rating_before.get(before_date, rating) if before_date else rating
         wins = sum(1 for r in rows if r[1] == "勝")
         losses = sum(1 for r in rows if r[1] == "敗")
         draws = sum(1 for r in rows if r[1] == "分")
@@ -3730,7 +3737,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
         avg_win_t = sum(win_times) / len(win_times) if len(win_times) >= 2 else None
         long_rows = [r for r in rows if r[3] and r[3] >= 600]
         indoor_rows = [r for r in rows if r[4] in AI_INDOOR_VENUES]
-        opp_ratings = [rating["id:" + r[2]] for r in rows if r[2]]
+        opp_ratings = [rating_map.get("id:" + r[2], 1500.0) for r in rows if r[2]]
         return {
             "n": len(rows), "wins": wins, "losses": losses, "draws": draws,
             "streak": streak, "avg_win_t": avg_win_t,
@@ -3741,7 +3748,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
             "indoor_n": len(indoor_rows),
             "opp_avg": (sum(opp_ratings) / len(opp_ratings)
                         if opp_ratings else None),
-            "rating": rating["id:" + bid] if bid else 1500.0,
+            "rating": rating_map.get("id:" + bid, 1500.0) if bid else 1500.0,
         }
 
     def type_label(st):
@@ -3758,22 +3765,75 @@ def build_ai_yosou(bulls, matches, programs_by_date):
     if weighin_path.exists():
         weighin = json.loads(weighin_path.read_text(encoding="utf-8")).get("matches", {})
 
-    tournaments = _load_upcoming_tournaments()
+    # 過去のAI予想結果も残す（ゆぴ希望 2027-01-01）。並びは予想ページと
+    # 同じく、開催予定（近い順）→過去分（新しい順）。最初は次の大会を表示
+    now = _now_jst()
+    all_t = []
+    for fname in ("upcoming.json", "vote_archive.json"):
+        path = DATA_DIR / fname
+        if path.exists():
+            all_t += json.loads(path.read_text(encoding="utf-8")).get("tournaments", [])
+    def _is_past(t):
+        dl = _deadline_of(t)
+        return bool(dl and now >= dl)
+    future_t = sorted((t for t in all_t if not _is_past(t)), key=lambda t: t["date"])
+    past_t = sorted((t for t in all_t if _is_past(t)), key=lambda t: t["date"], reverse=True)
+    tournaments = [(t, False) for t in future_t] + [(t, True) for t in past_t]
+
+    # 過去分の実際の勝者（戦歴データと日付＋牛ID／名前で照合）
+    by_date = {}
+    for m in matches:
+        if m["date_key"]:
+            by_date.setdefault(m["date_key"], []).append(m)
+    def actual_winner(t, m, east_id, west_id):
+        if m.get("cancelled") or cancelled_reason(m.get("match_key")):
+            return "cancelled"
+        if m.get("winner") in ("east", "west", "draw"):
+            return m["winner"]
+        dk = tuple(int(x) for x in t["date"].split("-"))
+        east, west = _norm_name(m["east"]), _norm_name(m["west"])
+        for r in by_date.get(dk, []):
+            ids_match = (east_id and west_id and r["a_id"] and r["b_id"]
+                         and {str(east_id), str(west_id)} == {str(r["a_id"]), str(r["b_id"])})
+            names_match = {_norm_name(r["a_name"]), _norm_name(r["b_name"])} == {east, west}
+            if not (ids_match or names_match):
+                continue
+            if r["winner"] == "引き分け":
+                return "draw"
+            east_is_a = (east_id and str(east_id) == str(r["a_id"])) or east == _norm_name(r["a_name"])
+            return "east" if (r["winner"] == "A") == bool(east_is_a) else "west"
+        return None
 
     sections = []
+    date_buttons = []
     total = 0
-    for t in tournaments:
+    for idx, (t, past_flag) in enumerate(tournaments):
         y, mo, d = (int(x) for x in t["date"].split("-"))
         dk = (y, mo, d)
         weekday = "月火水木金土日"[datetime.date(*dk).weekday()]
+        # 大会切り替えは予想ページと同じ日付ボタン・横並び1行
+        # （ゆぴ希望 2027-01-01）。過去分は「結果」表示で区別する
+        label = f"{y}年{mo}月{d}日 {esc(t['title'])}"
+        sub = "結果" if past_flag else f"{weekday}曜"
+        date_buttons.append(
+            f'<button type="button" class="vote-date-btn'
+            f'{" is-active" if idx == 0 else ""}'
+            f'{" is-past" if past_flag else ""}"'
+            f' data-target="ai-t-{idx}"'
+            f' aria-pressed="{"true" if idx == 0 else "false"}"'
+            f' aria-label="{label}" title="{label}">'
+            f'<span class="vote-date-main">{mo}/{d}</span>'
+            f'<span class="vote-date-sub">{sub}</span></button>')
         prog = programs_by_date.get(dk) or {}
         venue = ""
         for line in prog.get("meta", []):
             if "場" in line and "所" in line:
                 venue = re.sub(r"^場\s*所：", "", line).strip()
         cards = []
+        hit_n = hit_total = 0
         for match_idx, m in enumerate(t.get("matches", [])):
-            total += 1
+            if not past_flag:
+                total += 1
             sides = {}
             for side in ("east", "west"):
                 name = m.get(side, "")
@@ -3781,7 +3841,8 @@ def build_ai_yosou(bulls, matches, programs_by_date):
                 if bid not in bull_by_id:
                     bid = ""
                 sides[side] = {
-                    "name": name, "bid": bid, "st": stats(bid),
+                    "name": name, "bid": bid,
+                    "st": stats(bid, dk if past_flag else None),
                     "title": program_title_label(
                         programs_by_date, dk, match_idx, m, side)}
             east, west = sides["east"], sides["west"]
@@ -3812,7 +3873,8 @@ def build_ai_yosou(bulls, matches, programs_by_date):
             # 再戦の相性
             if east["bid"] and west["bid"]:
                 past = [r for r in hist.get(east["bid"], [])
-                        if r[2] == west["bid"]]
+                        if r[2] == west["bid"]
+                        and (not past_flag or r[0] < dk)]
                 if past:
                     ew = sum(1 for r in past if r[1] == "勝")
                     ww = sum(1 for r in past if r[1] == "敗")
@@ -3905,6 +3967,34 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 <span class="ai-pct">{pct}<small>%</small></span>
 </div>""")
             reason_items = "".join(f"<li>{esc(r)}</li>" for r in reasons)
+            result_html = ""
+            if past_flag:
+                aw = actual_winner(t, m, east["bid"], west["bid"])
+                fav_side = "east" if pct_east > pct_west else "west" if pct_west > pct_east else ""
+                if aw == "cancelled":
+                    result_html = '<p class="ai-verdict">結果：取り消し</p>'
+                elif aw == "draw":
+                    result_html = '<p class="ai-verdict">結果：引き分け</p>'
+                elif aw in ("east", "west"):
+                    winner_name = east["name"] if aw == "east" else west["name"]
+                    if fav_side:
+                        hit_total += 1
+                        if fav_side == aw:
+                            hit_n += 1
+                            mark = "　🎯 AI予想的中！"
+                        else:
+                            mark = "　AI予想は外れ…"
+                    else:
+                        mark = ""
+                    result_html = (f'<p class="ai-verdict">結果：{esc(winner_name)} の勝ち'
+                                   f'{mark}</p>')
+                links_html = (
+                    f'<a class="hm-card-link" href="{esc(program_href(dk))}">プログラムを見る</a>'
+                    f'<a class="hm-card-link hm-card-vote" href="{esc(result_href(dk))}">結果ページを見る</a>')
+            else:
+                links_html = (
+                    f'<a class="hm-card-link" href="{esc(program_href(dk))}">プログラムを見る</a>'
+                    f'<a class="hm-card-link hm-card-vote" href="vote.html?match={esc(m["match_key"])}#vote-m-{esc(m["match_key"])}">自分の予想を投票する</a>')
             cards.append(f"""
 <article class="ai-card">
 <p class="ai-banzuke">{esc(m.get('banzuke') or '対戦')}</p>
@@ -3913,15 +4003,57 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 <span class="ai-bar-east" style="width:{pct_east}%"></span>
 </div>
 <p class="ai-verdict">{esc(verdict)}</p>
+{result_html}
 <ul class="ai-reasons">{reason_items}</ul>
 <div class="hm-card-links">
-<a class="hm-card-link" href="{esc(program_href(dk))}">プログラムを見る</a>
-<a class="hm-card-link hm-card-vote" href="vote.html?match={esc(m['match_key'])}#vote-m-{esc(m['match_key'])}">自分の予想を投票する</a>
+{links_html}
 </div>
 </article>""")
+        past_note = ""
+        if past_flag:
+            past_note = ('<p class="ai-note">過去のAI予想結果'
+                         '（予想は大会前のレーティングで計算しています）'
+                         + (f'　AI予想 {hit_total}試合中{hit_n}試合的中' if hit_total else '')
+                         + '</p>')
         sections.append(f"""
+<section class="ai-tournament" id="ai-t-{idx}"{' hidden' if idx else ''}>
 <h2 class="section-title">{mo}月{d}日（{weekday}）{esc(t['title'])}</h2>
-{''.join(cards)}""")
+{past_note}
+{''.join(cards)}
+</section>""")
+
+    # 大会切り替えボタンは予想ページと同じく上下両方に置き、連動させる
+    def select_box(extra_class=""):
+        return (
+            f'<div class="vote-select-box{extra_class}">'
+            '<p class="vote-select-label">'
+            '📅 AI予想を見る大会を選ぶ</p>'
+            '<p class="vote-select-hint">日付をタップして大会を切り替えられます（過去の大会のAI予想結果も見られます）</p>'
+            '<div class="vote-date-row" role="group" aria-label="AI予想を見る大会を選ぶ">'
+            + "".join(date_buttons) + "</div></div>")
+
+    select_html = ""
+    if sections:
+        select_html = (
+            select_box()
+            + '<script>(function(){function init(){'
+            'var btns=document.querySelectorAll(".vote-date-btn");'
+            'function show(id,clicked){document.querySelectorAll(".ai-tournament").forEach(function(sec){'
+            'sec.hidden = sec.id !== id;});'
+            'btns.forEach(function(btn){var on=btn.getAttribute("data-target")===id;'
+            'btn.classList.toggle("is-active",on);'
+            'btn.setAttribute("aria-pressed",on?"true":"false");'
+            'if(on){var row=btn.parentElement;'
+            'row.scrollLeft=btn.offsetLeft-row.clientWidth/2+btn.clientWidth/2;}});'
+            'if(clicked&&clicked.closest(".vote-select-box-bottom")){'
+            'var sec=document.getElementById(id);'
+            'if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});}}'
+            'btns.forEach(function(btn){btn.addEventListener("click",function(){'
+            'show(btn.getAttribute("data-target"),btn);});});'
+            '}'
+            'if(document.readyState==="loading")'
+            'document.addEventListener("DOMContentLoaded",init);else init();'
+            '})();</script>')
 
     body = f"""
 <section class="hero hm-hero">
@@ -3938,7 +4070,9 @@ def build_ai_yosou(bulls, matches, programs_by_date):
 <p>勝率は戦歴データ{len(matches)}試合から計算したレーティングで出しています。計量があるタイトルマッチだけ、体重差も少し加味しています。連勝・タイプ・会場適性などは根拠表示に使っています。</p>
 <p>※レーティングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。</p>
 </div>
+{select_html}
 {''.join(sections) if sections else '<div class="ai-accuracy"><p>現在、予想対象の大会はありません。次の大会のプログラムが公開されたら、ここにAI予想が出ます。</p></div>'}
+{select_box(" vote-select-box-bottom") if sections else ''}
 <p class="ai-note">※戦歴データがない牛は基準値1500で計算しています。予想は的中を保証するものではありません。</p>
 """
     (DIST / "ai-yosou.html").write_text(
