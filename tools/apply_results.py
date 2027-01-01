@@ -408,7 +408,19 @@ class Converter:
         else:  # 引き分けはチャンピオン防衛扱い、タイム欄は従来表記
             champ, opp, no = match["east"], match["west"], ""
             time_text = "引き分け"
-        line = f"{no}|{champ}|{opp}|{time_text}|{era}|{venue}|"
+        # 備考欄は既存の書き方に合わせ、チャンピオンの元名を
+        # 「名前(元 ○○,元沖縄 ○○)」の形で入れる（ゆぴ指定 2027-01-01。
+        # 元名が無い牛は空欄のまま）
+        note = ""
+        for r in self.master_rows + self.new_master_rows:
+            if r["現在名"].strip() == champ:
+                formers = [p.strip() for p in
+                           re.split(r"\s*/\s*", r.get("元名リスト") or "")
+                           if p.strip()]
+                if formers:
+                    note = f"{champ}({','.join(formers)})"
+                break
+        line = f"{no}|{champ}|{opp}|{time_text}|{era}|{venue}|{note}"
         for i, ln in enumerate(lines):
             if "|" in ln and not ln.startswith(("#", ">", "!")):
                 lines.insert(i, line)
