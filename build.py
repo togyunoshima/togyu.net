@@ -403,7 +403,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20270101-css80">
+<link rel="stylesheet" href="{prefix}style.css?v=20270101-css81">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1130,6 +1130,8 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 <div class="pc-home-fill">
 <div class="pc-fill-card"><h3>勝敗予想 受付中</h3><p>次の大会の全試合を予想しよう<br>締切は対戦開始まで</p><a class="pc-fill-btn" href="vote.html">予想する</a></div>
 <div class="pc-fill-card"><h3>計量結果</h3><p>タイトルマッチの計量結果<br>過去の計量結果も見られます</p><a class="pc-fill-btn" href="keiryoitiran/">計量結果を見る</a></div>
+<div class="pc-fill-card"><h3>歴代王者</h3><p>全島一・中量級・軽量級・ミニ軽量級<br>歴代チャンピオンの一覧</p><a class="pc-fill-btn" href="rekidai.html">歴代王者を見る</a></div>
+<div class="pc-fill-card"><h3>戦歴検索</h3><p>牛の名前・元の名前で検索<br>通算成績と対戦の記録</p><a class="pc-fill-btn" href="search.html">戦歴を検索する</a></div>
 </div>
 </div><div class="pc-home-side">
 {champ_html}
@@ -1370,10 +1372,26 @@ def build_push_meta(entries):
     }, ensure_ascii=False), encoding="utf-8")
 
 
-def build_bull_pages(bulls, matches):
+def build_bull_pages(bulls, matches, programs=()):
     out = DIST / "bulls"
     out.mkdir(parents=True, exist_ok=True)
     vote_entries = _upcoming_vote_entries(bulls)
+    # 今の地区・牛主（調教師）は、直近のプログラム記載から拾う
+    # （ゆぴ指定 2027-01-01）。記載が無い牛は過去を振り返らず何も書かない。
+    latest_info = {}
+    for prog in sorted(programs, key=lambda p: p.get("date") or ""):
+        for m in prog.get("matches", []):
+            for side in ("east", "west"):
+                cell = m.get(side) or {}
+                bid = cell.get("bull_id")
+                if not bid:
+                    continue
+                district = (cell.get("district") or "").strip()
+                owner = (cell.get("owner") or "").strip()
+                owner = re.sub(r"^[(（]\s*|\s*[)）]$", "", owner).strip()
+                owner = re.sub(r"\s*[:：]\s*", "：", owner)
+                if district or owner:
+                    latest_info[bid] = (district, owner)
     for b in bulls:
         mine = []
         for m in matches:
@@ -1450,6 +1468,13 @@ def build_bull_pages(bulls, matches):
         vote_cta = (f'<a class="vote-cta" href="../vote.html?match={esc(match_key)}'
                     f'#vote-m-{esc(match_key)}">次の大会を予想する</a>'
                     if match_key else "")
+        info_html = ""
+        district, owner = latest_info.get(b["id"], ("", ""))
+        info_parts = ([f"地区：{esc(district)}"] if district else []) + \
+            ([esc(owner)] if owner else [])
+        if info_parts:
+            info_html = (f'<p class="bull-hero-info">'
+                         f'{" ・ ".join(info_parts)}</p>')
         body = f"""
 <section class="bull-hero">
 <div class="hero-shade"></div>
@@ -1457,6 +1482,7 @@ def build_bull_pages(bulls, matches):
 <p class="hero-kicker">戦 歴</p>
 <h1 class="bull-hero-name">{esc(b['name'])}</h1>
 <p class="bull-hero-rec"><b>{win}勝</b> {lose}敗 {draw}分{streak_html} ・ 勝率{win_rate}</p>
+{info_html}
 {former_html}
 </div>
 </section>
@@ -6830,7 +6856,7 @@ def main():
     # モックアップページは公開準備でリダイレクト化済み（上記）。
     build_home_page(bulls, matches, tournaments, by_date, program_dates,
                     programs_by_date)
-    build_bull_pages(bulls, matches)
+    build_bull_pages(bulls, matches, programs)
     build_search()
     build_tournaments(tournaments, by_date, program_dates)
     build_weighin_pages(tournaments, by_date, program_dates)
