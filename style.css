@@ -3366,3 +3366,24 @@ html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
   /* 戦歴表は横いっぱい＋見出し固定 */
   .senreki-table thead th { position: sticky; top: 0; z-index: 2; }
 }
+
+/* ---------- PC版 対戦表をもう少し大きく（ゆぴ指定 2027-01-01、css75） ----------
+   PC（1024px以上）だけ。対戦表幅1200→1320px、牛名最大34→38px、
+   タイム・○最大21→24px、番付28→31px、前付け19→21px、
+   戦績・牛主最大17→19px、地区15→17px、見出し20→22px。
+   長い牛名は --prog-vw（表幅1320px基準）で今まで通り縮み、はみ出さない。
+   スマホ表示は一切変えない。 */
+@media (min-width: 1024px) {
+  body.tournament-page main { max-width: 1320px; }
+  body.tournament-page footer { max-width: 1320px; }
+  :root {
+    --prog-vw: min(12.92px, calc((100vw - 28px) / 100));
+    --scale-10: 1.7; --scale-11: 1.727; --scale-125: 1.68;
+    --scale-13: 1.615; --scale-16: 1.938; --scale-215: 1.767;
+    --time-scale: 1.778;
+  }
+  .program-table thead th { font-size: 22px !important; padding: 12px 2px; }
+  .program-table th, .program-table td { padding: 16px 8px; }
+  .program-table tfoot .notes-row td { font-size: 20px; padding: 16px 8px; }
+  .weighin-list-table .weighin-label { font-size: 21px !important; }
+}
