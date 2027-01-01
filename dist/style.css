@@ -3590,3 +3590,74 @@ html[data-theme="light"] .senreki-table {
 html[data-theme="light"] .hm-champ-defense {
   background: rgba(217,38,28,.12); color: #b03a2e;
 }
+
+/* ---------- PC版 ホーム 会員登録の案内欄（ゆぴ指定 2027-01-01、css84） ----------
+   PC（1024px以上）だけ、2列エリアと大会日程の間のスペースに表示。
+   スマホ版の並びはそのまま（表示しない）。 */
+.pc-member-promo { display: none; }
+@media (min-width: 1024px) {
+  .pc-member-promo {
+    display: block; margin: 34px 0 8px; padding: 30px 34px 34px;
+    border: 1px solid #4a3a2a; border-radius: 18px;
+    background: linear-gradient(160deg, rgba(44,36,28,.95), rgba(30,27,23,.92));
+  }
+  .pc-member-promo-head { text-align: center; margin-bottom: 24px; }
+  .pc-member-promo-kicker {
+    margin: 0 0 6px; font-size: 12px; font-weight: 900;
+    letter-spacing: .42em; color: #e8c877;
+  }
+  .pc-member-promo-head h2 {
+    margin: 0 0 10px; font-size: 30px; line-height: 1.4;
+    font-family: "Hiragino Mincho ProN", "Yu Mincho", serif;
+  }
+  .pc-member-promo-head p {
+    margin: 0 auto; max-width: 820px; font-size: 17px;
+    line-height: 1.8; color: #d8cfc0;
+  }
+  .pc-member-plans {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    align-items: stretch;
+  }
+  .pc-member-plan {
+    position: relative; display: flex; flex-direction: column;
+    padding: 24px 28px 28px; border-radius: 14px;
+    border: 1px solid #4a3a2a; background: rgba(20,18,16,.55);
+  }
+  .pc-member-plan-paid { border-color: #c0392b; }
+  .pc-member-badge {
+    position: absolute; top: -14px; right: 22px; margin: 0;
+    padding: 4px 16px; border-radius: 999px; background: #c0392b;
+    color: #fff; font-size: 15px; font-weight: 900;
+  }
+  .pc-member-plan h3 { margin: 0; font-size: 23px; }
+  .pc-member-price {
+    margin: 6px 0 14px; font-size: 30px; font-weight: 900; color: #e8c877;
+  }
+  .pc-member-plan ul {
+    margin: 0 0 22px; padding-left: 1.25em; flex: 1;
+    font-size: 16.5px; line-height: 1.85; color: #e6ddcf;
+  }
+  .pc-member-btn {
+    align-self: flex-start; display: inline-block; background: #c0392b;
+    color: #fff; font-weight: 900; padding: 12px 28px;
+    border-radius: 999px; font-size: 17px; text-decoration: none;
+  }
+  .pc-member-btn:hover { color: #fff; }
+  .pc-member-btn-free { background: #2456a6; }
+  html[data-theme="light"] .pc-member-promo {
+    background: linear-gradient(160deg, rgba(255,252,246,.96), rgba(248,241,230,.94));
+    border-color: #ddd0ba;
+  }
+  html[data-theme="light"] .pc-member-promo-kicker { color: #a93226; }
+  html[data-theme="light"] .pc-member-promo-head h2 { color: #241d16; }
+  html[data-theme="light"] .pc-member-promo-head p { color: #444; }
+  html[data-theme="light"] .pc-member-plan {
+    background: rgba(255,255,255,.92); border-color: #ddd;
+  }
+  html[data-theme="light"] .pc-member-plan-paid { border-color: #c0392b; }
+  html[data-theme="light"] .pc-member-plan h3 { color: #241d16; }
+  html[data-theme="light"] .pc-member-price { color: #a93226; }
+  html[data-theme="light"] .pc-member-plan ul { color: #333; }
+  html[data-theme="light"] .pc-member-btn,
+  html[data-theme="light"] .pc-member-btn:hover { color: #fff; }
+}

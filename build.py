@@ -403,7 +403,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20270101-css83">
+<link rel="stylesheet" href="{prefix}style.css?v=20270101-css84">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -1147,6 +1147,38 @@ def build_home_page(bulls, matches, tournaments, by_date, program_dates,
 {champ_html}
 {streak_html}
 </div></div>
+<section class="pc-member-promo" aria-label="会員登録のご案内">
+<div class="pc-member-promo-head">
+<p class="pc-member-promo-kicker">MEMBERSHIP</p>
+<h2>会員登録で、闘牛をもっと楽しもう</h2>
+<p>対戦表・結果・戦歴の閲覧は無料。会員になると、予想に参加したり、データで次の対戦を読み解いたりできます。</p>
+</div>
+<div class="pc-member-plans">
+<article class="pc-member-plan">
+<h3>無料会員</h3>
+<p class="pc-member-price">0円</p>
+<ul>
+<li>勝敗予想に投票できる（締切まで変更・取り消しOK）</li>
+<li>あなたの予想的中率が見られる</li>
+<li>結果速報・プログラム公開などを通知で受け取れる</li>
+</ul>
+<a class="pc-member-btn pc-member-btn-free js-member-link" href="member.html" data-member-href="member.html" data-mypage-href="mypage.html">無料で登録する</a>
+</article>
+<article class="pc-member-plan pc-member-plan-paid">
+<p class="pc-member-badge">最初の1ヶ月無料</p>
+<h3>有料会員</h3>
+<p class="pc-member-price">月額400円</p>
+<ul>
+<li>AI予想：対戦カードごとの勝率％と、その根拠</li>
+<li>ELOランキングで全牛の強さを順位でチェック</li>
+<li>「もし対戦させたら」・対戦カード詳細比較・相性データ</li>
+<li>調子グラフと大会シミュレーションで勝敗確率を予想</li>
+<li>広告なしで対戦表・戦歴をすっきり閲覧</li>
+</ul>
+<a class="pc-member-btn" href="paid-plan.html">有料会員の内容を見る</a>
+</article>
+</div>
+</section>
 {schedule_html}
 <h2 class="section-title">闘牛場</h2>
 <div class="venues">
