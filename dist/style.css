@@ -3174,3 +3174,51 @@ html[data-theme="light"] .hm-my-vote.hm-my-vote-hit { color: #d9261c; }
   .program-table thead th { font-size: 17px !important; }
   .weighin-list-table .weighin-label { font-size: 16px !important; }
 }
+
+/* ---------- PC版 文字のコントラスト修正（ゆぴ指定 2027-01-01、css70） ----------
+   PCで本文幅が広がり背景写真の透かしが文字に重なって見にくくなったため、
+   PCだけ透かしを弱め、表・カードの地を濃くし、薄い補助文字を濃く／明るくする。
+   スマホ表示は変えない。あわせて対戦表一覧の「結果」はセル全体を押せる形にし、
+   隣の大会名（プログラム）リンクを誤って押さないようにする（スマホも同じ）。 */
+.program-list-table td.prog-result { padding: 0; }
+.program-list-table td.prog-result a {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 8px 4px; position: relative; z-index: 1;
+}
+.program-list-table td.prog-title a { position: relative; z-index: 0; }
+@media (min-width: 1024px) {
+  body::before { opacity: .05; }
+  html[data-theme="light"] body::before { opacity: .06; }
+  main { background: rgba(20, 18, 16, .55); }
+  footer { background: rgba(20, 18, 16, .55); color: #d8cbb8; }
+  html[data-theme="light"] main { background: rgba(255, 255, 255, .88); }
+  html[data-theme="light"] footer { background: rgba(255, 255, 255, .88); color: #555; }
+  .note, .published, .breadcrumb, .breadcrumb a,
+  .hm-section-lead, .hm-vs-district, .hm-vs-record,
+  .hm-vote-main small, .hm-rank-main small, .hm-result-main small,
+  .hm-champ-meta, .hm-result-time, .ai-note, .ai-record,
+  .vote-note, .vote-vs, .vote-record-none { color: #d8cbb8; }
+  html[data-theme="light"] .note,
+  html[data-theme="light"] .published,
+  html[data-theme="light"] .breadcrumb,
+  html[data-theme="light"] .breadcrumb a,
+  html[data-theme="light"] .hm-section-lead,
+  html[data-theme="light"] .hm-vs-district,
+  html[data-theme="light"] .hm-vs-record,
+  html[data-theme="light"] .hm-champ-meta,
+  html[data-theme="light"] .vote-note,
+  html[data-theme="light"] .vote-vs { color: #555; }
+  table, .basho-table, .senreki-table, .program-list-table {
+    background: linear-gradient(rgba(30, 27, 23, .94), rgba(30, 27, 23, .92));
+  }
+  .program-table {
+    background: linear-gradient(rgba(250, 244, 233, .94), rgba(241, 231, 214, .92));
+  }
+  html[data-theme="light"] table,
+  html[data-theme="light"] .basho-table,
+  html[data-theme="light"] .senreki-table,
+  html[data-theme="light"] .program-list-table,
+  html[data-theme="light"] .program-table {
+    background: linear-gradient(rgba(250, 244, 233, .94), rgba(241, 231, 214, .92));
+  }
+}

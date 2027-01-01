@@ -403,7 +403,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20270101-css69">
+<link rel="stylesheet" href="{prefix}style.css?v=20270101-css70">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -3093,7 +3093,7 @@ def _vw_font_style(units, col_vw, max_px, height_frac=None):
     （--row-budget）の○倍」も上限に加える（スマホのtournament-page
     でのみ --row-budget が定義され、PCでは効かない）。"""
     coeff = col_vw / (max(units, 1.0) * 1.04)
-    # PC版を大きく（css69）：上限pxに倍率変数を掛け、vw項は
+    # PC版を大きく（css70）：上限pxに倍率変数を掛け、vw項は
     # --prog-vw（スマホ=1vw、PC=表幅基準）で長い名前の縮小を保つ。
     # タイム・○（13.5px）だけスマホでも1.11倍にするためvw項にも掛ける。
     var = {10: "--scale-10", 11: "--scale-11", 12.5: "--scale-125",
