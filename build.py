@@ -403,7 +403,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="徳之島闘牛">
-<link rel="stylesheet" href="{prefix}style.css?v=20270101-css86">
+<link rel="stylesheet" href="{prefix}style.css?v=20270101-css87">
 <style>html,body{{overflow-x:visible!important;overflow-y:visible!important}}body,.vote-match,.vote-btn{{touch-action:auto!important}}body::before{{pointer-events:none}}footer{{padding-bottom:calc(190px + env(safe-area-inset-bottom,0px))!important}}</style>
 <script>try{{var _t=localStorage.getItem("togyu-theme");if(_t)document.documentElement.dataset.theme=_t;}}catch(e){{}}</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -420,6 +420,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
 {account_html}
 {crumb_html}
 {body}
+<section class="ads-box js-ads" aria-label="広告" hidden></section>
 </main>
 <footer>
   <nav class="footer-nav" aria-label="主なページ">
@@ -429,6 +430,7 @@ def page(title, body, depth=0, active="", breadcrumb=None, body_class="", menu=T
   <p>徳之島闘牛サイト</p>
 </footer>
 <script src="{_asset_url(prefix, 'auth-nav.js')}"></script>
+<script src="{_asset_url(prefix, 'ads.js')}"></script>
 <script src="{_asset_url(prefix, 'theme.js')}"></script>
 {extra_scripts_html}</body>
 </html>
@@ -6751,7 +6753,7 @@ def build_privacy():
 <h2 class="section-title">個人情報の開示・訂正・削除について</h2>
 <p class="lead">本人からの個人情報の開示・訂正・削除等の請求があった場合は、本人確認のうえ、合理的な範囲で速やかに対応します。</p>
 <h2 class="section-title">広告について</h2>
-<p class="lead">現在、広告配信のために個人情報を利用することはありません。将来、広告を導入する場合は、本ポリシーを改定してお知らせします。</p>
+<p class="lead">当サイトでは、Amazonアソシエイトを利用しています。広告配信事業者は、利用者の興味に応じた広告を表示するために Cookie を使用することがあります。Cookie を無効にする方法や広告配信事業者のプライバシーポリシーについては、各事業者のサイトをご確認ください。有料会員の方には広告を表示しません。Amazonのアソシエイトとして、当サイトは適格販売により収入を得ています。</p>
 """
     out = DIST / "privacy-policy"
     out.mkdir(parents=True, exist_ok=True)

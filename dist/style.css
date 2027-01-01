@@ -3695,3 +3695,32 @@ html[data-theme="light"] .hm-champ-defense {
 @media (min-width: 1024px) {
   :root { --time-scale: 2; }
 }
+
+/* ---------- 広告枠（未会員・無料会員だけ、ページ下部） ---------- */
+.ads-box { margin: 28px 0 8px; }
+.ads-label { font-size: 11px; letter-spacing: .2em; color: #b8ab98; margin: 0 0 8px; }
+.ads-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ads-card {
+  display: block; padding: 14px; border: 1px solid #3a352c; border-radius: 10px;
+  background: #26221d; color: #f5f1e8; font-size: 14px; font-weight: 700;
+  line-height: 1.5; text-decoration: none;
+}
+.ads-card:hover { color: #ffb3ab; }
+.ads-card-site { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; color: #b8ab98; }
+.ads-note { font-size: 11px; color: #b8ab98; margin: 8px 0 0; }
+html[data-theme="light"] .ads-label,
+html[data-theme="light"] .ads-note,
+html[data-theme="light"] .ads-card-site { color: #777; }
+html[data-theme="light"] .ads-card { background: #fff; border-color: #ddd; color: #222; }
+html[data-theme="light"] .ads-card:hover { color: #d32f2f; }
+@media (min-width: 1024px) {
+  .ads-grid { grid-template-columns: repeat(4, 1fr); }
+  .ads-card { font-size: 15px; padding: 18px; }
+}
+
+/* 広告は中ほど2つ・下部2つへ散らす形（ゆぴ指定 2027-01-01）。
+   1枠2枚なのでPCでも2列のまま、カードを横に広く使う。 */
+.ads-box-mid { margin: 24px 0; }
+@media (min-width: 1024px) {
+  .ads-grid { grid-template-columns: 1fr 1fr; }
+}
