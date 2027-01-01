@@ -1835,7 +1835,19 @@ def build_result_pages(matches, tournaments, programs_by_date):
       if (refreshEl) refreshEl.hidden = true;
     }}
   }}
+  // 完了判定は速報データの件数ではなく、表で入力済みの試合数で見る。
+  // 取り消し試合（表に「取り消し」）も入力済みとして数える。
+  // 静的HTMLに全試合入っている場合も、開いた時点で速報表示を消す
+  // （ゆぴ指定 2027-01-01「終わったら消すようにしてね」）。
+  function filledCount() {{
+    var filled = 0;
+    document.querySelectorAll(
+      ".result-program-table tr[data-live-no] .match-time")
+      .forEach(function (mt) {{ if (mt.textContent.trim()) filled++; }});
+    return filled;
+  }}
   function tick() {{
+    markCompletedIfAll(filledCount());
     var show = inWindow();
     el.hidden = !show;
     if (refreshEl) refreshEl.hidden = !show;
@@ -1881,14 +1893,16 @@ def build_result_pages(matches, tournaments, programs_by_date):
   function applyLive(rows) {{
     var changed = false;
     rows.forEach(function (r) {{
-      if (String(r.time_text || "").trim() === "取り消し") return;
+      var cancelledRow = String(r.time_text || "").trim() === "取り消し";
       var no = parseInt(String(r.match_key || "").slice(-2), 10);
       var tr = document.querySelector('tr[data-live-no="' + no + '"]');
       if (!tr) return;
       var cell = tr.querySelector(".banzuke");
       if (!cell) return;
-      var left = r.winner === "east" ? '<span class="win-mark">○</span>' : "";
-      var right = r.winner === "west" ? '<span class="win-mark">○</span>' : "";
+      var left = (!cancelledRow && r.winner === "east")
+        ? '<span class="win-mark">○</span>' : "";
+      var right = (!cancelledRow && r.winner === "west")
+        ? '<span class="win-mark">○</span>' : "";
       var html = '<span class="time-line" style="font-size:min(13.5px,3.2vw,calc(var(--row-budget,999px)*0.17))">' +
         '<span class="win-slot">' + left + '</span>' +
         '<span class="match-time"></span>' +
@@ -1905,16 +1919,7 @@ def build_result_pages(matches, tournaments, programs_by_date):
       var text = fmtTime(r.time_text);
       if (mt.textContent !== text) {{ mt.textContent = text; changed = true; }}
     }});
-    var seen = {{}};
-    rows.forEach(function (r) {{ seen[r.match_key] = true; }});
-    // 取り消し試合は速報データに入らないが、表に「取り消し」と
-    // 入っている分は解決済みとして数える（2027-01-01 県対抗）
-    var cancelled = 0;
-    document.querySelectorAll(".result-program-table .match-time")
-      .forEach(function (mt) {{
-        if (mt.textContent.trim() === "取り消し") cancelled++;
-      }});
-    markCompletedIfAll(Object.keys(seen).length + cancelled);
+    markCompletedIfAll(filledCount());
     stamp();
     return changed;
   }}
