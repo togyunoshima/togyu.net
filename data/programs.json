@@ -20124,10 +20124,10 @@
      "district": "崎原",
      "_date": "20270102",
      "_side": "east",
-     "bull_id": null,
-     "prefix": "",
-     "name": "祝還暦 基山すみえ 戦勝白虎",
-     "method": "unmatched"
+     "bull_id": "9010",
+     "prefix": "祝還暦 基山すみえ",
+     "name": "戦勝白虎",
+     "method": "suffix"
     },
     "west": {
      "raw": "祝還暦 嶺山明 昇力号 デビュー戦(牛主：真瑛)",
@@ -20142,10 +20142,10 @@
      "district": "花徳",
      "_date": "20270102",
      "_side": "west",
-     "bull_id": null,
-     "prefix": "",
-     "name": "祝還暦 嶺山明 昇力号",
-     "method": "unmatched"
+     "bull_id": "9011",
+     "prefix": "祝還暦 嶺山明",
+     "name": "昇力号",
+     "method": "suffix"
     }
    },
    {
