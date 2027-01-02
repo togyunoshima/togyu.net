@@ -38,7 +38,8 @@
      "no": 5,
      "banzuke": "VS",
      "east": "平成3.4年 心凰",
-     "west": "かずゆきホワイトドラゴン"
+     "west": "かずゆきホワイトドラゴン",
+     "cancelled": true
     },
     {
      "match_key": "20270102-06",
