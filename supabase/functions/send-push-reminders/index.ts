@@ -6,7 +6,10 @@
 // ミニ軽量級・軽量級・中量級・全島一の優勝旗争奪戦／決定戦だけ。
 // 成人杯はチャンピオンの概念がないため対象外）。
 // チャンピオンが防衛した時も「初防衛達成！」「○度目の防衛達成！」を
-// 送る（ゆぴ指定 2027-01-01）。防衛回数は歴代王者データ
+// 送る（ゆぴ指定 2027-01-01）。タイトル戦では通常の結果速報と
+// 重なるため、防衛／新チャンピオン通知だけ送る（ゆぴ指定
+// 2027-01-02。引き分け・取り消しではその通知が出ないので結果速報を送る）。
+// 防衛回数は歴代王者データ
 // （repo の data/rekidai/*.txt）の先頭の王座継続行数から数える。
 // 結果系は live_results トリガーが mode:"result" で即時呼び、
 // 記事系・投票受付開始は pg_cron の mode:"check"（5分ごと）で
@@ -479,7 +482,22 @@ async function handleResults(
     if (subs.length === 0) continue;
     const cancelled = m.cancelled ||
       String(row.time_text || "").trim() === "取り消し";
-    if (resultClaimed) {
+    // タイトル戦の判定を先にする。防衛／新チャンピオン通知が出る
+    // 試合では通常の結果速報を送らず、その1通だけにする
+    // （ゆぴ指定 2027-01-02）。引き分け・取り消しでは防衛／
+    // 新チャンピオン通知が出ないので、結果速報を送る。
+    const titleClass = ["ミニ軽量級", "軽量級", "中量級", "全島一"]
+      .find((c) => m.banzuke.includes(c));
+    const isTitleMatch = !!titleClass &&
+      !m.banzuke.includes("成人杯") &&
+      (m.banzuke.includes("争奪戦") || m.banzuke.includes("決定戦"));
+    const championChanged = isTitleMatch && !cancelled &&
+      (m.banzuke.includes("決定戦")
+        ? (row.winner === "east" || row.winner === "west")
+        : row.winner === "west");
+    const championDefended = isTitleMatch && !cancelled &&
+      !m.banzuke.includes("決定戦") && row.winner === "east";
+    if (resultClaimed && !championChanged && !championDefended) {
       const body = cancelled
         ? `${m.banzuke} ${m.east} vs ${m.west} は取り消しになりました`
         : row.winner === "draw"
@@ -496,15 +514,6 @@ async function handleResults(
     // 新チャンピオン誕生: 4階級の優勝旗争奪戦でチャレンジャー（西）が
     // 勝った時と、決定戦で勝者が決まった時だけ。成人杯は対象外。
     // 東＝チャンピオン、西＝チャレンジャー（現行ルール）。
-    const titleClass = ["ミニ軽量級", "軽量級", "中量級", "全島一"]
-      .find((c) => m.banzuke.includes(c));
-    const isTitleMatch = !!titleClass &&
-      !m.banzuke.includes("成人杯") &&
-      (m.banzuke.includes("争奪戦") || m.banzuke.includes("決定戦"));
-    const championChanged = isTitleMatch && !cancelled &&
-      (m.banzuke.includes("決定戦")
-        ? (row.winner === "east" || row.winner === "west")
-        : row.winner === "west");
     if (championChanged) {
       const champName = row.winner === "east" ? m.east : m.west;
       const champKey =
@@ -527,8 +536,6 @@ async function handleResults(
     }
     // チャンピオン防衛: 優勝旗争奪戦で東（チャンピオン）が勝った時。
     // 決定戦は新チャンピオン通知のまま。引き分け・取り消しでは送らない。
-    const championDefended = isTitleMatch && !cancelled &&
-      !m.banzuke.includes("決定戦") && row.winner === "east";
     if (championDefended && titleClass) {
       const defenseKey =
         `champion_defense:${row.match_key}:${row.winner}:${row.time_text}`;
