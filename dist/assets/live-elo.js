@@ -39,6 +39,32 @@
     var m = String(text || "").match(/(\d+)勝(\d+)敗(\d+)分/);
     return m ? [+m[1], +m[2], +m[3]] : null;
   }
+  /* AI予想は対戦前のまま固定する（ゆぴ指定 2027-01-02）。
+     大会当日以降のカードは、結果が入っても速報差し込みで
+     予想し直さない。未来の大会のカードだけ、直近の結果を
+     反映した対戦前の予想に更新する。 */
+  function todayJst() {
+    var now = new Date(Date.now() + 9 * 60 * 60 * 1000);
+    return now.getUTCFullYear() + "-" +
+      ("0" + (now.getUTCMonth() + 1)).slice(-2) + "-" +
+      ("0" + now.getUTCDate()).slice(-2);
+  }
+  function isFrozenAiCard(card) {
+    if (card.hasAttribute("data-ai-past")) return true;
+    var date = card.getAttribute("data-ai-date") || "";
+    if (!date) {
+      var sec = card.closest ? card.closest(".ai-tournament") : null;
+      var btn = sec ? document.querySelector(
+        '.vote-date-btn[data-target="' + sec.id + '"]') : null;
+      var label = btn ? (btn.getAttribute("aria-label") || "") : "";
+      var m = label.match(/(\d+)年(\d+)月(\d+)日/);
+      if (m) {
+        date = m[1] + "-" + ("0" + m[2]).slice(-2) + "-" +
+          ("0" + m[3]).slice(-2);
+      }
+    }
+    return !!date && date <= todayJst();
+  }
   function parseRating(text) {
     var m = String(text || "").match(/レーティング\s*(\d+)/);
     return m ? +m[1] : null;
@@ -71,7 +97,9 @@
                    rec ? rec[0] : null, rec ? rec[1] : null,
                    rec ? rec[2] : null, streak, "");
     });
-    document.querySelectorAll(".ai-card .ai-side").forEach(function (side) {
+    document.querySelectorAll(".ai-card").forEach(function (card) {
+      if (isFrozenAiCard(card)) return;
+      card.querySelectorAll(".ai-side").forEach(function (side) {
       var link = side.querySelector(".ai-name a");
       var nameEl = side.querySelector(".ai-name");
       var recEl = side.querySelector(".ai-record");
@@ -82,6 +110,7 @@
            parseRating(recEl ? recEl.textContent : ""),
            rec ? rec[0] : null, rec ? rec[1] : null,
            rec ? rec[2] : null, null, "");
+      });
     });
     document.querySelectorAll(".cmp-card").forEach(function (card) {
       var sides = card.querySelectorAll(".cmp-name-side");
@@ -290,6 +319,7 @@
     document.querySelectorAll(".ai-card").forEach(function (card) {
       if (card.classList.contains("cmp-card") ||
           card.classList.contains("graph-card")) return;
+      if (isFrozenAiCard(card)) return;
       var sides = card.querySelectorAll(".ai-grid .ai-side");
       if (sides.length !== 2) return;
       var sts = [sideState(sides[0]), sideState(sides[1])];

@@ -4085,8 +4085,11 @@ def build_ai_yosou(bulls, matches, programs_by_date):
                 links_html = (
                     f'<a class="hm-card-link" href="{esc(program_href(dk))}">プログラムを見る</a>'
                     f'<a class="hm-card-link hm-card-vote" href="vote.html?match={esc(m["match_key"])}#vote-m-{esc(m["match_key"])}">自分の予想を投票する</a>')
+            # 対戦後のAI予想は対戦前のまま固定する（ゆぴ指定 2027-01-02）。
+            # live-elo.js が data-ai-date／data-ai-past を見て、
+            # 大会当日以降のカードを速報差し込みで予想し直さない
             cards.append(f"""
-<article class="ai-card">
+<article class="ai-card" data-ai-date="{t['date']}"{' data-ai-past="1"' if past_flag else ''}>
 <p class="ai-banzuke">{esc(m.get('banzuke') or '対戦')}</p>
 <div class="ai-grid">{side_html[0]}<span class="ai-vs">VS</span>{side_html[1]}</div>
 <div class="ai-bar" role="img" aria-label="勝率 東方{pct_east}% 西方{pct_west}%">
