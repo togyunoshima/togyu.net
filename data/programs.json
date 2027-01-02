@@ -19949,10 +19949,10 @@
      "district": "花徳",
      "_date": "20270102",
      "_side": "east",
-     "bull_id": null,
-     "prefix": "",
-     "name": "祝還暦 豊田照夫 楓佳トガイ彪雅",
-     "method": "unmatched"
+     "bull_id": "9006",
+     "prefix": "祝還暦 豊田照夫",
+     "name": "楓佳トガイ彪雅",
+     "method": "suffix"
     },
     "west": {
      "raw": "レオ☆キング (牛主：安本麗生)",
