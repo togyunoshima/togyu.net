@@ -408,17 +408,21 @@ class Converter:
         else:  # 引き分けはチャンピオン防衛扱い、タイム欄は従来表記
             champ, opp, no = match["east"], match["west"], ""
             time_text = "引き分け"
-        # 備考欄は既存の書き方に合わせ、チャンピオンの元名を
-        # 「名前(元 ○○,元沖縄 ○○)」の形で入れる（ゆぴ指定 2027-01-01。
-        # 元名が無い牛は空欄のまま）
+        # 備考欄は既存の書き方に合わせ、元名を
+        # 「名前(元 ○○,元沖縄 ○○)」の形で入れる。交代時は新チャンピオン、
+        # 防衛時は挑戦者の元名を載せる（ゆぴ指定 2027-01-01・2027-01-02。
+        # 例：防衛戦の56赤棟蛇(元 一天張)。対象に元名が無ければ相手側を見る）
         note = ""
-        for r in self.master_rows + self.new_master_rows:
-            if r["現在名"].strip() == champ:
-                formers = [p.strip() for p in
-                           re.split(r"\s*/\s*", r.get("元名リスト") or "")
-                           if p.strip()]
-                if formers:
-                    note = f"{champ}({','.join(formers)})"
+        for target in ([champ, opp] if no else [opp, champ]):
+            for r in self.master_rows + self.new_master_rows:
+                if r["現在名"].strip() == target:
+                    formers = [p.strip() for p in
+                               re.split(r"\s*/\s*", r.get("元名リスト") or "")
+                               if p.strip()]
+                    if formers:
+                        note = f"{target}({','.join(formers)})"
+                    break
+            if note:
                 break
         line = f"{no}|{champ}|{opp}|{time_text}|{era}|{venue}|{note}"
         for i, ln in enumerate(lines):
