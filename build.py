@@ -4934,8 +4934,8 @@ var GRAPH = {data_json};
     var prev = idx === 0 ? 1500 : b.pts[idx - 1][6];
     var diff = p[6] - prev;
     var diffText = (diff > 0 ? "+" : "") + diff;
-    var opp = p[3]
-      ? '<a href="bulls/' + p[3] + '.html">' + esc(p[2]) + "</a>"
+    var opp = (p[3] && byId[p[3]])
+      ? '<a href="choushi-graph.html?bull=' + p[3] + '">' + esc(p[2]) + "</a>"
       : esc(p[2]);
     return "<strong>" + esc(p[0]) + "　"
       + (p[1] === "勝" ? "勝ち" : p[1] === "敗" ? "負け" : "引き分け")
@@ -4999,16 +4999,22 @@ var GRAPH = {data_json};
     var rows = b.pts.map(function (p, i) {{
       var prev = i === 0 ? 1500 : b.pts[i - 1][6];
       var diff = p[6] - prev;
-      return '<button type="button" class="graph-row'
-        + (i === selected ? " is-selected" : "") + '" data-idx="' + i + '">'
+      var oppName = p[3]
+        ? '<a class="graph-row-name" href="bulls/' + p[3] + '.html"'
+          + ' style="color:inherit;text-decoration:underline;'
+          + 'text-underline-offset:2px">' + esc(p[2]) + "</a>"
+        : esc(p[2]);
+      return '<div class="graph-row'
+        + (i === selected ? " is-selected" : "") + '" data-idx="' + i
+        + '" role="button" tabindex="0">'
         + '<span class="graph-row-no">' + (i + 1) + "</span>"
-        + '<span class="graph-row-main"><strong>' + esc(p[2]) + "に"
+        + '<span class="graph-row-main"><strong>' + oppName + "に"
         + (p[1] === "勝" ? "勝ち" : p[1] === "敗" ? "負け" : "引き分け")
         + "</strong>"
         + "<small>" + esc(p[0]) + (p[4] ? "・" + esc(p[4]) : "")
         + "</small></span>"
         + '<span class="graph-row-rating">' + p[6]
-        + "<small>" + (diff > 0 ? "+" : "") + diff + "</small></span></button>";
+        + "<small>" + (diff > 0 ? "+" : "") + diff + "</small></span></div>";
     }}).reverse().join("");
     result.innerHTML =
       '<article class="ai-card graph-card">'
@@ -5038,6 +5044,16 @@ var GRAPH = {data_json};
         selected = parseInt(el.getAttribute("data-idx"), 10);
         render();
       }});
+      el.addEventListener("keydown", function (ev) {{
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        if (ev.target.closest("a")) return;
+        ev.preventDefault();
+        selected = parseInt(el.getAttribute("data-idx"), 10);
+        render();
+      }});
+    }});
+    result.querySelectorAll(".graph-row-name").forEach(function (el) {{
+      el.addEventListener("click", function (ev) {{ ev.stopPropagation(); }});
     }});
   }}
   function selectBull(id) {{
