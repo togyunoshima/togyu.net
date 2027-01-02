@@ -4882,7 +4882,20 @@ def build_choushi_graph(bulls, matches):
     試合ごとのELOレーティング推移を自前のSVGで表示する（外部CDNなし）。
     戦歴ページには手を入れず、独立した試作ページにする（2026-12-12）。"""
     entries, _pairs = _elo_entries(bulls, matches)
-    data = {"bulls": [{
+    # 戦歴ページと同じ「次の大会を予想する」ボタン用。
+    # 出場予定の牛だけに、その対戦の予想へのリンクを出す。
+    # 締切を過ぎたらブラウザ側でも消えるよう締切も一緒に持たせる。
+    vote_deadlines = {}
+    upcoming_path = DATA_DIR / "upcoming.json"
+    if upcoming_path.exists():
+        upcoming = json.loads(upcoming_path.read_text(encoding="utf-8"))
+        for t in upcoming.get("tournaments", []):
+            deadline = t.get("deadline") or f"{t['date']}T00:00:00+09:00"
+            for m in t.get("matches", []):
+                vote_deadlines[m["match_key"]] = deadline
+    vote_map = {bid: [mk, vote_deadlines.get(mk, "")]
+                for bid, mk in _upcoming_vote_entries(bulls).items()}
+    data = {"vote": vote_map, "bulls": [{
         "i": e["id"], "n": e["name"], "f": " ".join(e["former"]),
         "fm": former_groups(e["former"]),
         "r": round(e["rating"]), "w": e["wins"], "l": e["losses"],
@@ -5016,6 +5029,11 @@ var GRAPH = {data_json};
         + '<span class="graph-row-rating">' + p[6]
         + "<small>" + (diff > 0 ? "+" : "") + diff + "</small></span></div>";
     }}).reverse().join("");
+    var vote = (GRAPH.vote || {{}})[b.i];
+    var voteCta = (vote && (!vote[1] || new Date() < new Date(vote[1])))
+      ? '<a class="vote-cta" href="vote.html?match=' + vote[0]
+        + '#vote-m-' + vote[0] + '">次の大会を予想する</a>'
+      : "";
     result.innerHTML =
       '<article class="ai-card graph-card">'
       + '<p class="ai-banzuke">レーティング推移</p>'
@@ -5038,6 +5056,7 @@ var GRAPH = {data_json};
       + '<span class="graph-key graph-key-start"></span>開始（1500）</p>'
       + '<div class="graph-detail">' + detailHtml(b, selected) + "</div>"
       + '<div class="graph-rows">' + rows + "</div>"
+      + voteCta
       + "</article>";
     result.querySelectorAll("[data-idx]").forEach(function (el) {{
       el.addEventListener("click", function () {{
