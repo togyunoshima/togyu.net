@@ -437,16 +437,38 @@ async function handleResults(
   if (error || !rows || rows.length === 0) return results;
   const byKey = new Map(meta.matches.map((m) => [m.match_key, m]));
   const touchedDates = new Set<string>();
-  // check経由（取りこぼし確認）は今日の大会だけ対象にする。
-  // スプシ入力のたびに過去大会の行も updated_at が更新されるため、
-  // 通知を有効化する前に入力済みだった過去結果を「新規」と誤判定して
-  // 送ってしまう（2027-01-01に12/30分の結果速報が再送された）。
+  // 結果速報は今日の大会だけ対象にする。check経由（取りこぼし確認）
+  // だけでなく、トリガー経由（onlyMatchKey指定）でも同じ判定をする。
+  // スプシ入力では入力済みの全試合がまとめて送られるため、過去大会の
+  // 行が初めて live_results に入ることがある（2027-01-02、取り消し行を
+  // 入れる形に直した直後の入力で、1/1の取り消し行が新規挿入され、
+  // トリガー経由で昨日の取り消し通知が飛んだ）。過去分は送信記録だけ
+  // 付けて送らない。未来の大会分もまだ送らない（記録も付けない）。
   const jstNow = new Date(Date.now() + 9 * 60 * 60 * 1000);
   const todayJst = jstNow.toISOString().slice(0, 10);
   for (const row of rows) {
     const m = byKey.get(row.match_key);
     if (!m) continue;
-    if (!onlyMatchKey && m.date < todayJst) continue;
+    if (m.date !== todayJst) {
+      if (m.date < todayJst) {
+        await claimEvent(
+          admin,
+          `result_each:${row.match_key}:${row.winner}:${row.time_text}`,
+          "result_each",
+        );
+        await claimEvent(
+          admin,
+          `champion:${row.match_key}:${row.winner}:${row.time_text}`,
+          "champion",
+        );
+        await claimEvent(
+          admin,
+          `champion_defense:${row.match_key}:${row.winner}:${row.time_text}`,
+          "champion",
+        );
+      }
+      continue;
+    }
     touchedDates.add(m.date);
     const eventKey =
       `result_each:${row.match_key}:${row.winner}:${row.time_text}`;

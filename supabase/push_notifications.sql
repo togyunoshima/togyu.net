@@ -45,6 +45,14 @@ begin
      and old.time_text is not distinct from new.time_text then
     return new;
   end if;
+  -- 今日の大会以外は通知しない（match_key の先頭8桁が大会日 YYYYMMDD）。
+  -- スプシ入力では過去大会分もまとめて送られ、過去の行が初めて
+  -- 入ることがあるため（2027-01-02に1/1の取り消し通知が飛んだ）。
+  -- Edge Function 側でも同じ判定をしている（二重の歯止め）。
+  if left(new.match_key, 8)
+       <> to_char(now() at time zone 'Asia/Tokyo', 'YYYYMMDD') then
+    return new;
+  end if;
   perform net.http_post(
     url := 'https://odmponmmemzoupersgup.supabase.co/functions/v1/send-push-reminders',
     headers := '{"Content-Type": "application/json"}'::jsonb,
