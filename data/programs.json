@@ -20081,10 +20081,10 @@
      "district": "あきちゅ",
      "_date": "20270102",
      "_side": "east",
-     "bull_id": null,
-     "prefix": "",
-     "name": "祝成人 米田拳心 心四兄弟",
-     "method": "unmatched"
+     "bull_id": "9008",
+     "prefix": "祝成人 米田拳心",
+     "name": "心四兄弟",
+     "method": "suffix"
     },
     "west": {
      "raw": "祝成人 吉野翔 北天バンビ デビュー戦(牛主：吉田畜産)",
@@ -20099,10 +20099,10 @@
      "district": "前野",
      "_date": "20270102",
      "_side": "west",
-     "bull_id": null,
-     "prefix": "",
-     "name": "祝成人 吉野翔 北天バンビ",
-     "method": "unmatched"
+     "bull_id": "9009",
+     "prefix": "祝成人 吉野翔",
+     "name": "北天バンビ",
+     "method": "suffix"
     }
    },
    {
