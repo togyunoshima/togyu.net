@@ -5,10 +5,18 @@
 
 create table if not exists public.live_results (
   match_key text primary key,
-  winner text not null check (winner in ('east', 'west', 'draw')),
+  winner text not null check (winner in ('east', 'west', 'draw', 'cancelled')),
   time_text text not null,
   updated_at timestamptz not null default now()
 );
+
+-- 取り消し試合も速報・通知の対象にする（2027-01-02）。
+-- 既存テーブル向けに winner の制約へ 'cancelled' を足す。
+alter table public.live_results
+  drop constraint if exists live_results_winner_check;
+alter table public.live_results
+  add constraint live_results_winner_check
+  check (winner in ('east', 'west', 'draw', 'cancelled'));
 
 alter table public.live_results enable row level security;
 
@@ -40,10 +48,19 @@ begin
   end if;
   for r in select * from jsonb_array_elements(coalesce(p_rows, '[]'::jsonb))
   loop
-    if coalesce(r->>'winner', '') in ('east', 'west', 'draw')
-       and coalesce(r->>'time_text', '') <> '' then
+    -- 取り消し（タイム欄「取り消し」・勝敗空）も入れる。
+    -- 入れないと結果ページ速報にも結果速報通知にも出ない。
+    if (coalesce(r->>'winner', '') in ('east', 'west', 'draw', 'cancelled')
+        and coalesce(r->>'time_text', '') <> '')
+       or coalesce(r->>'time_text', '') in ('取り消し', '中止') then
       insert into public.live_results (match_key, winner, time_text, updated_at)
-      values (r->>'match_key', r->>'winner', r->>'time_text', now())
+      values (r->>'match_key',
+              case when coalesce(r->>'time_text', '') in ('取り消し', '中止')
+                        or coalesce(r->>'winner', '') = 'cancelled'
+                   then 'cancelled' else r->>'winner' end,
+              case when coalesce(r->>'time_text', '') in ('取り消し', '中止')
+                   then '取り消し' else r->>'time_text' end,
+              now())
       on conflict (match_key) do update
         set winner = excluded.winner,
             time_text = excluded.time_text,
