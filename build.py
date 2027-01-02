@@ -3803,8 +3803,13 @@ def build_ai_yosou(bulls, matches, programs_by_date):
                     result = "勝"
                 else:
                     result = "敗"
+                # 末尾は試合前（同日はその日の開始時点）の相手の
+                # レーティング。対戦相手の平均は当時の値で出す
+                # （ゆぴ指定 2027-01-02）
+                pre_opp = rb if side == "a" else ra
                 hist[bid].append((m["date_key"], result, m[f"{opp}_id"],
-                                  sec, m["place"], m[f"{opp}_name"], m["time"]))
+                                  sec, m["place"], m[f"{opp}_name"], m["time"],
+                                  pre_opp))
         i = j
     for rows in hist.values():
         rows.sort(key=lambda x: x[0])
@@ -3827,7 +3832,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
         avg_win_t = sum(win_times) / len(win_times) if len(win_times) >= 2 else None
         long_rows = [r for r in rows if r[3] and r[3] >= 600]
         indoor_rows = [r for r in rows if r[4] in AI_INDOOR_VENUES]
-        opp_ratings = [rating_map.get("id:" + r[2], 1500.0) for r in rows if r[2]]
+        opp_ratings = [r[7] for r in rows if r[2]]  # 戦った当時の相手の値
         return {
             "n": len(rows), "wins": wins, "losses": losses, "draws": draws,
             "streak": streak, "avg_win_t": avg_win_t,
@@ -3998,7 +4003,7 @@ def build_ai_yosou(bulls, matches, programs_by_date):
                 stronger = east if ea > wa else west
                 reasons.append(
                     f"{stronger['name']}は過去に強い相手と戦ってきた"
-                    f"（対戦相手の平均レーティング{max(ea, wa):.0f}）")
+                    f"（対戦相手の平均レーティング{max(ea, wa):.0f}・当時の値）")
             # タイプ相性
             et, wt = type_label(east["st"]), type_label(west["st"])
             if et and wt and et != wt:
@@ -4246,7 +4251,7 @@ def _elo_entries(bulls, matches):
         all_times = [r[3] for r in rows if r[3]]
         long_rows = [r for r in rows if r[3] and r[3] >= 600]
         indoor_rows = [r for r in rows if r[4] in AI_INDOOR_VENUES]
-        opp_ratings = [rating["id:" + r[2]] for r in rows if r[2]]
+        opp_ratings = [r[8] for r in rows if r[2]]  # 戦った当時の相手の値
         entries.append({
             "id": b["id"], "name": b["name"], "former": b["former"],
             "rating": rating["id:" + b["id"]],
@@ -4783,7 +4788,7 @@ def build_taisen_hikaku(bulls, matches, programs_by_date):
 </section>
 <div class="ai-accuracy">
 <strong>比較の見方</strong>
-<p>通算成績、勝率、レーティング、直近3試合の調子（○が勝ち、✕が負け、△が引き分け）、対戦タイムの傾向、長期戦と最長対戦タイム、対戦相手の強さ、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
+<p>通算成績、勝率、レーティング、直近3試合の調子（○が勝ち、✕が負け、△が引き分け）、対戦タイムの傾向、長期戦と最長対戦タイム、対戦相手の強さ（戦った当時のレーティングの平均）、過去の直接対戦を並べています。計量があるタイトルマッチだけ体重も表示します。色が付いている方が、その項目で上回っている側です。</p>
 <p>※この比較は、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。</p>
 </div>
 {('<div class="cmp-picker"><label for="cmp-select">大会を選ぶ</label><select id="cmp-select"><option value="all">すべての大会</option>' + ''.join(options) + '</select></div>' + ''.join(sections)) if sections else '<div class="ai-accuracy"><p>現在、比較対象の大会はありません。次の大会のプログラムが公開されたら、ここに対戦カードの詳細比較が出ます。</p></div>'}
@@ -5351,9 +5356,15 @@ var AISHOU = {data_json};
     b.opps.forEach(function (o) {{
       var c = category(o);
       if (c === "win") win++; else if (c === "lose") lose++; else even++;
-      if (o.r === null) return;
-      if (o.r > b.r) {{ strongW += o.w; strongL += o.l; strongD += o.d; }}
-      else if (o.r < b.r) {{ weakW += o.w; weakL += o.l; weakD += o.d; }}
+      o.ms.forEach(function (m) {{
+        if (m[5] > m[4]) {{
+          if (m[1] === "勝") strongW++; else if (m[1] === "敗") strongL++;
+          else strongD++;
+        }} else if (m[5] < m[4]) {{
+          if (m[1] === "勝") weakW++; else if (m[1] === "敗") weakL++;
+          else weakD++;
+        }}
+      }});
     }});
     return {{ win: win, lose: lose, even: even,
       strong: strongW + "勝" + strongL + "敗" + strongD + "分",
@@ -5419,9 +5430,9 @@ var AISHOU = {data_json};
       + '<div><span>負けの相手</span><strong>' + s.lose + "頭</strong></div>"
       + '<div><span>引き分け</span><strong>' + s.even + "頭</strong></div>"
       + "</div>"
-      + '<p class="aishou-note">現在のレーティングが自分より高い相手とは'
+      + '<p class="aishou-note">当時、自分よりレーティングが高かった相手とは'
       + s.strong + "、低い相手とは" + s.weak
-      + "です（相手のレーティングは現在の値で計算）。</p>"
+      + "です（各試合の試合前の値で計算）。</p>"
       + '<div class="cmp-picker" style="max-width:340px;margin:0 0 12px">'
       + '<label for="aishou-sort">並び順</label>'
       + '<select id="aishou-sort">'
