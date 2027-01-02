@@ -39,7 +39,7 @@
 <div class="hero-in">
 <p class="hero-kicker">AI PREDICTION</p>
 <h1 class="hero-title">AI予想</h1>
-<p class="hero-when">全17試合の勝率と根拠</p>
+<p class="hero-when">全9試合の勝率と根拠</p>
 </div>
 </section>
 <div class="ai-accuracy">
@@ -48,214 +48,9 @@
 <p>勝率は戦歴データ766試合から計算したレーティングで出しています。計量があるタイトルマッチだけ、体重差も少し加味しています。連勝・タイプ・会場適性などは根拠表示に使っています。</p>
 <p>※レーティングは、あくまで現在把握できている戦歴のみで判断しています。沖縄など島外での試合や、移籍前後などで確認できていない戦歴は含まれていないため、実際の強さとずれる場合があります。</p>
 </div>
-<div class="vote-select-box"><p class="vote-select-label">📅 AI予想を見る大会を選ぶ</p><p class="vote-select-hint">日付をタップして大会を切り替えられます（過去の大会のAI予想結果も見られます）</p><div class="vote-date-row" role="group" aria-label="AI予想を見る大会を選ぶ"><button type="button" class="vote-date-btn is-active" data-target="ai-t-0" aria-pressed="true" aria-label="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会" title="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会"><span class="vote-date-main">1/2</span><span class="vote-date-sub">土曜</span></button><button type="button" class="vote-date-btn" data-target="ai-t-1" aria-pressed="false" aria-label="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会" title="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会"><span class="vote-date-main">1/3</span><span class="vote-date-sub">日曜</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-2" aria-pressed="false" aria-label="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会" title="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会"><span class="vote-date-main">1/1</span><span class="vote-date-sub">結果</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-3" aria-pressed="false" aria-label="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会" title="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会"><span class="vote-date-main">12/30</span><span class="vote-date-sub">結果</span></button></div></div><script>(function(){function init(){var btns=document.querySelectorAll(".vote-date-btn");function show(id,clicked){document.querySelectorAll(".ai-tournament").forEach(function(sec){sec.hidden = sec.id !== id;});btns.forEach(function(btn){var on=btn.getAttribute("data-target")===id;btn.classList.toggle("is-active",on);btn.setAttribute("aria-pressed",on?"true":"false");if(on){var row=btn.parentElement;row.scrollLeft=btn.offsetLeft-row.clientWidth/2+btn.clientWidth/2;}});if(clicked&&clicked.closest(".vote-select-box-bottom")){var sec=document.getElementById(id);if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});}}btns.forEach(function(btn){btn.addEventListener("click",function(){show(btn.getAttribute("data-target"),btn);});});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
+<div class="vote-select-box"><p class="vote-select-label">📅 AI予想を見る大会を選ぶ</p><p class="vote-select-hint">日付をタップして大会を切り替えられます（過去の大会のAI予想結果も見られます）</p><div class="vote-date-row" role="group" aria-label="AI予想を見る大会を選ぶ"><button type="button" class="vote-date-btn is-active" data-target="ai-t-0" aria-pressed="true" aria-label="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会" title="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会"><span class="vote-date-main">1/3</span><span class="vote-date-sub">日曜</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-1" aria-pressed="false" aria-label="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会" title="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会"><span class="vote-date-main">1/2</span><span class="vote-date-sub">結果</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-2" aria-pressed="false" aria-label="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会" title="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会"><span class="vote-date-main">1/1</span><span class="vote-date-sub">結果</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-3" aria-pressed="false" aria-label="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会" title="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会"><span class="vote-date-main">12/30</span><span class="vote-date-sub">結果</span></button></div></div><script>(function(){function init(){var btns=document.querySelectorAll(".vote-date-btn");function show(id,clicked){document.querySelectorAll(".ai-tournament").forEach(function(sec){sec.hidden = sec.id !== id;});btns.forEach(function(btn){var on=btn.getAttribute("data-target")===id;btn.classList.toggle("is-active",on);btn.setAttribute("aria-pressed",on?"true":"false");if(on){var row=btn.parentElement;row.scrollLeft=btn.offsetLeft-row.clientWidth/2+btn.clientWidth/2;}});if(clicked&&clicked.closest(".vote-select-box-bottom")){var sec=document.getElementById(id);if(sec)sec.scrollIntoView({behavior:"smooth",block:"start"});}}btns.forEach(function(btn){btn.addEventListener("click",function(){show(btn.getAttribute("data-target"),btn);});});}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();})();</script>
 
 <section class="ai-tournament" id="ai-t-0">
-<h2 class="section-title">1月2日（土）第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</h2>
-
-
-<article class="ai-card">
-<p class="ai-banzuke">中量級 優勝旗争奪戦</p>
-<div class="ai-grid">
-<div class="ai-side ai-east ai-fav">
-<span class="ai-title-label champion">チャンピオン</span>
-<strong class="ai-name"><a href="bulls/791.html">秀吉大宝</a></strong>
-<span class="ai-record">12勝0敗0分・レーティング1654</span>
-<span class="ai-pct">66<small>%</small></span>
-</div><span class="ai-vs">VS</span>
-<div class="ai-side ai-west">
-<span class="ai-title-label challenger">チャレンジャー</span>
-<strong class="ai-name"><a href="bulls/4277.html">56赤棟蛇</a></strong>
-<span class="ai-record">3勝0敗0分・レーティング1546</span>
-<span class="ai-pct">34<small>%</small></span>
-</div></div>
-<div class="ai-bar" role="img" aria-label="勝率 東方66% 西方34%">
-<span class="ai-bar-east" style="width:66%"></span>
-</div>
-<p class="ai-verdict">AI予想：秀吉大宝 有利</p>
-
-<ul class="ai-reasons"><li>計量では秀吉大宝884kg、56赤棟蛇877kg。体重差7kgで秀吉大宝がやや有利（過去のタイトルマッチでは重い方が21戦中15勝）</li><li>秀吉大宝は12連勝中（通算12勝0敗0分）</li><li>56赤棟蛇は3連勝中（通算3勝0敗0分）</li><li>レーティングは秀吉大宝1654（12勝0敗0分）、56赤棟蛇1546（3勝0敗0分）</li></ul>
-<div class="hm-card-links">
-<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-01#vote-m-20270102-01">自分の予想を投票する</a>
-</div>
-</article>
-<article class="ai-card">
-<p class="ai-banzuke">VS</p>
-<div class="ai-grid">
-<div class="ai-side ai-east ai-fav">
-
-<strong class="ai-name"><a href="bulls/799.html">林山いとこ会 はる次郎</a></strong>
-<span class="ai-record">2勝0敗0分・レーティング1532</span>
-<span class="ai-pct">54<small>%</small></span>
-</div><span class="ai-vs">VS</span>
-<div class="ai-side ai-west">
-
-<strong class="ai-name"><a href="bulls/6141.html">彩剣トガイ</a></strong>
-<span class="ai-record">1勝1敗0分・レーティング1501</span>
-<span class="ai-pct">46<small>%</small></span>
-</div></div>
-<div class="ai-bar" role="img" aria-label="勝率 東方54% 西方46%">
-<span class="ai-bar-east" style="width:54%"></span>
-</div>
-<p class="ai-verdict">AI予想：林山いとこ会 はる次郎 有利</p>
-
-<ul class="ai-reasons"><li>レーティングは林山いとこ会 はる次郎1532（2勝0敗0分）、彩剣トガイ1501（1勝1敗0分）</li></ul>
-<div class="hm-card-links">
-<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-02#vote-m-20270102-02">自分の予想を投票する</a>
-</div>
-</article>
-<article class="ai-card">
-<p class="ai-banzuke">VS</p>
-<div class="ai-grid">
-<div class="ai-side ai-east ai-fav">
-
-<strong class="ai-name">楓佳トガイ彪雅</strong>
-<span class="ai-record">戦歴データなし・レーティング1500</span>
-<span class="ai-pct">52<small>%</small></span>
-</div><span class="ai-vs">VS</span>
-<div class="ai-side ai-west">
-
-<strong class="ai-name"><a href="bulls/8066.html">レオ☆キング</a></strong>
-<span class="ai-record">0勝1敗0分・レーティング1484</span>
-<span class="ai-pct">48<small>%</small></span>
-</div></div>
-<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
-<span class="ai-bar-east" style="width:52%"></span>
-</div>
-<p class="ai-verdict">AI予想：楓佳トガイ彪雅 有利</p>
-
-<ul class="ai-reasons"><li>レーティングは楓佳トガイ彪雅は戦歴データなし、レオ☆キング1484（0勝1敗0分）</li><li>楓佳トガイ彪雅は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
-<div class="hm-card-links">
-<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-03#vote-m-20270102-03">自分の予想を投票する</a>
-</div>
-</article>
-<article class="ai-card">
-<p class="ai-banzuke">VS</p>
-<div class="ai-grid">
-<div class="ai-side ai-east ai-fav">
-
-<strong class="ai-name"><a href="bulls/1243.html">猛者</a></strong>
-<span class="ai-record">8勝2敗0分・レーティング1584</span>
-<span class="ai-pct">60<small>%</small></span>
-</div><span class="ai-vs">VS</span>
-<div class="ai-side ai-west">
-
-<strong class="ai-name"><a href="bulls/6960.html">力拳心鉄</a></strong>
-<span class="ai-record">1勝0敗1分・レーティング1516</span>
-<span class="ai-pct">40<small>%</small></span>
-</div></div>
-<div class="ai-bar" role="img" aria-label="勝率 東方60% 西方40%">
-<span class="ai-bar-east" style="width:60%"></span>
-</div>
-<p class="ai-verdict">AI予想：猛者 有利</p>
-
-<ul class="ai-reasons"><li>レーティングは猛者1584（8勝2敗0分）、力拳心鉄1516（1勝0敗1分）</li><li>猛者は過去に強い相手と戦ってきた（対戦相手の平均レーティング1526）</li><li>猛者は10分超の長期戦で2勝0敗と粘りに定評</li></ul>
-<div class="hm-card-links">
-<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-04#vote-m-20270102-04">自分の予想を投票する</a>
-</div>
-</article>
-<article class="ai-card">
-<p class="ai-banzuke">VS</p>
-<div class="ai-grid">
-<div class="ai-side ai-east ai-fav">
-
-<strong class="ai-name"><a href="bulls/6135.html">平成3.4年 心凰</a></strong>
-<span class="ai-record">2勝1敗0分・レーティング1517</span>
-<span class="ai-pct">52<small>%</small></span>
-</div><span class="ai-vs">VS</span>
-<div class="ai-side ai-west">
-
-<strong class="ai-name">かずゆきホワイトドラゴン</strong>
-<span class="ai-record">戦歴データなし・レーティング1500</span>
-<span class="ai-pct">48<small>%</small></span>
-</div></div>
-<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
-<span class="ai-bar-east" style="width:52%"></span>
-</div>
-<p class="ai-verdict">AI予想：平成3.4年 心凰 有利</p>
-
-<ul class="ai-reasons"><li>レーティングは平成3.4年 心凰1517（2勝1敗0分）、かずゆきホワイトドラゴンは戦歴データなし</li><li>かずゆきホワイトドラゴンは戦歴データがないため、基準値1500で計算（未知数）</li></ul>
-<div class="hm-card-links">
-<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-05#vote-m-20270102-05">自分の予想を投票する</a>
-</div>
-</article>
-<article class="ai-card">
-<p class="ai-banzuke">VS</p>
-<div class="ai-grid">
-<div class="ai-side ai-east">
-
-<strong class="ai-name">心四兄弟</strong>
-<span class="ai-record">戦歴データなし・レーティング1500</span>
-<span class="ai-pct">50<small>%</small></span>
-</div><span class="ai-vs">VS</span>
-<div class="ai-side ai-west">
-
-<strong class="ai-name">北天バンビ</strong>
-<span class="ai-record">戦歴データなし・レーティング1500</span>
-<span class="ai-pct">50<small>%</small></span>
-</div></div>
-<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
-<span class="ai-bar-east" style="width:50%"></span>
-</div>
-<p class="ai-verdict">AI予想：五分五分</p>
-
-<ul class="ai-reasons"><li>心四兄弟は戦歴データがないため、基準値1500で計算（未知数）</li><li>北天バンビは戦歴データがないため、基準値1500で計算（未知数）</li></ul>
-<div class="hm-card-links">
-<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-06#vote-m-20270102-06">自分の予想を投票する</a>
-</div>
-</article>
-<article class="ai-card">
-<p class="ai-banzuke">VS</p>
-<div class="ai-grid">
-<div class="ai-side ai-east">
-
-<strong class="ai-name">戦勝白虎</strong>
-<span class="ai-record">戦歴データなし・レーティング1500</span>
-<span class="ai-pct">50<small>%</small></span>
-</div><span class="ai-vs">VS</span>
-<div class="ai-side ai-west">
-
-<strong class="ai-name">昇力号</strong>
-<span class="ai-record">戦歴データなし・レーティング1500</span>
-<span class="ai-pct">50<small>%</small></span>
-</div></div>
-<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
-<span class="ai-bar-east" style="width:50%"></span>
-</div>
-<p class="ai-verdict">AI予想：五分五分</p>
-
-<ul class="ai-reasons"><li>戦勝白虎は戦歴データがないため、基準値1500で計算（未知数）</li><li>昇力号は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
-<div class="hm-card-links">
-<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-07#vote-m-20270102-07">自分の予想を投票する</a>
-</div>
-</article>
-<article class="ai-card">
-<p class="ai-banzuke">封切り特別</p>
-<div class="ai-grid">
-<div class="ai-side ai-east ai-fav">
-
-<strong class="ai-name"><a href="bulls/990.html">ぎのわんニーズ</a></strong>
-<span class="ai-record">6勝0敗0分・レーティング1588</span>
-<span class="ai-pct">58<small>%</small></span>
-</div><span class="ai-vs">VS</span>
-<div class="ai-side ai-west">
-
-<strong class="ai-name"><a href="bulls/4220.html">晃竜トガイ</a></strong>
-<span class="ai-record">2勝0敗0分・レーティング1535</span>
-<span class="ai-pct">42<small>%</small></span>
-</div></div>
-<div class="ai-bar" role="img" aria-label="勝率 東方58% 西方42%">
-<span class="ai-bar-east" style="width:58%"></span>
-</div>
-<p class="ai-verdict">AI予想：ぎのわんニーズ 有利</p>
-
-<ul class="ai-reasons"><li>ぎのわんニーズは6連勝中（通算6勝0敗0分）</li><li>レーティングはぎのわんニーズ1588（6勝0敗0分）、晃竜トガイ1535（2勝0敗0分）</li><li>ぎのわんニーズは10分超の長期戦で2勝0敗と粘りに定評</li></ul>
-<div class="hm-card-links">
-<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="vote.html?match=20270102-08#vote-m-20270102-08">自分の予想を投票する</a>
-</div>
-</article>
-</section>
-<section class="ai-tournament" id="ai-t-1" hidden>
 <h2 class="section-title">1月3日（日）第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会</h2>
 
 
@@ -482,6 +277,211 @@
 <ul class="ai-reasons"><li>レーティングはシンバル會 赤鷲1614（11勝1敗0分）、大麒麟1524（2勝0敗0分）</li><li>シンバル會 赤鷲は10分超の長期戦で2勝1敗と粘りに定評</li></ul>
 <div class="hm-card-links">
 <a class="hm-card-link" href="20270103program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="vote.html?match=20270103-09#vote-m-20270103-09">自分の予想を投票する</a>
+</div>
+</article>
+</section>
+<section class="ai-tournament" id="ai-t-1" hidden>
+<h2 class="section-title">1月2日（土）第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会</h2>
+<p class="ai-note">過去のAI予想結果（予想は大会前のレーティングで計算しています）</p>
+
+<article class="ai-card">
+<p class="ai-banzuke">中量級 優勝旗争奪戦</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+<span class="ai-title-label champion">チャンピオン</span>
+<strong class="ai-name"><a href="bulls/791.html">秀吉大宝</a></strong>
+<span class="ai-record">12勝0敗0分・レーティング1654</span>
+<span class="ai-pct">66<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+<span class="ai-title-label challenger">チャレンジャー</span>
+<strong class="ai-name"><a href="bulls/4277.html">56赤棟蛇</a></strong>
+<span class="ai-record">3勝0敗0分・レーティング1546</span>
+<span class="ai-pct">34<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方66% 西方34%">
+<span class="ai-bar-east" style="width:66%"></span>
+</div>
+<p class="ai-verdict">AI予想：秀吉大宝 有利</p>
+
+<ul class="ai-reasons"><li>計量では秀吉大宝884kg、56赤棟蛇877kg。体重差7kgで秀吉大宝がやや有利（過去のタイトルマッチでは重い方が21戦中15勝）</li><li>秀吉大宝は12連勝中（通算12勝0敗0分）</li><li>56赤棟蛇は3連勝中（通算3勝0敗0分）</li><li>レーティングは秀吉大宝1654（12勝0敗0分）、56赤棟蛇1546（3勝0敗0分）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="20270102result/">結果ページを見る</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+
+<strong class="ai-name"><a href="bulls/799.html">林山いとこ会 はる次郎</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1532</span>
+<span class="ai-pct">54<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+
+<strong class="ai-name"><a href="bulls/6141.html">彩剣トガイ</a></strong>
+<span class="ai-record">1勝1敗0分・レーティング1501</span>
+<span class="ai-pct">46<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方54% 西方46%">
+<span class="ai-bar-east" style="width:54%"></span>
+</div>
+<p class="ai-verdict">AI予想：林山いとこ会 はる次郎 有利</p>
+
+<ul class="ai-reasons"><li>レーティングは林山いとこ会 はる次郎1532（2勝0敗0分）、彩剣トガイ1501（1勝1敗0分）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="20270102result/">結果ページを見る</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+
+<strong class="ai-name">楓佳トガイ彪雅</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+
+<strong class="ai-name"><a href="bulls/8066.html">レオ☆キング</a></strong>
+<span class="ai-record">0勝1敗0分・レーティング1484</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：楓佳トガイ彪雅 有利</p>
+
+<ul class="ai-reasons"><li>レーティングは楓佳トガイ彪雅は戦歴データなし、レオ☆キング1484（0勝1敗0分）</li><li>楓佳トガイ彪雅は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="20270102result/">結果ページを見る</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+
+<strong class="ai-name"><a href="bulls/1243.html">猛者</a></strong>
+<span class="ai-record">8勝2敗0分・レーティング1584</span>
+<span class="ai-pct">60<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+
+<strong class="ai-name"><a href="bulls/6960.html">力拳心鉄</a></strong>
+<span class="ai-record">1勝0敗1分・レーティング1516</span>
+<span class="ai-pct">40<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方60% 西方40%">
+<span class="ai-bar-east" style="width:60%"></span>
+</div>
+<p class="ai-verdict">AI予想：猛者 有利</p>
+
+<ul class="ai-reasons"><li>レーティングは猛者1584（8勝2敗0分）、力拳心鉄1516（1勝0敗1分）</li><li>猛者は過去に強い相手と戦ってきた（対戦相手の平均レーティング1526）</li><li>猛者は10分超の長期戦で2勝0敗と粘りに定評</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="20270102result/">結果ページを見る</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+
+<strong class="ai-name"><a href="bulls/6135.html">平成3.4年 心凰</a></strong>
+<span class="ai-record">2勝1敗0分・レーティング1517</span>
+<span class="ai-pct">52<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+
+<strong class="ai-name">かずゆきホワイトドラゴン</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">48<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方52% 西方48%">
+<span class="ai-bar-east" style="width:52%"></span>
+</div>
+<p class="ai-verdict">AI予想：平成3.4年 心凰 有利</p>
+<p class="ai-verdict">結果：取り消し</p>
+<ul class="ai-reasons"><li>レーティングは平成3.4年 心凰1517（2勝1敗0分）、かずゆきホワイトドラゴンは戦歴データなし</li><li>かずゆきホワイトドラゴンは戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="20270102result/">結果ページを見る</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+
+<strong class="ai-name">心四兄弟</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+
+<strong class="ai-name">北天バンビ</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+
+<ul class="ai-reasons"><li>心四兄弟は戦歴データがないため、基準値1500で計算（未知数）</li><li>北天バンビは戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="20270102result/">結果ページを見る</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">VS</p>
+<div class="ai-grid">
+<div class="ai-side ai-east">
+
+<strong class="ai-name">戦勝白虎</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">50<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+
+<strong class="ai-name">昇力号</strong>
+<span class="ai-record">戦歴データなし・レーティング1500</span>
+<span class="ai-pct">50<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方50% 西方50%">
+<span class="ai-bar-east" style="width:50%"></span>
+</div>
+<p class="ai-verdict">AI予想：五分五分</p>
+
+<ul class="ai-reasons"><li>戦勝白虎は戦歴データがないため、基準値1500で計算（未知数）</li><li>昇力号は戦歴データがないため、基準値1500で計算（未知数）</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="20270102result/">結果ページを見る</a>
+</div>
+</article>
+<article class="ai-card">
+<p class="ai-banzuke">封切り特別</p>
+<div class="ai-grid">
+<div class="ai-side ai-east ai-fav">
+
+<strong class="ai-name"><a href="bulls/990.html">ぎのわんニーズ</a></strong>
+<span class="ai-record">6勝0敗0分・レーティング1588</span>
+<span class="ai-pct">58<small>%</small></span>
+</div><span class="ai-vs">VS</span>
+<div class="ai-side ai-west">
+
+<strong class="ai-name"><a href="bulls/4220.html">晃竜トガイ</a></strong>
+<span class="ai-record">2勝0敗0分・レーティング1535</span>
+<span class="ai-pct">42<small>%</small></span>
+</div></div>
+<div class="ai-bar" role="img" aria-label="勝率 東方58% 西方42%">
+<span class="ai-bar-east" style="width:58%"></span>
+</div>
+<p class="ai-verdict">AI予想：ぎのわんニーズ 有利</p>
+
+<ul class="ai-reasons"><li>ぎのわんニーズは6連勝中（通算6勝0敗0分）</li><li>レーティングはぎのわんニーズ1588（6勝0敗0分）、晃竜トガイ1535（2勝0敗0分）</li><li>ぎのわんニーズは10分超の長期戦で2勝0敗と粘りに定評</li></ul>
+<div class="hm-card-links">
+<a class="hm-card-link" href="20270102program/">プログラムを見る</a><a class="hm-card-link hm-card-vote" href="20270102result/">結果ページを見る</a>
 </div>
 </article>
 </section>
@@ -920,7 +920,7 @@
 </div>
 </article>
 </section>
-<div class="vote-select-box vote-select-box-bottom"><p class="vote-select-label">📅 AI予想を見る大会を選ぶ</p><p class="vote-select-hint">日付をタップして大会を切り替えられます（過去の大会のAI予想結果も見られます）</p><div class="vote-date-row" role="group" aria-label="AI予想を見る大会を選ぶ"><button type="button" class="vote-date-btn is-active" data-target="ai-t-0" aria-pressed="true" aria-label="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会" title="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会"><span class="vote-date-main">1/2</span><span class="vote-date-sub">土曜</span></button><button type="button" class="vote-date-btn" data-target="ai-t-1" aria-pressed="false" aria-label="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会" title="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会"><span class="vote-date-main">1/3</span><span class="vote-date-sub">日曜</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-2" aria-pressed="false" aria-label="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会" title="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会"><span class="vote-date-main">1/1</span><span class="vote-date-sub">結果</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-3" aria-pressed="false" aria-label="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会" title="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会"><span class="vote-date-main">12/30</span><span class="vote-date-sub">結果</span></button></div></div>
+<div class="vote-select-box vote-select-box-bottom"><p class="vote-select-label">📅 AI予想を見る大会を選ぶ</p><p class="vote-select-hint">日付をタップして大会を切り替えられます（過去の大会のAI予想結果も見られます）</p><div class="vote-date-row" role="group" aria-label="AI予想を見る大会を選ぶ"><button type="button" class="vote-date-btn is-active" data-target="ai-t-0" aria-pressed="true" aria-label="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会" title="2027年1月3日 第45回 徳之島全島一・ミニ軽量級優勝旗争奪戦 伊仙町大会"><span class="vote-date-main">1/3</span><span class="vote-date-sub">日曜</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-1" aria-pressed="false" aria-label="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会" title="2027年1月2日 第45回 徳之島中量級優勝旗争奪戦 平成3・4年生厄払い記念闘牛大会"><span class="vote-date-main">1/2</span><span class="vote-date-sub">結果</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-2" aria-pressed="false" aria-label="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会" title="2027年1月1日 第45回 徳之島軽量級優勝旗争奪戦 平成18.19年生成人記念闘牛大会"><span class="vote-date-main">1/1</span><span class="vote-date-sub">結果</span></button><button type="button" class="vote-date-btn is-past" data-target="ai-t-3" aria-pressed="false" aria-label="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会" title="2026年12月30日 昭和42.43年生還暦記念大抽選会付闘牛大会"><span class="vote-date-main">12/30</span><span class="vote-date-sub">結果</span></button></div></div>
 <p class="ai-note">※戦歴データがない牛は基準値1500で計算しています。予想は的中を保証するものではありません。</p>
 
 <section class="ads-box js-ads" aria-label="広告" hidden></section>
